@@ -1,37 +1,62 @@
 #!/usr/bin/perl
 
 #
-# BUGBUG: Known bugs:
-# 1) Implicit symbols in a device don't get enumerated properly.
-#    This is why the power pins don't show for the TTL.  Hopefully
-#    all logic will be explicit in the schematics.
-# 2) Pads which would be marked ***unused*** in OUTPUT PINLIST
-#    are omitted.
-
-#
 # Read a schematic and "export" the partlist and pinlist.
-# Note that we don't try to properly parse the XML.
+# Note that we don't try to properly parse the XML, but we do rely
+# on ">" being written as "&gt;" when it isn't the end of an element.
 #
-# Extract the information in a format similar to the Eable
+# Extract the information in a format similar to the Eagle
 # EXPORT PARTLIST and EXPORT PINLIST commands.
 #
-sub mycmp {
-  $sa = $a; $sb = $b; # Copies to whittle on.
-  while ($sa cmp "") {
-    if ($sa =~ s/^(\d+)//) {
-      $da = $1;
-      if ($sb =~ s/^(\d+)//) {
-        return $da <=> $1 if $da <=> $1;
-        next; # Both numeric and equal
-      }
-      return $da cmp $sa if $da cmp $sa;
-    }
-    # Not numbers, check next character.
-    undef $da, $db;
-    $da = $1 if $sa =~ s/^(.)//;
-    $db = $1 if $sb =~ s/^(.)//;
-    return $da cmp $db if $da cmp $db;
+# Edit History:
+# 12/15/2026
+#   Every pad of a placed part is now listed.  Pads that are not wired
+#   are marked "*** unconnected ***" ("***   unused    ***" if the gate was
+#   not placed), except that power pins of gates which were not placed go to
+#   the net named by the pin.  All of this is what Eagle does.
+#   Parts without a value get the device name (as Eagle does) rather than
+#   an empty column, which made the rest of the line shift left.
+#   The partlist has the sheet the part is on, not the last sheet.
+#   XML entities (&lt; &gt; &amp; &quot; &apos;) are decoded.
+#   Attributes may be in any order, and unknown ones (library_urn, ...)
+#   are ignored, so schematics from later Eagle versions can be read.
+#   Pads connected in parallel (pad="1 2") are each listed.
+#   It no longer matters how the elements are arranged into lines.
+#   The pinlist ends with a blank line, like the ones from Eagle.
+#
+
+# Split the attributes of an element into %a, decoding entities.
+sub attributes {
+  local($_) = @_;
+  %a = ();
+  while (/([\w:]+)="([^"]*)"/g) {
+    local($name, $text) = ($1, $2);
+    $text =~ s/&lt;/</g;
+    $text =~ s/&gt;/>/g;
+    $text =~ s/&quot;/"/g;
+    $text =~ s/&apos;/'/g;
+    $text =~ s/&amp;/&/g; # Must be last!
+    $a{$name} = $text;
   }
+}
+
+# Compare names so that the numbers in them sort as numbers.
+sub natural {
+  local($sa, $sb) = @_; # Copies to whittle on.
+  while ($sa ne "" && $sb ne "") {
+    $sa =~ s/^(\d+|\D)//; local($da) = $1;
+    $sb =~ s/^(\d+|\D)//; local($db) = $1;
+    local($c) = ($da =~ /^\d/ && $db =~ /^\d/)? $da <=> $db : $da cmp $db;
+    return $c if $c;
+  }
+  return length($sa) <=> length($sb);
+}
+
+# Columns are separated by white space, so there can't be any in a name.
+sub column {
+  local($text) = @_;
+  $text =~ s/\s+/_/g;
+  return $text;
 }
 
 $status = 0;
@@ -66,138 +91,132 @@ foreach $if (@ARGV) {
   open(INPUT, "$if") || die "$if: $!";
   $sheet = 0;
   # Clear the databases here to allow iteration to succeed.
-  %haspad, %direction, %symbol, %package, %pad;
-  %haspad = %direction = %symbol = %package = %pad = ();
-  %part = %sheet = %partpad = ();
-  die if %haspad;
-  die if %direction;
-  die if %symbol;
-  die if %package;
-  die if %pad;
-  die if %part;
-  die if %sheet;
-  die if %partpad;
+  %haspad = %direction = %symbol = %package = %connect = ();
+  %part = %sheet = %placed = %net = ();
+  # Read an element at a time, however they are arranged into lines.
+  local($/) = ">";
   while (<INPUT>) {
-    $sheet++ if /<sheet>/;
-    $library = $1 if m:<library\s+name="([^"]*)">:;
-    $library = undef if m:</library>:;
+    # The only elements of interest are opening ones, or </library>.
+    undef $library if m:</library>:;
+    next unless /<(\w+)([\s>\/].*)/s;
+    $element = $1;
+    &attributes($2);
+    if ($element eq 'sheet') {
+      $sheet++;
+    } elsif ($element eq 'library') {
+      $library = $a{'name'};
     #
     # Within a library, packages are defined before use.
     # Make note of packages with pads or smds.
-    $package = $1 if /<package\s+name="([^"]*)"/;
-    $haspad{"$library;$package"} = 1 if /<(pad|smd)\s/;
+    } elsif ($element eq 'package') {
+      $package = $a{'name'};
+    } elsif ($element eq 'pad' || $element eq 'smd') {
+      $haspad{$library, $package} = 1;
     #
     # Within a library, symbols are defined before use.
     # Make note of pins because we want to look up their
     # direction later.
-    $symbol = $1 if /<symbol\s+name="([^"]*)"/;
-    if (/<pin\s+name="([^"]*)"/) {
-      $pin = $1;
-      $dir = "io"; # default
-      $dir = $1 if /direction="([^"]*)"/;
-      $direction{"$library;$symbol;$pin"} = $dir;
-    }
+    } elsif ($element eq 'symbol') {
+      $symbol = $a{'name'};
+    } elsif ($element eq 'pin') {
+      $a{'direction'} = "io" unless defined $a{'direction'}; # default
+      $direction{$library, $symbol, $a{'name'}} = $a{'direction'};
     #
     # Devicessets group <gates> and <devices> within a <library>.
     # First, remember the symbols for the gates.
-    $set = $1 if /<deviceset\s+name="([^"]*)"/;
-    if (/<gate\s+name="([^"]*)"\s+symbol="([^"]*)"/) {
-      ($name, $symbol) = ($1, $2);
-      $symbol{"$library;$set$name"} = $symbol;
-    }
+    } elsif ($element eq 'deviceset') {
+      $set = $a{'name'};
+    } elsif ($element eq 'gate') {
+      $symbol{$library, $set, $a{'name'}} = $a{'symbol'};
     #
     # Devices also occur inside <devicesets> within a <library>.
     # They make a reference to a package, and if the package
     # has pads, we care about it.
-    if (/<device\s+name="([^"]*)"\s+package="([^"]*)">/) {
-      ($device, $package) = ($1, $2);
-      next unless defined $haspad{"$library;$package"};
-#warn "remembering <device> for ($library/$set$device:$package)\n";
-      $package{"$library;$set$device"} = $package;
-      next;
-    }
+    } elsif ($element eq 'device') {
+      $device = $a{'name'};
+      $package{$library, $set, $device} = $a{'package'}
+        if defined $haspad{$library, $a{'package'}};
     # Also make note of <connect>, as it associates pads with pins
     # within the device.
-    if (m:<connect\s+gate="([^"]*)"\s+pin="([^"]*)"\s+pad="([^"]*)"/>:) {
-      ($gate, $pin, $pad) = ($1, $2, $3);
-#warn "setting pad{'$library;$set$device;$gate;$pin'} = $pad\n";
-      $pad{"$library;$set$device;$gate;$pin"} = $pad;
-    }
+    } elsif ($element eq 'connect') {
+      push(@{$connect{$library, $set, $device}},
+           [$a{'gate'}, $a{'pin'}, $a{'pad'}]);
     #
     # Once the libraries have been described, the parts used
-    # can be identified.
-    if (/<part /) {
-      # Technology and value may not be present.
-      die "unrecognized: $_"
-        unless m:<part\s+name="([^"]*)"\s+library="([^"]*)"\s+deviceset="([^"]*)"\s+device="([^"]*)":;
-      ($part, $library, $set, $device) = ($1, $2, $3, $4);
-      $tech = ""; # For implied technology
-      $tech = $1 if m:\s+technology="([^"]*)":;
-#warn "tech is '$tech'\n";
-#     $set =~ s/[*]/$tech/;
-      $value = ""; # For implied values
-      $value = $1 if m:\s+value="([^"]*)"\s*/>:;
-      next unless defined $package{"$library;$set$device"};
-      $package = $package{"$library;$set$device"};
-      $part{$part} = "$value;$set;$device;$package;$library";
-    }
+    # can be identified.  Parts without packages are of no interest.
+    } elsif ($element eq 'part') {
+      $key = join($;, $a{'library'}, $a{'deviceset'}, $a{'device'});
+      next unless defined $package{$key};
+      $part{$a{'name'}} = {%a, 'key' => $key};
     #
-    # Instance updates $sheet
-    if (/<instance\s+part="([^"]*)"\s+gate="([^"]*)"/) {
-      $sheet{$1} = $sheet unless defined $sheet{$1};
-    }
+    # Instances say which gates were placed, and on what sheet.
+    } elsif ($element eq 'instance') {
+      $sheet{$a{'part'}} = $sheet unless defined $sheet{$a{'part'}};
+      $placed{$a{'part'}, $a{'gate'}} = 1;
     #
     # The netlist itself is a <net name= class= > followed by
     # a number of <pinref part= gate= pin= />.
-    # This requires us to look up the corresponding pad.  We are also
-    # expected to look up the pin direction.
-    $net = $1 if /<net\s+name="([^"]*)"\s+class="([^"]*)"/;
-    if (/<pinref\s+part="([^"]*)"\s+gate="([^"]*)"\s+pin="([^"]*)"/) {
-      # $net is known from context above.
-      ($part, $gate, $pin) = ($1, $2, $3);
-      # Don't sweat parts without packages.
-      next unless defined $part{$part};
-      # At last we have a reference to a signal!
-      # Look up the relevant stuff.
-      ($value, $set, $device, $package, $library) = split(/;/, $part{$part});
-      $symbol = $symbol{"$library;$set$gate"};
-      $dir = $direction{"$library;$symbol;$pin"};
-      $k = "$library;$set$device;$gate;$pin";
-      $pad = $pad{$k};
-      # Add the expanded reference to the pin list for later sorted output.
-      $partpad{"$part;$pad"} = "$pin;$dir;$net";
+    } elsif ($element eq 'net') {
+      $net = $a{'name'};
+    } elsif ($element eq 'pinref') {
+      $net{$a{'part'}, $a{'gate'}, $a{'pin'}} = $net;
     }
   }
+  close(INPUT);
   #
   # Open and write the sorted parts list.
   open(PRT, ">$prts") || die "$prts: $!";
   print PRT "Exported from $if\n\n";
   print PRT "Part     Value          Device          Package      Library  Sheet\n\n";
-  foreach $part (sort keys %part) {
-    ($value, $set, $device, $package, $library) = split(/;/, $part{$part});
-$set =~ s/[*]//;
+  foreach $part (sort {&natural($a, $b)} keys %part) {
+    %p = %{$part{$part}};
+    # The technology replaces a "*" in the name of the device set,
+    # and the device replaces a "?" (or else is appended).
+    $device = $p{'deviceset'};
+    $device .= "?" unless $device =~ /[?]/;
+    $device =~ s/[*]/$p{'technology'}/;
+    $device =~ s/[?]/$p{'device'}/;
+    $value = $p{'value'};
+    $value = $device if $value =~ /^\s*$/; # For implied values
     printf PRT "%-8s %-14s %-15s %-12s %-8s %d\n",
-	    $part, $value, "$set$device", $package, $library, $sheet;
+	    $part, &column($value), &column($device),
+	    &column($package{$p{'key'}}), &column($p{'library'}),
+	    $sheet{$part};
   }
+  close(PRT);
   #
   # Open and write the sorted pins list.
   open(PIN, ">$pins") || die "$pins: $!";
   print PIN "Exported from $if\n\n";
-  print PIN "Part     Pad      Pin        Dir      Net\n";
-  $opart = "";
-  foreach $partpad (sort mycmp keys %partpad) {
-    ($part, $pad) = split(/;/, $partpad);
-    next unless defined $part{$part};
-    if ($part eq $opart) {
-      $part = "";
-    } else {
-      print PIN "\n";
-      $opart = $part;
+  print PIN "Part     Pad      Pin        Dir      Net\n\n";
+  foreach $part (sort {&natural($a, $b)} keys %part) {
+    %p = %{$part{$part}};
+    %line = ();
+    foreach $connect (@{$connect{$p{'key'}}}) {
+      ($gate, $pin, $pads) = @{$connect};
+      $symbol = $symbol{$p{'library'}, $p{'deviceset'}, $gate};
+      $dir = $direction{$p{'library'}, $symbol, $pin};
+      $net = $net{$part, $gate, $pin};
+      $pin =~ s/[@].*//; # "GND@1" and "GND@2" are both GND.
+      if (!defined $net) {
+        $net = "*** unconnected ***";
+        $net = "***   unused    ***" unless $placed{$part, $gate};
+        # Implicit power pins connect to the net with their name.
+        $net = $pin if $dir eq 'pwr' && !$placed{$part, $gate};
+      }
+      foreach $pad (split(/\s+/, $pads)) {
+        $line{$pad} = sprintf("%-8s %-10s %-8s %-s\n",
+                              $pad, &column($pin), $dir, $net);
+      }
     }
-    ($pin, $dir, $net) = split(/;/, $partpad{$partpad});
-    printf PIN "%-8s %-8s %-10s %-8s %-s\n",
-            $part, $pad, $pin, $dir, $net;
+    $name = $part; # Only the first line has the name.
+    foreach $pad (sort {&natural($a, $b)} keys %line) {
+      printf PIN "%-8s %s", $name, $line{$pad};
+      $name = "";
+    }
+    print PIN "\n" if %line; # There must be one after the last part, too!
   }
+  close(PIN);
 }
 
 exit $status;

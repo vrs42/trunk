@@ -22,6 +22,18 @@
 #   The mc1709 is an op amp.
 
 #
+# Edit History:
+# 12/15/2026
+#   See CHANGES.md for the details of this set of fixes.
+#   Errors in a template are now reported, not silently discarded.
+#   An input that isn't connected reads as 'b'1.
+#   Equations for outputs that aren't connected are omitted.
+#   The last part in the pinlist is no longer ignored if there isn't
+#   a blank line after it.
+#   Different Eagle names that map to the same CUPL name are kept separate.
+#   Tri-state outputs on the same signal are merged.
+#   Signals with more than one driver are reported.
+#
 # Known bugs:
 #  Signal names are sometimes generated to provide access to
 #  values on pins that weren't explicitly used in the Eagle
@@ -42,14 +54,18 @@ sub term {
   if ($rh =~ s/^\s*[(]//) {
     $term = &expression("$indent ");
 warn "term: expression returned: ($term)\n" if $edebug;
-    # If there are no operators, skip the parentheses.
-    if ($term =~ /[!&\$#]/) {
+    # If it's a single thing (or its inverse), skip the parentheses.
+    if ($term =~ /[!&\$#]/ && $term !~ /^!*(\w+|([(]([^()]++|(?2))*[)]))$/) {
       $term = "($term)";
     }
     $rh =~ s/^[)]//;
   } else {
-    $rh =~ s/^\s*([^!&#\$)\s;]+)\s*//;
-    $term = $1;
+    if ($rh =~ s/^\s*([^!&#\$)\s;]+)\s*//) {
+      $term = $1;
+    } else {
+      # An input that isn't connected to anything.  TTL reads that as high.
+      $term = "'b'1";
+    }
   }
   return $term;
 }
@@ -68,62 +84,54 @@ sub nterm {
  }
 }
 
+# Combine the operands of an AND or an OR.  $null is the value that doesn't
+# matter, and $all is the one that decides the result all by itself.
+sub combine {
+  local($operator, $null, $all, @operand) = @_;
+  local(%seen, @result, $other);
+  foreach (@operand) {
+    return $all if $_ eq $all;
+    next if $_ eq $null || $seen{$_}++;
+    push(@result, $_);
+    # See if its inverse is there, too, if it's just a single thing.
+    next unless /^!*(\w+|([(]([^()]++|(?2))*[)]))$/;
+    $other = /^!(.*)$/s? $1: "!$_";
+    return $all if $seen{$other};
+  }
+  return $null unless @result;
+  return join($operator, @result);
+}
+
 sub pterm {
   local($indent) = @_;
-  local($lo) = &nterm($indent);
-  local($ro);
+  local(@operand) = (&nterm($indent));
+  local($tindent);
   # A pterm is an nterm possibly followed by "&" and more nterms.
   while ($rh =~ s/^\s*[&]\s*//) {
     # Since we don't newline, must adjust indentation.
-    $tindent = $lo; $tindent =~ s/./ /g;
-    $ro = &nterm("$indent   $tindent");
-warn "pterm: lo: $lo, ro: $ro\n" if $edebug;
-    if ($lo eq "'b'0") {
-      # $ro does not affect the result.
-    } elsif ($lo eq "'b'1") {
-      # $ro is the result.
-      $lo = $ro;
-    } elsif ($ro eq "'b'0") {
-      # $ro is the result.
-      $lo = $ro;
-    } elsif ($ro eq "'b'1") {
-      # $ro does not affect the result.
-    } elsif ($ro eq $lo) {
-      # $ro does not affect the result.
-    } else {
-      # Both $lo and $ro affect the result.
-      $lo .= " & $ro";
-    }
+    $tindent = join(" & ", @operand); $tindent =~ s/./ /g;
+    push(@operand, &nterm("$indent   $tindent"));
   }
-  return $lo;
+  return &combine(" & ", "'b'1", "'b'0", @operand);
 }
 
 sub orterm {
   local($indent) = @_;
-  local($lo) = &pterm($indent);
-  local($ro);
+  local(@operand) = (&pterm($indent));
   # A orterm is an pterm possibly followed by "#" and more pterms.
   while ($rh =~ s/^\s*[#]\s*//) {
-    $ro = &pterm("$indent  ");
-warn "orterm: lo: $lo, ro: $ro\n" if $edebug;
-    if ($lo eq "'b'0") {
-      # $ro is the result.
-      $lo = $ro;
-    } elsif ($lo eq "'b'1") {
-      # $ro does not affect the result.
-    } elsif ($ro eq "'b'0") {
-      # $ro does not affect the result.
-    } elsif ($ro eq "'b'1") {
-      # $ro is the result.
-      $lo = $ro;
-    } elsif ($ro eq $lo) {
-      # $ro does not affect the result.
-    } else {
-      # Both $lo and $ro affect the result.
-      $lo .= "\n$indent # $ro";
-    }
+    push(@operand, &pterm("$indent  "));
   }
-  return $lo;
+  return &combine("\n$indent # ", "'b'0", "'b'1", @operand);
+}
+
+# Negate an expression, which may be more than a single term.
+sub negate {
+  local($exp) = @_;
+  $exp = "($exp)" if $exp =~ /[&\$#]/;
+  $exp = "!$exp";
+  $exp =~ s/^!!//;
+  return $exp;
 }
 
 sub expression {
@@ -139,12 +147,12 @@ warn "expression: lo: $lo, ro: $ro\n" if $edebug;
       $lo = $ro;
     } elsif ($lo eq "'b'1") {
       # !$ro is the result.
-      $lo = "!$ro";
+      $lo = &negate($ro);
     } elsif ($ro eq "'b'0") {
       # $ro does not affect the result.
     } elsif ($ro eq "'b'1") {
       # !$lo is the result.
-      $lo = "!$lo";
+      $lo = &negate($lo);
     } else {
       # Both $lo and $ro affect the result.
       $lo .= "\n$indent \$ $ro";
@@ -157,7 +165,12 @@ $qcode = "";
 sub qcode {
   local($code) = @_;
   local($lh, $rh);
+  # Nothing to do if the output isn't connected.
+  return if $code =~ /^\s*!?\s*([.]\w+)?\s*=/;
+  # ... or if it's a +3V.
+  return if $code =~ /^\s*'b'1\s*=/;
   # Simple peep-hole optimizations.
+  $code =~ s/\n\s*(?=\S)/ /g unless $code =~ m:/[*]:; # Might be several lines
   if (($lh, $rh) = $code =~ /^(.*=)\s*(.*)\r*$/) {
     $indent = $lh; $indent =~ s/./ /g; $indent =~ s/  $//;
     $rh = &expression($indent);
@@ -176,8 +189,38 @@ sub qcode {
 sub pinnode {
   local($signal) = @_;
   return if defined $con{$signal};
+  return if $signal !~ /\w/ || $pinnode{$signal};
   print "node $signal;\r\n";
   $pinnode{$signal} = 1;
+}
+
+#
+# These are for describing a module by the chips that are on it.
+#
+# Make up names for outputs that are used inside of the module, in case
+# their pads aren't connected.
+sub need {
+  foreach (@_) {
+    $pad{$_} = &internal(1) unless defined $pad{$_};
+  }
+}
+
+# Make up names for signals that don't leave the module, like "h15__2".
+sub internal {
+  local($count) = @_;
+  local(@names) = map {"${part}__" . ++$internal{$part}} (1..$count);
+  return wantarray? @names: $names[0];
+}
+
+# Use the template for a chip.  The pads can be signals or expressions.
+sub chip {
+  local($chip, @pads) = @_;
+  local(%pad) = ();
+  while (@pads) {
+    local($number, $signal) = splice(@pads, 0, 2);
+    $pad{$number} = $signal if defined $signal;
+  }
+  &$chip;
 }
 
 #
@@ -264,12 +307,12 @@ sub sn7406 {
 $hidden{'sn7406'} = 0;
 
 sub sn7407 {
-  &ocassign($pad{2}, "$pad{1}") if defined $pad{2};
-  &ocassign($pad{4}, "$pad{3}") if defined $pad{4};
-  &ocassign($pad{6}, "$pad{5}") if defined $pad{6};
-  &ocassign($pad{8}, "$pad{9}") if defined $pad{8};
-  &ocassign($pad{10}, "$pad{11}") if defined $pad{10};
-  &ocassign($pad{12}, "$pad{13}") if defined $pad{12};
+  &ocassign($pad{2}, "!$pad{1}") if defined $pad{2};
+  &ocassign($pad{4}, "!$pad{3}") if defined $pad{4};
+  &ocassign($pad{6}, "!$pad{5}") if defined $pad{6};
+  &ocassign($pad{8}, "!$pad{9}") if defined $pad{8};
+  &ocassign($pad{10}, "!$pad{11}") if defined $pad{10};
+  &ocassign($pad{12}, "!$pad{13}") if defined $pad{12};
 }
 $hidden{'sn7407'} = 0;
 
@@ -381,6 +424,11 @@ sub sn7432n {
 }
 $hidden{'sn7432n'} = 0;
 
+sub sn7432 {
+  &sn7432n;
+}
+$hidden{'sn7432'} = 0;
+
 sub sn74hct32 {
   &sn7432n;
 }
@@ -428,10 +476,18 @@ sub sn7442 {
 $hidden{'sn7442'} = 0;
 
 sub sn7450 {
-  # BUGBUG: Doesn't handle expander for pins 11 and 12.
-die "Unimplemented expander feature used in sn7450" if defined $pad{11};
-die "Unimplemented expander feature used in sn7450" if defined $pad{12};
-  &qcode("!$pad{8} = $pad{1}&$pad{13} # $pad{9}&$pad{10};\n") if defined $pad{8};
+  # The expander pins are only on the first gate, and work like sn7453.
+  if (defined $pad{11} || defined $pad{12}) {
+    $pad{11} = &gnext unless defined $pad{11};
+    $pad{12} = &gnext unless defined $pad{12};
+    $oc{$pad{11}} = 1;
+    $oc{$pad{12}} = 1;
+    &ocassign($pad{11}, "$pad{1}&$pad{13} # $pad{9}&$pad{10}");
+    &ocassign($pad{12}, $pad{11});
+    &qcode("$pad{8} = $pad{11};\n") if defined $pad{8};
+  } else {
+    &qcode("!$pad{8} = $pad{1}&$pad{13} # $pad{9}&$pad{10};\n") if defined $pad{8};
+  }
   &qcode("!$pad{6} = $pad{2}&$pad{3} # $pad{4}&$pad{5};\n") if defined $pad{6};
 }
 $hidden{'sn7450'} = 0;
@@ -460,7 +516,11 @@ sub sn74h52 {
 $hidden{'sn74h52'} = 0;
 
 sub sn7453 {
-  # X and X\ are frequently NC, but we'll need a name.
+  # X and X\ are frequently NC, and then it is just a gate.
+  if (!defined $pad{11} && !defined $pad{12}) {
+    &qcode("$pad{8} = !(" . "$pad{1}&$pad{13} # $pad{2}&$pad{3} # $pad{4}&$pad{5} # $pad{9}&$pad{10}" . ");\n");
+    return;
+  }
   $pad{11} = &gnext unless defined $pad{11};
   $pad{12} = &gnext unless defined $pad{12};
   $oc{$pad{11}} = 1;
@@ -472,7 +532,11 @@ sub sn7453 {
 $hidden{'sn7453'} = 0;
 
 sub sn74h53 {
-  # X and X\ are frequently NC, but we'll need a name.
+  # X and X\ are frequently NC, and then it is just a gate.
+  if (!defined $pad{11} && !defined $pad{12}) {
+    &qcode("$pad{8} = !(" . "$pad{1}&$pad{13} # $pad{2}&$pad{3} # $pad{4}&$pad{5}&$pad{6} # $pad{9}&$pad{10}" . ");\n");
+    return;
+  }
   $pad{11} = &gnext unless defined $pad{11};
   $pad{12} = &gnext unless defined $pad{12};
   $oc{$pad{11}} = 1;
@@ -524,10 +588,10 @@ $hidden{'sn74h60'} = 0;
 sub sn7462 {
   # X and X\ will need a name.
   $pad{6} = &gnext unless defined $pad{6};
-  $pad{8} = &gnext unless defined $pad{6};
+  $pad{8} = &gnext unless defined $pad{8};
   $oc{$pad{6}} = 1;
   $oc{$pad{8}} = 1;
-  &ocassign($pad{6}, "$pad{1}&$pad{2} # $pad{3}&$pad{4}&$pad{5} # $pad{9}&$pad{10}&$pad{10} # $pad{12}&$pad{13}");
+  &ocassign($pad{6}, "$pad{1}&$pad{2} # $pad{3}&$pad{4}&$pad{5} # $pad{9}&$pad{10}&$pad{11} # $pad{12}&$pad{13}");
   &ocassign($pad{8}, $pad{6});
 }
 $hidden{'sn7462'} = 0;
@@ -543,8 +607,8 @@ sub sn7470 {
     &qcode("$pad{6}.ap = !$pad{2};\n") if defined $pad{2};
     &qcode("$pad{6}.ar = !$pad{13};\n") if defined $pad{13};
     &qcode("$pad{6}.ck = $pad{12};\n");
-    &qcode("$pad{8}.k = $pad{3}&$pad{4}&!$pad{5};\n");
-    &qcode("$pad{8}.j = $pad{11}&$pad{10}&!$pad{9};\n");
+    &qcode("$pad{6}.k = $pad{3}&$pad{4}&!$pad{5};\n");
+    &qcode("$pad{6}.j = $pad{11}&$pad{10}&!$pad{9};\n");
   } elsif (defined $pad{8}) {
     &pinnode($pad{8});
     &qcode("$pad{8}.ar = !$pad{2};\n") if defined $pad{2};
@@ -558,18 +622,19 @@ sub sn7470 {
 $hidden{'sn7470'} = 0;
 
 sub sn7472 {
+  # Note: Negative going clock transition!
   if (defined $pad{6} && !defined $pad{8}) {
     &pinnode($pad{6});
     &qcode("$pad{6}.ap = !$pad{2};\n") if defined $pad{2};
     &qcode("$pad{6}.ar = !$pad{13};\n") if defined $pad{13};
-    &qcode("$pad{6}.ck = $pad{12};\n");
-    &qcode("$pad{8}.k = $pad{3}&$pad{4}&$pad{5};\n");
-    &qcode("$pad{8}.j = $pad{9}&$pad{10}&$pad{11};\n");
+    &qcode("$pad{6}.ck = !$pad{12};\n");
+    &qcode("$pad{6}.k = $pad{3}&$pad{4}&$pad{5};\n");
+    &qcode("$pad{6}.j = $pad{9}&$pad{10}&$pad{11};\n");
   } elsif (defined $pad{8}) {
     &pinnode($pad{8});
     &qcode("$pad{8}.ar = !$pad{2};\n") if defined $pad{2};
     &qcode("$pad{8}.ap = !$pad{13};\n") if defined $pad{13};
-    &qcode("$pad{8}.ck = $pad{12};\n");
+    &qcode("$pad{8}.ck = !$pad{12};\n");
     &qcode("$pad{8}.j = $pad{3}&$pad{4}&$pad{5};\n");
     &qcode("$pad{8}.k = $pad{9}&$pad{10}&$pad{11};\n");
     &qcode("$pad{6} = !$pad{8};\n") if defined $pad{6};
@@ -583,10 +648,11 @@ sub sn74h72 {
 $hidden{'sn74h72'} = 0;
 
 sub sn7473 {
+  # Note: Negative going clock transition!
   if (defined $pad{13} && !defined $pad{12}) {
     &pinnode($pad{13});
     &qcode("$pad{13}.ap = !$pad{2};\n") if defined $pad{2};
-    &qcode("$pad{13}.ck = $pad{1};\n");
+    &qcode("$pad{13}.ck = !$pad{1};\n");
     &qcode("$pad{13}.j = $pad{3};\n");
     &qcode("$pad{13}.k = $pad{14};\n");
   } elsif (defined $pad{12}) {
@@ -594,13 +660,13 @@ sub sn7473 {
     &qcode("$pad{12}.ar = !$pad{2};\n") if defined $pad{2};
     &qcode("$pad{12}.j = $pad{14};\n");
     &qcode("$pad{12}.k = $pad{3};\n");
-    &qcode("$pad{12}.ck = $pad{1};\n");
+    &qcode("$pad{12}.ck = !$pad{1};\n");
     &qcode("$pad{13} = !$pad{12};\n") if defined $pad{13};
   }
   if (defined $pad{8} && !defined $pad{9}) {
     &pinnode($pad{8});
     &qcode("$pad{8}.ap = !$pad{6};\n") if defined $pad{6};
-    &qcode("$pad{8}.ck = $pad{5};\n");
+    &qcode("$pad{8}.ck = !$pad{5};\n");
     &qcode("$pad{8}.j = $pad{10};\n");
     &qcode("$pad{8}.k = $pad{7};\n");
   } elsif (defined $pad{9}) {
@@ -608,7 +674,7 @@ sub sn7473 {
     &qcode("$pad{9}.ar = !$pad{6};\n") if defined $pad{6};
     &qcode("$pad{9}.j = $pad{7};\n");
     &qcode("$pad{9}.k = $pad{10};\n");
-    &qcode("$pad{9}.ck = $pad{5};\n");
+    &qcode("$pad{9}.ck = !$pad{5};\n");
     &qcode("$pad{8} = !$pad{9};\n") if defined $pad{8};
   }
 }
@@ -691,19 +757,20 @@ sub sn7475 {
 $hidden{'sn7475'} = 0;
 
 sub sn7476 {
+  # Note: Negative going clock transition!
   if (defined $pad{14} && !defined $pad{15}) {
     &pinnode($pad{14});
     &qcode("$pad{14}.ap = !$pad{3};\n") if defined $pad{3};
     &qcode("$pad{14}.k = $pad{4};\n");
     &qcode("$pad{14}.j = $pad{16};\n");
-    &qcode("$pad{14}.ck = $pad{1};\n");
+    &qcode("$pad{14}.ck = !$pad{1};\n");
     &qcode("$pad{14}.ar = !$pad{2};\n") if defined $pad{2};
   } elsif (defined $pad{15}) {
     &pinnode($pad{15});
     &qcode("$pad{15}.ar = !$pad{3};\n") if defined $pad{3};
     &qcode("$pad{15}.j = $pad{4};\n");
     &qcode("$pad{15}.k = $pad{16};\n");
-    &qcode("$pad{15}.ck = $pad{1};\n");
+    &qcode("$pad{15}.ck = !$pad{1};\n");
     &qcode("$pad{15}.ap = !$pad{2};\n") if defined $pad{2};
     &qcode("$pad{14} = !$pad{15};\n") if defined $pad{14};
   }
@@ -712,14 +779,14 @@ sub sn7476 {
     &qcode("$pad{10}.ap = !$pad{8};\n") if defined $pad{8};
     &qcode("$pad{10}.k = $pad{9};\n");
     &qcode("$pad{10}.j = $pad{12};\n");
-    &qcode("$pad{10}.ck = $pad{6};\n");
+    &qcode("$pad{10}.ck = !$pad{6};\n");
     &qcode("$pad{10}.ar = !$pad{7};\n") if defined $pad{7};
   } elsif (defined $pad{11}) {
     &pinnode($pad{11});
     &qcode("$pad{11}.ar = !$pad{8};\n") if defined $pad{8};
     &qcode("$pad{11}.j = $pad{9};\n");
     &qcode("$pad{11}.k = $pad{12};\n");
-    &qcode("$pad{11}.ck = $pad{6};\n");
+    &qcode("$pad{11}.ck = !$pad{6};\n");
     &qcode("$pad{11}.ap = !$pad{7};\n") if defined $pad{7};
     &qcode("$pad{10} = !$pad{11};\n") if defined $pad{10};
   }
@@ -745,15 +812,15 @@ sub sn7483 {
 # If these carry terms are too slow, use the more complex
 # look-ahead gating from the data sheet.
   $temp1 = &gnext;
-  &qcode("$temp1 = $pad{10}&$pad{11} # $pad{10}&$pad{13} # pad{11}&$pad{13};\n");
+  &qcode("$temp1 = $pad{10}&$pad{11} # $pad{10}&$pad{13} # $pad{11}&$pad{13};\n");
   &qcode("$pad{ 6} = $pad{ 8} \$ $pad{ 7} \$ $temp1;\n");
   $temp2 = &gnext;
-  &qcode("$temp2 = $pad{8}&$pad{7} # $pad{8}&$temp1 # pad{7}&$temp1;\n");
+  &qcode("$temp2 = $pad{8}&$pad{7} # $pad{8}&$temp1 # $pad{7}&$temp1;\n");
   &qcode("$pad{ 2} = $pad{ 3} \$ $pad{ 4} \$ $temp2;\n");
   $temp3 = &gnext;
-  &qcode("$temp3 = $pad{3}&$pad{4} # $pad{3}&$temp2 # pad{4}&$temp2;\n");
+  &qcode("$temp3 = $pad{3}&$pad{4} # $pad{3}&$temp2 # $pad{4}&$temp2;\n");
   &qcode("$pad{15} = $pad{ 1} \$ $pad{16} \$ $temp3;\n");
-  &qcode("$pad{14} = $pad{1}&$pad{16} # $pad{1}&$temp3 # pad{16}&$temp3;\n");
+  &qcode("$pad{14} = $pad{1}&$pad{16} # $pad{1}&$temp3 # $pad{16}&$temp3;\n");
 }
 $hidden{'sn7483'} = 0;
 
@@ -786,10 +853,10 @@ $hidden{'sn7486'} = 0;
 # y1=3 y2=6 y3= 9 y4=12
 # b=8 c=1
 sub sn7487 {
-  &qcode("$pad{ 3} = $pad{8}&!$pad{1} # $pad{1}&$pad{ 2} # !$pad{1}&!$pad{2};\n");
-  &qcode("$pad{ 6} = $pad{8}&!$pad{1} # $pad{1}&$pad{ 5} # !$pad{1}&!$pad{5};\n");
-  &qcode("$pad{ 9} = $pad{8}&!$pad{1} # $pad{1}&$pad{10} # !$pad{1}&!$pad{10};\n");
-  &qcode("$pad{12} = $pad{8}&!$pad{1} # $pad{1}&$pad{13} # !$pad{1}&!$pad{13};\n");
+  &qcode("$pad{ 3} = $pad{8}&!$pad{1} # !$pad{8}&$pad{1}&$pad{ 2} # !$pad{8}&!$pad{1}&!$pad{2};\n");
+  &qcode("$pad{ 6} = $pad{8}&!$pad{1} # !$pad{8}&$pad{1}&$pad{ 5} # !$pad{8}&!$pad{1}&!$pad{5};\n");
+  &qcode("$pad{ 9} = $pad{8}&!$pad{1} # !$pad{8}&$pad{1}&$pad{10} # !$pad{8}&!$pad{1}&!$pad{10};\n");
+  &qcode("$pad{12} = $pad{8}&!$pad{1} # !$pad{8}&$pad{1}&$pad{13} # !$pad{8}&!$pad{1}&!$pad{13};\n");
 }
 $hidden{'sn7487'} = 0;
 
@@ -799,20 +866,17 @@ sub sn74h87 {
 $hidden{'sn74h87'} = 0;
 
 # Decade Counter
-# BUGBUG: R9A, R9B are unimplemented!!
+# If both R9 pins are high, sets the count to 9, whatever the R0 pins are.
 # For some reason QB, QC, QD, R0A, R0B are like sn7493, not sn7492.
 # QD is MSB.
 sub sn7490 {
   # We need Qa..Qd even if their pads are NC.
-# BUGBUG: "die" doesn't work in eval.
-  undef $pad{6} if $pad{6} eq "'b'0";
-  undef $pad{7} if $pad{7} eq "'b'0";
-warn "sn7490: R9/$pad{6} is unimplemented\n" if defined $pad{6};
-warn "sn7490: R9/$pad{7} is unimplemented\n" if defined $pad{7};
   $pad{12} = &gnext unless defined $pad{12};
   $pad{9} = &gnext unless defined $pad{9};
   $pad{8} = &gnext unless defined $pad{8};
   $pad{11} = &gnext unless defined $pad{11};
+  local($r0) = "$pad{2}&$pad{3}&!($pad{6}&$pad{7})";
+  local($r9) = "$pad{6}&$pad{7}";
   # These are registers.
   &pinnode($pad{12});
   &pinnode($pad{9});
@@ -821,17 +885,19 @@ warn "sn7490: R9/$pad{7} is unimplemented\n" if defined $pad{7};
   # Now the hair
   &qcode("$pad{12}.ck = !$pad{14};\n");
   &qcode("$pad{12}.t = 'b'1;\n");
-  &qcode("$pad{12}.ar = $pad{2} & $pad{3};\n");
+  &qcode("$pad{12}.ar = $r0;\n");
+  &qcode("$pad{12}.ap = $r9;\n");
   # These divide by 5
   &qcode("$pad{9}.ck = !$pad{1};\n");
-  &qcode("$pad{9}.t = 'b'1;\n");
-  &qcode("$pad{9}.ar = $pad{2}&$pad{3} # $pad{9}&$pad{11};\n");
-  &qcode("$pad{8}.ck = !$pad{9};\n");
-  &qcode("$pad{8}.t = 'b'1;\n");
-  &qcode("$pad{8}.ar = $pad{2}&$pad{3} # $pad{9}&$pad{11};\n");
-  &qcode("$pad{11}.ck = !$pad{8};\n");
-  &qcode("$pad{11}.t = 'b'1;\n");
-  &qcode("$pad{11}.ar = $pad{2}&$pad{3} # $pad{9}&$pad{11};\n");
+  &qcode("$pad{9}.d  = !$pad{9}&!$pad{11};\n");
+  &qcode("$pad{9}.ar = $r0 # $r9;\n");
+  &qcode("$pad{8}.ck = !$pad{1};\n");
+  &qcode("$pad{8}.d  = $pad{8} \$ $pad{9};\n");
+  &qcode("$pad{8}.ar = $r0 # $r9;\n");
+  &qcode("$pad{11}.ck = !$pad{1};\n");
+  &qcode("$pad{11}.d  = $pad{8}&$pad{9};\n");
+  &qcode("$pad{11}.ar = $r0;\n");
+  &qcode("$pad{11}.ap = $r9;\n");
 }
 $hidden{'sn7490'} = 0;
 
@@ -854,16 +920,17 @@ sub sn7492 {
   &qcode("$pad{12}.ck = !$pad{14};\n");
   &qcode("$pad{12}.t = 'b'1;\n");
   &qcode("$pad{12}.ar = $pad{6}&$pad{7};\n");
-  # These divide by 6
+  # These divide by 6: B and C by 3, and then D by 2.  Note that this
+  # isn't a binary count: DCB is 000, 001, 010, 100, 101, 110.
   &qcode("$pad{11}.ck = !$pad{1};\n");
-  &qcode("$pad{11}.t = 'b'1;\n");
-  &qcode("$pad{11}.ar = $pad{6}&$pad{7} # $pad{8}&$pad{9};\n");
-  &qcode("$pad{9}.ck = !$pad{9};\n");
-  &qcode("$pad{9}.t = 'b'1;\n");
-  &qcode("$pad{9}.ar = $pad{6}&$pad{7} # $pad{8}&$pad{9};\n");
-  &qcode("$pad{8}.ck = !$pad{8};\n");
+  &qcode("$pad{11}.d  = !$pad{11}&!$pad{9};\n");
+  &qcode("$pad{11}.ar = $pad{6}&$pad{7};\n");
+  &qcode("$pad{9}.ck = !$pad{1};\n");
+  &qcode("$pad{9}.d  = $pad{11};\n");
+  &qcode("$pad{9}.ar = $pad{6}&$pad{7};\n");
+  &qcode("$pad{8}.ck = !$pad{9};\n");
   &qcode("$pad{8}.t = 'b'1;\n");
-  &qcode("$pad{8}.ar = $pad{6}&$pad{7} # $pad{8}&$pad{9};\n");
+  &qcode("$pad{8}.ar = $pad{6}&$pad{7};\n");
 }
 $hidden{'sn7492'} = 0;
 
@@ -970,14 +1037,10 @@ sub sn74h106 {
 $hidden{'sn74h106'} = 0;
 
 sub sn74125 {
-  &qcode("$pad{3} = $pad{2};\n") if defined $pad{3};
-  &qcode("$pad{3}.oe = !$pad{1};\n") if defined $pad{3};
-  &qcode("$pad{6} = $pad{5};\n") if defined $pad{6};
-  &qcode("$pad{6}.oe = !$pad{4};\n") if defined $pad{6};
-  &qcode("$pad{8} = $pad{9};\n") if defined $pad{8};
-  &qcode("$pad{8}.oe = !$pad{10};\n") if defined $pad{8};
-  &qcode("$pad{11} = $pad{12};\n") if defined $pad{11};
-  &qcode("$pad{11}.oe = !$pad{13};\n") if defined $pad{11};
+  &triassign($pad{3}, "$pad{2}", "!$pad{1}") if defined $pad{3};
+  &triassign($pad{6}, "$pad{5}", "!$pad{4}") if defined $pad{6};
+  &triassign($pad{8}, "$pad{9}", "!$pad{10}") if defined $pad{8};
+  &triassign($pad{11}, "$pad{12}", "!$pad{13}") if defined $pad{11};
 }
 $hidden{'sn74125'} = 0;
 
@@ -999,14 +1062,14 @@ sub sn74138 {
 $hidden{'sn74138'} = 0;
 
 sub sn74139 {
-  &qcode("!$pad{4} = !$pad{1}&[$pad{2},$pad{3}]:'b'00;\n") if defined $pad{4};
-  &qcode("!$pad{5} = !$pad{1}&[$pad{2},$pad{3}]:'b'01;\n") if defined $pad{5};
-  &qcode("!$pad{6} = !$pad{1}&[$pad{2},$pad{3}]:'b'10;\n") if defined $pad{6};
-  &qcode("!$pad{7} = !$pad{1}&[$pad{2},$pad{3}]:'b'11;\n") if defined $pad{7};
-  &qcode("!$pad{12} = !$pad{15}&[$pad{14},$pad{13}]:'b'00;\n") if defined $pad{12};
-  &qcode("!$pad{11} = !$pad{15}&[$pad{14},$pad{13}]:'b'01;\n") if defined $pad{11};
-  &qcode("!$pad{10} = !$pad{15}&[$pad{14},$pad{13}]:'b'10;\n") if defined $pad{10};
-  &qcode("!$pad{9} = !$pad{15}&[$pad{14},$pad{13}]:'b'11;\n") if defined $pad{9};
+  &qcode("!$pad{4} = !$pad{1}&!$pad{3}&!$pad{2};\n") if defined $pad{4};
+  &qcode("!$pad{5} = !$pad{1}&!$pad{3}& $pad{2};\n") if defined $pad{5};
+  &qcode("!$pad{6} = !$pad{1}& $pad{3}&!$pad{2};\n") if defined $pad{6};
+  &qcode("!$pad{7} = !$pad{1}& $pad{3}& $pad{2};\n") if defined $pad{7};
+  &qcode("!$pad{12} = !$pad{15}&!$pad{13}&!$pad{14};\n") if defined $pad{12};
+  &qcode("!$pad{11} = !$pad{15}&!$pad{13}& $pad{14};\n") if defined $pad{11};
+  &qcode("!$pad{10} = !$pad{15}& $pad{13}&!$pad{14};\n") if defined $pad{10};
+  &qcode("!$pad{9} = !$pad{15}& $pad{13}& $pad{14};\n") if defined $pad{9};
 }
 $hidden{'sn74139'} = 0;
 
@@ -1019,25 +1082,27 @@ sub sn74148 {
 }
 $hidden{"sn74148"} = 0;
 
-# 16 Input MUX.  Pin 9 is a disable.  Output is inverted.
+# 16 Input MUX.  Pin 9 high is a disable.  Output is inverted.
 sub sn74150 {
-  $result  = "$pad{10} = !([$pad{ 8},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'100000\n";
-  $result .= "           # [$pad{ 7},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'100001\n";
-  $result .= "           # [$pad{ 6},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'100010\n";
-  $result .= "           # [$pad{ 5},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'100011\n";
-  $result .= "           # [$pad{ 4},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'100100\n";
-  $result .= "           # [$pad{ 3},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'100101\n";
-  $result .= "           # [$pad{ 2},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'100110\n";
-  $result .= "           # [$pad{ 1},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'100111\n";
-  $result .= "           # [$pad{23},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'101000\n";
-  $result .= "           # [$pad{22},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'101001\n";
-  $result .= "           # [$pad{21},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'101010\n";
-  $result .= "           # [$pad{20},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'101011\n";
-  $result .= "           # [$pad{19},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'101100\n";
-  $result .= "           # [$pad{18},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'101101\n";
-  $result .= "           # [$pad{17},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'101110\n";
-  $result .= "           # [$pad{16},$pad{9},$pad{11},$pad{13},$pad{14},$pad{15}]:'b'101111);\n";
-  &qcode($result);
+  local($result) = "$pad{10} = $pad{9} # !(\n";
+  $result .= "      $pad{8}&!$pad{11}&!$pad{13}&!$pad{14}&!$pad{15}\n";
+  $result .= "    # $pad{7}&!$pad{11}&!$pad{13}&!$pad{14}& $pad{15}\n";
+  $result .= "    # $pad{6}&!$pad{11}&!$pad{13}& $pad{14}&!$pad{15}\n";
+  $result .= "    # $pad{5}&!$pad{11}&!$pad{13}& $pad{14}& $pad{15}\n";
+  $result .= "    # $pad{4}&!$pad{11}& $pad{13}&!$pad{14}&!$pad{15}\n";
+  $result .= "    # $pad{3}&!$pad{11}& $pad{13}&!$pad{14}& $pad{15}\n";
+  $result .= "    # $pad{2}&!$pad{11}& $pad{13}& $pad{14}&!$pad{15}\n";
+  $result .= "    # $pad{1}&!$pad{11}& $pad{13}& $pad{14}& $pad{15}\n";
+  $result .= "    # $pad{23}& $pad{11}&!$pad{13}&!$pad{14}&!$pad{15}\n";
+  $result .= "    # $pad{22}& $pad{11}&!$pad{13}&!$pad{14}& $pad{15}\n";
+  $result .= "    # $pad{21}& $pad{11}&!$pad{13}& $pad{14}&!$pad{15}\n";
+  $result .= "    # $pad{20}& $pad{11}&!$pad{13}& $pad{14}& $pad{15}\n";
+  $result .= "    # $pad{19}& $pad{11}& $pad{13}&!$pad{14}&!$pad{15}\n";
+  $result .= "    # $pad{18}& $pad{11}& $pad{13}&!$pad{14}& $pad{15}\n";
+  $result .= "    # $pad{17}& $pad{11}& $pad{13}& $pad{14}&!$pad{15}\n";
+  $result .= "    # $pad{16}& $pad{11}& $pad{13}& $pad{14}& $pad{15}\n";
+  $result .= "    );\n";
+  &qcode($result) if defined $pad{10};
 }
 $hidden{"sn74150"} = 0;
 
@@ -1071,16 +1136,17 @@ $hidden{'sn74151'} = 0;
 # a, b are LSB, MSB of select.
 # c0, c1, c2, c3 are output for 00 to 11 in B,A.
 sub sn74153 {
-  $result  = "$pad{7} = !$pad{1} & ( !pad{1}&!$pad{14}&$pad{6}\n";
-  $result .= "                     # !pad{1}& $pad{14}&$pad{5}\n";
-  $result .= "                     #  pad{1}&!$pad{14}&$pad{4}\n";
-  $result .= "                     #  pad{1}& $pad{14}&$pad{3});\n";
-  &qcode($result);
-  $result  = "$pad{9} = !$pad{15} & ( !pad{1}&!$pad{14}&$pad{10}\n";
-  $result .= "                      # !pad{1}& $pad{14}&$pad{11}\n";
-  $result .= "                      #  pad{1}&!$pad{14}&$pad{12}\n";
-  $result .= "                      #  pad{1}& $pad{14}&$pad{13});\n";
-  &qcode($result);
+  local($result);
+  $result  = "$pad{7} = !$pad{1} & (!$pad{2}&!$pad{14}&$pad{6}\n";
+  $result .= "    # !$pad{2}& $pad{14}&$pad{5}\n";
+  $result .= "    #  $pad{2}&!$pad{14}&$pad{4}\n";
+  $result .= "    #  $pad{2}& $pad{14}&$pad{3});\n";
+  &qcode($result) if defined $pad{7};
+  $result  = "$pad{9} = !$pad{15} & (!$pad{2}&!$pad{14}&$pad{10}\n";
+  $result .= "    # !$pad{2}& $pad{14}&$pad{11}\n";
+  $result .= "    #  $pad{2}&!$pad{14}&$pad{12}\n";
+  $result .= "    #  $pad{2}& $pad{14}&$pad{13});\n";
+  &qcode($result) if defined $pad{9};
 }
 $hidden{'sn74153'} = 0;
 
@@ -1106,13 +1172,13 @@ $hidden{'sn74154'} = 0;
 
 sub sn74155 {
   &qcode("$pad{7} = !(!$pad{3} & !$pad{13} & !$pad{2} & $pad{1});\n") if defined $pad{7};
-  &qcode("$pad{6} = !(!$pad{3} &  $pad{13} & !$pad{2} & $pad{1});\n") if defined $pad{7};
+  &qcode("$pad{6} = !(!$pad{3} &  $pad{13} & !$pad{2} & $pad{1});\n") if defined $pad{6};
   &qcode("$pad{5} = !( $pad{3} & !$pad{13} & !$pad{2} & $pad{1});\n") if defined $pad{5};
   &qcode("$pad{4} = !( $pad{3} &  $pad{13} & !$pad{2} & $pad{1});\n") if defined $pad{4};
-  &qcode("$pad{9} = !(!$pad{3} &  $pad{13} & !$pad{15} & !$pad{14});\n") if defined $pad{9};
-  &qcode("$pad{10} = !(!$pad{3} & !$pad{13} & !$pad{15} & !$pad{14});\n") if defined $pad{10};
-  &qcode("$pad{11} = !( $pad{3} &  $pad{13} & !$pad{15} & !$pad{14});\n") if defined $pad{11};
-  &qcode("$pad{12} = !( $pad{3} & !$pad{13} & !$pad{15} & !$pad{14});\n") if defined $pad{12};
+  &qcode("$pad{9} = !(!$pad{3} & !$pad{13} & !$pad{15} & !$pad{14});\n") if defined $pad{9};
+  &qcode("$pad{10} = !(!$pad{3} &  $pad{13} & !$pad{15} & !$pad{14});\n") if defined $pad{10};
+  &qcode("$pad{11} = !( $pad{3} & !$pad{13} & !$pad{15} & !$pad{14});\n") if defined $pad{11};
+  &qcode("$pad{12} = !( $pad{3} &  $pad{13} & !$pad{15} & !$pad{14});\n") if defined $pad{12};
 }
 $hidden{'sn74155'} = 0;
 
@@ -1137,19 +1203,19 @@ sub sn74161 {
   &pinnode($pad{11});
   # Now the hair
   &qcode("$pad{14}.ar = !$pad{1};\n");
-  &qcode("$pad{14}.ck = !$pad{2};\n");
+  &qcode("$pad{14}.ck = $pad{2};\n");
   &qcode("$pad{14}.j = !(!$pad{3} & !$pad{9}) & (($pad{7} & $pad{10}) # !$pad{9});\n");
   &qcode("$pad{14}.k = !( $pad{3} & !$pad{9}) & (($pad{7} & $pad{10}) # !$pad{9});\n");
   &qcode("$pad{13}.ar = !$pad{1};\n");
-  &qcode("$pad{13}.ck = !$pad{2};\n");
+  &qcode("$pad{13}.ck = $pad{2};\n");
   &qcode("$pad{13}.j = !(!$pad{4} & !$pad{9}) & (($pad{7} & $pad{10} & $pad{14}) # !$pad{9});\n");
   &qcode("$pad{13}.k = !( $pad{4} & !$pad{9}) & (($pad{7} & $pad{10} & $pad{14}) # !$pad{9});\n");
   &qcode("$pad{12}.ar = !$pad{1};\n");
-  &qcode("$pad{12}.ck = !$pad{2};\n");
+  &qcode("$pad{12}.ck = $pad{2};\n");
   &qcode("$pad{12}.j = !(!$pad{5} & !$pad{9}) & (($pad{7} & $pad{10} & $pad{14} & $pad{13}) # !$pad{9});\n");
   &qcode("$pad{12}.k = !( $pad{5} & !$pad{9}) & (($pad{7} & $pad{10} & $pad{14} & $pad{13}) # !$pad{9});\n");
   &qcode("$pad{11}.ar = !$pad{1};\n");
-  &qcode("$pad{11}.ck = !$pad{2};\n");
+  &qcode("$pad{11}.ck = $pad{2};\n");
   &qcode("$pad{11}.j = !(!$pad{6} & !$pad{9}) & (($pad{7} & $pad{10} & $pad{14} & $pad{13} & $pad{12}) # !$pad{9});\n");
   &qcode("$pad{11}.k = !( $pad{6} & !$pad{9}) & (($pad{7} & $pad{10} & $pad{14} & $pad{13} & $pad{12}) # !$pad{9});\n");
   &qcode("$pad{15} = $pad{10} & $pad{11} & $pad{12} & $pad{13} & $pad{14};\n") if defined $pad{15};
@@ -1163,7 +1229,6 @@ sub sn74164 {
   # We'll need Qa..Qh even if their pads are NC.
   $pad{ 3} = &gnext unless defined $pad{ 3};
   &pinnode($pad{ 3});
-  &pinnode($pad{ 6});
   &qcode("$pad{ 3}.ar = !$pad{9};\n");
   &qcode("$pad{ 3}.ck = $pad{8};\n");
   &qcode("$pad{ 3}.d = $pad{1} & $pad{2};\n");
@@ -1178,6 +1243,7 @@ sub sn74164 {
   &qcode("$pad{ 5}.ck = $pad{8};\n");
   &qcode("$pad{ 5}.d = $pad{4};\n");
   $pad{ 6} = &gnext unless defined $pad{ 6};
+  &pinnode($pad{ 6});
   &qcode("$pad{ 6}.ar = !$pad{9};\n");
   &qcode("$pad{ 6}.ck = $pad{8};\n");
   &qcode("$pad{ 6}.d = $pad{5};\n");
@@ -1392,6 +1458,11 @@ sub sn74181 {
   local($s0, $s1, $s2, $s3) = ($pad{6}, $pad{ 5}, $pad{ 4}, $pad{ 3});
   local($m,  $ci, $co) = ($pad{8}, $pad{7}, $pad{16});
   local($g_, $p_, $eq) = ($pad{17}, $pad{15}, $pad{14});
+  # The A=B output needs all the function outputs.
+  $f0 = &gnext unless defined $f0;
+  $f1 = &gnext unless defined $f1;
+  $f2 = &gnext unless defined $f2;
+  $f3 = &gnext unless defined $f3;
   local($l0, $l1, $l2, $l3);
   local($r0, $r1, $r2, $r3);
   $l0 = "!($a0&$b0&$s3 # $a0&!$b0&$s2)";
@@ -1404,11 +1475,12 @@ sub sn74181 {
   $r3 = "!($a3 # $b3&$s0 # !$b3&$s1)";
   &qcode("$f0 = $l0 \$ $r0 \$ !(!$m&$ci);\n");
   &qcode("$f1 = $l1 \$ $r1 \$ !(!$m&$r0 # !$m&$ci&$l0);\n");
-  &qcode("$f2 = $l2 \$ $r2 \$ !(!$m&$r1 # !$m&$r0&$l1 # !$m&$ci&l0&$l1);\n");
-  &qcode("$f3 = $l3 \$ $r3 \$ !(!$m&$r2 # # !$m&$r1&$l2 # !$m&$r0&$l1&$l2 # !$m&$ci&l0&l1&$l2);\n");
+  &qcode("$f2 = $l2 \$ $r2 \$ !(!$m&$r1 # !$m&$r0&$l1 # !$m&$ci&$l0&$l1);\n");
+  &qcode("$f3 = $l3 \$ $r3 \$ !(!$m&$r2 # !$m&$r1&$l2 # !$m&$r0&$l1&$l2 # !$m&$ci&$l0&$l1&$l2);\n");
+  $g_ = &gnext unless defined $g_; # ... and the carry needs this.
   &qcode("$eq = $f0&$f1&$f2&$f3;\n");
   &qcode("$p_ = !($l0&$l1&$l2&$l3);\n");
-  &qcode("$g_ = !($r0&$l1&$l2&$l3 # i$r1&$l2&$l3 # $r2&$l3 # $r3);\n");
+  &qcode("$g_ = !($r0&$l1&$l2&$l3 # $r1&$l2&$l3 # $r2&$l3 # $r3);\n");
   &qcode("$co = $l0&$l1&$l2&$l3&$ci # !$g_;\n");
 }
 $hidden{'sn74181'} = 0;
@@ -1420,15 +1492,20 @@ sub sn74182 {
   local($x0, $x1, $x2, $x3) = ($pad{4}, $pad{2}, $pad{15}, $pad{6});
   local($y0, $y1, $y2, $y3) = ($pad{3}, $pad{1}, $pad{14}, $pad{5});
   local($c0) = ($pad{13});
+  # The carries are active high, but the rest is active low.
+  $cx = &gnext unless defined $cx;
+  $cy = &gnext unless defined $cy;
 # Do these get faster if flattened?
-  &qcode("$cx = $y0 & ($x0 # $c0);\n");
-  &qcode("$cy = $y1 & ($x1 # $cx;\n");
-  &qcode("$cz = $y2 & ($x2 # $cy;\n");
+  &qcode("$cx = !($y0 & ($x0 # !$c0));\n");
+  &qcode("$cy = !($y1 & ($x1 # !$cx));\n");
+  &qcode("$cz = !($y2 & ($x2 # !$cy));\n");
   &qcode("$y = $y3 & ($x3 # $y2) & ($x3 # $x2 # $y1) & ($x3 # $x2 # $x1 # $y0);\n");
   &qcode("$x = $x3 # $x2 # $x1 # $x0;\n");
 }
 $hidden{'sn74182'} = 0;
 
+# Pin 2 is a chip select and pin 3 is a write enable, both active low.
+# The outputs are the complement of what was written.
 sub sn74189 {
   $oc{$pad{5}} = 1 if defined $pad{5};
   ($ra1, $rb1, $rc1, $rd1, $re1, $rf1, $rg1, $rh1)
@@ -1441,7 +1518,7 @@ sub sn74189 {
     if defined $pad{5};
   print "node $ri1, $rj1, $rk1, $rl1, $rm1, $rn1, $ro1, $rp1;\r\n"
     if defined $pad{5};
-  &ocassign($pad{5}, "$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$rp1   #!$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$ro1   #$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$rn1   #!$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$rm1   #$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$rl1   #!$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$rk1   #$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$rj1   #!$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$ri1   #$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$rh1   #!$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$rg1   #$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$rf1   #!$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$re1   #$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$rd1   #!$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$rc1   #$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$rb1   #!$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$ra1") if defined $pad{5};
+  &ocassign($pad{5}, "!$pad{2}&$pad{3}&($pad{1}&$pad{15}&$pad{14}&$pad{13}&$rp1   #!$pad{1}&$pad{15}&$pad{14}&$pad{13}&$ro1   #$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$rn1   #!$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$rm1   #$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$rl1   #!$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$rk1   #$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$rj1   #!$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$ri1   #$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$rh1   #!$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$rg1   #$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$rf1   #!$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$re1   #$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$rd1   #!$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$rc1   #$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$rb1   #!$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$ra1)") if defined $pad{5};
   $oc{$pad{7}} = 1 if defined $pad{7};
   ($ra2, $rb2, $rc2, $rd2, $re2, $rf2, $rg2, $rh2)
     = (&gnext, &gnext, &gnext, &gnext, &gnext, &gnext, &gnext, &gnext)
@@ -1453,7 +1530,7 @@ sub sn74189 {
     if defined $pad{7};
   print "node $ri2, $rj2, $rk2, $rl2, $rm2, $rn2, $ro2, $rp2;\r\n"
     if defined $pad{7};
-  &ocassign($pad{7}, "$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$rp2   #!$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$ro2   #$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$rn2   #!$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$rm2   #$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$rl2   #!$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$rk2   #$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$rj2   #!$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$ri2   #$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$rh2   #!$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$rg2   #$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$rf2   #!$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$re2   #$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$rd2   #!$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$rc2   #$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$rb2   #!$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$ra2") if defined $pad{7};
+  &ocassign($pad{7}, "!$pad{2}&$pad{3}&($pad{1}&$pad{15}&$pad{14}&$pad{13}&$rp2   #!$pad{1}&$pad{15}&$pad{14}&$pad{13}&$ro2   #$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$rn2   #!$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$rm2   #$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$rl2   #!$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$rk2   #$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$rj2   #!$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$ri2   #$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$rh2   #!$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$rg2   #$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$rf2   #!$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$re2   #$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$rd2   #!$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$rc2   #$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$rb2   #!$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$ra2)") if defined $pad{7};
   $oc{$pad{9}} = 1 if defined $pad{9};
   ($ra3, $rb3, $rc3, $rd3, $re3, $rf3, $rg3, $rh3)
     = (&gnext, &gnext, &gnext, &gnext, &gnext, &gnext, &gnext, &gnext)
@@ -1465,7 +1542,7 @@ sub sn74189 {
     if defined $pad{9};
   print "node $ri3, $rj3, $rk3, $rl3, $rm3, $rn3, $ro3, $rp3;\r\n"
     if defined $pad{9};
-  &ocassign($pad{9}, "$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$rp3   #!$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$ro3   #$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$rn3   #!$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$rm3   #$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$rl3   #!$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$rk3   #$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$rj3   #!$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$ri3   #$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$rh3   #!$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$rg3   #$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$rf3   #!$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$re3   #$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$rd3   #!$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$rc3   #$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$rb3   #!$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$ra3") if defined $pad{9};
+  &ocassign($pad{9}, "!$pad{2}&$pad{3}&($pad{1}&$pad{15}&$pad{14}&$pad{13}&$rp3   #!$pad{1}&$pad{15}&$pad{14}&$pad{13}&$ro3   #$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$rn3   #!$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$rm3   #$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$rl3   #!$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$rk3   #$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$rj3   #!$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$ri3   #$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$rh3   #!$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$rg3   #$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$rf3   #!$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$re3   #$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$rd3   #!$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$rc3   #$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$rb3   #!$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$ra3)") if defined $pad{9};
   $oc{$pad{11}} = 1 if defined $pad{11};
   ($ra4, $rb4, $rc4, $rd4, $re4, $rf4, $rg4, $rh4)
     = (&gnext, &gnext, &gnext, &gnext, &gnext, &gnext, &gnext, &gnext)
@@ -1477,135 +1554,135 @@ sub sn74189 {
     if defined $pad{11};
   print "node $ri4, $rj4, $rk4, $rl4, $rm4, $rn4, $ro4, $rp4;\r\n"
     if defined $pad{11};
-  &ocassign($pad{11}, "$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$rp4   #!$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$ro4   #$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$rn4   #!$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$rm4   #$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$rl4   #!$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$rk4   #$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$rj4   #!$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$ri4   #$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$rh4   #!$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$rg4   #$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$rf4   #!$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$re4   #$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$rd4   #!$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$rc4   #$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$rb4   #!$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$ra4") if defined $pad{11};
+  &ocassign($pad{11}, "!$pad{2}&$pad{3}&($pad{1}&$pad{15}&$pad{14}&$pad{13}&$rp4   #!$pad{1}&$pad{15}&$pad{14}&$pad{13}&$ro4   #$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$rn4   #!$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$rm4   #$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$rl4   #!$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$rk4   #$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$rj4   #!$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$ri4   #$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$rh4   #!$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$rg4   #$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$rf4   #!$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$re4   #$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$rd4   #!$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$rc4   #$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$rb4   #!$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$ra4)") if defined $pad{11};
   &qcode("$ra1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$ra1.le = !$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$ra1.le = !$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$ra2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$ra2.le = !$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$ra2.le = !$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$ra3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$ra3.le = !$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$ra3.le = !$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$ra4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$ra4.le = !$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$ra4.le = !$pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rb1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rb1.le = $pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rb1.le = $pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rb2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rb2.le = $pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rb2.le = $pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rb3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rb3.le = $pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rb3.le = $pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rb4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rb4.le = $pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rb4.le = $pad{1}&!$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rc1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rc1.le = !$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rc1.le = !$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rc2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rc2.le = !$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rc2.le = !$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rc3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rc3.le = !$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rc3.le = !$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rc4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rc4.le = !$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rc4.le = !$pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rd1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rd1.le = $pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rd1.le = $pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rd2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rd2.le = $pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rd2.le = $pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rd3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rd3.le = $pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rd3.le = $pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rd4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rd4.le = $pad{1}&$pad{15}&!$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rd4.le = $pad{1}&$pad{15}&!$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$re1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$re1.le = !$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$re1.le = !$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$re2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$re2.le = !$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$re2.le = !$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$re3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$re3.le = !$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$re3.le = !$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$re4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$re4.le = !$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$re4.le = !$pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rf1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rf1.le = $pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rf1.le = $pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rf2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rf2.le = $pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rf2.le = $pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rf3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rf3.le = $pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rf3.le = $pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rf4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rf4.le = $pad{1}&!$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rf4.le = $pad{1}&!$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rg1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rg1.le = !$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rg1.le = !$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rg2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rg2.le = !$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rg2.le = !$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rg3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rg3.le = !$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rg3.le = !$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rg4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rg4.le = !$pad{1}&$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rg4.le = !$pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rh1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rh1.le = $pad{1}&$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rh1.le = $pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rh2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rh2.le = $pad{1}&$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rh2.le = $pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rh3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rh3.le = $pad{1}&$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rh3.le = $pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rh4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rh4.le = $pad{1}&$pad{15}&$pad{14}&!$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rh4.le = $pad{1}&$pad{15}&$pad{14}&!$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$ri1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$ri1.le = !$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$ri1.le = !$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$ri2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$ri2.le = !$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$ri2.le = !$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$ri3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$ri3.le = !$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$ri3.le = !$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$ri4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$ri4.le = !$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$ri4.le = !$pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rj1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rj1.le = $pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rj1.le = $pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rj2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rj2.le = $pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rj2.le = $pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rj3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rj3.le = $pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rj3.le = $pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rj4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rj4.le = $pad{1}&!$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rj4.le = $pad{1}&!$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rk1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rk1.le = !$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rk1.le = !$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rk2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rk2.le = !$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rk2.le = !$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rk3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rk3.le = !$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rk3.le = !$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rk4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rk4.le = !$pad{1}&$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rk4.le = !$pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rl1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rl1.le = $pad{1}&$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rl1.le = $pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rl2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rl2.le = $pad{1}&$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rl2.le = $pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rl3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rl3.le = $pad{1}&$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rl3.le = $pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rl4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rl4.le = $pad{1}&$pad{15}&!$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rl4.le = $pad{1}&$pad{15}&!$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rm1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rm1.le = !$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rm1.le = !$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rm2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rm2.le = !$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rm2.le = !$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rm3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rm3.le = !$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rm3.le = !$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rm4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rm4.le = !$pad{1}&!$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rm4.le = !$pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rn1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rn1.le = $pad{1}&!$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rn1.le = $pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rn2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rn2.le = $pad{1}&!$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rn2.le = $pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rn3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rn3.le = $pad{1}&!$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rn3.le = $pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rn4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rn4.le = $pad{1}&!$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rn4.le = $pad{1}&!$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$ro1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$ro1.le = !$pad{1}&$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$ro1.le = !$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$ro2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$ro2.le = !$pad{1}&$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$ro2.le = !$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$ro3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$ro3.le = !$pad{1}&$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$ro3.le = !$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$ro4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$ro4.le = !$pad{1}&$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$ro4.le = !$pad{1}&$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
   &qcode("$rp1.l = $pad{4};\n") if defined $pad{4};
-  &qcode("$rp1.le = $pad{1}&$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{4};
+  &qcode("$rp1.le = $pad{1}&$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{4};
   &qcode("$rp2.l = $pad{6};\n") if defined $pad{6};
-  &qcode("$rp2.le = $pad{1}&$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{6};
+  &qcode("$rp2.le = $pad{1}&$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{6};
   &qcode("$rp3.l = $pad{10};\n") if defined $pad{10};
-  &qcode("$rp3.le = $pad{1}&$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{10};
+  &qcode("$rp3.le = $pad{1}&$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{10};
   &qcode("$rp4.l = $pad{12};\n") if defined $pad{12};
-  &qcode("$rp4.le = $pad{1}&$pad{15}&$pad{14}&$pad{13}&$pad{2}&$pad{3};\n") if defined $pad{12};
+  &qcode("$rp4.le = $pad{1}&$pad{15}&$pad{14}&$pad{13}&!$pad{2}&!$pad{3};\n") if defined $pad{12};
 }
 $hidden{"sn74189"} = 0;
 
@@ -1627,22 +1704,23 @@ sub sn74191 {
   local($mx, $c_) = ($pad{12}, $pad{13});
   &qcode("$qa.ap =  $a&!$l_;\n");
   &qcode("$qa.ar = !$a&!$l_;\n");
-  &qcode("$qa.t  = !$e_&;\n");
+  &qcode("$qa.t  = !$e_;\n");
   &qcode("$qa.ck = $ck;\n");
   &qcode("$qb.ap =  $b&!$l_;\n");
   &qcode("$qb.ar = !$b&!$l_;\n");
-  &qcode("$qb.t  = !$e_&!$dn&!$qa # !$e_?&$dn&$qa;\n");
+  &qcode("$qb.t  = !$e_&!$dn&$qa # !$e_&$dn&!$qa;\n");
   &qcode("$qb.ck = $ck;\n");
   &qcode("$qc.ap =  $c&!$l_;\n");
   &qcode("$qc.ar = !$c&!$l_;\n");
-  &qcode("$qc.t  = !$e_&!$dn&!$qa&!$qb # !$e_?&$dn&$qa&$qb;\n");
+  &qcode("$qc.t  = !$e_&!$dn&$qa&$qb # !$e_&$dn&!$qa&!$qb;\n");
   &qcode("$qc.ck = $ck;\n");
   &qcode("$qd.ap =  $d&!$l_;\n");
   &qcode("$qd.ar = !$d&!$l_;\n");
-  &qcode("$qd.t  = !$e_&!$dn&!$qa&!$qb&!$qc # !$e_?&$dn&$qa&$qb&$qc;\n");
+  &qcode("$qd.t  = !$e_&!$dn&$qa&$qb&$qc # !$e_&$dn&!$qa&!$qb&!$qc;\n");
   &qcode("$qd.ck = $ck;\n");
+  $mx = &gnext unless defined $mx;
   &qcode("$mx = $qa&$qb&$qc&$qd&!$dn # !$qa&!$qb&!$qc&!$qd&$dn;\n");
-  &qcode("$c_ = !($mc & !$e_ & $ck);\n");
+  &qcode("$c_ = !($mx & !$e_ & !$ck);\n");
 }
 $hidden{"sn74191"} = 0;
 
@@ -1673,8 +1751,9 @@ sub sn74193 {
   &qcode("$pad{7}.ar = $pad{14} # !$pad{11}&!$pad{9};\n");
   &qcode("$pad{7}.t = 'b'1;\n");
   &qcode("$pad{7}.ck = !(!$pad{4}&!$pad{6}&!$pad{3}&!$pad{2} # !$pad{5}&$pad{6}&$pad{3}&$pad{2});\n");
-  &qcode("$pad{12} = $pad{3}&$pad{2}&$pad{6}&$pad{7};\n") if defined $pad{12};
-  &qcode("$pad{13} = !$pad{3}&!$pad{2}&!$pad{6}&!$pad{7};\n") if defined $pad{13};
+  # Carry and borrow are low going copies of the up and down clocks.
+  &qcode("$pad{12} = !($pad{3}&$pad{2}&$pad{6}&$pad{7}&!$pad{5});\n") if defined $pad{12};
+  &qcode("$pad{13} = !(!$pad{3}&!$pad{2}&!$pad{6}&!$pad{7}&!$pad{4});\n") if defined $pad{13};
 }
 $hidden{'sn74193'} = 0;
 
@@ -1693,17 +1772,17 @@ sub sn74195 {
   &pinnode($pad{15});
   # Now the hair
   &qcode("$pad{12}.ar = !$pad{1};\n");
-  &qcode("$pad{12}.ck = $pad{10} & !$pad{1};\n");
-  &qcode("$pad{12}.d = !($pad{7}&!$pad{9} # $pad{13}&$pad{9});\n");
+  &qcode("$pad{12}.ck = $pad{10};\n");
+  &qcode("$pad{12}.d = $pad{7}&!$pad{9} # $pad{13}&$pad{9};\n");
   &qcode("$pad{13}.ar = !$pad{1};\n");
-  &qcode("$pad{13}.ck = $pad{10} & !$pad{1};\n");
-  &qcode("$pad{13}.d = !($pad{6}&!$pad{9} # $pad{14}&$pad{9});\n");
+  &qcode("$pad{13}.ck = $pad{10};\n");
+  &qcode("$pad{13}.d = $pad{6}&!$pad{9} # $pad{14}&$pad{9};\n");
   &qcode("$pad{14}.ar = !$pad{1};\n");
-  &qcode("$pad{14}.ck = $pad{10} & !$pad{1};\n");
-  &qcode("$pad{14}.d = !($pad{5}&!$pad{9} # $pad{15}&$pad{9});\n");
+  &qcode("$pad{14}.ck = $pad{10};\n");
+  &qcode("$pad{14}.d = $pad{5}&!$pad{9} # $pad{15}&$pad{9};\n");
   &qcode("$pad{15}.ar = !$pad{1};\n");
-  &qcode("$pad{15}.ck = $pad{10} & !$pad{1};\n");
-  &qcode("$pad{15}.d = !($pad{4}&!$pad{9} # $pad{2}&!$pad{15}&$pad{9} # $pad{3}&$pad{15}&$pad{9});\n");
+  &qcode("$pad{15}.ck = $pad{10};\n");
+  &qcode("$pad{15}.d = $pad{4}&!$pad{9} # $pad{2}&!$pad{15}&$pad{9} # $pad{3}&$pad{15}&$pad{9};\n");
   &qcode("$pad{11} = !$pad{12};\n") if defined $pad{11};
 }
 $hidden{'sn74195'} = 0;
@@ -1721,88 +1800,64 @@ sub sn74197 {
   &pinnode($q1);
   &pinnode($q2);
   &pinnode($q3);
-  &qcode("$q0.ap = !($r_&$l_) & $p0 & !$r_;\n");
-  &qcode("$q0.ar = !($r_&$l_) & !($p0 & !$r_);\n");
+  &qcode("$q0.ap = !$l_ & $r_ & $p0;\n");
+  &qcode("$q0.ar = !$r_ # !$l_ & !$p0;\n");
   &qcode("$q0.d  = !$q0;\n");
   &qcode("$q0.ck = !$c0;\n");
-  &qcode("$q1.ap = !($r_&$l_) & $p1 & !$r_;\n");
-  &qcode("$q1.ar = !($r_&$l_) & !($p1 & !$r_);\n");
+  &qcode("$q1.ap = !$l_ & $r_ & $p1;\n");
+  &qcode("$q1.ar = !$r_ # !$l_ & !$p1;\n");
   &qcode("$q1.d  = !$q1;\n");
   &qcode("$q1.ck = !$c1;\n");
-  &qcode("$q2.ap = !($r_&$l_) & $p2 & !$r_;\n");
-  &qcode("$q2.ar = !($r_&$l_) & !($p2 & !$r_);\n");
+  &qcode("$q2.ap = !$l_ & $r_ & $p2;\n");
+  &qcode("$q2.ar = !$r_ # !$l_ & !$p2;\n");
   &qcode("$q2.d  = !$q2;\n");
   &qcode("$q2.ck = !$q1;\n");
-  &qcode("$q3.ap = !($r_&$l_) & $p3 & !$r_;\n");
-  &qcode("$q3.ar = !($r_&$l_) & !($p3 & !$r_);\n");
+  &qcode("$q3.ap = !$l_ & $r_ & $p3;\n");
+  &qcode("$q3.ar = !$r_ # !$l_ & !$p3;\n");
   &qcode("$q3.d  = !$q3;\n");
   &qcode("$q3.ck = !$q2;\n");
 }
 $hidden{'sn74197'} = 0;
 
 sub sn74240 {
-  &qcode("$pad{18} = !$pad{2};\n") if defined $pad{18};
-  &qcode("$pad{18}.oe = !$pad{1};\n") if defined $pad{18};
-  &qcode("$pad{16} = !$pad{4};\n") if defined $pad{16};
-  &qcode("$pad{16}.oe = !$pad{1};\n") if defined $pad{16};
-  &qcode("$pad{14} = !$pad{6};\n") if defined $pad{14};
-  &qcode("$pad{14}.oe = !$pad{1};\n") if defined $pad{14};
-  &qcode("$pad{12} = !$pad{8};\n") if defined $pad{12};
-  &qcode("$pad{12}.oe = !$pad{1};\n") if defined $pad{12};
-  &qcode("$pad{9} = !$pad{11};\n") if defined $pad{9};
-  &qcode("$pad{9}.oe = !$pad{19};\n") if defined $pad{9};
-  &qcode("$pad{7} = !$pad{13};\n") if defined $pad{7};
-  &qcode("$pad{7}.oe = !$pad{19};\n") if defined $pad{7};
-  &qcode("$pad{5} = !$pad{15};\n") if defined $pad{5};
-  &qcode("$pad{5}.oe = !$pad{19};\n") if defined $pad{5};
-  &qcode("$pad{3} = !$pad{17};\n") if defined $pad{3};
-  &qcode("$pad{3}.oe = !$pad{19};\n") if defined $pad{3};
+  &triassign($pad{18}, "!$pad{2}", "!$pad{1}") if defined $pad{18};
+  &triassign($pad{16}, "!$pad{4}", "!$pad{1}") if defined $pad{16};
+  &triassign($pad{14}, "!$pad{6}", "!$pad{1}") if defined $pad{14};
+  &triassign($pad{12}, "!$pad{8}", "!$pad{1}") if defined $pad{12};
+  &triassign($pad{9}, "!$pad{11}", "!$pad{19}") if defined $pad{9};
+  &triassign($pad{7}, "!$pad{13}", "!$pad{19}") if defined $pad{7};
+  &triassign($pad{5}, "!$pad{15}", "!$pad{19}") if defined $pad{5};
+  &triassign($pad{3}, "!$pad{17}", "!$pad{19}") if defined $pad{3};
 }
 $hidden{'sn74240'} = 0;
 
 sub sn74244 {
-  &qcode("$pad{18} = $pad{2};\n") if defined $pad{18};
-  &qcode("$pad{18}.oe = !$pad{1};\n") if defined $pad{18};
-  &qcode("$pad{16} = $pad{4};\n") if defined $pad{16};
-  &qcode("$pad{16}.oe = !$pad{1};\n") if defined $pad{16};
-  &qcode("$pad{14} = $pad{6};\n") if defined $pad{14};
-  &qcode("$pad{14}.oe = !$pad{1};\n") if defined $pad{14};
-  &qcode("$pad{12} = $pad{8};\n") if defined $pad{12};
-  &qcode("$pad{12}.oe = !$pad{1};\n") if defined $pad{12};
-  &qcode("$pad{9} = $pad{11};\n") if defined $pad{9};
-  &qcode("$pad{9}.oe = !$pad{19};\n") if defined $pad{9};
-  &qcode("$pad{7} = $pad{13};\n") if defined $pad{7};
-  &qcode("$pad{7}.oe = !$pad{19};\n") if defined $pad{7};
-  &qcode("$pad{5} = $pad{15};\n") if defined $pad{5};
-  &qcode("$pad{5}.oe = !$pad{19};\n") if defined $pad{5};
-  &qcode("$pad{3} = $pad{17};\n") if defined $pad{3};
-  &qcode("$pad{3}.oe = !$pad{19};\n") if defined $pad{3};
+  &triassign($pad{18}, "$pad{2}", "!$pad{1}") if defined $pad{18};
+  &triassign($pad{16}, "$pad{4}", "!$pad{1}") if defined $pad{16};
+  &triassign($pad{14}, "$pad{6}", "!$pad{1}") if defined $pad{14};
+  &triassign($pad{12}, "$pad{8}", "!$pad{1}") if defined $pad{12};
+  &triassign($pad{9}, "$pad{11}", "!$pad{19}") if defined $pad{9};
+  &triassign($pad{7}, "$pad{13}", "!$pad{19}") if defined $pad{7};
+  &triassign($pad{5}, "$pad{15}", "!$pad{19}") if defined $pad{5};
+  &triassign($pad{3}, "$pad{17}", "!$pad{19}") if defined $pad{3};
 }
 $hidden{'sn74244'} = 0;
 
 # Quad 2:1 MUX with tristate outputs.
 sub sn74257 {
-  &qcode("$pad{4} = $pad{j}&$pad{3} # !$pad{1}&$pad{2};\n");
-  &qcode("$pad{4}.oe = !$pad{15};\n");
-  &qcode("$pad{4} = $pad{1}&$pad{6} # !$pad{1}&$pad{5};\n");
-  &qcode("$pad{4}.oe = !$pad{15};\n");
-  &qcode("$pad{4} = $pad{1}&$pad{10} # !$pad{1}&$pad{11};\n");
-  &qcode("$pad{4}.oe = !$pad{15};\n");
-  &qcode("$pad{4} = $pad{1}&$pad{13} # !$pad{1}&$pad{14};\n");
-  &qcode("$pad{4}.oe = !$pad{15};\n");
+  &triassign($pad{4}, "$pad{1}&$pad{3} # !$pad{1}&$pad{2}", "!$pad{15}") if defined $pad{4};
+  &triassign($pad{7}, "$pad{1}&$pad{6} # !$pad{1}&$pad{5}", "!$pad{15}") if defined $pad{7};
+  &triassign($pad{9}, "$pad{1}&$pad{10} # !$pad{1}&$pad{11}", "!$pad{15}") if defined $pad{9};
+  &triassign($pad{12}, "$pad{1}&$pad{13} # !$pad{1}&$pad{14}", "!$pad{15}") if defined $pad{12};
 }
 $hidden{'sn74257'} = 0;
 
 # Quad 2:1 inverting MUX with tristate outputs.
 sub sn74258 {
-  &qcode("$pad{4} = $pad{j}&!$pad{3} # !$pad{1}&!$pad{2};\n");
-  &qcode("$pad{4}.oe = !$pad{15};\n");
-  &qcode("$pad{4} = $pad{1}&!$pad{6} # !$pad{1}&!$pad{5};\n");
-  &qcode("$pad{4}.oe = !$pad{15};\n");
-  &qcode("$pad{4} = $pad{1}&!$pad{10} # !$pad{1}&!$pad{11};\n");
-  &qcode("$pad{4}.oe = !$pad{15};\n");
-  &qcode("$pad{4} = $pad{1}&!$pad{13} # !$pad{1}&!$pad{14};\n");
-  &qcode("$pad{4}.oe = !$pad{15};\n");
+  &triassign($pad{4}, "$pad{1}&!$pad{3} # !$pad{1}&!$pad{2}", "!$pad{15}") if defined $pad{4};
+  &triassign($pad{7}, "$pad{1}&!$pad{6} # !$pad{1}&!$pad{5}", "!$pad{15}") if defined $pad{7};
+  &triassign($pad{9}, "$pad{1}&!$pad{10} # !$pad{1}&!$pad{11}", "!$pad{15}") if defined $pad{9};
+  &triassign($pad{12}, "$pad{1}&!$pad{13} # !$pad{1}&!$pad{14}", "!$pad{15}") if defined $pad{12};
 }
 $hidden{'sn74258'} = 0;
 
@@ -1859,6 +1914,7 @@ $hidden{'sn74368'} = 0;
 
 # Dual 4 Bit Counters with Clear
 sub sn74393 {
+  # Note: Negative going clock transition!
   local($qa, $qb, $qc, $qd) = ($pad{3}, $pad{4}, $pad{5}, $pad{6});
   local($ck, $cl) = ($pad{1}, $pad{2});
   $qa  = &gnext unless defined $qa;
@@ -1869,7 +1925,7 @@ sub sn74393 {
   &pinnode($qb);
   &pinnode($qd) if defined $qd;
   qcode("$qa.t  = 'b'1;\n");
-  qcode("$qa.ck = $ck;\n");
+  qcode("$qa.ck = !$ck;\n");
   qcode("$qa.ar = $cl;\n");
   qcode("$qb.t  = 'b'1;\n");
   qcode("$qb.ck = !$qa;\n");
@@ -1892,7 +1948,7 @@ sub sn74393 {
   &pinnode($qb);
   &pinnode($qd) if defined $qd;
   qcode("$qa.t  = 'b'1;\n");
-  qcode("$qa.ck = $ck;\n");
+  qcode("$qa.ck = !$ck;\n");
   qcode("$qa.ar = $cl;\n");
   qcode("$qb.t  = 'b'1;\n");
   qcode("$qb.ck = !$qa;\n");
@@ -1980,25 +2036,14 @@ $hidden{'sn74821'} = 0;
 
 # Quad Bus Transceiver.
 sub am26s10 {
-  if (defined $pad{1}) {
-    $oc{$pad{2}} = 1;
-    &qcode("$pad{3} = !$pad{2};\n") if defined $pad{3};
-    &ocassign($pad{2}, "$pad{4}&$pad{12}");
-  }
-  if (defined $pad{4}) {
-    $oc{$pad{7}} = 1;
-    &qcode("$pad{6} = !$pad{7};\n") if defined $pad{6};
-    &ocassign($pad{7}, "$pad{11}&$pad{12}");
-  }
-  if (defined $pad{12}) {
-    $oc{$pad{9}} = 1;
-    &qcode("$pad{10} = !$pad{9};\n") if defined $pad{10};
-    &ocassign($pad{9}, "$pad{13}&$pad{12}");
-  }
-  if (defined $pad{15}) {
-    $oc{$pad{15}} = 1;
-    &qcode("$pad{14} = !$pad{15};\n") if defined $pad{13};
-    &ocassign($pad{15}, "$pad{13}&$pad{12}");
+  # Pin 12 is an active low enable.
+  local($pads, $bus, $in, $out);
+  foreach $pads ("2,4,3", "7,5,6", "9,11,10", "15,13,14") {
+    ($bus, $in, $out) = split(/,/, $pads);
+    next unless defined $pad{$bus};
+    $oc{$pad{$bus}} = 1;
+    &qcode("$pad{$out} = !$pad{$bus};\n") if defined $pad{$out};
+    &ocassign($pad{$bus}, "$pad{$in}&!$pad{12}");
   }
 }
 $hidden{'am26s10'} = 0;
@@ -2011,10 +2056,11 @@ $hidden{'dec3001n'} = 0;
 
 # Quad D Flop (with common R).
 # AKA mc4015
+# This isn't the CMOS 4015, which is a shift register.
 sub dec4015 {
   ($q0, $q1, $q2, $q3) = ($pad{6}, $pad{7}, $pad{9}, $pad{10});
-  ($d0, $d1, $d2, $d3) = ($pad{1}, $pad{1}, $pad{15}, $pad{14});
-  ($s0, $s1, $s2, $s3) = ($pad{4}, $pad{3}, $pad{11}, $pad{12});
+  ($d0, $d1, $d2, $d3) = ($pad{2}, $pad{1}, $pad{15}, $pad{14});
+  ($s0, $s1, $s2, $s3) = ($pad{4}, $pad{5}, $pad{11}, $pad{12});
   ($ck, $r_) = ($pad{13}, $pad{3});
   if (defined $q0) {
     &pinnode($q0);
@@ -2144,10 +2190,10 @@ sub dec8242 {
   $oc{$pad{4}} = 1;
   $oc{$pad{10}} = 1;
   $oc{$pad{11}} = 1;
-  &ocassign($pad{3}, "!$pad{1}&!$pad{2} # $pad{1}&$pad{2}") if defined $pad{3};
-  &ocassign($pad{4}, "!$pad{5}&!$pad{6} # $pad{5}&$pad{6}") if defined $pad{4};
-  &ocassign($pad{10}, "!$pad{8}&!$pad{9} # $pad{8}&$pad{9}") if defined $pad{10};
-  &ocassign($pad{11}, "!$pad{12}&!$pad{13} # $pad{12}&$pad{13}") if defined $pad{11};
+  &ocassign($pad{3}, "$pad{1} \$ $pad{2}") if defined $pad{3};
+  &ocassign($pad{4}, "$pad{5} \$ $pad{6}") if defined $pad{4};
+  &ocassign($pad{10}, "$pad{8} \$ $pad{9}") if defined $pad{10};
+  &ocassign($pad{11}, "$pad{12} \$ $pad{13}") if defined $pad{11};
 }
 $hidden{'dec8242'} = 0;
 
@@ -2158,7 +2204,7 @@ sub dec8251 {
   &qcode("!$pad{10} = !$pad{2} & !$pad{1} & $pad{14} & $pad{15};\n") if defined $pad{10};
   &qcode("!$pad{9} = !$pad{2} & $pad{1} & !$pad{14} & !$pad{15};\n") if defined $pad{9};
   &qcode("!$pad{3} = !$pad{2} & $pad{1} & !$pad{14} & $pad{15};\n") if defined $pad{3};
-  &qcode("!$pad{4} = !$pad{2} & $pad{1} & $pad{14} & !$pad{15};\n") if defined $pad{9};
+  &qcode("!$pad{4} = !$pad{2} & $pad{1} & $pad{14} & !$pad{15};\n") if defined $pad{4};
   &qcode("!$pad{5} = !$pad{2} & $pad{1} & $pad{14} & $pad{15};\n") if defined $pad{5};
   &qcode("!$pad{6} = $pad{2} & !$pad{1} & !$pad{14} & !$pad{15};\n") if defined $pad{6};
   &qcode("!$pad{7} = $pad{2} & !$pad{1} & !$pad{14} & $pad{15};\n") if defined $pad{7};
@@ -2337,14 +2383,14 @@ sub mc8271 {
 $hidden{'mc8271'} = 0;
 
 sub ds75451n {
-  &ocassign($pad{3}, "($pad{1} & $pad{2})") if defined $pad{3};
-  &ocassign($pad{5}, "($pad{6} & $pad{7})") if defined $pad{5};
+  &ocassign($pad{3}, "!($pad{1} & $pad{2})") if defined $pad{3};
+  &ocassign($pad{5}, "!($pad{6} & $pad{7})") if defined $pad{5};
 }
 $hidden{'ds75451n'} = 0;
 
 sub ds75452n {
-  &ocassign($pad{3}, "!($pad{1} & $pad{2})") if defined $pad{3};
-  &ocassign($pad{5}, "!($pad{6} & $pad{7})") if defined $pad{5};
+  &ocassign($pad{3}, "($pad{1} & $pad{2})") if defined $pad{3};
+  &ocassign($pad{5}, "($pad{6} & $pad{7})") if defined $pad{5};
 }
 $hidden{'ds75452n'} = 0;
 
@@ -2356,26 +2402,27 @@ sub ds8640n {
 }
 $hidden{'ds8640n'} = 0;
 
+# Pins 7 and 9 are active low enables.
 sub ds8641n {
   if (defined $pad{1}) {
     $oc{$pad{1}} = 1;
     &qcode("$pad{3} = !$pad{1};\n") if defined $pad{3};
-    &ocassign($pad{1}, "$pad{2}&$pad{7}&$pad{9}");
+    &ocassign($pad{1}, "$pad{2}&!$pad{7}&!$pad{9}");
   }
   if (defined $pad{4}) {
     $oc{$pad{4}} = 1;
     &qcode("$pad{6} = !$pad{4};\n") if defined $pad{6};
-    &ocassign($pad{4}, "$pad{5}&$pad{7}&$pad{9}");
+    &ocassign($pad{4}, "$pad{5}&!$pad{7}&!$pad{9}");
   }
   if (defined $pad{12}) {
     $oc{$pad{12}} = 1;
     &qcode("$pad{10} = !$pad{12};\n") if defined $pad{10};
-    &ocassign($pad{12}, "$pad{11}&$pad{7}&$pad{9}");
+    &ocassign($pad{12}, "$pad{11}&!$pad{7}&!$pad{9}");
   }
   if (defined $pad{15}) {
     $oc{$pad{15}} = 1;
     &qcode("$pad{13} = !$pad{15};\n") if defined $pad{13};
-    &ocassign($pad{15}, "$pad{14}&$pad{7}&$pad{9}");
+    &ocassign($pad{15}, "$pad{14}&!$pad{7}&!$pad{9}");
   }
 }
 $hidden{'ds8641n'} = 0;
@@ -2396,7 +2443,7 @@ sub n8263 {
   local($s0, $s1, $dc) = ($pad{17}, $pad{16}, $pad{15});
   local($f0, $f1, $f2, $f3) = ($pad{10}, $pad{11}, $pad{13}, $pad{14});
 # local($e1, $e2, $e3) = ($pad{7}, $pad{8}, $pad{9});
-  &qcode("$f0 = $dc \$ ($a0&$s0&$s1 # $b0&$!s0&$s1 # $c0&$s0&!$s1);\n")
+  &qcode("$f0 = $dc \$ ($a0&$s0&$s1 # $b0&!$s0&$s1 # $c0&$s0&!$s1);\n")
     if defined $f0;
   &qcode("$f1 = $dc \$ ($a1&$s0&$s1 # $b1&!$s0&$s1 # $c1&$s0&!$s1);\n")
     if defined $f1;
@@ -2505,21 +2552,21 @@ sub g826 {
 }
 
 sub m101 {
-  &qcode("$pad{'b1'} = (!$pad{'a1'} & $pad{'c1'});\n") if defined $pad{'b1'};
-  &qcode("$pad{'e1'} = (!$pad{'d1'} & $pad{'c1'});\n") if defined $pad{'e1'};
-  &qcode("$pad{'h1'} = (!$pad{'f1'} & $pad{'c1'});\n") if defined $pad{'h1'};
-  &qcode("$pad{'k1'} = (!$pad{'j1'} & $pad{'c1'});\n") if defined $pad{'k1'};
-  &qcode("$pad{'m1'} = (!$pad{'l1'} & $pad{'c1'});\n") if defined $pad{'m1'};
-  &qcode("$pad{'p1'} = (!$pad{'n1'} & $pad{'c1'});\n") if defined $pad{'p1'};
-  &qcode("$pad{'s1'} = (!$pad{'r1'} & $pad{'c1'});\n") if defined $pad{'s1'};
-  &qcode("$pad{'u1'} = (!$pad{'v1'} & $pad{'c1'});\n") if defined $pad{'u1'};
-  &qcode("$pad{'f2'} = (!$pad{'e2'} & $pad{'c1'});\n") if defined $pad{'f2'};
-  &qcode("$pad{'j2'} = (!$pad{'h2'} & $pad{'c1'});\n") if defined $pad{'j2'};
-  &qcode("$pad{'l2'} = (!$pad{'k2'} & $pad{'c1'});\n") if defined $pad{'l2'};
-  &qcode("$pad{'n2'} = (!$pad{'m2'} & $pad{'c1'});\n") if defined $pad{'n2'};
-  &qcode("$pad{'r2'} = (!$pad{'p2'} & $pad{'c1'});\n") if defined $pad{'r2'};
-  &qcode("$pad{'t2'} = (!$pad{'s2'} & $pad{'c1'});\n") if defined $pad{'t2'};
-  &qcode("$pad{'v2'} = (!$pad{'u2'} & $pad{'c1'});\n") if defined $pad{'v2'};
+  &qcode("$pad{'b1'} = !($pad{'a1'} & $pad{'c1'});\n") if defined $pad{'b1'};
+  &qcode("$pad{'e1'} = !($pad{'d1'} & $pad{'c1'});\n") if defined $pad{'e1'};
+  &qcode("$pad{'h1'} = !($pad{'f1'} & $pad{'c1'});\n") if defined $pad{'h1'};
+  &qcode("$pad{'k1'} = !($pad{'j1'} & $pad{'c1'});\n") if defined $pad{'k1'};
+  &qcode("$pad{'m1'} = !($pad{'l1'} & $pad{'c1'});\n") if defined $pad{'m1'};
+  &qcode("$pad{'p1'} = !($pad{'n1'} & $pad{'c1'});\n") if defined $pad{'p1'};
+  &qcode("$pad{'s1'} = !($pad{'r1'} & $pad{'c1'});\n") if defined $pad{'s1'};
+  &qcode("$pad{'u1'} = !($pad{'v1'} & $pad{'c1'});\n") if defined $pad{'u1'};
+  &qcode("$pad{'f2'} = !($pad{'e2'} & $pad{'c1'});\n") if defined $pad{'f2'};
+  &qcode("$pad{'j2'} = !($pad{'h2'} & $pad{'c1'});\n") if defined $pad{'j2'};
+  &qcode("$pad{'l2'} = !($pad{'k2'} & $pad{'c1'});\n") if defined $pad{'l2'};
+  &qcode("$pad{'n2'} = !($pad{'m2'} & $pad{'c1'});\n") if defined $pad{'n2'};
+  &qcode("$pad{'r2'} = !($pad{'p2'} & $pad{'c1'});\n") if defined $pad{'r2'};
+  &qcode("$pad{'t2'} = !($pad{'s2'} & $pad{'c1'});\n") if defined $pad{'t2'};
+  &qcode("$pad{'v2'} = !($pad{'u2'} & $pad{'c1'});\n") if defined $pad{'v2'};
 }
 $hidden{'m101'} = 0;
 
@@ -2540,7 +2587,7 @@ $hidden{'m103'} = 0;
 
 sub m111 {
   &qcode("$pad{'b1'} = !$pad{'a1'};\n") if defined $pad{'b1'};
-  &qcode("$pad{'e1'} = !$pad{'d1'};\n") if defined $pad{'21'};
+  &qcode("$pad{'e1'} = !$pad{'d1'};\n") if defined $pad{'e1'};
   &qcode("$pad{'h1'} = !$pad{'f1'};\n") if defined $pad{'h1'};
   &qcode("$pad{'k1'} = !$pad{'j1'};\n") if defined $pad{'k1'};
   &qcode("$pad{'m1'} = !$pad{'l1'};\n") if defined $pad{'m1'};
@@ -2575,41 +2622,41 @@ sub m113 {
 $hidden{'m113'} = 0;
 
 sub m115 {
-  &qcode("$pad{'d1'} = !($pad{'a1'} & $pad{'b1'}) & $pad{'c1'});\n")
+  &qcode("$pad{'d1'} = !($pad{'a1'} & $pad{'b1'} & $pad{'c1'});\n")
 	if defined $pad{'d1'};
-  &qcode("$pad{'j1'} = !($pad{'e1'} & $pad{'f1'}) & $pad{'h1'});\n")
+  &qcode("$pad{'j1'} = !($pad{'e1'} & $pad{'f1'} & $pad{'h1'});\n")
 	if defined $pad{'j1'};
-  &qcode("$pad{'n1'} = !($pad{'k1'} & $pad{'l1'}) & $pad{'m1'});\n")
+  &qcode("$pad{'n1'} = !($pad{'k1'} & $pad{'l1'} & $pad{'m1'});\n")
 	if defined $pad{'n1'};
-  &qcode("$pad{'u1'} = !($pad{'p1'} & $pad{'r1'}) & $pad{'s1'});\n")
+  &qcode("$pad{'u1'} = !($pad{'p1'} & $pad{'r1'} & $pad{'s1'});\n")
 	if defined $pad{'u1'};
-  &qcode("$pad{'h2'} = !($pad{'d2'} & $pad{'e2'}) & $pad{'f2'});\n")
+  &qcode("$pad{'h2'} = !($pad{'d2'} & $pad{'e2'} & $pad{'f2'});\n")
 	if defined $pad{'h2'};
-  &qcode("$pad{'m2'} = !($pad{'j2'} & $pad{'k2'}) & $pad{'l2'});\n")
+  &qcode("$pad{'m2'} = !($pad{'j2'} & $pad{'k2'} & $pad{'l2'});\n")
 	if defined $pad{'m2'};
-  &qcode("$pad{'s2'} = !($pad{'n2'} & $pad{'p2'}) & $pad{'r2'});\n")
+  &qcode("$pad{'s2'} = !($pad{'n2'} & $pad{'p2'} & $pad{'r2'});\n")
 	if defined $pad{'s2'};
-  &qcode("$pad{'v1'} = !($pad{'t2'} & $pad{'u2'}) & $pad{'v2'});\n")
+  &qcode("$pad{'v1'} = !($pad{'t2'} & $pad{'u2'} & $pad{'v2'});\n")
 	if defined $pad{'v1'};
 }
 $hidden{'m115'} = 0;
 
 sub m117 {
-  &qcode("$pad{'e1'} = !($pad{'a1'} & $pad{'b1'}) & $pad{'c1'}) & $pad{'d1'});\n") if defined $pad{'e1'};
-  &qcode("$pad{'l1'} = !($pad{'f1'} & $pad{'j1'}) & $pad{'j1'}) & $pad{'k1'});\n") if defined $pad{'l1'};
-  &qcode("$pad{'s1'} = !($pad{'m1'} & $pad{'n1'}) & $pad{'p1'}) & $pad{'r1'});\n") if defined $pad{'s1'};
-  &qcode("$pad{'j2'} = !($pad{'d2'} & $pad{'e2'}) & $pad{'f2'}) & $pad{'h2'});\n") if defined $pad{'j2'};
-  &qcode("$pad{'p2'} = !($pad{'k2'} & $pad{'l2'}) & $pad{'m2'}) & $pad{'n2'});\n") if defined $pad{'p2'};
-  &qcode("$pad{'v2'} = !($pad{'r2'} & $pad{'s2'}) & $pad{'t2'}) & $pad{'u2'});\n") if defined $pad{'v2'};
+  &qcode("$pad{'e1'} = !($pad{'a1'} & $pad{'b1'} & $pad{'c1'} & $pad{'d1'});\n") if defined $pad{'e1'};
+  &qcode("$pad{'l1'} = !($pad{'f1'} & $pad{'h1'} & $pad{'j1'} & $pad{'k1'});\n") if defined $pad{'l1'};
+  &qcode("$pad{'s1'} = !($pad{'m1'} & $pad{'n1'} & $pad{'p1'} & $pad{'r1'});\n") if defined $pad{'s1'};
+  &qcode("$pad{'j2'} = !($pad{'d2'} & $pad{'e2'} & $pad{'f2'} & $pad{'h2'});\n") if defined $pad{'j2'};
+  &qcode("$pad{'p2'} = !($pad{'k2'} & $pad{'l2'} & $pad{'m2'} & $pad{'n2'});\n") if defined $pad{'p2'};
+  &qcode("$pad{'v2'} = !($pad{'r2'} & $pad{'s2'} & $pad{'t2'} & $pad{'u2'});\n") if defined $pad{'v2'};
   &qcode("$pad{'u1'} = 'b'1;\n") if defined $pad{'u1'};
   &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
 }
 $hidden{'m117'} = 0;
 
 sub m119 {
-  &qcode("$pad{'j2'} = !($pad{'a1'} & $pad{'b1'}) & $pad{'c1'}) & $pad{'d1'} & $pad{'d2'} & $pad{'e2'}) & $pad{'f2'}) & $pad{'h2'});\n") if defined $pad{'j2'};
-  &qcode("$pad{'p2'} = !($pad{'f1'} & $pad{'h1'}) & $pad{'j1'}) & $pad{'k1'} & $pad{'k2'} & $pad{'l2'}) & $pad{'m2'}) & $pad{'n2'});\n") if defined $pad{'p2'};
-  &qcode("$pad{'v2'} = !($pad{'m1'} & $pad{'n1'}) & $pad{'p1'}) & $pad{'r1'} & $pad{'r2'} & $pad{'s2'}) & $pad{'t2'}) & $pad{'u2'});\n") if defined $pad{'v2'};
+  &qcode("$pad{'j2'} = !($pad{'a1'} & $pad{'b1'} & $pad{'c1'} & $pad{'d1'} & $pad{'d2'} & $pad{'e2'} & $pad{'f2'} & $pad{'h2'});\n") if defined $pad{'j2'};
+  &qcode("$pad{'p2'} = !($pad{'f1'} & $pad{'h1'} & $pad{'j1'} & $pad{'k1'} & $pad{'k2'} & $pad{'l2'} & $pad{'m2'} & $pad{'n2'});\n") if defined $pad{'p2'};
+  &qcode("$pad{'v2'} = !($pad{'m1'} & $pad{'n1'} & $pad{'p1'} & $pad{'r1'} & $pad{'r2'} & $pad{'s2'} & $pad{'t2'} & $pad{'u2'});\n") if defined $pad{'v2'};
   &qcode("$pad{'u1'} = 'b'1;\n") if defined $pad{'u1'};
   &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
 }
@@ -2635,27 +2682,22 @@ $hidden{'m121'} = 0;
 
 sub m160 {
   # And-or-invert gates
-  if (defined $pad{'r1'}) {
-    &qcode("$pad{'r1'} = !($pad{'a1'}&$pad{'b1'}&$pad{'c1'}&$pad{'d1'}\n");
-    &qcode("              #$pad{'e1'}&$pad{'f1'}\n");
-    &qcode("              #$pad{'h1'}&$pad{'j1'}\n");
-    &qcode("              #$pad{'l1'}&$pad{'k1'}\n");
-    &qcode("              #$pad{'m1'}&$pad{'n1'}&$pad{'p1'};\n");
-  }
-  if (defined $pad{'t2'}) {
-    &qcode("$pad{'t2'} = !($pad{'d2'}&$pad{'e2'}&$pad{'f2'}&$pad{'h2'}\n");
-    &qcode("              #$pad{'j2'}&$pad{'k2'}\n");
-    &qcode("              #$pad{'l2'}&$pad{'m2'}\n");
-    &qcode("              #$pad{'n2'}&$pad{'p2'}&$pad{'r2'}&$pad{'s2'};\n");
-  }
-  if (defined $pad{'v2'}) {
-    &qcode("$pad{'v2'} = !($pad{'s1'}&$pad{'u1'}\n");
-    &qcode("              #$pad{'v1'}&$pad{'u2'};\n");
-  }
+  &qcode("$pad{'r1'} = !($pad{'a1'}&$pad{'b1'}&$pad{'c1'}&$pad{'d1'}" .
+         " # $pad{'e1'}&$pad{'f1'}" .
+         " # $pad{'h1'}&$pad{'j1'}" .
+         " # $pad{'l1'}&$pad{'k1'}" .
+         " # $pad{'m1'}&$pad{'n1'}&$pad{'p1'});\n") if defined $pad{'r1'};
+  &qcode("$pad{'t2'} = !($pad{'d2'}&$pad{'e2'}&$pad{'f2'}&$pad{'h2'}" .
+         " # $pad{'j2'}&$pad{'k2'}" .
+         " # $pad{'l2'}&$pad{'m2'}" .
+         " # $pad{'n2'}&$pad{'p2'}&$pad{'r2'}&$pad{'s2'});\n") if defined $pad{'t2'};
+  &qcode("$pad{'v2'} = !($pad{'s1'}&$pad{'u1'}" .
+         " # $pad{'v1'}&$pad{'u2'});\n") if defined $pad{'v2'};
 }
 $hidden{'m160'} = 0;
 
 sub m161 {
+  # Outputs 8 and 9 ignore the two middle bits.
   $pad{'d2'} = &gnext unless defined $pad{'d2'};
   $pad{'e2'} = &gnext unless defined $pad{'e2'};
   $pad{'j2'} = &gnext unless defined $pad{'j2'};
@@ -2674,23 +2716,54 @@ sub m161 {
   &qcode("$pad{'m2'} = $pad{'s1'}&$pad{'s2'}&$pad{'t2'}&!$pad{'u1'}& $pad{'v2'}&!$pad{'u2'}& $pad{'v1'};\n");
   &qcode("$pad{'h2'} = $pad{'s1'}&$pad{'s2'}&$pad{'t2'}&!$pad{'u1'}& $pad{'v2'}& $pad{'u2'}&!$pad{'v1'};\n");
   &qcode("$pad{'l2'} = $pad{'s1'}&$pad{'s2'}&$pad{'t2'}&!$pad{'u1'}& $pad{'v2'}& $pad{'u2'}& $pad{'v1'};\n");
-  &qcode("$pad{'p2'} = $pad{'s1'}&$pad{'s2'}&$pad{'t2'}& $pad{'u1'}&!$pad{'v2'}&!$pad{'u2'}&!$pad{'v1'};\n");
-  &qcode("$pad{'r2'} = $pad{'s1'}&$pad{'s2'}&$pad{'t2'}& $pad{'u1'}&!$pad{'v2'}&!$pad{'u2'}& $pad{'v1'};\n");
-  &code("$pad{'d1'} = !$pad{'d2'};\n") if defined $pad{'d1'};
-  &code("$pad{'e1'} = !$pad{'e2'};\n") if defined $pad{'e1'};
-  &code("$pad{'j1'} = !$pad{'j2'};\n") if defined $pad{'j1'};
-  &code("$pad{'n1'} = !$pad{'n2'};\n") if defined $pad{'n1'};
-  &code("$pad{'f1'} = !$pad{'f2'};\n") if defined $pad{'f1'};
-  &code("$pad{'m1'} = !$pad{'m2'};\n") if defined $pad{'m1'};
-  &code("$pad{'h1'} = !$pad{'h2'};\n") if defined $pad{'h1'};
-  &code("$pad{'l1'} = !$pad{'l2'};\n") if defined $pad{'l1'};
-  &code("$pad{'p1'} = !$pad{'p2'};\n") if defined $pad{'p1'};
-  &code("$pad{'r1'} = !$pad{'r2'};\n") if defined $pad{'r1'};
+  &qcode("$pad{'p2'} = $pad{'s1'}&$pad{'s2'}&$pad{'t2'}& $pad{'u1'}&!$pad{'v1'};\n");
+  &qcode("$pad{'r2'} = $pad{'s1'}&$pad{'s2'}&$pad{'t2'}& $pad{'u1'}& $pad{'v1'};\n");
+  &qcode("$pad{'d1'} = !$pad{'d2'};\n") if defined $pad{'d1'};
+  &qcode("$pad{'e1'} = !$pad{'e2'};\n") if defined $pad{'e1'};
+  &qcode("$pad{'j1'} = !$pad{'j2'};\n") if defined $pad{'j1'};
+  &qcode("$pad{'n1'} = !$pad{'n2'};\n") if defined $pad{'n1'};
+  &qcode("$pad{'f1'} = !$pad{'f2'};\n") if defined $pad{'f1'};
+  &qcode("$pad{'m1'} = !$pad{'m2'};\n") if defined $pad{'m1'};
+  &qcode("$pad{'h1'} = !$pad{'h2'};\n") if defined $pad{'h1'};
+  &qcode("$pad{'l1'} = !$pad{'l2'};\n") if defined $pad{'l1'};
+  &qcode("$pad{'p1'} = !$pad{'p2'};\n") if defined $pad{'p1'};
+  &qcode("$pad{'r1'} = !$pad{'r2'};\n") if defined $pad{'r1'};
 }
 $hidden{'m161'} = 0;
 
-# The M162 parity circuit is deferred for now.
-sub m162 {}
+# Two 4-bit parity circuits.  They need both the data and its complement.
+# K1 and U2 are high for odd parity.  L1 and V2 are the opposite.
+sub m162 {
+  if (defined $pad{'k1'} || defined $pad{'l1'}) {
+    $pad{'k1'} = &gnext unless defined $pad{'k1'};
+    &qcode("$pad{'k1'} = " .
+           "  $pad{'e1'}&$pad{'b1'}&$pad{'c1'}&$pad{'d1'}" .
+           "# $pad{'a1'}&$pad{'f1'}&$pad{'c1'}&$pad{'d1'}" .
+           "# $pad{'a1'}&$pad{'b1'}&$pad{'h1'}&$pad{'d1'}" .
+           "# $pad{'e1'}&$pad{'f1'}&$pad{'h1'}&$pad{'d1'}" .
+           "# $pad{'a1'}&$pad{'b1'}&$pad{'c1'}&$pad{'j1'}" .
+           "# $pad{'e1'}&$pad{'f1'}&$pad{'c1'}&$pad{'j1'}" .
+           "# $pad{'e1'}&$pad{'b1'}&$pad{'h1'}&$pad{'j1'}" .
+           "# $pad{'a1'}&$pad{'f1'}&$pad{'h1'}&$pad{'j1'}" .
+           ";\n");
+    &qcode("$pad{'l1'} = !$pad{'k1'};\n") if defined $pad{'l1'};
+  }
+  if (defined $pad{'u2'} || defined $pad{'v2'}) {
+    $pad{'u2'} = &gnext unless defined $pad{'u2'};
+    &qcode("$pad{'u2'} = " .
+           "  $pad{'p2'}&$pad{'l2'}&$pad{'m2'}&$pad{'n2'}" .
+           "# $pad{'k2'}&$pad{'r2'}&$pad{'m2'}&$pad{'n2'}" .
+           "# $pad{'k2'}&$pad{'l2'}&$pad{'s2'}&$pad{'n2'}" .
+           "# $pad{'p2'}&$pad{'r2'}&$pad{'s2'}&$pad{'n2'}" .
+           "# $pad{'k2'}&$pad{'l2'}&$pad{'m2'}&$pad{'t2'}" .
+           "# $pad{'p2'}&$pad{'r2'}&$pad{'m2'}&$pad{'t2'}" .
+           "# $pad{'p2'}&$pad{'l2'}&$pad{'s2'}&$pad{'t2'}" .
+           "# $pad{'k2'}&$pad{'r2'}&$pad{'s2'}&$pad{'t2'}" .
+           ";\n");
+    &qcode("$pad{'v2'} = !$pad{'u2'};\n") if defined $pad{'v2'};
+  }
+}
+$hidden{'m162'} = 0;
 
 # BUGBUG: The m206 can be jumpered to be different from the m216.
 # Unfortunately, it isn't detectable at the user interface whether
@@ -2701,7 +2774,9 @@ sub m206 {
 $hidden{'m206'} = 0;
 
 # Six J-K Flip-Flops.
+# As with the m206, jumpers can change which clear H2 and L1 use.
 sub m207 {
+  # Note: Negative going clock transition! (It is made of 7473s.)
   $pad{'e1'} = &gnext if defined $pad{'f1'} && !defined $pad{'e1'};
   $pad{'h2'} = &gnext if defined $pad{'j2'} && !defined $pad{'h2'};
   $pad{'l1'} = &gnext if defined $pad{'m1'} && !defined $pad{'l1'};
@@ -2710,49 +2785,49 @@ sub m207 {
   $pad{'p2'} = &gnext if defined $pad{'r2'} && !defined $pad{'p2'};
   if (defined $pad{'e1'}) {
     &pinnode($pad{'e1'});
-    &qcode("$pad{'e1'}.j = !$pad{'d1'};\n") if defined $pad{'d1'};
-    &qcode("$pad{'e1'}.ck = $pad{'b1'};\n");
-    &qcode("$pad{'e1'}.k = !$pad{'c1'};\n") if defined $pad{'c1'};
+    &qcode("$pad{'e1'}.j = $pad{'d1'};\n");
+    &qcode("$pad{'e1'}.ck = !$pad{'b1'};\n");
+    &qcode("$pad{'e1'}.k = $pad{'c1'};\n");
     &qcode("$pad{'e1'}.ar = !$pad{'a1'};\n") if defined $pad{'a1'};
     &qcode("$pad{'f1'} = !$pad{'e1'};\n") if defined $pad{'f1'};
   }
   if (defined $pad{'h2'}) {
     &pinnode($pad{'h2'});
-    &qcode("$pad{'h2'}.j = !$pad{'f2'};\n") if defined $pad{'f2'};
-    &qcode("$pad{'h2'}.ck = $pad{'d2'};\n");
-    &qcode("$pad{'h2'}.k = !$pad{'e2'};\n") if defined $pad{'e2'};
+    &qcode("$pad{'h2'}.j = $pad{'f2'};\n");
+    &qcode("$pad{'h2'}.ck = !$pad{'d2'};\n");
+    &qcode("$pad{'h2'}.k = $pad{'e2'};\n");
     &qcode("$pad{'h2'}.ar = !$pad{'a1'};\n") if defined $pad{'a1'};
     &qcode("$pad{'j2'} = !$pad{'h2'};\n") if defined $pad{'j2'};
   }
   if (defined $pad{'l1'}) {
     &pinnode($pad{'l1'});
-    &qcode("$pad{'l1'}.j = !$pad{'k1'};\n") if defined $pad{'k1'};
-    &qcode("$pad{'l1'}.ck = $pad{'h1'};\n");
-    &qcode("$pad{'l1'}.k = !$pad{'j1'};\n") if defined $pad{'j1'};
+    &qcode("$pad{'l1'}.j = $pad{'k1'};\n");
+    &qcode("$pad{'l1'}.ck = !$pad{'h1'};\n");
+    &qcode("$pad{'l1'}.k = $pad{'j1'};\n");
     &qcode("$pad{'l1'}.ar = !$pad{'a1'};\n") if defined $pad{'a1'};
-    &qcode("$pad{'m1'} = !$pad{'l1'};\n") if defined $pad{'f1'};
+    &qcode("$pad{'m1'} = !$pad{'l1'};\n") if defined $pad{'m1'};
   }
   if (defined $pad{'s1'}) {
     &pinnode($pad{'s1'});
-    &qcode("$pad{'s1'}.j = !$pad{'r1'};\n") if defined $pad{'r1'};
-    &qcode("$pad{'s1'}.ck = $pad{'n1'};\n");
-    &qcode("$pad{'s1'}.k = !$pad{'p1'};\n") if defined $pad{'p1'};
+    &qcode("$pad{'s1'}.j = $pad{'r1'};\n");
+    &qcode("$pad{'s1'}.ck = !$pad{'n1'};\n");
+    &qcode("$pad{'s1'}.k = $pad{'p1'};\n");
     &qcode("$pad{'s1'}.ar = !$pad{'k2'};\n") if defined $pad{'k2'};
     &qcode("$pad{'u1'} = !$pad{'s1'};\n") if defined $pad{'u1'};
   }
   if (defined $pad{'v2'}) {
     &pinnode($pad{'v2'});
-    &qcode("$pad{'v2'}.j = !$pad{'u2'};\n") if defined $pad{'u2'};
-    &qcode("$pad{'v2'}.ck = $pad{'s2'};\n");
-    &qcode("$pad{'v2'}.k = !$pad{'t2'};\n") if defined $pad{'t2'};
+    &qcode("$pad{'v2'}.j = $pad{'u2'};\n");
+    &qcode("$pad{'v2'}.ck = !$pad{'s2'};\n");
+    &qcode("$pad{'v2'}.k = $pad{'t2'};\n");
     &qcode("$pad{'v2'}.ar = !$pad{'k2'};\n") if defined $pad{'k2'};
     &qcode("$pad{'v1'} = !$pad{'v2'};\n") if defined $pad{'v1'};
   }
   if (defined $pad{'p2'}) {
     &pinnode($pad{'p2'});
-    &qcode("$pad{'p2'}.j = !$pad{'n2'};\n") if defined $pad{'n2'};
-    &qcode("$pad{'p2'}.ck = $pad{'l2'};\n");
-    &qcode("$pad{'p2'}.k = !$pad{'m2'};\n") if defined $pad{'m2'};
+    &qcode("$pad{'p2'}.j = $pad{'n2'};\n");
+    &qcode("$pad{'p2'}.ck = !$pad{'l2'};\n");
+    &qcode("$pad{'p2'}.k = $pad{'m2'};\n");
     &qcode("$pad{'p2'}.ar = !$pad{'k2'};\n") if defined $pad{'k2'};
     &qcode("$pad{'r2'} = !$pad{'p2'};\n") if defined $pad{'r2'};
   }
@@ -2763,13 +2838,13 @@ sub m216 {
   if (defined $pad{'f1'} && !defined $pad{'e1'}) {
     &pinnode($pad{'f1'});
     &qcode("$pad{'f1'}.ap = !$pad{'a1'};\n") if defined $pad{'a1'};
-    &qcode("$pad{'f1'}.d = !$pad{'c1'};\n") if defined $pad{'c1'};
+    &qcode("$pad{'f1'}.d = !$pad{'c1'};\n");
     &qcode("$pad{'f1'}.ck = $pad{'b1'};\n");
     &qcode("$pad{'f1'}.ar = !$pad{'d1'};\n") if defined $pad{'d1'};
   } elsif (defined $pad{'e1'}) {
     &pinnode($pad{'e1'});
     &qcode("$pad{'e1'}.ar = !$pad{'a1'};\n") if defined $pad{'a1'};
-    &qcode("$pad{'e1'}.d = $pad{'c1'};\n") if defined $pad{'c1'};
+    &qcode("$pad{'e1'}.d = $pad{'c1'};\n");
     &qcode("$pad{'e1'}.ck = $pad{'b1'};\n");
     &qcode("$pad{'e1'}.ap = !$pad{'d1'};\n") if defined $pad{'d1'};
     &qcode("$pad{'f1'} = !$pad{'e1'};\n") if defined $pad{'f1'};
@@ -2777,13 +2852,13 @@ sub m216 {
   if (defined $pad{'j2'} && !defined $pad{'h2'}) {
     &pinnode($pad{'j2'});
     &qcode("$pad{'j2'}.ap = !$pad{'a1'};\n") if defined $pad{'a1'};
-    &qcode("$pad{'j2'}.d = !$pad{'e2'};\n") if defined $pad{'e2'};
+    &qcode("$pad{'j2'}.d = !$pad{'e2'};\n");
     &qcode("$pad{'j2'}.ck = $pad{'d2'};\n");
     &qcode("$pad{'j2'}.ar = !$pad{'f2'};\n") if defined $pad{'f2'};
   } elsif (defined $pad{'h2'}) {
     &pinnode($pad{'h2'});
     &qcode("$pad{'h2'}.ar = !$pad{'a1'};\n") if defined $pad{'a1'};
-    &qcode("$pad{'h2'}.d = $pad{'e2'};\n") if defined $pad{'e2'};
+    &qcode("$pad{'h2'}.d = $pad{'e2'};\n");
     &qcode("$pad{'h2'}.ck = $pad{'d2'};\n");
     &qcode("$pad{'h2'}.ap = !$pad{'f2'};\n") if defined $pad{'f2'};
     &qcode("$pad{'j2'} = !$pad{'h2'};\n") if defined $pad{'j2'};
@@ -2791,13 +2866,13 @@ sub m216 {
   if (defined $pad{'m1'} && !defined $pad{'l1'}) {
     &pinnode($pad{'m1'});
     &qcode("$pad{'m1'}.ap = !$pad{'a1'};\n") if defined $pad{'a1'};
-    &qcode("$pad{'m1'}.d = !$pad{'j1'};\n") if defined $pad{'j1'};
+    &qcode("$pad{'m1'}.d = !$pad{'j1'};\n");
     &qcode("$pad{'m1'}.ck = $pad{'h1'};\n");
     &qcode("$pad{'m1'}.ar = !$pad{'k1'};\n") if defined $pad{'k1'};
   } elsif (defined $pad{'l1'}) {
     &pinnode($pad{'l1'});
     &qcode("$pad{'l1'}.ar = !$pad{'a1'};\n") if defined $pad{'a1'};
-    &qcode("$pad{'l1'}.d = $pad{'j1'};\n") if defined $pad{'j1'};
+    &qcode("$pad{'l1'}.d = $pad{'j1'};\n");
     &qcode("$pad{'l1'}.ck = $pad{'h1'};\n");
     &qcode("$pad{'l1'}.ap = !$pad{'k1'};\n") if defined $pad{'k1'};
     &qcode("$pad{'m1'} = !$pad{'l1'};\n") if defined $pad{'m1'};
@@ -2805,13 +2880,13 @@ sub m216 {
   if (defined $pad{'r2'} && !defined $pad{'p2'}) {
     &pinnode($pad{'r2'});
     &qcode("$pad{'r2'}.ap = !$pad{'k2'};\n") if defined $pad{'k2'};
-    &qcode("$pad{'r2'}.d = !$pad{'m2'};\n") if defined $pad{'m2'};
+    &qcode("$pad{'r2'}.d = !$pad{'m2'};\n");
     &qcode("$pad{'r2'}.ck = $pad{'l2'};\n");
     &qcode("$pad{'r2'}.ar = !$pad{'n2'};\n") if defined $pad{'n2'};
   } elsif (defined $pad{'p2'}) {
     &pinnode($pad{'p2'});
     &qcode("$pad{'p2'}.ar = !$pad{'k2'};\n") if defined $pad{'k2'};
-    &qcode("$pad{'p2'}.d = $pad{'m2'};\n") if defined $pad{'m2'};
+    &qcode("$pad{'p2'}.d = $pad{'m2'};\n");
     &qcode("$pad{'p2'}.ck = $pad{'l2'};\n");
     &qcode("$pad{'p2'}.ap = !$pad{'n2'};\n") if defined $pad{'n2'};
     &qcode("$pad{'r2'} = !$pad{'p2'};\n") if defined $pad{'r2'};
@@ -2819,13 +2894,13 @@ sub m216 {
   if (defined $pad{'u1'} && !defined $pad{'s1'}) {
     &pinnode($pad{'u1'});
     &qcode("$pad{'u1'}.ap = !$pad{'k2'};\n") if defined $pad{'k2'};
-    &qcode("$pad{'u1'}.d = !$pad{'p1'};\n") if defined $pad{'p1'};
+    &qcode("$pad{'u1'}.d = !$pad{'p1'};\n");
     &qcode("$pad{'u1'}.ck = $pad{'n1'};\n");
     &qcode("$pad{'u1'}.ar = !$pad{'r1'};\n") if defined $pad{'r1'};
   } elsif (defined $pad{'s1'}) {
     &pinnode($pad{'s1'});
     &qcode("$pad{'s1'}.ar = !$pad{'k2'};\n") if defined $pad{'k2'};
-    &qcode("$pad{'s1'}.d = $pad{'p1'};\n") if defined $pad{'p1'};
+    &qcode("$pad{'s1'}.d = $pad{'p1'};\n");
     &qcode("$pad{'s1'}.ck = $pad{'n1'};\n");
     &qcode("$pad{'s1'}.ap = !$pad{'r1'};\n") if defined $pad{'r1'};
     &qcode("$pad{'u1'} = !$pad{'s1'};\n") if defined $pad{'u1'};
@@ -2833,13 +2908,13 @@ sub m216 {
   if (defined $pad{'v1'} && !defined $pad{'v2'}) {
     &pinnode($pad{'v1'});
     &qcode("$pad{'v1'}.ap = !$pad{'k2'};\n") if defined $pad{'k2'};
-    &qcode("$pad{'v1'}.d = !$pad{'t2'};\n") if defined $pad{'t2'};
+    &qcode("$pad{'v1'}.d = !$pad{'t2'};\n");
     &qcode("$pad{'v1'}.ck = $pad{'s2'};\n");
     &qcode("$pad{'v1'}.ar = !$pad{'u2'};\n") if defined $pad{'u2'};
   } elsif (defined $pad{'v2'}) {
     &pinnode($pad{'v2'});
     &qcode("$pad{'v2'}.ar = !$pad{'k2'};\n") if defined $pad{'k2'};
-    &qcode("$pad{'v2'}.d = $pad{'t2'};\n") if defined $pad{'t2'};
+    &qcode("$pad{'v2'}.d = $pad{'t2'};\n");
     &qcode("$pad{'v2'}.ck = $pad{'s2'};\n");
     &qcode("$pad{'v2'}.ap = !$pad{'u2'};\n") if defined $pad{'u2'};
     &qcode("$pad{'v1'} = !$pad{'v2'};\n") if defined $pad{'v1'};
@@ -2913,13 +2988,19 @@ sub m220 {
   &qcode("$pad{'bk2'} = $t1x&$t12x # $t12x&$t5x # $t5x&$t1x;\n");
   &qcode("!$t5x = $pad{'bc1'}&$pad{'be1'} # $pad{'bd1'}&$pad{'bf2'} # $pad{'bm2'}&$pad{'bl1'} # $pad{'bk1'}&$pad{'bl2'} # $pad{'ba1'}&$pad{'bh2'} # $pad{'bb1'}&$pad{'bj2'} # $pad{'bh1'}&$pad{'bf1'};\n");
   &qcode("!$t12x = $pad{'bp1'}&$pad{'am2'} # $pad{'ap1'}&$pad{'bs2'} # $pad{'br1'}&$pad{'bu2'} # $pad{'bs1'}&$pad{'bt2'};\n");
-  &qcode("!$t14x = $pad{'br2'}&$pad{'al2'} # $pad{'an1'}&$pad{'bs2'} # $pad{'bv2'}&$pad{'bv1'} # $pag{'bu1'}&$pad{'bt2'};\n");
+  &qcode("!$t14x = $pad{'br2'}&$pad{'al2'} # $pad{'an1'}&$pad{'bs2'} # $pad{'bv2'}&$pad{'bv1'} # $pad{'bu1'}&$pad{'bt2'};\n");
 }
 $hidden{'m220'} = 0;
 
 # The Mark Track Decoder generates a pile of logic.
 # {} WIP Probably fills most of a CPLD.
 sub m228 {
+  # We need the internally used outputs even if their pads are NC.
+  foreach $pad ('bf2', 'al1', 'ak2', 'am2', 'bu2', 'at2', 'be2', 'bv2',
+                'bj2', 'ak1', 'ae2', 'af2', 'ah1', 'aj2', 'bp2', 'bn2',
+                'bu1', 'bs2', 'ar2', 'bs1', 'bk2', 'bl2', 'br1', 'an2') {
+    $pad{$pad} = &gnext unless defined $pad{$pad};
+  }
   #
   # The W shift register.
   local($zero_w_l) = $pad{'bh2'};
@@ -2951,9 +3032,9 @@ sub m228 {
   &qcode("$w6.ck = $pad{'bf1'};\n");
   &qcode("$w6.ar = !$zero_state_l;\n");
   &pinnode($w5); # W5
-  &qcode("w5.d = $w6;\n");
-  &qcode("w5.ck = $pad{'bf1'};\n");
-  &qcode("w5.ar = !$zero_w_l;\n");
+  &qcode("$w5.d = $w6;\n");
+  &qcode("$w5.ck = $pad{'bf1'};\n");
+  &qcode("$w5.ar = !$zero_w_l;\n");
   &pinnode($w4); # W4
   &qcode("$w4.d = $w5;\n");
   &qcode("$w4.ck = $pad{'bf1'};\n");
@@ -2967,8 +3048,9 @@ sub m228 {
   &qcode("$w2.ck = $pad{'bf1'};\n");
   &qcode("$w2.ar = !$zero_w_l;\n");
   &pinnode($w1); # W1
-  &qcode("$w1.d = $w2;\n");
-  &qcode("$w1.ck = $pad{'bf1'};\n");
+  # This one isn't a shift stage.  It remembers that W2 has been set.
+  &qcode("$w1.d = 'b'1;\n");
+  &qcode("$w1.ck = $w2;\n");
   &qcode("$w1.ar = !$zero_w_l;\n");
   &qcode("$w1_and_w5 = $w1 & $w5;\n");
   #
@@ -2981,18 +3063,19 @@ sub m228 {
   local($sync) = $pad{'bn2'};
   local($mk_blk_end) = $pad{'bu1'};
   local($mk_blk_sync) = $pad{'bs2'};
-  &qcode("mk_blk_mk =     $w1_and_w5& $w3& $w7&!$w2&!$w9& $w8&!$w6&!$w4;\n");
-  &qcode("mk_end =       !$w3&!$w6&!$w4&!$w7& $w8&!$w9& $w1_and_w5& $w2;\n");
-  &qcode("mk_data_sync = !$w3&!$w4& $w6&!$w7& $w8&!$w9& $w1_and_w5& $w2;\n");
-  &qcode("mk_blk_start = !$w3&!$w8& $w6&!$w7&!$w5&!$w9&!$w4& $w1;\n");
-  &qcode("mk_data =      !$w2&!$w3& $w4& $w6&!$w7&!$w8&!$w9& $w1_and_w5;\n");
-  &qcode("sync =     $w3&!$w4&!$w6& $w7&$$w8& $w9& $w1_and_w5& $pad{'bh1'};\n");
-  &qcode("mk_blk_end  =   $w1& $w4& $w6&!$w7& $w8& $w5& $w9& $w9;\n");
-  &qcode("mk_blk_sync =   $w1& $w2& $w3& $w4&!$w5& $w6&!$w7&!$w8& $w9;\n");
+  &qcode("$mk_blk_mk =     $w1_and_w5& $w3& $w7&!$w2&!$w9& $w8&!$w6&!$w4;\n");
+  &qcode("$mk_end =       !$w3&!$w6&!$w4&!$w7& $w8&!$w9& $w1_and_w5& $w2;\n");
+  &qcode("$mk_data_sync = !$w3&!$w4& $w6&!$w7& $w8&!$w9& $w1_and_w5& $w2;\n");
+  &qcode("$mk_blk_start = !$w3&!$w8& $w6&!$w7&!$w5&!$w9&!$w4& $w1;\n");
+  &qcode("$mk_data =      !$w2&!$w3& $w4& $w6&!$w7&!$w8&!$w9& $w1_and_w5;\n");
+  &qcode("$sync =     $w3&!$w4&!$w6& $w7&!$w8& $w9& $w1_and_w5& $pad{'bh1'};\n");
+  # The drawing really does have w9 twice.
+  &qcode("$mk_blk_end  =   $w1& $w4& $w6&!$w7& $w8& $w5& $w9& $w9;\n");
+  &qcode("$mk_blk_sync =   $w1& $w2& $w3& $w4&!$w5& $w6&!$w7&!$w8& $w9;\n");
   &qcode("$pad{'af1'} = !$mk_blk_start;\n");
   &qcode("$pad{'ah2'} = !$mk_end;\n");
   &qcode("$pad{'bm2'} = !$sync;\n");
-  &qcode("$pad{'aj1'} = !$mk_data_synch;\n");
+  &qcode("$pad{'aj1'} = !$mk_data_sync;\n");
   &qcode("$pad{'au2'} = !$mk_data;\n");
   &qcode("$pad{'bv1'} = !$mk_blk_end;\n");
   &qcode("$pad{'ad2'} = !$mk_blk_mk;\n");
@@ -3043,7 +3126,26 @@ $hidden{'m228'} = 0;
 
 sub m310 {}
 
+# Six 4-input NAND gates.  Two inputs of each have pull-ups.
 sub m516 {
+  &qcode("$pad{'e1'} = !($pad{'a1'} & $pad{'b1'} & $pad{'c1'} & $pad{'d1'});\n")
+    if defined $pad{'e1'};
+  &qcode("$pad{'l1'} = !($pad{'f1'} & $pad{'h1'} & $pad{'j1'} & $pad{'k1'});\n")
+    if defined $pad{'l1'};
+  &qcode("$pad{'s1'} = !($pad{'m1'} & $pad{'n1'} & $pad{'p1'} & $pad{'r1'});\n")
+    if defined $pad{'s1'};
+  &qcode("$pad{'j2'} = !($pad{'d2'} & $pad{'e2'} & $pad{'f2'} & $pad{'h2'});\n")
+    if defined $pad{'j2'};
+  &qcode("$pad{'p2'} = !($pad{'k2'} & $pad{'l2'} & $pad{'m2'} & $pad{'n2'});\n")
+    if defined $pad{'p2'};
+  &qcode("$pad{'v2'} = !($pad{'r2'} & $pad{'s2'} & $pad{'t2'} & $pad{'u2'});\n")
+    if defined $pad{'v2'};
+  &pullups('a1', 'f1', 'm1', 'd2', 'k2', 'r2', 'b1', 'h1', 'n1', 'e2', 'l2', 's2');
+}
+$hidden{'m516'} = 0;
+
+# Six negative level receivers.  -3V is false, and ground is true.
+sub m506 {
   &qcode("$pad{'e1'} = !(!$pad{'a1'} & $pad{'b1'} & $pad{'c1'} & $pad{'d1'});\n")
     if defined $pad{'e1'};
   &qcode("$pad{'l1'} = !(!$pad{'f1'} & $pad{'h1'} & $pad{'j1'} & $pad{'k1'});\n")
@@ -3056,53 +3158,38 @@ sub m516 {
     if defined $pad{'p2'};
   &qcode("$pad{'v2'} = !(!$pad{'r2'} & $pad{'s2'} & $pad{'t2'} & $pad{'u2'});\n")
     if defined $pad{'v2'};
-  # BUGBUG: The hard bit of these are modeling the input pull-ups.
-  # We cheat here, and pull them up if they are un-named signals.
-  # Named signals are marked input..
-  $con{$pad{'b1'}} = 1 if $pad{'b1'} !~ /^n_t_/;
-  $con{$pad{'h1'}} = 1 if $pad{'h1'} !~ /^n_t_/;
-  $con{$pad{'n1'}} = 1 if $pad{'n1'} !~ /^n_t_/;
-  $con{$pad{'e2'}} = 1 if $pad{'e2'} !~ /^n_t_/;
-  $con{$pad{'l2'}} = 1 if $pad{'l2'} !~ /^n_t_/;
-  $con{$pad{'s2'}} = 1 if $pad{'s2'} !~ /^n_t_/;
-  $in{$pad{'b1'}} = 1 if $pad{'b1'} !~ /^n_t_/;
-  $in{$pad{'h1'}} = 1 if $pad{'h1'} !~ /^n_t_/;
-  $in{$pad{'n1'}} = 1 if $pad{'n1'} !~ /^n_t_/;
-  $in{$pad{'e2'}} = 1 if $pad{'e2'} !~ /^n_t_/;
-  $in{$pad{'l2'}} = 1 if $pad{'l2'} !~ /^n_t_/;
-  $in{$pad{'s2'}} = 1 if $pad{'s2'} !~ /^n_t_/;
-  $signals{$pad{'b1'}} = 1 if $pad{'b1'} !~ /^n_t_/;
-  $signals{$pad{'h1'}} = 1 if $pad{'h1'} !~ /^n_t_/;
-  $signals{$pad{'n1'}} = 1 if $pad{'n1'} !~ /^n_t_/;
-  $signals{$pad{'e2'}} = 1 if $pad{'e2'} !~ /^n_t_/;
-  $signals{$pad{'l2'}} = 1 if $pad{'l2'} !~ /^n_t_/;
-  $signals{$pad{'s2'}} = 1 if $pad{'s2'} !~ /^n_t_/;
-  &qcode("$pad{'b1'} = 'b'1;\n") if $pad{'b1'} =~ /^n_t_/;
-  &qcode("$pad{'h1'} = 'b'1;\n") if $pad{'h1'} =~ /^n_t_/;
-  &qcode("$pad{'n1'} = 'b'1;\n") if $pad{'n1'} =~ /^n_t_/;
-  &qcode("$pad{'e2'} = 'b'1;\n") if $pad{'e2'} =~ /^n_t_/;
-  &qcode("$pad{'l2'} = 'b'1;\n") if $pad{'l2'} =~ /^n_t_/;
-  &qcode("$pad{'s2'} = 'b'1;\n") if $pad{'s2'} =~ /^n_t_/;
-}
-$hidden{'m516'} = 0;
-sub m506 {
-  # BUGBUG: No negative logic!!
-  &m516; # Silently substitute an m516.
+  &pullups('b1', 'h1', 'n1', 'e2', 'l2', 's2');
 }
 $hidden{'m506'} = 0;
 
+# Take care of module inputs with a pull-up.
+sub pullups {
+  # BUGBUG: The hard bit of these are modeling the input pull-ups.
+  # We cheat here, and pull them up if they are un-named signals.
+  # Named signals are made inputs, unless something here drives them.
+  foreach $pad (@_) {
+    next unless defined $pad{$pad};
+    next if $out{$pad{$pad}} || $pad{$pad} =~ /'/;
+    if ($pad{$pad} =~ /^n_t_/) {
+      &qcode("$pad{$pad} = 'b'1;\n");
+    } else {
+      $pulledup{$pad{$pad}} = 1;
+    }
+  }
+}
+
 sub m617 {
-  &qcode("$pad{'e1'} = $pad{'a1'} & $pad{'b1'} & $pad{'c1'} & $pad{'d1'};\n")
+  &qcode("$pad{'e1'} = !($pad{'a1'} & $pad{'b1'} & $pad{'c1'} & $pad{'d1'});\n")
     if defined $pad{'e1'};
-  &qcode("$pad{'l1'} = $pad{'f1'} & $pad{'h1'} & $pad{'j1'} & $pad{'k1'};\n")
+  &qcode("$pad{'l1'} = !($pad{'f1'} & $pad{'h1'} & $pad{'j1'} & $pad{'k1'});\n")
     if defined $pad{'l1'};
-  &qcode("$pad{'s1'} = $pad{'m1'} & $pad{'n1'} & $pad{'p1'} & $pad{'r1'};\n")
+  &qcode("$pad{'s1'} = !($pad{'m1'} & $pad{'n1'} & $pad{'p1'} & $pad{'r1'});\n")
     if defined $pad{'s1'};
-  &qcode("$pad{'j2'} = $pad{'d2'} & $pad{'e2'} & $pad{'f2'} & $pad{'h2'};\n")
+  &qcode("$pad{'j2'} = !($pad{'d2'} & $pad{'e2'} & $pad{'f2'} & $pad{'h2'});\n")
     if defined $pad{'j2'};
-  &qcode("$pad{'p2'} = $pad{'k2'} & $pad{'l2'} & $pad{'m2'} & $pad{'n2'};\n")
+  &qcode("$pad{'p2'} = !($pad{'k2'} & $pad{'l2'} & $pad{'m2'} & $pad{'n2'});\n")
     if defined $pad{'p2'};
-  &qcode("$pad{'v2'} = $pad{'r2'} & $pad{'s2'} & $pad{'t2'} & $pad{'u2'};\n")
+  &qcode("$pad{'v2'} = !($pad{'r2'} & $pad{'s2'} & $pad{'t2'} & $pad{'u2'});\n")
     if defined $pad{'v2'};
   &qcode("$pad{'u1'} = 'b'1;\n") if defined $pad{'u1'};
   &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
@@ -3113,10 +3200,10 @@ $hidden{'m617'} = 0;
 sub m623 {
   &ocassign($pad{'d1'}, "!$pad{'a1'}&!$pad{'c1'}") if defined $pad{'d1'};
   &ocassign($pad{'e1'}, "!$pad{'b1'}&!$pad{'c1'}") if defined $pad{'e1'};
-  &ocassign($pad{'k1'}, "!$pad{'f1'}&!$pad{'j1'}") if defined $pad{'d1'};
-  &ocassign($pad{'l1'}, "!$pad{'h1'}&!$pad{'j1'}") if defined $pad{'e1'};
-  &ocassign($pad{'r1'}, "!$pad{'m1'}&!$pad{'p1'}") if defined $pad{'d1'};
-  &ocassign($pad{'s1'}, "!$pad{'n1'}&!$pad{'p1'}") if defined $pad{'e1'};
+  &ocassign($pad{'k1'}, "!$pad{'f1'}&!$pad{'j1'}") if defined $pad{'k1'};
+  &ocassign($pad{'l1'}, "!$pad{'h1'}&!$pad{'j1'}") if defined $pad{'l1'};
+  &ocassign($pad{'r1'}, "!$pad{'m1'}&!$pad{'p1'}") if defined $pad{'r1'};
+  &ocassign($pad{'s1'}, "!$pad{'n1'}&!$pad{'p1'}") if defined $pad{'s1'};
   &ocassign($pad{'h2'}, "!$pad{'d2'}&!$pad{'f2'}") if defined $pad{'h2'};
   &ocassign($pad{'j2'}, "!$pad{'e2'}&!$pad{'f2'}") if defined $pad{'j2'};
   &ocassign($pad{'n2'}, "!$pad{'k2'}&!$pad{'m2'}") if defined $pad{'n2'};
@@ -3128,17 +3215,17 @@ $hidden{'m623'} = 0;
 
 # Six Power 4-input NAND drivers
 sub m627 {
-  &qcode("$pad{'e1'} = !($pad{'a1'} & $pad{'b1'} & $pad{'c1'} & $pad{'d1'};\n")
+  &qcode("$pad{'e1'} = !($pad{'a1'} & $pad{'b1'} & $pad{'c1'} & $pad{'d1'});\n")
     if defined $pad{'e1'};
-  &qcode("$pad{'l1'} = !($pad{'f1'} & $pad{'h1'} & $pad{'j1'} & $pad{'k1'};\n")
+  &qcode("$pad{'l1'} = !($pad{'f1'} & $pad{'h1'} & $pad{'j1'} & $pad{'k1'});\n")
     if defined $pad{'l1'};
-  &qcode("$pad{'s1'} = !($pad{'m1'} & $pad{'n1'} & $pad{'p1'} & $pad{'r1'};\n")
+  &qcode("$pad{'s1'} = !($pad{'m1'} & $pad{'n1'} & $pad{'p1'} & $pad{'r1'});\n")
     if defined $pad{'s1'};
-  &qcode("$pad{'j2'} = !($pad{'d2'} & $pad{'e2'} & $pad{'f2'} & $pad{'h2'};\n")
+  &qcode("$pad{'j2'} = !($pad{'d2'} & $pad{'e2'} & $pad{'f2'} & $pad{'h2'});\n")
     if defined $pad{'j2'};
-  &qcode("$pad{'p2'} = !($pad{'k2'} & $pad{'l2'} & $pad{'m2'} & $pad{'n2'};\n")
+  &qcode("$pad{'p2'} = !($pad{'k2'} & $pad{'l2'} & $pad{'m2'} & $pad{'n2'});\n")
     if defined $pad{'p2'};
-  &qcode("$pad{'v2'} = !($pad{'r2'} & $pad{'s2'} & $pad{'t2'} & $pad{'u2'};\n")
+  &qcode("$pad{'v2'} = !($pad{'r2'} & $pad{'s2'} & $pad{'t2'} & $pad{'u2'});\n")
     if defined $pad{'v2'};
   &qcode("$pad{'u1'} = 'b'1;\n") if defined $pad{'u1'};
   &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
@@ -3152,20 +3239,386 @@ sub m660 {
 }
 $hidden{'m660'} = 0;
 
+# Three positive level drivers, which are 3-input AND gates.
 sub m661 {
-  &qcode("$pad{'d2'} = !$pad{'f2'} & $pad{'h2'} & $pad{'j2'};\n")
+  &qcode("$pad{'d2'} = $pad{'f2'} & $pad{'h2'} & $pad{'j2'};\n")
     if defined $pad{'d2'};
-  &qcode("$pad{'k2'} = !$pad{'m2'} & $pad{'n2'} & $pad{'p2'};\n")
+  &qcode("$pad{'k2'} = $pad{'m2'} & $pad{'n2'} & $pad{'p2'};\n")
     if defined $pad{'k2'};
-  &qcode("$pad{'s2'} = !$pad{'t2'} & $pad{'u2'} & $pad{'v2'};\n")
+  &qcode("$pad{'s2'} = $pad{'t2'} & $pad{'u2'} & $pad{'v2'};\n")
     if defined $pad{'s2'};
 }
 $hidden{'m661'} = 0;
+
+# The same thing for negative levels.  -3V is false, and ground is true.
 sub m650 {
-  # BUGBUG: No negative logic!!
-  &m661; # Silently substitute an m661.
+  &m661;
 }
 $hidden{'m650'} = 0;
+
+#
+# These were made from the schematics of the modules, by mktemplate.py.
+#
+sub m112 {
+  &qcode("$pad{'c1'} = !($pad{'b1'} # $pad{'a1'});\n") if defined $pad{'c1'};
+  &qcode("$pad{'f1'} = !($pad{'d1'} # $pad{'e1'});\n") if defined $pad{'f1'};
+  &qcode("$pad{'f2'} = !($pad{'e2'} # $pad{'d2'});\n") if defined $pad{'f2'};
+  &qcode("$pad{'k1'} = !($pad{'j1'} # $pad{'h1'});\n") if defined $pad{'k1'};
+  &qcode("$pad{'k2'} = !($pad{'j2'} # $pad{'h2'});\n") if defined $pad{'k2'};
+  &qcode("$pad{'n1'} = !($pad{'m1'} # $pad{'l1'});\n") if defined $pad{'n1'};
+  &qcode("$pad{'n2'} = !($pad{'m2'} # $pad{'l2'});\n") if defined $pad{'n2'};
+  &qcode("$pad{'s1'} = !($pad{'r1'} # $pad{'p1'});\n") if defined $pad{'s1'};
+  &qcode("$pad{'s2'} = !($pad{'r2'} # $pad{'p2'});\n") if defined $pad{'s2'};
+  &qcode("$pad{'v2'} = !($pad{'u2'} # $pad{'t2'});\n") if defined $pad{'v2'};
+  &qcode("$pad{'u1'} = 'b'1;\n") if defined $pad{'u1'};
+  &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
+}
+$hidden{'m112'} = 0;
+
+sub m127 {
+  &qcode("$pad{'j2'} = !($pad{'a1'} & $pad{'b1'}" .
+         " # $pad{'c1'} & $pad{'d1'}" .
+         " # $pad{'e1'} & $pad{'f2'} & $pad{'h2'}" .
+         " # $pad{'d2'} & $pad{'e2'});\n") if defined $pad{'j2'};
+  &qcode("$pad{'p2'} = !($pad{'f1'} & $pad{'h1'}" .
+         " # $pad{'k2'} & $pad{'l2'}" .
+         " # $pad{'l1'} & $pad{'m2'} & $pad{'n2'}" .
+         " # $pad{'j1'} & $pad{'k1'});\n") if defined $pad{'p2'};
+  &qcode("$pad{'v2'} = !($pad{'m1'} & $pad{'n1'}" .
+         " # $pad{'r2'} & $pad{'s2'}" .
+         " # $pad{'s1'} & $pad{'t2'} & $pad{'u2'}" .
+         " # $pad{'p1'} & $pad{'r1'});\n") if defined $pad{'v2'};
+  &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
+}
+$hidden{'m127'} = 0;
+
+sub m133 {
+  &qcode("$pad{'c1'} = !($pad{'a1'} & $pad{'b1'});\n") if defined $pad{'c1'};
+  &qcode("$pad{'f1'} = !($pad{'d1'} & $pad{'e1'});\n") if defined $pad{'f1'};
+  &qcode("$pad{'f2'} = !($pad{'d2'} & $pad{'e2'});\n") if defined $pad{'f2'};
+  &qcode("$pad{'k1'} = !($pad{'h1'} & $pad{'j1'});\n") if defined $pad{'k1'};
+  &qcode("$pad{'k2'} = !($pad{'h2'} & $pad{'j2'});\n") if defined $pad{'k2'};
+  &qcode("$pad{'n1'} = !($pad{'l1'} & $pad{'m1'});\n") if defined $pad{'n1'};
+  &qcode("$pad{'n2'} = !($pad{'l2'} & $pad{'m2'});\n") if defined $pad{'n2'};
+  &qcode("$pad{'s1'} = !($pad{'p1'} & $pad{'r1'});\n") if defined $pad{'s1'};
+  &qcode("$pad{'s2'} = !($pad{'p2'} & $pad{'r2'});\n") if defined $pad{'s2'};
+  &qcode("$pad{'v2'} = !($pad{'t2'} & $pad{'u2'});\n") if defined $pad{'v2'};
+  &qcode("$pad{'u1'} = 'b'1;\n") if defined $pad{'u1'};
+  &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
+}
+$hidden{'m133'} = 0;
+
+sub m135 {
+  &qcode("$pad{'d1'} = !($pad{'a1'} & $pad{'b1'} & $pad{'c1'});\n") if defined $pad{'d1'};
+  &qcode("$pad{'h2'} = !($pad{'d2'} & $pad{'e2'} & $pad{'f2'});\n") if defined $pad{'h2'};
+  &qcode("$pad{'j1'} = !($pad{'e1'} & $pad{'f1'} & $pad{'h1'});\n") if defined $pad{'j1'};
+  &qcode("$pad{'m2'} = !($pad{'j2'} & $pad{'k2'} & $pad{'l2'});\n") if defined $pad{'m2'};
+  &qcode("$pad{'n1'} = !($pad{'k1'} & $pad{'l1'} & $pad{'m1'});\n") if defined $pad{'n1'};
+  &qcode("$pad{'s2'} = !($pad{'n2'} & $pad{'p2'} & $pad{'r2'});\n") if defined $pad{'s2'};
+  &qcode("$pad{'u1'} = !($pad{'p1'} & $pad{'r1'} & $pad{'s1'});\n") if defined $pad{'u1'};
+  &qcode("$pad{'v1'} = !($pad{'t2'} & $pad{'u2'} & $pad{'v2'});\n") if defined $pad{'v1'};
+}
+$hidden{'m135'} = 0;
+
+sub m139 {
+  &qcode("$pad{'j2'} = !($pad{'a1'} & $pad{'b1'} & $pad{'c1'} & $pad{'d1'} & $pad{'d2'} & $pad{'e2'} & $pad{'f2'} & $pad{'h2'});\n") if defined $pad{'j2'};
+  &qcode("$pad{'p2'} = !($pad{'f1'} & $pad{'h1'} & $pad{'j1'} & $pad{'k1'} & $pad{'k2'} & $pad{'l2'} & $pad{'m2'} & $pad{'n2'});\n") if defined $pad{'p2'};
+  &qcode("$pad{'v2'} = !($pad{'m1'} & $pad{'n1'} & $pad{'p1'} & $pad{'r1'} & $pad{'r2'} & $pad{'s2'} & $pad{'t2'} & $pad{'u2'});\n") if defined $pad{'v2'};
+  &qcode("$pad{'u1'} = 'b'1;\n") if defined $pad{'u1'};
+  &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
+}
+$hidden{'m139'} = 0;
+
+sub m141 {
+  &ocassign($pad{'a1'}, "$pad{'n2'} & $pad{'p2'} # $pad{'r2'} & $pad{'s2'} # $pad{'r1'} & $pad{'s1'} # $pad{'n1'} & $pad{'p1'}") if defined $pad{'a1'};
+  &ocassign($pad{'b1'}, "$pad{'c1'} & $pad{'d1'} # $pad{'h1'} & $pad{'j1'} # $pad{'j2'} & $pad{'k2'} # $pad{'e1'} & $pad{'f1'}") if defined $pad{'b1'};
+  &qcode("$pad{'f2'} = !$pad{'d2'};\n") if defined $pad{'f2'};
+  &qcode("$pad{'h2'} = !$pad{'e2'};\n") if defined $pad{'h2'};
+  &ocassign($pad{'k1'}, "$pad{'l1'} & $pad{'m1'} # $pad{'u1'} & $pad{'v1'} # $pad{'l2'} & $pad{'m2'}") if defined $pad{'k1'};
+  &ocassign($pad{'t2'}, "$pad{'u2'} & $pad{'v2'}") if defined $pad{'t2'};
+}
+$hidden{'m141'} = 0;
+
+sub m155 {
+  &chip('sn74154', 1 => $pad{'l1'}, 2 => $pad{'s1'}, 3 => $pad{'r1'},
+    4 => $pad{'p1'}, 5 => $pad{'n1'}, 6 => $pad{'m1'}, 7 => $pad{'t2'},
+    8 => $pad{'s2'}, 9 => $pad{'r2'}, 10 => $pad{'p2'}, 11 => $pad{'n2'},
+    13 => $pad{'j2'}, 14 => $pad{'h2'}, 15 => $pad{'f2'}, 16 => $pad{'e2'},
+    17 => $pad{'k2'}, 18 => $pad{'l2'}, 19 => $pad{'m2'}, 20 => $pad{'k1'},
+    21 => $pad{'j1'}, 22 => $pad{'h1'}, 23 => $pad{'f1'});
+}
+$hidden{'m155'} = 0;
+
+sub m159 {
+  &chip('sn74181', 1 => $pad{'l1'}, 2 => $pad{'s1'}, 3 => $pad{'r1'},
+    4 => $pad{'p1'}, 5 => $pad{'n1'}, 6 => $pad{'m1'}, 7 => $pad{'t2'},
+    8 => $pad{'s2'}, 9 => $pad{'r2'}, 10 => $pad{'p2'}, 11 => $pad{'n2'},
+    13 => $pad{'j2'}, 14 => $pad{'h2'}, 15 => $pad{'f2'}, 16 => $pad{'e2'},
+    17 => $pad{'k2'}, 18 => $pad{'l2'}, 19 => $pad{'m2'}, 20 => $pad{'k1'},
+    21 => $pad{'j1'}, 22 => $pad{'h1'}, 23 => $pad{'f1'});
+}
+$hidden{'m159'} = 0;
+
+sub m169 {
+  &qcode("$pad{'a1'} = !($pad{'b1'} & !($pad{'c1'} & $pad{'d1'}" .
+         " # $pad{'f2'} & $pad{'h1'}" .
+         " # $pad{'e2'} & $pad{'f1'}" .
+         " # $pad{'d2'} & $pad{'e1'}));\n") if defined $pad{'a1'};
+  &qcode("$pad{'k1'} = !($pad{'j1'} & !($pad{'c1'} & $pad{'h2'}" .
+         " # $pad{'f2'} & $pad{'l2'}" .
+         " # $pad{'e2'} & $pad{'k2'}" .
+         " # $pad{'d2'} & $pad{'j2'}));\n") if defined $pad{'k1'};
+  &qcode("$pad{'m1'} = !($pad{'l1'} & !($pad{'m2'} & $pad{'n1'}" .
+         " # $pad{'r2'} & $pad{'s1'}" .
+         " # $pad{'p2'} & $pad{'r1'}" .
+         " # $pad{'n2'} & $pad{'p1'}));\n") if defined $pad{'m1'};
+  &qcode("$pad{'v2'} = !($pad{'u2'} & !($pad{'m2'} & $pad{'s2'}" .
+         " # $pad{'r2'} & $pad{'v1'}" .
+         " # $pad{'p2'} & $pad{'u1'}" .
+         " # $pad{'n2'} & $pad{'t2'}));\n") if defined $pad{'v2'};
+}
+$hidden{'m169'} = 0;
+
+sub m205 {
+  &chip('sn7474', 1 => $pad{'d2'}, 2 => $pad{'f2'}, 3 => $pad{'e2'},
+    4 => $pad{'h2'}, 5 => $pad{'j2'}, 6 => $pad{'k2'});
+  &chip('sn7474', 8 => $pad{'f1'}, 9 => $pad{'e1'}, 10 => $pad{'d1'},
+    11 => $pad{'b1'}, 12 => $pad{'c1'}, 13 => $pad{'a1'});
+  &chip('sn7474', 1 => $pad{'l2'}, 2 => $pad{'n2'}, 3 => $pad{'m2'},
+    4 => $pad{'p2'}, 5 => $pad{'r2'}, 6 => $pad{'s2'});
+  &chip('sn7474', 8 => $pad{'n1'}, 9 => $pad{'m1'}, 10 => $pad{'l1'},
+    11 => $pad{'j1'}, 12 => $pad{'k1'}, 13 => $pad{'h1'});
+  &chip('sn7474', 1 => $pad{'p1'}, 2 => $pad{'s1'}, 3 => $pad{'r1'},
+    4 => $pad{'t2'}, 5 => $pad{'u2'}, 6 => $pad{'v2'});
+  &qcode("$pad{'u1'} = 'b'1;\n") if defined $pad{'u1'};
+  &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
+}
+$hidden{'m205'} = 0;
+
+sub m212 {
+  # These are used inside, even if their pads are NC.
+  &need('d1', 'f1', 'h1', 'h2', 'k1', 'k2');
+  &chip('sn7474',
+    2 => "!($pad{'l1'} & $pad{'m1'} # $pad{'l2'} & $pad{'n1'} # $pad{'p2'} & $pad{'u2'} # $pad{'f1'} & $pad{'p1'})",
+    3 => $pad{'c1'}, 4 => $pad{'b1'}, 5 => $pad{'d2'}, 6 => $pad{'d1'});
+  &chip('sn7474', 8 => $pad{'f1'}, 9 => $pad{'e1'}, 10 => $pad{'b1'},
+    11 => $pad{'c1'},
+    12 => "!($pad{'d1'} & $pad{'l1'} # $pad{'m2'} & $pad{'n1'} # $pad{'r1'} & $pad{'u2'} # $pad{'h2'} & $pad{'p1'})");
+  &chip('sn7474',
+    2 => "!($pad{'f1'} & $pad{'l1'} # $pad{'n1'} & $pad{'n2'} # $pad{'s1'} & $pad{'u2'} # $pad{'h1'} & $pad{'p1'})",
+    3 => $pad{'c1'}, 4 => $pad{'b1'}, 5 => $pad{'e2'}, 6 => $pad{'h2'});
+  &chip('sn7474', 8 => $pad{'h1'}, 9 => $pad{'f2'}, 10 => $pad{'b1'},
+    11 => $pad{'c1'},
+    12 => "!($pad{'h2'} & $pad{'l1'} # $pad{'n1'} & $pad{'r2'} # $pad{'u1'} & $pad{'u2'} # $pad{'k2'} & $pad{'p1'})");
+  &chip('sn7474',
+    2 => "!($pad{'h1'} & $pad{'l1'} # $pad{'n1'} & $pad{'v1'} # $pad{'a1'} & $pad{'u2'} # $pad{'k1'} & $pad{'p1'})",
+    3 => $pad{'c1'}, 4 => $pad{'b1'}, 5 => $pad{'j2'}, 6 => $pad{'k2'});
+  &chip('sn7474', 8 => $pad{'k1'}, 9 => $pad{'j1'}, 10 => $pad{'b1'},
+    11 => $pad{'c1'},
+    12 => "!($pad{'k2'} & $pad{'l1'} # $pad{'n1'} & $pad{'v2'} # $pad{'t2'} & $pad{'u2'} # $pad{'p1'} & $pad{'s2'})");
+}
+$hidden{'m212'} = 0;
+
+sub m217 {
+  # These are used inside, even if their pads are NC.
+  &need('b1', 'c1', 'e2', 'f2', 'j2', 'k1', 'm2', 'p2', 'r1', 'r2', 't2',
+    'u2');
+  &ocassign($pad{'j1'}, "$pad{'k1'} & $pad{'m1'}") if defined $pad{'j1'};
+  &ocassign($pad{'k2'}, "$pad{'j2'} & $pad{'m1'}") if defined $pad{'k2'};
+  &ocassign($pad{'l1'}, "$pad{'m1'} & $pad{'m2'}") if defined $pad{'l1'};
+  &ocassign($pad{'n1'}, "$pad{'m1'} & $pad{'r1'}") if defined $pad{'n1'};
+  &chip('sn7474', 1 => $pad{'v2'}, 2 => $pad{'e2'}, 3 => $pad{'r2'},
+    4 => "!($pad{'k1'} & $pad{'l2'})", 5 => $pad{'f2'}, 6 => $pad{'e2'});
+  &chip('sn7474', 8 => $pad{'c1'}, 9 => $pad{'b1'},
+    10 => "!($pad{'j2'} & $pad{'l2'})", 11 => $pad{'e2'}, 12 => $pad{'c1'},
+    13 => $pad{'v2'});
+  &chip('sn7474', 1 => $pad{'s2'}, 2 => $pad{'f2'}, 3 => $pad{'n2'},
+    4 => "!($pad{'d1'} & $pad{'e1'})", 5 => $pad{'k1'}, 6 => $pad{'a1'});
+  &chip('sn7474', 8 => $pad{'h2'}, 9 => $pad{'j2'},
+    10 => "!($pad{'d2'} & $pad{'e1'})", 11 => $pad{'n2'}, 12 => $pad{'b1'},
+    13 => $pad{'s2'});
+  &chip('sn7474', 1 => $pad{'s2'}, 2 => $pad{'t2'}, 3 => $pad{'n2'},
+    4 => "!($pad{'e1'} & $pad{'h1'})", 5 => $pad{'r1'}, 6 => $pad{'s1'});
+  &chip('sn7474', 8 => $pad{'p1'}, 9 => $pad{'m2'},
+    10 => "!($pad{'e1'} & $pad{'f1'})", 11 => $pad{'n2'}, 12 => $pad{'p2'},
+    13 => $pad{'s2'});
+  &chip('sn7474', 1 => $pad{'v2'}, 2 => $pad{'u2'}, 3 => $pad{'v1'},
+    4 => "!($pad{'l2'} & $pad{'r1'})", 5 => $pad{'t2'}, 6 => $pad{'u2'});
+  &chip('sn7474', 8 => $pad{'r2'}, 9 => $pad{'p2'},
+    10 => "!($pad{'l2'} & $pad{'m2'})", 11 => $pad{'u2'}, 12 => $pad{'r2'},
+    13 => $pad{'v2'});
+}
+$hidden{'m217'} = 0;
+
+sub m221 {
+  # These are used inside, even if their pads are NC.
+  &need('ad1', 'ah2', 'ak2', 'ap2', 'as1', 'av2', 'bb1', 'be2', 'bh2', 'bk2',
+    'bn2', 'bt2', 'bv1', 'bv2');
+  local($n1, $n2, $n3, $n4) = &internal(4);
+  &qcode("$pad{'aa1'} = !($pad{'an2'} & $pad{'bv1'}" .
+         " # $pad{'am2'} & $pad{'bk2'}" .
+         " # $pad{'bn2'} & !$pad{'am2'}" .
+         " # $pad{'as1'} & !$pad{'an2'});\n") if defined $pad{'aa1'};
+  &qcode("$pad{'ab2'} = $n1;\n") if defined $pad{'ab2'};
+  &qcode("$pad{'ad1'} = !($pad{'ab1'} & $pad{'ae1'}" .
+         " # $pad{'af1'} & $pad{'ak2'}" .
+         " # $pad{'ah2'} & $pad{'aj2'}" .
+         " # $pad{'ac1'} & !$pad{'an2'});\n") if defined $pad{'ad1'};
+  &qcode("$pad{'ap2'} = !($pad{'bd1'} & $n1 & !$n3" .
+         " # $pad{'be1'} & !$n1 & $n3" .
+         " # $pad{'ar2'} & $pad{'as2'}" .
+         " # $pad{'au1'}" .
+         " # $pad{'at2'} & $n1" .
+         " # $pad{'bh1'} & !$n1);\n") if defined $pad{'ap2'};
+  &qcode("$pad{'av2'} = !($pad{'ae1'} & $pad{'ah2'}" .
+         " # $pad{'af1'} & $pad{'al2'}" .
+         " # $pad{'ac1'} & !$pad{'am2'}" .
+         " # $pad{'aj2'} & $pad{'ak2'});\n") if defined $pad{'av2'};
+  &qcode("$pad{'bd2'} = !$n2;\n") if defined $pad{'bd2'};
+  &qcode("$pad{'bf1'} = $n3;\n") if defined $pad{'bf1'};
+  &qcode("$pad{'bh2'} = !($pad{'bd1'} & $n2 & !$n4" .
+         " # $pad{'be1'} & !$n2 & $n4" .
+         " # $pad{'as2'} & $pad{'bj1'}" .
+         " # $pad{'bk1'}" .
+         " # $pad{'at2'} & $n2" .
+         " # $pad{'bh1'} & !$n2);\n") if defined $pad{'bh2'};
+  &qcode("$pad{'bj2'} = $n2;\n") if defined $pad{'bj2'};
+  &qcode("$pad{'br1'} = !$n4;\n") if defined $pad{'br1'};
+  &qcode("$pad{'br2'} = $n4;\n") if defined $pad{'br2'};
+  &qcode("$pad{'bs1'} = !$n3;\n") if defined $pad{'bs1'};
+  &qcode("$pad{'bs2'} = !(!$n2 & $n4" .
+         " # $n1 & !$n3" .
+         " # !$n1 & $n3" .
+         " # $n2 & !$n4);\n") if defined $pad{'bs2'};
+  &qcode("$pad{'bt2'} = !($pad{'aj1'} & $n1" .
+         " # $pad{'af2'}" .
+         " # $pad{'ad2'} & $pad{'ae2'}" .
+         " # $pad{'ak1'} & !$pad{'bb1'}" .
+         " # $pad{'an1'} & $pad{'bl2'}" .
+         " # $pad{'ap1'} & $n3" .
+         " # $pad{'ar1'} & $pad{'as1'}" .
+         " # $pad{'al1'} & $pad{'av1'});\n") if defined $pad{'bt2'};
+  &qcode("$pad{'bu1'} = !$n1;\n") if defined $pad{'bu1'};
+  &qcode("$pad{'bu2'} = !($pad{'bv2'} & !$n2" .
+         " # $n1 & !$pad{'bt2'}" .
+         " # $pad{'bt2'} & !$n1" .
+         " # $n2 & !$pad{'bv2'});\n") if defined $pad{'bu2'};
+  &qcode("$pad{'bv2'} = !($pad{'bl2'} & $pad{'bp1'}" .
+         " # $pad{'bp2'} & $n4" .
+         " # $pad{'bm2'} & $pad{'bn2'}" .
+         " # $pad{'av1'} & $pad{'bl1'}" .
+         " # $pad{'aj1'} & $n2" .
+         " # $pad{'bn1'}" .
+         " # $pad{'ad2'} & $pad{'bm1'}" .
+         " # $pad{'ak1'} & !$pad{'be2'});\n") if defined $pad{'bv2'};
+  &chip('sn7482', 1 => $pad{'ak2'}, 2 => $pad{'bh2'}, 3 => $pad{'bv2'},
+    5 => $pad{'am1'}, 10 => $pad{'ah1'}, 12 => $pad{'ah2'}, 13 => $pad{'bt2'},
+    14 => $pad{'ap2'});
+  &chip('sn7474', 2 => $pad{'av2'}, 3 => $pad{'au2'}, 5 => $n2);
+  &chip('sn7474', 9 => $n1, 11 => $pad{'au2'}, 12 => $pad{'ad1'});
+  &chip('sn7474', 2 => $pad{'av2'}, 3 => $pad{'bc1'}, 5 => $n4);
+  &chip('sn7474', 9 => $n3, 11 => $pad{'bc1'}, 12 => $pad{'ad1'});
+  &chip('sn7474', 2 => $pad{'av2'}, 3 => $pad{'ba1'}, 6 => $pad{'be2'});
+  &chip('sn7474', 8 => $pad{'bb1'}, 11 => $pad{'ba1'}, 12 => $pad{'ad1'});
+  &chip('sn7474', 2 => $pad{'av2'}, 3 => $pad{'bf2'}, 5 => $pad{'bn2'},
+    6 => $pad{'bk2'});
+  &chip('sn7474', 8 => $pad{'bv1'}, 9 => $pad{'as1'}, 11 => $pad{'bf2'},
+    12 => $pad{'ad1'});
+}
+$hidden{'m221'} = 0;
+
+sub m222 {
+  # These are used inside, even if their pads are NC.
+  &need('ad1', 'ah1', 'ah2', 'an1', 'an2', 'ar1', 'at2', 'bb1', 'bb2', 'bd1',
+    'bd2', 'bn1', 'bp1', 'br2', 'bv2');
+  local($n1, $n2, $n3) = &internal(3);
+  &qcode("$pad{'an2'} = !($pad{'ad2'} & $n3" .
+         " # $pad{'ap2'}" .
+         " # $pad{'ar2'} & $pad{'as1'}" .
+         " # $pad{'ae2'} & $pad{'am2'}" .
+         " # $pad{'al2'} & $pad{'an1'}" .
+         " # $pad{'ap1'} & $pad{'ar1'}" .
+         " # $pad{'as2'} & $pad{'at2'}" .
+         " # $pad{'al1'} & $pad{'am1'});\n") if defined $pad{'an2'};
+  &qcode("$pad{'bb1'} = !($pad{'bd1'} & $pad{'bk1'}" .
+         " # $pad{'be1'} & $pad{'bl1'}" .
+         " # $pad{'bf1'} & $pad{'bh1'}" .
+         " # $pad{'bc1'} & $pad{'bs1'}" .
+         " # $pad{'bh2'} & $pad{'bu1'}" .
+         " # $pad{'bj1'} & $pad{'bl2'});\n") if defined $pad{'bb1'};
+  &qcode("$pad{'bb2'} = !($pad{'ad2'} & $pad{'bd2'}" .
+         " # $pad{'af1'}" .
+         " # $pad{'ae1'} & $pad{'ae2'}" .
+         " # $pad{'ab2'} & $pad{'ac1'}" .
+         " # $pad{'ah1'} & $pad{'ap1'}" .
+         " # $pad{'ah2'} & $pad{'al2'}" .
+         " # $pad{'af2'} & $pad{'al1'}" .
+         " # $pad{'ad1'} & $pad{'as2'});\n") if defined $pad{'bb2'};
+  &qcode("$pad{'bn1'} = !($pad{'bk1'} & $pad{'bp1'}" .
+         " # $pad{'bf1'} & $pad{'br1'}" .
+         " # $pad{'bj2'} & $pad{'bs1'}" .
+         " # $pad{'bl1'} & $pad{'bm1'}" .
+         " # $pad{'bp2'} & $pad{'bu1'}" .
+         " # $pad{'bm2'} & $pad{'bn2'}" .
+         " # $pad{'bk2'} & $pad{'bl2'});\n") if defined $pad{'bn1'};
+  &qcode("$pad{'br2'} = !$n1;\n") if defined $pad{'br2'};
+  &qcode("$pad{'bv1'} = !(!$pad{'bs2'} & $n3 # $pad{'bs2'} & !$n3);\n") if defined $pad{'bv1'};
+  &qcode("$pad{'bv2'} = !$n2;\n") if defined $pad{'bv2'};
+  &chip('sn7474', 2 => $pad{'br2'}, 3 => $pad{'ak1'}, 5 => $pad{'ah1'});
+  &chip('sn7474', 9 => $pad{'ad1'}, 11 => $pad{'au2'}, 12 => $pad{'br2'});
+  &chip('sn7474', 2 => $pad{'bv2'}, 3 => $pad{'aa1'}, 5 => $pad{'an1'},
+    6 => $pad{'aj2'});
+  &chip('sn7474', 8 => $pad{'ab1'}, 9 => $pad{'ah2'}, 11 => $pad{'aa1'},
+    12 => $pad{'br2'});
+  &chip('sn7474', 2 => $pad{'bv2'}, 3 => $pad{'au2'}, 5 => $pad{'at2'});
+  &chip('sn7474', 9 => $pad{'ar1'}, 11 => $pad{'ak1'}, 12 => $pad{'bv2'});
+  &chip('sn7474', 2 => $pad{'bv2'}, 3 => $pad{'aj1'}, 5 => $pad{'au1'});
+  &chip('sn7474', 9 => $pad{'ak2'}, 11 => $pad{'aj1'}, 12 => $pad{'br2'});
+  &chip('sn7482', 1 => $n1, 2 => $pad{'bb2'}, 3 => $pad{'bb1'},
+    5 => $pad{'ba1'}, 10 => $pad{'av2'}, 12 => $n2, 13 => $pad{'an2'},
+    14 => $pad{'bn1'});
+  &chip('sn7474', 1 => "!($pad{'bf2'} & !$pad{'bp1'})", 2 => $pad{'bd2'},
+    3 => $pad{'be2'}, 4 => "!($pad{'bf2'} & $pad{'bp1'})", 5 => $n3);
+  &chip('sn7474', 9 => $pad{'bd2'}, 10 => "!($pad{'bd1'} & $pad{'bf2'})",
+    11 => $pad{'be2'}, 12 => $pad{'av1'},
+    13 => "!($pad{'bf2'} & !$pad{'bd1'})");
+  &chip('sn7474', 2 => $pad{'bv2'}, 3 => $pad{'bt2'}, 5 => $pad{'bp1'});
+  &chip('sn7474', 9 => $pad{'bd1'}, 11 => $pad{'bt2'}, 12 => $pad{'br2'});
+  &qcode("$pad{'bu2'} = 'b'1;\n") if defined $pad{'bu2'};
+}
+$hidden{'m222'} = 0;
+
+sub m238 {
+  &chip('sn74193', 1 => $pad{'k1'}, 2 => $pad{'l1'}, 3 => $pad{'l2'},
+    4 => $pad{'k2'}, 5 => $pad{'j2'}, 6 => $pad{'h2'}, 7 => $pad{'f2'},
+    9 => $pad{'d2'}, 10 => $pad{'e2'}, 11 => $pad{'d1'}, 12 => $pad{'e1'},
+    13 => $pad{'f1'}, 14 => $pad{'h1'}, 15 => $pad{'j1'});
+  &chip('sn74193', 1 => $pad{'u1'}, 2 => $pad{'v1'}, 3 => $pad{'v2'},
+    4 => $pad{'u2'}, 5 => $pad{'s2'}, 6 => $pad{'r2'}, 7 => $pad{'p2'},
+    9 => $pad{'m2'}, 10 => $pad{'n2'}, 11 => $pad{'m1'}, 12 => $pad{'n1'},
+    13 => $pad{'p1'}, 14 => $pad{'r1'}, 15 => $pad{'s1'});
+}
+$hidden{'m238'} = 0;
+
+sub m611 {
+  &qcode("$pad{'b1'} = !$pad{'a1'};\n") if defined $pad{'b1'};
+  &qcode("$pad{'e1'} = !$pad{'d1'};\n") if defined $pad{'e1'};
+  &qcode("$pad{'f2'} = !$pad{'e2'};\n") if defined $pad{'f2'};
+  &qcode("$pad{'h1'} = !$pad{'f1'};\n") if defined $pad{'h1'};
+  &qcode("$pad{'j2'} = !$pad{'h2'};\n") if defined $pad{'j2'};
+  &qcode("$pad{'k1'} = !$pad{'j1'};\n") if defined $pad{'k1'};
+  &qcode("$pad{'l2'} = !$pad{'k2'};\n") if defined $pad{'l2'};
+  &qcode("$pad{'m1'} = !$pad{'l1'};\n") if defined $pad{'m1'};
+  &qcode("$pad{'p1'} = !$pad{'n1'};\n") if defined $pad{'p1'};
+  &qcode("$pad{'r2'} = !$pad{'p2'};\n") if defined $pad{'r2'};
+  &qcode("$pad{'s1'} = !$pad{'r1'};\n") if defined $pad{'s1'};
+  &qcode("$pad{'t2'} = !$pad{'s2'};\n") if defined $pad{'t2'};
+  &qcode("$pad{'u1'} = !$pad{'v1'};\n") if defined $pad{'u1'};
+  &qcode("$pad{'v2'} = !$pad{'u2'};\n") if defined $pad{'v2'};
+  &qcode("$pad{'d2'} = 'b'1;\n") if defined $pad{'d2'};
+}
+$hidden{'m611'} = 0;
+
 
 sub empty {
 }
@@ -3222,8 +3675,13 @@ sub ocassign {
   local($indent) = $lh; $indent =~ s/./ /g;
 #warn "info: edebug is $edebug\n";
   $rh = &expression($indent);
-  warn "unexpected OC output: $lh" unless $oc{$lh};
-  return unless $oc{$lh};
+  return if $lh !~ /\w/; # Not connected.
+  if (!$oc{$lh}) {
+    # The template knows better than the pin direction in the library.
+    warn "warning: $part ($partlist{$part}) is open collector, " .
+         "but the library has no OC pin on $lh\n";
+    $oc{$lh} = 1;
+  }
   &qcode("/* $lh = !($rh);");
   $qcode =~ s/\r*\n$//;
   &qcode(" */\n");
@@ -3232,6 +3690,20 @@ sub ocassign {
   } else {
     $ocassign{$lh} = "($rh)";
   }
+}
+
+#
+# Assignments for tri-state outputs.  Like the open collector ones, they are
+# pooled, because several of them may be on the same signal.  If they are,
+# the result is whatever the enabled output is:
+#   $lh = ($oe1) & ($rh1) # ... # ($oen) & ($rhn);
+#   $lh.oe = ($oe1) # ... # ($oen);
+# Open collector outputs on the same signal are ones that drive it low.
+#
+%triassign = ();
+sub triassign {
+  local($lh, $rh, $oe) = @_;
+  push(@{$triassign{$lh}}, [$rh, $oe]);
 }
 
 #
@@ -3301,6 +3773,13 @@ while (<INPUT>) {
   $value =~ s/^sn74(.*)n/sn74\1/;
   $value =~ s/^(88.*)$/ds\1/;
   $value =~ s/^(82.*)$/dec\1/;
+  # Find a close relative, if we don't have code for this exact part.
+  if (!defined $hidden{$value}) {
+    local($other) = $value;
+    $other =~ s/^sn74(h|l|s|f|c|hc|ac)(\d+)$/sn74$2/; # Another family
+    $other =~ s/^([a-z]\d{3})x$/$1/; # Same module, drawn as gates
+    $value = $other if defined $hidden{$other};
+  }
   $partlist{$part} = $value;
   #
   # This is probably made redundant by the assumption that, if we
@@ -3342,12 +3821,20 @@ sub gnext {
 # in  CUPL.
 #
 $renamed = 0;
-%eagle2pld = ();
+%eagle2pld = %pld2eagle = ();
+# These mean something to CUPL or to Verilog.
+%reserved = map {$_ => 1} qw(and or not xor nand nor xnor buf end begin case
+  if else for while repeat wait input output inout reg wire real time integer
+  event task function module table parameter assign always initial force
+  release disable supply0 supply1 tri strong0 strong1 pull0 pull1 weak0 weak1
+  small medium large default edge fork join pin node name date device field
+  min property sequence condition append);
 sub eagle2pld {
   local($eagle) = @_;
   return $eagle2pld{$eagle} if defined $eagle2pld{$eagle};
 
   local($signal) = $eagle;
+  $signal =~ s/!!//g; # Double negation
   # Fix up signal name.
   $signal = "'b'1" if $signal eq "vcc";
   $signal = "'b'0" if $signal eq "gnd";
@@ -3372,8 +3859,16 @@ sub eagle2pld {
   $signal =~ s/_$//;
   $signal =~ s/_[!]/_not_/;
   $signal =~ s/(\w)[!]/\1_not_/;
-  $signal = 'and_h' if $signal eq 'and';
-  $signal = 'end_h' if $signal eq 'end';
+  # Anything else that isn't legal in a name.
+  if ($signal !~ /^([*]|'b'[01]$)/) {
+    $signal =~ s/=/_eq_/g;
+    $signal =~ s/</_lt_/g;
+    $signal =~ s/>/_gt_/g;
+    $signal =~ s/&/_and_/g;
+    $signal =~ s/\W/_/g;
+    $signal =~ s/__+/_/g;
+  }
+  $signal .= '_h' if $reserved{$signal};
   $signal =~ s/^/n/ if $signal =~ /^\d/;
   # CUPL symbol names are limited to about 60 characters.
   if (length($signal) > 60) {
@@ -3381,6 +3876,17 @@ sub eagle2pld {
     $signal = "renamed" . $renamed++;
     &qcode("/* ... using name $signal instead. */\n");
   }
+  # Two nets with different names in Eagle aren't connected, so they can't
+  # have the same name here.
+  if ($signal !~ /^([*]|'b'[01]$|nc$)/) {
+    local($base, $n) = ($signal, 2);
+    while (defined $pld2eagle{$signal}) {
+      $signal = "${base}_net" . $n++;
+    }
+    warn "warning: $eagle isn't $pld2eagle{$base}, so naming it $signal\n"
+      if $signal ne $base;
+  }
+  $pld2eagle{$signal} = $eagle;
   $eagle2pld{$eagle} = $signal;
   return $signal;
 }
@@ -3396,7 +3902,7 @@ while (<INPUT>) {
 }
 undef $part;
 while (<INPUT>) {
-  chop;
+  chomp;
   s/\r$//;
   y/A-Z/a-z/;
   if (/^$/) {
@@ -3455,6 +3961,18 @@ while (<INPUT>) {
 }
 
 #
+# A net like "+3V" or "+3V_H27V1_H" is a constant, unless something drives it.
+#
+foreach $eagle (keys %eagle2pld) {
+  next unless $eagle =~ /^[+]?3([.]\d+)?v/;
+  $signal = $eagle2pld{$eagle};
+  next if $out{$signal} || $oc{$signal};
+  $eagle2pld{$eagle} = "'b'1";
+  delete $signals{$signal};
+  delete $con{$signal};
+}
+
+#
 # Create the output file and output the pin descriptions.
 #
 open(STDOUT, ">$stem.PLD") || die "$stem.PLD: $!";
@@ -3504,8 +4022,32 @@ foreach (sort keys %signals) {
 }
 
 #
+# Emit the code for $part, now that %pad is complete.
+#
+sub instantiate {
+  return if !$part || $connector{$part};
+  &qcode("\n/* $part: $partlist{$part} */\n");
+  if (defined $hidden{$partlist{$part}}) {
+    eval "&"."$partlist{$part}";
+    warn "info: $part ($partlist{$part}) has open inputs, taken as high:$nc{$part}\n"
+      if defined $nc{$part};
+    # Anything that went wrong means there is logic missing!
+    if ($@) {
+      warn "error: $part ($partlist{$part}): $@";
+      $status = 1;
+    }
+  } else {
+    # Unknown parts will have to be emulated externally, so make them
+    # connectors above.
+    warn "error: No definition for $part: $partlist{$part}\n";
+    $status = 1;
+  }
+}
+
+#
 # Scan the pin file again, instantiating various devices.
 #
+$status = 0;
 &qcode("\n/* Equations */\r\n");
 open(INPUT, "${stem}pins.txt") || die "${stem}pins.txt (pinlist): $!";
 while (<INPUT>) {
@@ -3513,20 +4055,11 @@ while (<INPUT>) {
 }
 undef $part;
 while (<INPUT>) {
-  chop;
+  chomp;
   s/\r$//;
   y/A-Z/a-z/;
   if (/^$/) {
-    if ($part && !$connector{$part}) {
-      &qcode("\n/* $part: $partlist{$part} */\n");
-      if (defined $hidden{$partlist{$part}}) {
-        eval "&"."$partlist{$part}" if defined $hidden{$partlist{$part}};
-      } else {
-        # Unknown parts will have to be emulated externally, so make them
-        # connectors above.
-        warn "error: No definition for $part: $partlist{$part}\n";
-      }
-    }
+    &instantiate;
     undef %pad; # Start fresh accumulating pad bindings.
     undef $part; # Don't keep warning over and over.
     next;
@@ -3552,11 +4085,19 @@ while (<INPUT>) {
   # Direction may be NC | IN | OUT | I/O | OC | HIZ | SUP | PAS | PWR | SUP
   # next if $dir eq 'pas';
   next if $dir eq 'pwr';
-  # Ignore unconnected pins.
+  # Ignore unconnected pins, which means that inputs read as high.
+  $nc{$part} .= " $pad" if $dir eq 'in' && $signal =~ /^[\*]/ && !/unused/;
   next if $signal =~ /^[\*]/;
   $signal = "'b'1" if $signal eq 'nc'; # vrs
   next if $signal =~ /^nc$/;
   $pad{$pad} = $signal;
+}
+&instantiate; # There might not be a blank line after the last part.
+
+# More inputs, that aren't on a connector.
+foreach (sort keys %pulledup) {
+  print "pin = $_;\r\n" unless defined $con{$_};
+  $con{$_} = 1;
 }
 
 print "\r\n";
@@ -3572,6 +4113,7 @@ print "\r\n/* Code nodes */\r\n";
 
 &qcode("\n/* Open collector 'wire-or's */\n");
 foreach $lh (sort keys %ocassign) {
+  next if defined $triassign{$lh};
   # WinCUPL needs this.
   &qcode("property atmel {open_collector=$lh};\n") if $con{$lh};
   # Use qcode to get peep-hole optimization.
@@ -3579,7 +4121,119 @@ foreach $lh (sort keys %ocassign) {
   &qcode("$lh.oe = $ocassign{$lh};\n") if $con{$lh};
 }
 
-# Dump all the saved up code.
-print $qcode;
+if (%triassign) {
+  &qcode("\n/* Tri-state outputs */\n");
+  foreach $lh (sort keys %triassign) {
+    @t = @{$triassign{$lh}};
+    if (@t == 1 && !defined $ocassign{$lh}) {
+      ($rh, $oe) = @{$t[0]};
+    } else {
+      $rh = join(" # ", map {"($$_[1])&($$_[0])"} @t);
+      $oe = join(" # ", map {"($$_[1])"} @t);
+      $oe .= " # $ocassign{$lh}" if defined $ocassign{$lh};
+      $oe =~ s/\n\s*/ /g;
+    }
+    &qcode("$lh = $rh;\n");
+    &qcode("$lh.oe = $oe;\n");
+  }
+}
 
-exit 0;
+# CUPL allows only one assignment to a signal.  Several outputs that do
+# exactly the same thing are fine (just omit the extra ones), but anything
+# else is an error in the schematic or in the names.
+#
+# The order of the inputs of a gate doesn't matter, so two gates in parallel
+# are the same even if they are wired differently.
+sub canonical {
+  local($code) = @_;
+  local(@group, $n);
+  $code =~ s/\s+//g;
+  local($lh, $rh) = split(/=/, $code, 2);
+  $rh =~ s/;$//;
+  while ($rh =~ s/[(]([^()]*)[)]/<@{[scalar @group]}>/) {
+    push(@group, &sorted($1));
+  }
+  $rh = &sorted($rh);
+  1 while $rh =~ s/<(\d+)>/($group[$1])/;
+  return "$lh=$rh";
+}
+
+sub sorted {
+  local($exp) = @_;
+  # Put back any inner groups first, so that the sort sees the same text.
+  $exp =~ s/<(\d+)>/{$group[$1]}/g;
+  local(@xor) = &split_top('$', $exp);
+  foreach (@xor) {
+    local(@or) = &split_top('#', $_);
+    foreach (@or) {
+      $_ = join("&", sort(&split_top('&', $_)));
+    }
+    $_ = join("#", sort @or);
+  }
+  return join("\$", sort @xor);
+}
+
+# Split on an operator, but not inside of {}.
+sub split_top {
+  local($operator, $exp) = @_;
+  local(@part, $depth) = ("");
+  foreach $char (split(//, $exp)) {
+    $depth++ if $char eq "{";
+    $depth-- if $char eq "}";
+    if ($char eq $operator && !$depth) {
+      push(@part, "");
+    } else {
+      $part[-1] .= $char;
+    }
+  }
+  return @part;
+}
+
+%drives = %drivers = %flop = %high = ();
+while ($qcode =~ /(?:^|;\r\n|[*]\/\r\n)!?([\w.]+)\s*=([^;]*);/g) {
+  # Count them, but don't count a +3V more than once.
+  local($name, $code) = ($1, $2);
+  pos($qcode) -= 1;
+  if ($name =~ /^(\w+)[.](\w+)$/) {
+    ($name, $code) = ($1, $2);
+    next unless $code =~ /^(d|t|j|l)$/; # One of these per flip-flop
+    $flop{$name} = 1;
+  }
+  $drivers{$name}++ unless $code eq " 'b'1" && $high{$name}++;
+}
+$dumped = "";
+foreach $line (split(/(?<=;)\r\n/, $qcode)) {
+  if ($line =~ m:^((\s|/[*].*?[*]/)*)!?([\w.]+)\s*=:s) {
+    ($lh, $code) = ($3, substr($line, length($1)));
+    # The +3V output of a module is just a pull-up, if anything else is
+    # driving the signal.  (It might be an option, with the pull-up for
+    # when it isn't installed.)
+    if ($code =~ /= 'b'1;$/ && $drivers{$lh} > 1) {
+      $line = $1;
+      $line =~ s/\r\n$//;
+      $dumped .= "$line\r\n" if $line =~ /\S/;
+      next;
+    }
+    if (defined $drives{$lh}) {
+      if (&canonical($drives{$lh}) eq &canonical($code)) {
+        $line = $1;
+        $line =~ s/\r\n$//;
+        $dumped .= "$line\r\n" if $line =~ /\S/;
+        next;
+      }
+      warn "error: $lh has more than one driver\n";
+      $status = 1;
+    }
+    if ($flop{$lh} && !defined $drives{$lh}) {
+      warn "error: $lh has more than one driver\n";
+      $status = 1;
+    }
+    $drives{$lh} = $code;
+  }
+  $dumped .= "$line\r\n";
+}
+
+# Dump all the saved up code.
+print $dumped;
+
+exit $status;
