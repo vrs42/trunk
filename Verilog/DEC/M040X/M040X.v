@@ -7,12 +7,8 @@
 // equations 
 // c1: c_us 
 // e1: sn7420 
-module m040x (n15v, n_t_11x, n_t_16x, n_t_18x, n_t_19x, n_t_1x, n_t_2x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x);
-output n15v;
+module m040x (n_t_11x, n_t_1x, n_t_2x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x);
 output n_t_11x;
-output n_t_16x;
-output n_t_18x;
-output n_t_19x;
 input n_t_1x;
 input n_t_2x;
 input n_t_3x;

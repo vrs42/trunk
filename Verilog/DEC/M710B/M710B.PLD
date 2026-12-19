@@ -174,7 +174,7 @@ n_t_22x = !(pun_active_l & feed_sw_l);
 iop_02 = !n_t_16x;
 
 /* e8: sn7430 */
-n_t_5x = !(mb4_lp_0_rp & mb5_lp_0_rp & mb6_lp_0_rp & mb8_lp_0_rp & mb3_lp_0_rp & mb3_lp_0_rp & mb8_lp_0_rp & mb7_lp_1_rp);
+n_t_5x = !(mb4_lp_0_rp & mb5_lp_0_rp & mb6_lp_0_rp & mb8_lp_0_rp & mb3_lp_0_rp & mb7_lp_1_rp);
 
 /* e9: sn7440 */
 clear_l = !n_t_2x;
@@ -217,10 +217,10 @@ property atmel {open_collector= n_t_19x};
 n_t_19x.oe = n_t_6x;
 !n_t_3x = n_t_6x;
 property atmel {open_collector= n_t_6x};
-!n_t_6x = (n_t_4x)
-          # (n_t_3x);
-n_t_6x.oe = (n_t_4x)
-          # (n_t_3x);
+!n_t_6x = n_t_4x
+        # n_t_3x;
+n_t_6x.oe = n_t_4x
+          # n_t_3x;
 property atmel {open_collector= n_t_9x};
 !n_t_9x = n_t_12x;
 n_t_9x.oe = n_t_12x;

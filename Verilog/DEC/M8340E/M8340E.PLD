@@ -17,8 +17,6 @@ $UNDEF  OPTIMIZE
 
 /* Input Pins */
 pin = incr_sc;
-pin = n3v;
-pin = n3v0;
 pin = tp2_d;
 
 /* Output Pins */
@@ -257,21 +255,21 @@ n_t_21x = !(eae_inst & fetch_l & swba & swab);
 modea.ap = !init_l;
 modea.k = n_t_23x;
 modea.j = n_t_22x;
-modea.ck = n_t_27x;
-modea.ar = !n3v0;
+modea.ck = !n_t_27x;
+modea.ar = 'b'0;
 
 /* e6: sn7474 */
-n_t_1x.ap = !n3v0;
+n_t_1x.ap = 'b'0;
 n_t_1x.d = !md0;
 n_t_1x.ck = ld_eir;
 n_t_1x.ar = !n0_to_eir;
-n_t_2x.ap = !n3v0;
+n_t_2x.ap = 'b'0;
 n_t_2x.d = !md1;
 n_t_2x.ck = ld_eir;
 n_t_2x.ar = !n0_to_eir;
 
 /* e7: sn74h30 */
-n_t_6x = !(n3v0 & n_t_1x & n_t_2x & n_t_4x & n_t_5x & n_t_7x & n3v0 & n3v0);
+n_t_6x = !(n_t_1x & n_t_2x & n_t_4x & n_t_5x & n_t_7x);
 
 /* e8: sn7402 */
 exec_multiply = !(rom_12_l
@@ -287,11 +285,11 @@ n0_to_sc = !(tp3_l
 /* n_t_44x = !n_t_43x; */
 
 /* e10: sn7474 */
-n_t_4x.ap = !n3v0;
+n_t_4x.ap = 'b'0;
 n_t_4x.d = !md2;
 n_t_4x.ck = ld_eir;
 n_t_4x.ar = !n0_to_eir;
-n_t_5x.ap = !n3v0;
+n_t_5x.ap = 'b'0;
 n_t_5x.d = !md3;
 n_t_5x.ck = ld_eir;
 n_t_5x.ar = !n0_to_eir;
@@ -354,20 +352,20 @@ e11_10101 = (eir3 & !eir2 & n_t_16x & !dad_or_dst & n_t_21x);
                      # e11_10101)); */
 
 /* e12: sn74h11 */
-ld_eir = tp2 & fetch_l & fetch_l;
+ld_eir = tp2 & fetch_l;
 
 /* e14: sn7474 */
-n_t_3x.ar = !n3v0;
+n_t_3x.ar = 'b'0;
 n_t_3x.d = md4;
 n_t_3x.ck = ld_eir;
 n_t_3x.ap = !n0_to_eir;
-n_t_8x.ar = !n3v0;
+n_t_8x.ar = 'b'0;
 n_t_8x.d = md5;
 n_t_8x.ck = ld_eir;
 n_t_8x.ap = !n0_to_eir;
 
 /* e15: sn74h30 */
-swba = !(n_t_3x & n_t_8x & n_t_9x & n_t_10x & n_t_11x & eir2 & eir3 & n3v0);
+swba = !(n_t_3x & n_t_8x & n_t_9x & n_t_10x & n_t_11x & eir2 & eir3);
 
 /* e16: sn74h04 */
 n_t_47x = !n_t_39x;
@@ -384,12 +382,12 @@ n_t_50x = tp4;
 n_t_41x = ma_ms_lc;
 
 /* e18: sn7474 */
-n_t_14x.ar = !n3v0;
+n_t_14x.ar = 'b'0;
 n_t_14x.d = md6;
 n_t_14x.ck = ld_eir;
 n_t_14x.ap = !n0_to_eir;
 n_t_9x = !n_t_14x;
-n_t_10x.ar = !n3v0;
+n_t_10x.ar = 'b'0;
 n_t_10x.d = md7;
 n_t_10x.ck = ld_eir;
 n_t_10x.ap = !n0_to_eir;
@@ -503,19 +501,19 @@ n_t_28x = tp1;
 bfetch = fetch;
 
 /* e22: sn7474 */
-n_t_11x.ar = !n3v;
+n_t_11x.ar = 'b'0;
 n_t_11x.d = md8;
 n_t_11x.ck = ld_eir;
 n_t_11x.ap = !n0_to_eir;
 n_t_16x = !n_t_11x;
-n_t_17x.ar = !n3v;
+n_t_17x.ar = 'b'0;
 n_t_17x.d = md9;
 n_t_17x.ck = ld_eir;
 n_t_17x.ap = !n0_to_eir;
 eir2 = !n_t_17x;
 
 /* e23: sn74h30 */
-swab = !(n_t_3x & n_t_8x & n_t_14x & n_t_15x & n_t_16x & n_t_17x & n_t_18x & n3v);
+swab = !(n_t_3x & n_t_8x & n_t_14x & n_t_15x & n_t_16x & n_t_17x & n_t_18x);
 
 /* e24: sn7410 */
 sc_0_l = !(n_t_47x & n_t_48x & n_t_49x);
@@ -529,12 +527,12 @@ sc_0_l = !(n_t_47x & n_t_48x & n_t_49x);
             # rom_25_l;
 
 /* e26: sn7474 */
-n_t_18x.ar = !n3v;
+n_t_18x.ar = 'b'0;
 n_t_18x.d = md10;
 n_t_18x.ck = ld_eir;
 n_t_18x.ap = !n0_to_eir;
 eir3 = !n_t_18x;
-n_t_7x.ap = !n3v;
+n_t_7x.ap = 'b'0;
 n_t_7x.d = !md11;
 n_t_7x.ck = ld_eir;
 n_t_7x.ar = !n0_to_eir;
@@ -556,14 +554,14 @@ bmd8 = md8;
 bmd9 = md9;
 
 /* e30: sn74h74 */
-n_t_26x.ap = !n3v;
+n_t_26x.ap = 'b'0;
 n_t_26x.d = !rom_21_l;
 n_t_26x.ck = tp2_d;
 n_t_26x.ar = !tp3_l;
 ex1.ar = !bfetch;
 ex1.d = n_t_53x;
 ex1.ck = n_t_52x;
-ex1.ap = !n3v;
+ex1.ap = 'b'0;
 ex1_l = !ex1;
 
 /* e31: sn7402 */
@@ -592,26 +590,22 @@ n_t_38x.ap = !sc_load_l & n_t_44x;
 n_t_38x.ar = n0_to_sc
            # !sc_load_l & !n_t_44x;
 n_t_38x.t = 'b'1;
-n_t_38x.ck = !(!n3v
-             # !n_t_46x);
+n_t_38x.ck = n_t_46x;
 gdollar_0.ap = 'b'0;
 gdollar_0.ar = n0_to_sc
              # !sc_load_l;
 gdollar_0.t = 'b'1;
-gdollar_0.ck = !(!n3v & !n_t_38x
-               # !n_t_46x & n_t_38x);
+gdollar_0.ck = !(!n_t_46x & n_t_38x);
 gdollar_1.ap = 'b'0;
 gdollar_1.ar = n0_to_sc
              # !sc_load_l;
 gdollar_1.t = 'b'1;
-gdollar_1.ck = !(!n3v & !n_t_38x & !gdollar_0
-               # !n_t_46x & n_t_38x & gdollar_0);
+gdollar_1.ck = !(!n_t_46x & n_t_38x & gdollar_0);
 gdollar_2.ap = 'b'0;
 gdollar_2.ar = n0_to_sc
              # !sc_load_l;
 gdollar_2.t = 'b'1;
-gdollar_2.ck = !(!n3v & !gdollar_1 & !n_t_38x & !gdollar_0
-               # !n_t_46x & gdollar_1 & n_t_38x & gdollar_0);
+gdollar_2.ck = !(!n_t_46x & gdollar_1 & n_t_38x & gdollar_0);
 
 /* e35: sn97401 */
 /* data11 = !(n_t_39x & sc_to_data); */
@@ -634,38 +628,34 @@ n_t_39x.ap = !sc_load_l & n_t_34x;
 n_t_39x.ar = n0_to_sc
            # !sc_load_l & !n_t_34x;
 n_t_39x.t = 'b'1;
-n_t_39x.ck = !(!n3v
-             # !incr_sc);
+n_t_39x.ck = incr_sc;
 n_t_40x.ap = !sc_load_l & n_t_35x;
 n_t_40x.ar = n0_to_sc
            # !sc_load_l & !n_t_35x;
 n_t_40x.t = 'b'1;
-n_t_40x.ck = !(!n3v & !n_t_39x
-             # !incr_sc & n_t_39x);
+n_t_40x.ck = !(!incr_sc & n_t_39x);
 n_t_19x.ap = !sc_load_l & n_t_36x;
 n_t_19x.ar = n0_to_sc
            # !sc_load_l & !n_t_36x;
 n_t_19x.t = 'b'1;
-n_t_19x.ck = !(!n3v & !n_t_39x & !n_t_40x
-             # !incr_sc & n_t_39x & n_t_40x);
+n_t_19x.ck = !(!incr_sc & n_t_39x & n_t_40x);
 n_t_42x.ap = !sc_load_l & n_t_37x;
 n_t_42x.ar = n0_to_sc
            # !sc_load_l & !n_t_37x;
 n_t_42x.t = 'b'1;
-n_t_42x.ck = !(!n3v & !n_t_19x & !n_t_39x & !n_t_40x
-             # !incr_sc & n_t_19x & n_t_39x & n_t_40x);
-n_t_46x = n_t_39x & n_t_40x & n_t_19x & n_t_42x;
+n_t_42x.ck = !(!incr_sc & n_t_19x & n_t_39x & n_t_40x);
+n_t_46x = !(n_t_39x & n_t_40x & n_t_19x & n_t_42x & !incr_sc);
 
 /* Open collector 'wire-or's */
 property atmel {open_collector= adlk_dis_l};
 !adlk_dis_l = (!n_t_25x & (e11_x0010
-                       # e11_011x1
-                       # e11_01110
-                       # e11_100x1));
+                         # e11_011x1
+                         # e11_01110
+                         # e11_100x1));
 adlk_dis_l.oe = (!n_t_25x & (e11_x0010
-                       # e11_011x1
-                       # e11_01110
-                       # e11_100x1));
+                           # e11_011x1
+                           # e11_01110
+                           # e11_100x1));
 property atmel {open_collector= c0};
 !c0 = (n_t_26x & modeb);
 c0.oe = (n_t_26x & modeb);
@@ -686,215 +676,215 @@ property atmel {open_collector= data9};
 data9.oe = (sc_to_data & n_t_19x);
 property atmel {open_collector= fd_set};
 !fd_set = (!n_t_21x & (e19_0001x
-                   # e19_1x011
-                   # e19_011x1
-                   # e19_01110
-                   # e19_1x010
-                   # e19_10001));
+                     # e19_1x011
+                     # e19_011x1
+                     # e19_01110
+                     # e19_1x010
+                     # e19_10001));
 fd_set.oe = (!n_t_21x & (e19_0001x
-                   # e19_1x011
-                   # e19_011x1
-                   # e19_01110
-                   # e19_1x010
-                   # e19_10001));
+                       # e19_1x011
+                       # e19_011x1
+                       # e19_01110
+                       # e19_1x010
+                       # e19_10001));
 property atmel {open_collector= fe_set};
 !fe_set = (ex1 & e_l)
-       # (!n_t_21x & (e19_000x1
-                   # e19_00x10
-                   # e19_1111x
-                   # e19_0010x
-                   # e19_1110x
-                   # e19_1x011
-                   # e19_0x111
-                   # e19_0110x
-                   # e19_1011x
-                   # e19_01110
-                   # e19_10x01
-                   # e19_10100
-                   # e19_1x010));
+        # (!n_t_21x & (e19_000x1
+                       # e19_00x10
+                       # e19_1111x
+                       # e19_0010x
+                       # e19_1110x
+                       # e19_1x011
+                       # e19_0x111
+                       # e19_0110x
+                       # e19_1011x
+                       # e19_01110
+                       # e19_10x01
+                       # e19_10100
+                       # e19_1x010));
 fe_set.oe = (ex1 & e_l)
-       # (!n_t_21x & (e19_000x1
-                   # e19_00x10
-                   # e19_1111x
-                   # e19_0010x
-                   # e19_1110x
-                   # e19_1x011
-                   # e19_0x111
-                   # e19_0110x
-                   # e19_1011x
-                   # e19_01110
-                   # e19_10x01
-                   # e19_10100
-                   # e19_1x010));
+          # (!n_t_21x & (e19_000x1
+                         # e19_00x10
+                         # e19_1111x
+                         # e19_0010x
+                         # e19_1110x
+                         # e19_1x011
+                         # e19_0x111
+                         # e19_0110x
+                         # e19_1011x
+                         # e19_01110
+                         # e19_10x01
+                         # e19_10100
+                         # e19_1x010));
 property atmel {open_collector= last_step_l};
 !last_step_l = (n_t_38x & n_t_19x & n_t_20x)
-               # (n_t_19x & exec_divide & n_t_42x)
-               # (exec_multiply & n_t_49x & n_t_20x);
+             # (n_t_19x & exec_divide & n_t_42x)
+             # (exec_multiply & n_t_49x & n_t_20x);
 last_step_l.oe = (n_t_38x & n_t_19x & n_t_20x)
                # (n_t_19x & exec_divide & n_t_42x)
                # (exec_multiply & n_t_49x & n_t_20x);
 property atmel {open_collector= n0_to_eir};
 !n0_to_eir = (n_t_52x & n_t_29x)
-             # (fetch_l & n_t_28x);
+           # (fetch_l & n_t_28x);
 n0_to_eir.oe = (n_t_52x & n_t_29x)
              # (fetch_l & n_t_28x);
 property atmel {open_collector= n_t_44x};
 !n_t_44x = (data_to_sc & n_t_45x)
-           # (n_t_43x);
+         # n_t_43x;
 n_t_44x.oe = (data_to_sc & n_t_45x)
-           # (n_t_43x);
+           # n_t_43x;
 property atmel {open_collector= rom_11_l};
 !rom_11_l = (!n_t_25x & (e11_10x01
-                     # e11_1011x));
+                       # e11_1011x));
 rom_11_l.oe = (!n_t_25x & (e11_10x01
-                     # e11_1011x));
+                         # e11_1011x));
 property atmel {open_collector= rom_12_l};
 !rom_12_l = (!n_t_25x & (e11_00x10
-                     # e11_x1001
-                     # e11_0x111
-                     # e11_10x01
-                     # e11_01101
-                     # e11_01110
-                     # e11_10011));
+                       # e11_x1001
+                       # e11_0x111
+                       # e11_10x01
+                       # e11_01101
+                       # e11_01110
+                       # e11_10011));
 rom_12_l.oe = (!n_t_25x & (e11_00x10
-                     # e11_x1001
-                     # e11_0x111
-                     # e11_10x01
-                     # e11_01101
-                     # e11_01110
-                     # e11_10011));
+                         # e11_x1001
+                         # e11_0x111
+                         # e11_10x01
+                         # e11_01101
+                         # e11_01110
+                         # e11_10011));
 property atmel {open_collector= rom_13_l};
 !rom_13_l = (!n_t_25x & (e11_00010
-                     # e11_00100
-                     # e11_x1001
-                     # e11_100x1));
+                       # e11_00100
+                       # e11_x1001
+                       # e11_100x1));
 rom_13_l.oe = (!n_t_25x & (e11_00010
-                     # e11_00100
-                     # e11_x1001
-                     # e11_100x1));
+                         # e11_00100
+                         # e11_x1001
+                         # e11_100x1));
 property atmel {open_collector= rom_14_l};
 !rom_14_l = (!n_t_25x & (e11_00100
-                     # e11_0111x
-                     # e11_10x01
-                     # e11_10010));
+                       # e11_0111x
+                       # e11_10x01
+                       # e11_10010));
 rom_14_l.oe = (!n_t_25x & (e11_00100
-                     # e11_0111x
-                     # e11_10x01
-                     # e11_10010));
+                         # e11_0111x
+                         # e11_10x01
+                         # e11_10010));
 property atmel {open_collector= rom_15_l};
 !rom_15_l = (!n_t_25x & (e11_00x10
-                     # e11_00100
-                     # e11_01x01
-                     # e11_00111));
+                       # e11_00100
+                       # e11_01x01
+                       # e11_00111));
 rom_15_l.oe = (!n_t_25x & (e11_00x10
-                     # e11_00100
-                     # e11_01x01
-                     # e11_00111));
+                         # e11_00100
+                         # e11_01x01
+                         # e11_00111));
 property atmel {open_collector= rom_17_l};
 !rom_17_l = (!n_t_25x & (e11_x0010
-                     # e11_100x1));
+                       # e11_100x1));
 rom_17_l.oe = (!n_t_25x & (e11_x0010
-                     # e11_100x1));
+                         # e11_100x1));
 property atmel {open_collector= rom_19_l};
 !rom_19_l = (!n_t_25x & (e11_00x10
-                     # e11_00100
-                     # e11_x0111
-                     # e11_10x10
-                     # e11_011x1
-                     # e11_01110
-                     # e11_100x1
-                     # e11_10101));
+                       # e11_00100
+                       # e11_x0111
+                       # e11_10x10
+                       # e11_011x1
+                       # e11_01110
+                       # e11_100x1
+                       # e11_10101));
 rom_19_l.oe = (!n_t_25x & (e11_00x10
-                     # e11_00100
-                     # e11_x0111
-                     # e11_10x10
-                     # e11_011x1
-                     # e11_01110
-                     # e11_100x1
-                     # e11_10101));
+                         # e11_00100
+                         # e11_x0111
+                         # e11_10x10
+                         # e11_011x1
+                         # e11_01110
+                         # e11_100x1
+                         # e11_10101));
 property atmel {open_collector= rom_21_l};
 !rom_21_l = (!n_t_21x & (e19_001x1
-                     # e19_x0110
-                     # e19_1111x
-                     # e19_100x1
-                     # e19_1x010
-                     # e19_110x1
-                     # e19_1x101
-                     # e19_10111));
+                       # e19_x0110
+                       # e19_1111x
+                       # e19_100x1
+                       # e19_1x010
+                       # e19_110x1
+                       # e19_1x101
+                       # e19_10111));
 rom_21_l.oe = (!n_t_21x & (e19_001x1
-                     # e19_x0110
-                     # e19_1111x
-                     # e19_100x1
-                     # e19_1x010
-                     # e19_110x1
-                     # e19_1x101
-                     # e19_10111));
+                         # e19_x0110
+                         # e19_1111x
+                         # e19_100x1
+                         # e19_1x010
+                         # e19_110x1
+                         # e19_1x101
+                         # e19_10111));
 property atmel {open_collector= rom_22_l};
 !rom_22_l = (!n_t_21x & (e19_0001x
-                     # e19_1x101
-                     # e19_00101
-                     # e19_x1001
-                     # e19_01010
-                     # e19_10001));
+                       # e19_1x101
+                       # e19_00101
+                       # e19_x1001
+                       # e19_01010
+                       # e19_10001));
 rom_22_l.oe = (!n_t_21x & (e19_0001x
-                     # e19_1x101
-                     # e19_00101
-                     # e19_x1001
-                     # e19_01010
-                     # e19_10001));
+                         # e19_1x101
+                         # e19_00101
+                         # e19_x1001
+                         # e19_01010
+                         # e19_10001));
 property atmel {open_collector= rom_23_l};
 !rom_23_l = (!n_t_21x & (e19_0001x
-                     # e19_1x011
-                     # e19_x1001
-                     # e19_x1010
-                     # e19_10001
-                     # e19_10010));
+                       # e19_1x011
+                       # e19_x1001
+                       # e19_x1010
+                       # e19_10001
+                       # e19_10010));
 rom_23_l.oe = (!n_t_21x & (e19_0001x
-                     # e19_1x011
-                     # e19_x1001
-                     # e19_x1010
-                     # e19_10001
-                     # e19_10010));
+                         # e19_1x011
+                         # e19_x1001
+                         # e19_x1010
+                         # e19_10001
+                         # e19_10010));
 property atmel {open_collector= rom_24_l};
 !rom_24_l = (!n_t_21x & (e19_x0101
-                     # e19_010x0
-                     # e19_1111x
-                     # e19_10001
-                     # e19_11x00
-                     # e19_1101x));
+                       # e19_010x0
+                       # e19_1111x
+                       # e19_10001
+                       # e19_11x00
+                       # e19_1101x));
 rom_24_l.oe = (!n_t_21x & (e19_x0101
-                     # e19_010x0
-                     # e19_1111x
-                     # e19_10001
-                     # e19_11x00
-                     # e19_1101x));
+                         # e19_010x0
+                         # e19_1111x
+                         # e19_10001
+                         # e19_11x00
+                         # e19_1101x));
 property atmel {open_collector= rom_25_l};
 !rom_25_l = (!n_t_21x & (e19_0001x
-                     # e19_11x11
-                     # e19_001x1
-                     # e19_00110
-                     # e19_11x10
-                     # e19_0100x
-                     # e19_01100));
+                       # e19_11x11
+                       # e19_001x1
+                       # e19_00110
+                       # e19_11x10
+                       # e19_0100x
+                       # e19_01100));
 rom_25_l.oe = (!n_t_21x & (e19_0001x
-                     # e19_11x11
-                     # e19_001x1
-                     # e19_00110
-                     # e19_11x10
-                     # e19_0100x
-                     # e19_01100));
+                         # e19_11x11
+                         # e19_001x1
+                         # e19_00110
+                         # e19_11x10
+                         # e19_0100x
+                         # e19_01100));
 property atmel {open_collector= rom_26_l};
 !rom_26_l = (!n_t_21x & (e19_0001x
-                     # e19_1110x
-                     # e19_0x100
-                     # e19_1x011
-                     # e19_10001
-                     # e19_1x010
-                     # e19_10100));
+                       # e19_1110x
+                       # e19_0x100
+                       # e19_1x011
+                       # e19_10001
+                       # e19_1x010
+                       # e19_10100));
 rom_26_l.oe = (!n_t_21x & (e19_0001x
-                     # e19_1110x
-                     # e19_0x100
-                     # e19_1x011
-                     # e19_10001
-                     # e19_1x010
-                     # e19_10100));
+                         # e19_1110x
+                         # e19_0x100
+                         # e19_1x011
+                         # e19_10001
+                         # e19_1x010
+                         # e19_10100));

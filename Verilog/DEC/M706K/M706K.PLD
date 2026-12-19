@@ -74,7 +74,7 @@ pin = serial_in;
 pin = serial_l;
 pin = shift;
 pin = skip_strobe;
-node n2^0;
+node n2_0;
 node flag;
 node n_t_8x;
 node n_t_9x;
@@ -175,14 +175,14 @@ $ENDIF
 /* c28: c_us */
 
 /* e1: sn7430 */
-n_t_10x = !(n_t_15x & n_t_21x & n_t_20x & n_t_19x & n_t_18x & n_t_17x & n3v3 & n3v3);
+n_t_10x = !(n_t_15x & n_t_21x & n_t_20x & n_t_19x & n_t_18x & n_t_17x & n3v3);
 
 /* e2: sn7474 */
-n2^0.ar = !n3v3;
-n2^0.d = n_t_27x;
-n2^0.ck = clock8_baud;
-n2^0.ap = !n3v3;
-n_t_33x = !n2^0;
+n2_0.ar = !n3v3;
+n2_0.d = n_t_27x;
+n2_0.ck = clock8_baud;
+n2_0.ap = !n3v3;
+n_t_33x = !n2_0;
 flag.ar = !n_t_11x;
 flag.d = set_flag;
 flag.ck = shift;
@@ -289,7 +289,7 @@ in_last_l = !in_last;
 
 /* e15: sn7440 */
 preset = !n_t_49x;
-n_t_58x = !(active_l & n3v3 & n3v3 & n3v3);
+n_t_58x = !(active_l & n3v3);
 
 /* e16: sn7400 */
 n_t_43x = !(active & n_t_63x);
@@ -330,7 +330,7 @@ shift = !n_t_26x;
 start = !(enable & n_t_1x & serial_l & clock8_baud);
 
 /* e21: sn7400 */
-n_t_27x = !(n2^0 & n_t_45x);
+n_t_27x = !(n2_0 & n_t_45x);
 n_t_46x = !(n_t_47x & buffer_strobe);
 serial = !serial_l;
 n_t_1x = !n_t_45x;
@@ -338,10 +338,10 @@ n_t_1x = !n_t_45x;
 /* Open collector 'wire-or's */
 !n_t_38x = n_t_39x;
 property atmel {open_collector= n_t_39x};
-!n_t_39x = (serial_in)
-           # (n_t_38x);
-n_t_39x.oe = (serial_in)
-           # (n_t_38x);
+!n_t_39x = serial_in
+         # n_t_38x;
+n_t_39x.oe = serial_in
+           # n_t_38x;
 property atmel {open_collector= serial_l};
 !serial_l = n_t_39x;
 serial_l.oe = n_t_39x;

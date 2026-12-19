@@ -29,21 +29,21 @@ input clrclkl;
 input cnt2bufh;
 input count;
 input loadclkh;
-inout reg n_t_12x;
+output reg n_t_12x;
 output n_t_13x;
-inout reg n_t_14x;
+output reg n_t_14x;
 output n_t_15x;
-inout reg n_t_16x;
+output reg n_t_16x;
 output n_t_17x;
-inout reg n_t_18x;
+output reg n_t_18x;
 output n_t_19x;
-inout reg n_t_1x;
-inout reg n_t_2x;
+output reg n_t_1x;
+output reg n_t_2x;
 inout n_t_31x;
-inout reg n_t_32x;
+output reg n_t_32x;
 inout n_t_33x;
 inout n_t_35x;
-inout reg n_t_37x;
+output reg n_t_37x;
 inout n_t_38x;
 
 reg n_t_12x_m;
@@ -75,7 +75,7 @@ always @(n_t_33x, clrclkl, n_t_28x, n_t_35x)
   if (~n_t_28x) begin
     n_t_2x_m <= 1'b1;
   end else
-  if (~(n_t_33x)) begin
+  if (~n_t_33x) begin
     n_t_2x_m <= n_t_35x;
   end
 always @(n_t_33x, clrclkl, n_t_28x, n_t_2x_m)
@@ -96,7 +96,7 @@ always @(n_t_35x, clrclkl, n_t_29x, n_t_38x)
   if (~n_t_29x) begin
     n_t_37x_m <= 1'b1;
   end else
-  if (~(n_t_35x)) begin
+  if (~n_t_35x) begin
     n_t_37x_m <= n_t_38x;
   end
 always @(n_t_35x, clrclkl, n_t_29x, n_t_37x_m)
@@ -128,7 +128,7 @@ always @(cnt2bufh, clrbufl, n_t_8x, n_t_2x)
   if (~n_t_8x) begin
     n_t_14x_m <= 1'b1;
   end else
-  if (~(cnt2bufh)) begin
+  if (~cnt2bufh) begin
     n_t_14x_m <= n_t_2x;
   end
 always @(cnt2bufh, clrbufl, n_t_8x, n_t_14x_m)
@@ -149,7 +149,7 @@ always @(cnt2bufh, clrbufl, n_t_9x, n_t_37x)
   if (~n_t_9x) begin
     n_t_12x_m <= 1'b1;
   end else
-  if (~(cnt2bufh)) begin
+  if (~cnt2bufh) begin
     n_t_12x_m <= n_t_37x;
   end
 always @(cnt2bufh, clrbufl, n_t_9x, n_t_12x_m)
@@ -171,7 +171,7 @@ always @(cnt2bufh, clrbufl, n_t_6x, n_t_32x)
   if (~n_t_6x) begin
     n_t_18x_m <= 1'b1;
   end else
-  if (~(cnt2bufh)) begin
+  if (~cnt2bufh) begin
     n_t_18x_m <= n_t_32x;
   end
 always @(cnt2bufh, clrbufl, n_t_6x, n_t_18x_m)
@@ -192,7 +192,7 @@ always @(cnt2bufh, clrbufl, n_t_7x, n_t_1x)
   if (~n_t_7x) begin
     n_t_16x_m <= 1'b1;
   end else
-  if (~(cnt2bufh)) begin
+  if (~cnt2bufh) begin
     n_t_16x_m <= n_t_1x;
   end
 always @(cnt2bufh, clrbufl, n_t_7x, n_t_16x_m)
@@ -214,7 +214,7 @@ always @(count, clrclkl, n_t_26x, n_t_31x)
   if (~n_t_26x) begin
     n_t_32x_m <= 1'b1;
   end else
-  if (~(count)) begin
+  if (~count) begin
     n_t_32x_m <= n_t_31x;
   end
 always @(count, clrclkl, n_t_26x, n_t_32x_m)
@@ -235,7 +235,7 @@ always @(n_t_31x, clrclkl, n_t_27x, n_t_33x)
   if (~n_t_27x) begin
     n_t_1x_m <= 1'b1;
   end else
-  if (~(n_t_31x)) begin
+  if (~n_t_31x) begin
     n_t_1x_m <= n_t_33x;
   end
 always @(n_t_31x, clrclkl, n_t_27x, n_t_1x_m)
@@ -250,8 +250,8 @@ always @(n_t_31x, clrclkl, n_t_27x, n_t_1x_m)
   end
 assign n_t_33x = ~n_t_1x;
 // open collector 'wire-or's 
-assign bus0 = (n_t_12x & buf2ac)? 1'b0: 1'bz;
-assign bus1 = (buf2ac & n_t_14x)? 1'b0: 1'bz;
-assign bus2 = (n_t_16x & buf2ac)? 1'b0: 1'bz;
-assign bus3 = (n_t_18x & buf2ac)? 1'b0: 1'bz;
+assign bus0 = n_t_12x & buf2ac? 1'b0: 1'bz;
+assign bus1 = buf2ac & n_t_14x? 1'b0: 1'bz;
+assign bus2 = n_t_16x & buf2ac? 1'b0: 1'bz;
+assign bus3 = n_t_18x & buf2ac? 1'b0: 1'bz;
 endmodule

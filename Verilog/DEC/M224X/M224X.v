@@ -44,11 +44,6 @@
 // c37: cpol_use 
 // c38: cpol_use 
 // e1: sn74h53 
-// gdollar_0 = !(n_t_27x & n_t_26x
-//          # n_t_28x & n_t_21x
-//          # n_t_29x & n_t_31x & n_t_31x
-//          # n_t_30x & n_t_23x); 
-// !gdollar_0 = !gdollar_0; 
 module m224x (n_t_111x, n_t_114x, n_t_115x, n_t_12x, n_t_13x, n_t_15x, n_t_16x, n_t_18x, n_t_19x, n_t_1x, n_t_20x, n_t_21x, n_t_23x, n_t_24x, n_t_25x, n_t_26x, n_t_27x, n_t_28x, n_t_29x, n_t_2x, n_t_30x, n_t_31x, n_t_32x, n_t_35x, n_t_38x, n_t_39x, n_t_3x, n_t_40x, n_t_41x, n_t_42x, n_t_43x, n_t_45x, n_t_46x, n_t_47x, n_t_48x, n_t_49x, n_t_4x, n_t_51x, n_t_52x, n_t_56x, n_t_58x, n_t_60x, n_t_61x, n_t_62x, n_t_63x, n_t_65x, n_t_66x, n_t_67x, n_t_69x, n_t_6x, n_t_70x, n_t_72x, n_t_76x, n_t_77x, n_t_78x, n_t_7x, n_t_80x, n_t_81x, n_t_84x, n_t_88x, n_t_89x, n_t_8x, n_t_91x, n_t_92x, n_t_9x);
 inout n_t_111x;
 inout n_t_114x;
@@ -117,312 +112,205 @@ inout n_t_92x;
 input n_t_9x;
 
 
+wire n_t_106x;
+wire n_t_107x;
+wire n_t_108x;
+wire n_t_109x;
 wire n_t_112x;
 wire n_t_113x;
+wire n_t_11x;
+wire n_t_22x;
 wire n_t_44x;
-assign n_t_24x = gdollar_0;
+wire n_t_53x;
+wire n_t_55x;
+wire n_t_57x;
+wire n_t_59x;
+wire n_t_74x;
+wire n_t_75x;
+wire n_t_83x;
+wire n_t_86x;
+wire gdollar_0;
+wire gdollar_1;
+wire gdollar_2;
+wire gdollar_3;
+assign n_t_24x = ~(n_t_27x & n_t_26x
+                    | n_t_28x & n_t_21x
+                    | n_t_29x & n_t_31x
+                    | n_t_30x & n_t_23x);
 // e2: sn7482 
 assign n_t_23x = n_t_44x
-                  ^ gdollar_9
-                  ^ gdollar_5;
-assign gdollar_2 = n_t_44x & gdollar_9
-                    | gdollar_9 & gdollar_5
-                    | n_t_44x & gdollar_5;
+                  ^ n_t_22x
+                  ^ n_t_11x;
+assign gdollar_0 = n_t_44x & n_t_22x
+                    | n_t_22x & n_t_11x
+                    | n_t_44x & n_t_11x;
 assign n_t_21x = n_t_8x
                   ^ n_t_15x
-                  ^ gdollar_2;
-assign n_t_43x = gdollar_2 & n_t_8x
+                  ^ gdollar_0;
+assign n_t_43x = gdollar_0 & n_t_8x
                   | n_t_8x & n_t_15x
-                  | n_t_15x & gdollar_2;
+                  | n_t_15x & gdollar_0;
 // e3: sn74h53 
-// gdollar_3 = !(n_t_2x & !n_t_8x
-//          # n_t_1x & n_t_6x
-//          # n_t_3x
-//          # n_t_4x & n_t_7x); 
-// !gdollar_3 = !gdollar_3; 
-assign n_t_8x = gdollar_3;
+assign n_t_8x = ~(n_t_2x & ~n_t_8x
+                   | n_t_1x & n_t_6x
+                   | n_t_3x
+                   | n_t_4x & n_t_7x);
 // e4: sn74h53 
-// gdollar_5 = !(n_t_2x & !gdollar_5
-//          # n_t_1x & n_t_32x
-//          # n_t_3x
-//          # n_t_4x & n_t_35x); 
-// !gdollar_5 = !gdollar_5; 
+assign n_t_11x = ~(n_t_2x & ~n_t_11x
+                    | n_t_1x & n_t_32x
+                    | n_t_3x
+                    | n_t_4x & n_t_35x);
 // e5: sn74h53 
-// gdollar_7 = !(n_t_12x & !n_t_15x
-//          # n_t_13x & n_t_7x
-//          # n_t_16x & !n_t_7x & !n_t_7x
-//          # n_t_18x & !n_t_6x); 
-// !gdollar_7 = !gdollar_7; 
-assign n_t_15x = gdollar_7;
+assign n_t_15x = ~(n_t_12x & ~n_t_15x
+                    | n_t_13x & n_t_7x
+                    | n_t_16x & ~n_t_7x
+                    | n_t_18x & ~n_t_6x);
 // e6: sn74h53 
-// gdollar_9 = !(n_t_12x & !gdollar_9
-//          # n_t_13x & n_t_35x
-//          # n_t_16x & !n_t_35x & !n_t_35x
-//          # n_t_18x & !n_t_32x); 
-// !gdollar_9 = !gdollar_9; 
+assign n_t_22x = ~(n_t_12x & ~n_t_22x
+                    | n_t_13x & n_t_35x
+                    | n_t_16x & ~n_t_35x
+                    | n_t_18x & ~n_t_32x);
 // e7: sn74h53 
-// gdollar_11 = !(n_t_27x & n_t_21x
-//           # n_t_28x & n_t_23x
-//           # n_t_29x & n_t_41x & n_t_41x
-//           # n_t_30x & n_t_42x); 
-// !gdollar_11 = !gdollar_11; 
-assign n_t_25x = gdollar_11;
+assign n_t_25x = ~(n_t_27x & n_t_21x
+                    | n_t_28x & n_t_23x
+                    | n_t_29x & n_t_41x
+                    | n_t_30x & n_t_42x);
 // e8: sn7482 
 assign n_t_60x = n_t_112x
-                  ^ gdollar_21
-                  ^ gdollar_17;
-assign gdollar_13 = n_t_112x & gdollar_21
-                     | gdollar_21 & gdollar_17
-                     | n_t_112x & gdollar_17;
-assign n_t_42x = gdollar_19
-                  ^ gdollar_23
-                  ^ gdollar_13;
-assign n_t_44x = gdollar_13 & gdollar_19
-                  | gdollar_19 & gdollar_23
-                  | gdollar_23 & gdollar_13;
+                  ^ n_t_59x
+                  ^ n_t_55x;
+assign gdollar_1 = n_t_112x & n_t_59x
+                    | n_t_59x & n_t_55x
+                    | n_t_112x & n_t_55x;
+assign n_t_42x = n_t_53x
+                  ^ n_t_57x
+                  ^ gdollar_1;
+assign n_t_44x = gdollar_1 & n_t_53x
+                  | n_t_53x & n_t_57x
+                  | n_t_57x & gdollar_1;
 // e9: sn74h00 
 // e10: sn74h00 
 // e11: sn74h00 
 // e12: sn74h00 
 // e13: sn74h53 
-// gdollar_14 = !(n_t_27x & n_t_23x
-//           # n_t_28x & n_t_42x
-//           # n_t_29x & n_t_56x & n_t_56x
-//           # n_t_30x & n_t_60x); 
-// !gdollar_14 = !gdollar_14; 
-assign n_t_38x = gdollar_14;
+assign n_t_38x = ~(n_t_27x & n_t_23x
+                    | n_t_28x & n_t_42x
+                    | n_t_29x & n_t_56x
+                    | n_t_30x & n_t_60x);
 // e14: sn7482 
 assign n_t_114x = n_t_113x
-                   ^ gdollar_32
-                   ^ gdollar_28;
-assign gdollar_16 = n_t_113x & gdollar_32
-                     | gdollar_32 & gdollar_28
-                     | n_t_113x & gdollar_28;
-assign n_t_92x = gdollar_30
-                  ^ gdollar_34
-                  ^ gdollar_16;
-assign n_t_112x = gdollar_16 & gdollar_30
-                   | gdollar_30 & gdollar_34
-                   | gdollar_34 & gdollar_16;
+                   ^ n_t_109x
+                   ^ n_t_75x;
+assign gdollar_2 = n_t_113x & n_t_109x
+                    | n_t_109x & n_t_75x
+                    | n_t_113x & n_t_75x;
+assign n_t_92x = n_t_74x
+                  ^ n_t_106x
+                  ^ gdollar_2;
+assign n_t_112x = gdollar_2 & n_t_74x
+                   | n_t_74x & n_t_106x
+                   | n_t_106x & gdollar_2;
 // e15: sn74h53 
-// gdollar_17 = !(!gdollar_17 & n_t_2x
-//           # n_t_70x & n_t_4x
-//           # n_t_69x & n_t_20x & n_t_20x
-//           # n_t_67x & n_t_1x); 
-// !gdollar_17 = !gdollar_17; 
+assign n_t_55x = ~(~n_t_55x & n_t_2x
+                    | n_t_70x & n_t_4x
+                    | n_t_69x & n_t_20x
+                    | n_t_67x & n_t_1x);
 // e16: sn74h53 
-// gdollar_19 = !(!gdollar_19 & n_t_2x
-//           # n_t_51x & n_t_4x
-//           # n_t_52x & n_t_20x & n_t_20x
-//           # n_t_49x & n_t_1x); 
-// !gdollar_19 = !gdollar_19; 
+assign n_t_53x = ~(~n_t_53x & n_t_2x
+                    | n_t_51x & n_t_4x
+                    | n_t_52x & n_t_20x
+                    | n_t_49x & n_t_1x);
 // e17: sn74h53 
-// gdollar_21 = !(!gdollar_21 & n_t_12x
-//           # !n_t_67x & n_t_18x
-//           # !n_t_70x & n_t_16x & n_t_16x
-//           # n_t_70x & n_t_13x); 
-// !gdollar_21 = !gdollar_21; 
+assign n_t_59x = ~(~n_t_59x & n_t_12x
+                    | ~n_t_67x & n_t_18x
+                    | ~n_t_70x & n_t_16x
+                    | n_t_70x & n_t_13x);
 // e18: sn74h53 
-// gdollar_23 = !(!gdollar_23 & n_t_12x
-//           # !n_t_49x & n_t_18x
-//           # !n_t_51x & n_t_16x & n_t_16x
-//           # n_t_51x & n_t_13x); 
-// !gdollar_23 = !gdollar_23; 
+assign n_t_57x = ~(~n_t_57x & n_t_12x
+                    | ~n_t_49x & n_t_18x
+                    | ~n_t_51x & n_t_16x
+                    | n_t_51x & n_t_13x);
 // e19: sn74h53 
-// gdollar_25 = !(n_t_27x & n_t_42x
-//           # n_t_28x & n_t_60x
-//           # n_t_29x & n_t_58x & n_t_58x
-//           # n_t_30x & n_t_92x); 
-// !gdollar_25 = !gdollar_25; 
-assign n_t_39x = gdollar_25;
+assign n_t_39x = ~(n_t_27x & n_t_42x
+                    | n_t_28x & n_t_60x
+                    | n_t_29x & n_t_58x
+                    | n_t_30x & n_t_92x);
 // e20: sn7482 
 assign n_t_115x = n_t_48x
-                   ^ gdollar_48
-                   ^ gdollar_44;
-assign gdollar_27 = n_t_48x & gdollar_48
-                     | gdollar_48 & gdollar_44
-                     | n_t_48x & gdollar_44;
-assign n_t_111x = gdollar_46
-                   ^ gdollar_50
-                   ^ gdollar_27;
-assign n_t_113x = gdollar_27 & gdollar_46
-                   | gdollar_46 & gdollar_50
-                   | gdollar_50 & gdollar_27;
+                   ^ n_t_107x
+                   ^ n_t_86x;
+assign gdollar_3 = n_t_48x & n_t_107x
+                    | n_t_107x & n_t_86x
+                    | n_t_48x & n_t_86x;
+assign n_t_111x = n_t_83x
+                   ^ n_t_108x
+                   ^ gdollar_3;
+assign n_t_113x = gdollar_3 & n_t_83x
+                   | n_t_83x & n_t_108x
+                   | n_t_108x & gdollar_3;
 // e21: sn74h53 
-// gdollar_28 = !(!gdollar_28 & n_t_2x
-//           # n_t_77x & n_t_4x
-//           # n_t_81x & n_t_20x & n_t_20x
-//           # n_t_80x & n_t_1x); 
-// !gdollar_28 = !gdollar_28; 
+assign n_t_75x = ~(~n_t_75x & n_t_2x
+                    | n_t_77x & n_t_4x
+                    | n_t_81x & n_t_20x
+                    | n_t_80x & n_t_1x);
 // e22: sn74h53 
-// gdollar_30 = !(!gdollar_30 & n_t_2x
-//           # n_t_76x & n_t_4x
-//           # n_t_78x & n_t_20x & n_t_20x
-//           # n_t_72x & n_t_1x); 
-// !gdollar_30 = !gdollar_30; 
+assign n_t_74x = ~(~n_t_74x & n_t_2x
+                    | n_t_76x & n_t_4x
+                    | n_t_78x & n_t_20x
+                    | n_t_72x & n_t_1x);
 // e23: sn74h53 
-// gdollar_32 = !(!gdollar_32 & n_t_12x
-//           # !n_t_80x & n_t_18x
-//           # !n_t_77x & n_t_16x & n_t_16x
-//           # n_t_77x & n_t_13x); 
-// !gdollar_32 = !gdollar_32; 
+assign n_t_109x = ~(~n_t_109x & n_t_12x
+                     | ~n_t_80x & n_t_18x
+                     | ~n_t_77x & n_t_16x
+                     | n_t_77x & n_t_13x);
 // e24: sn74h53 
-// gdollar_34 = !(!gdollar_34 & n_t_12x
-//           # !n_t_72x & n_t_18x
-//           # !n_t_76x & n_t_16x & n_t_16x
-//           # n_t_76x & n_t_13x); 
-// !gdollar_34 = !gdollar_34; 
+assign n_t_106x = ~(~n_t_106x & n_t_12x
+                     | ~n_t_72x & n_t_18x
+                     | ~n_t_76x & n_t_16x
+                     | n_t_76x & n_t_13x);
 // e25: sn74h53 
-// gdollar_36 = !(n_t_27x & n_t_60x
-//           # n_t_28x & n_t_92x
-//           # n_t_29x & n_t_61x & n_t_61x
-//           # n_t_30x & n_t_114x); 
-// !gdollar_36 = !gdollar_36; 
-assign n_t_40x = gdollar_36;
+assign n_t_40x = ~(n_t_27x & n_t_60x
+                    | n_t_28x & n_t_92x
+                    | n_t_29x & n_t_61x
+                    | n_t_30x & n_t_114x);
 // e26: sn74h53 
-// gdollar_38 = !(n_t_27x & n_t_114x
-//           # n_t_28x & n_t_111x
-//           # n_t_29x & n_t_63x & n_t_63x
-//           # n_t_30x & n_t_115x); 
-// !gdollar_38 = !gdollar_38; 
-assign n_t_47x = gdollar_38;
+assign n_t_47x = ~(n_t_27x & n_t_114x
+                    | n_t_28x & n_t_111x
+                    | n_t_29x & n_t_63x
+                    | n_t_30x & n_t_115x);
 // e27: sn74h00 
 // e28: sn74h00 
 // e29: sn74h00 
 // e30: sn74h00 
 // e31: sn74h53 
-// gdollar_40 = !(n_t_27x & n_t_92x
-//           # n_t_28x & n_t_114x
-//           # n_t_29x & n_t_62x & n_t_62x
-//           # n_t_30x & n_t_111x); 
-// !gdollar_40 = !gdollar_40; 
-assign n_t_45x = gdollar_40;
+assign n_t_45x = ~(n_t_27x & n_t_92x
+                    | n_t_28x & n_t_114x
+                    | n_t_29x & n_t_62x
+                    | n_t_30x & n_t_111x);
 // e32: sn74h53 
-// gdollar_42 = !(n_t_27x & n_t_111x
-//           # n_t_28x & n_t_115x
-//           # n_t_29x & n_t_65x & n_t_65x
-//           # n_t_30x & n_t_66x); 
-// !gdollar_42 = !gdollar_42; 
-assign n_t_46x = gdollar_42;
+assign n_t_46x = ~(n_t_27x & n_t_111x
+                    | n_t_28x & n_t_115x
+                    | n_t_29x & n_t_65x
+                    | n_t_30x & n_t_66x);
 // e33: sn74h53 
-// gdollar_44 = !(!gdollar_44 & n_t_2x
-//           # n_t_91x & n_t_4x
-//           # n_t_3x
-//           # n_t_84x & n_t_1x); 
-// !gdollar_44 = !gdollar_44; 
+assign n_t_86x = ~(~n_t_86x & n_t_2x
+                    | n_t_91x & n_t_4x
+                    | n_t_3x
+                    | n_t_84x & n_t_1x);
 // e34: sn74h53 
-// gdollar_46 = !(!gdollar_46 & n_t_2x
-//           # n_t_89x & n_t_4x
-//           # n_t_3x
-//           # n_t_88x & n_t_1x); 
-// !gdollar_46 = !gdollar_46; 
+assign n_t_83x = ~(~n_t_83x & n_t_2x
+                    | n_t_89x & n_t_4x
+                    | n_t_3x
+                    | n_t_88x & n_t_1x);
 // e35: sn74h53 
-// gdollar_48 = !(!gdollar_48 & n_t_12x
-//           # !n_t_84x & n_t_18x
-//           # !n_t_91x & n_t_9x & n_t_9x
-//           # n_t_91x & n_t_19x); 
-// !gdollar_48 = !gdollar_48; 
+assign n_t_107x = ~(~n_t_107x & n_t_12x
+                     | ~n_t_84x & n_t_18x
+                     | ~n_t_91x & n_t_9x
+                     | n_t_91x & n_t_19x);
 // e36: sn74h53 
-// gdollar_50 = !(!gdollar_50 & n_t_12x
-//           # !n_t_88x & n_t_18x
-//           # !n_t_89x & n_t_16x & n_t_16x
-//           # n_t_89x & n_t_13x); 
-// !gdollar_50 = !gdollar_50; 
+assign n_t_108x = ~(~n_t_108x & n_t_12x
+                     | ~n_t_88x & n_t_18x
+                     | ~n_t_89x & n_t_16x
+                     | n_t_89x & n_t_13x);
 // open collector 'wire-or's 
-assign gdollar_0 = ~((n_t_27x & n_t_26x
-                       | n_t_28x & n_t_21x
-                       | n_t_29x & n_t_31x & n_t_31x
-                       | n_t_30x & n_t_23x));
-assign gdollar_11 = ~((n_t_27x & n_t_21x
-                        | n_t_28x & n_t_23x
-                        | n_t_29x & n_t_41x & n_t_41x
-                        | n_t_30x & n_t_42x));
-assign gdollar_14 = ~((n_t_27x & n_t_23x
-                        | n_t_28x & n_t_42x
-                        | n_t_29x & n_t_56x & n_t_56x
-                        | n_t_30x & n_t_60x));
-assign gdollar_17 = ~((~gdollar_17 & n_t_2x
-                        | n_t_70x & n_t_4x
-                        | n_t_69x & n_t_20x & n_t_20x
-                        | n_t_67x & n_t_1x));
-assign gdollar_19 = ~((~gdollar_19 & n_t_2x
-                        | n_t_51x & n_t_4x
-                        | n_t_52x & n_t_20x & n_t_20x
-                        | n_t_49x & n_t_1x));
-assign gdollar_21 = ~((~gdollar_21 & n_t_12x
-                        | ~n_t_67x & n_t_18x
-                        | ~n_t_70x & n_t_16x & n_t_16x
-                        | n_t_70x & n_t_13x));
-assign gdollar_23 = ~((~gdollar_23 & n_t_12x
-                        | ~n_t_49x & n_t_18x
-                        | ~n_t_51x & n_t_16x & n_t_16x
-                        | n_t_51x & n_t_13x));
-assign gdollar_25 = ~((n_t_27x & n_t_42x
-                        | n_t_28x & n_t_60x
-                        | n_t_29x & n_t_58x & n_t_58x
-                        | n_t_30x & n_t_92x));
-assign gdollar_28 = ~((~gdollar_28 & n_t_2x
-                        | n_t_77x & n_t_4x
-                        | n_t_81x & n_t_20x & n_t_20x
-                        | n_t_80x & n_t_1x));
-assign gdollar_3 = ~((n_t_2x & ~n_t_8x
-                       | n_t_1x & n_t_6x
-                       | n_t_3x
-                       | n_t_4x & n_t_7x));
-assign gdollar_30 = ~((~gdollar_30 & n_t_2x
-                        | n_t_76x & n_t_4x
-                        | n_t_78x & n_t_20x & n_t_20x
-                        | n_t_72x & n_t_1x));
-assign gdollar_32 = ~((~gdollar_32 & n_t_12x
-                        | ~n_t_80x & n_t_18x
-                        | ~n_t_77x & n_t_16x & n_t_16x
-                        | n_t_77x & n_t_13x));
-assign gdollar_34 = ~((~gdollar_34 & n_t_12x
-                        | ~n_t_72x & n_t_18x
-                        | ~n_t_76x & n_t_16x & n_t_16x
-                        | n_t_76x & n_t_13x));
-assign gdollar_36 = ~((n_t_27x & n_t_60x
-                        | n_t_28x & n_t_92x
-                        | n_t_29x & n_t_61x & n_t_61x
-                        | n_t_30x & n_t_114x));
-assign gdollar_38 = ~((n_t_27x & n_t_114x
-                        | n_t_28x & n_t_111x
-                        | n_t_29x & n_t_63x & n_t_63x
-                        | n_t_30x & n_t_115x));
-assign gdollar_40 = ~((n_t_27x & n_t_92x
-                        | n_t_28x & n_t_114x
-                        | n_t_29x & n_t_62x & n_t_62x
-                        | n_t_30x & n_t_111x));
-assign gdollar_42 = ~((n_t_27x & n_t_111x
-                        | n_t_28x & n_t_115x
-                        | n_t_29x & n_t_65x & n_t_65x
-                        | n_t_30x & n_t_66x));
-assign gdollar_44 = ~((~gdollar_44 & n_t_2x
-                        | n_t_91x & n_t_4x
-                        | n_t_3x
-                        | n_t_84x & n_t_1x));
-assign gdollar_46 = ~((~gdollar_46 & n_t_2x
-                        | n_t_89x & n_t_4x
-                        | n_t_3x
-                        | n_t_88x & n_t_1x));
-assign gdollar_48 = ~((~gdollar_48 & n_t_12x
-                        | ~n_t_84x & n_t_18x
-                        | ~n_t_91x & n_t_9x & n_t_9x
-                        | n_t_91x & n_t_19x));
-assign gdollar_5 = ~((n_t_2x & ~gdollar_5
-                       | n_t_1x & n_t_32x
-                       | n_t_3x
-                       | n_t_4x & n_t_35x));
-assign gdollar_50 = ~((~gdollar_50 & n_t_12x
-                        | ~n_t_88x & n_t_18x
-                        | ~n_t_89x & n_t_16x & n_t_16x
-                        | n_t_89x & n_t_13x));
-assign gdollar_7 = ~((n_t_12x & ~n_t_15x
-                       | n_t_13x & n_t_7x
-                       | n_t_16x & ~n_t_7x & ~n_t_7x
-                       | n_t_18x & ~n_t_6x));
-assign gdollar_9 = ~((n_t_12x & ~gdollar_9
-                       | n_t_13x & n_t_35x
-                       | n_t_16x & ~n_t_35x & ~n_t_35x
-                       | n_t_18x & ~n_t_32x));
 endmodule

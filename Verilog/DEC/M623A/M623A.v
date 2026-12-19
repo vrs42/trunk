@@ -10,28 +10,21 @@
 // c3: c_us 
 // c4: cpol_use 
 // e1: sn7402 
-module m623a (a1, b1, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_20x, n_t_21x, n_t_3x, p1, p2, r1, r2, s1, s2, t2, u2, v2);
+module m623a (a1, b1, c1, d2, e2, f1, f2, h1, j1, k2, l2, m1, m2, n1, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_20x, n_t_21x, n_t_3x, p1, r2, s2, t2);
 input a1;
 input b1;
 input c1;
-output d1;
 input d2;
-output e1;
 input e2;
 input f1;
 input f2;
 input h1;
-output h2;
 input j1;
-output j2;
-output k1;
 input k2;
-output l1;
 input l2;
 input m1;
 input m2;
 input n1;
-output n2;
 output n_t_12x;
 output n_t_13x;
 output n_t_14x;
@@ -45,14 +38,9 @@ output n_t_20x;
 output n_t_21x;
 output n_t_3x;
 input p1;
-output p2;
-output r1;
 input r2;
-output s1;
 input s2;
 input t2;
-output u2;
-output v2;
 
 
 assign n_t_13x = ~(f2

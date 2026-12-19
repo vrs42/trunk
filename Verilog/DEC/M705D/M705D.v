@@ -118,7 +118,7 @@ always @(aj2, rfc_delayed, rd_hole_8)
   if (~rfc_delayed) begin
     n_t_2x_m <= 1'b0;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     n_t_2x_m <= rd_hole_8;
   end
 always @(aj2, rfc_delayed, n_t_2x_m)
@@ -132,7 +132,7 @@ always @(aj2, rfc_delayed, rd_hole_7)
   if (~rfc_delayed) begin
     n_t_3x_m <= 1'b0;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     n_t_3x_m <= rd_hole_7;
   end
 always @(aj2, rfc_delayed, n_t_3x_m)
@@ -147,7 +147,7 @@ always @(aj2, rfc_delayed, rd_hole_6)
   if (~rfc_delayed) begin
     n_t_9x_m <= 1'b0;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     n_t_9x_m <= rd_hole_6;
   end
 always @(aj2, rfc_delayed, n_t_9x_m)
@@ -161,7 +161,7 @@ always @(aj2, rfc_delayed, rd_hole_5)
   if (~rfc_delayed) begin
     n_t_10x_m <= 1'b0;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     n_t_10x_m <= rd_hole_5;
   end
 always @(aj2, rfc_delayed, n_t_10x_m)
@@ -176,7 +176,7 @@ always @(aj2, rfc_delayed, rd_hole_4)
   if (~rfc_delayed) begin
     n_t_11x_m <= 1'b0;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     n_t_11x_m <= rd_hole_4;
   end
 always @(aj2, rfc_delayed, n_t_11x_m)
@@ -190,7 +190,7 @@ always @(aj2, rfc_delayed, rd_hole_3)
   if (~rfc_delayed) begin
     n_t_12x_m <= 1'b0;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     n_t_12x_m <= rd_hole_3;
   end
 always @(aj2, rfc_delayed, n_t_12x_m)
@@ -205,7 +205,7 @@ always @(aj2, rfc_delayed, rd_hole_2)
   if (~rfc_delayed) begin
     n_t_13x_m <= 1'b0;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     n_t_13x_m <= rd_hole_2;
   end
 always @(aj2, rfc_delayed, n_t_13x_m)
@@ -219,7 +219,7 @@ always @(aj2, rfc_delayed, rd_hole_1)
   if (~rfc_delayed) begin
     n_t_14x_m <= 1'b0;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     n_t_14x_m <= rd_hole_1;
   end
 always @(aj2, rfc_delayed, n_t_14x_m)
@@ -234,7 +234,7 @@ always @(aj2, clr_flag, rdr_run)
   if (~clr_flag) begin
     rdr_flag_m <= 1'b0;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     rdr_flag_m <= rdr_run;
   end
 always @(aj2, clr_flag, rdr_flag_m)
@@ -244,14 +244,14 @@ always @(aj2, clr_flag, rdr_flag_m)
   if (aj2) begin
     rdr_flag <= rdr_flag_m;
   end
-always @(aj2, binit_l, rfc_delayed, 1'b0)
+always @(aj2, binit_l, rfc_delayed)
   if (~binit_l) begin
     rdr_run_m <= 1'b0;
   end else
   if (~rfc_delayed) begin
     rdr_run_m <= 1'b1;
   end else
-  if (~(aj2)) begin
+  if (~aj2) begin
     rdr_run_m <= 1'b0;
   end
 always @(aj2, binit_l, rfc_delayed, rdr_run_m)
@@ -276,25 +276,25 @@ assign rdr_run_l = ~rdr_run;
 // iob_in_8 = !(n_t_11x & iot_012); 
 // iob_in_9 = !(iot_012 & n_t_12x); 
 // e8: sn7400 
-assign iot_012 = ~(~(iop2 & ~n_t_5x));
-assign iot_011 = ~(~(iop1 & ~n_t_5x));
+assign iot_012 = iop2 & ~n_t_5x;
+assign iot_011 = iop1 & ~n_t_5x;
 // e9: sn7401 
 // n_t_31x = !feed_hole; 
 // int_request = !rdr_flag; 
 // skip = !(rdr_flag & iot_011); 
 // e10: sn7430 
-assign n_t_5x = ~(mb3_lp_0_rp & mb4_lp_0_rp & mb7_lp_0_rp & mb8_lp_1_rp & mb8_lp_1_rp & mb6_lp_0_rp & mb5_lp_0_rp);
+assign n_t_5x = ~(mb3_lp_0_rp & mb4_lp_0_rp & mb7_lp_0_rp & mb8_lp_1_rp & mb6_lp_0_rp & mb5_lp_0_rp);
 // e11: sn7474 
 always @(posedge shift)
   if (shift) begin
     n_t_23x <= ~bb;
   end
-assign ba = ~(~n_t_23x);
+assign ba = n_t_23x;
 always @(posedge shift)
   if (shift) begin
     n_t_1x <= n_t_23x;
   end
-assign bb = ~(~n_t_1x);
+assign bb = n_t_1x;
 // e12: sn7474 
 always @(stop_complete, shift_l, binit_l, bn1)
   if (~shift_l) begin
@@ -303,7 +303,7 @@ always @(stop_complete, shift_l, binit_l, bn1)
   if (~binit_l) begin
     n_t_27x_m <= 1'b1;
   end else
-  if (~(stop_complete)) begin
+  if (~stop_complete) begin
     n_t_27x_m <= ~bn1;
   end
 always @(stop_complete, shift_l, binit_l, n_t_27x_m)
@@ -323,7 +323,7 @@ always @(clock1, n_t_28x, binit_l, bn1)
   if (~binit_l) begin
     enable_l_m <= 1'b1;
   end else
-  if (~(clock1)) begin
+  if (~clock1) begin
     enable_l_m <= ~bn1;
   end
 always @(clock1, n_t_28x, binit_l, enable_l_m)
@@ -337,11 +337,11 @@ always @(clock1, n_t_28x, binit_l, enable_l_m)
     enable_l <= enable_l_m;
   end
 // e13: sn7440 
-assign rfc_delayed = ~(n_t_31x & n_t_30x & n_t_30x & n_t_31x);
+assign rfc_delayed = ~(n_t_31x & n_t_30x);
 // e14: sn7410 
-assign clr_flag = ~(~(binit_l & rfc_delayed & ~iot_012));
+assign clr_flag = binit_l & rfc_delayed & ~iot_012;
 assign bn1 = ~(rdr_run_l & feed_switch & ~bv2);
-assign iot_014_l = ~(iop4 & ~n_t_5x & ~n_t_5x);
+assign iot_014_l = ~(iop4 & ~n_t_5x);
 // e15: sn7400 
 assign ba_l = ~n_t_23x;
 assign bb_l = ~n_t_1x;
@@ -351,21 +351,21 @@ assign n_t_25x = ~(~ba & ~bb);
 assign n_t_24x = ~(n_t_23x & n_t_1x);
 assign pwr = ~n_t_27x;
 // e17: sn7400 
-assign binit_l = ~(~initialize_l);
+assign binit_l = initialize_l;
 // e18: sn7400 
-assign aj2 = ~(~(clock1 & bv2));
+assign aj2 = clock1 & bv2;
 assign bv2 = ~(n_t_24x & n_t_25x);
 assign n_t_29x = ~(iot_014_l & rfc_delayed);
 // open collector 'wire-or's 
 assign int_request = rdr_flag? ~rdr_flag: 1'bz;
-assign iob_in_10 = (iot_012 & n_t_13x)? 1'b0: 1'bz;
-assign iob_in_11 = (n_t_14x & iot_012)? 1'b0: 1'bz;
-assign iob_in_4 = (iot_012 & n_t_2x)? 1'b0: 1'bz;
-assign iob_in_5 = (n_t_3x & iot_012)? 1'b0: 1'bz;
-assign iob_in_6 = (n_t_9x & iot_012)? 1'b0: 1'bz;
-assign iob_in_7 = (n_t_10x & iot_012)? 1'b0: 1'bz;
-assign iob_in_8 = (n_t_11x & iot_012)? 1'b0: 1'bz;
-assign iob_in_9 = (iot_012 & n_t_12x)? 1'b0: 1'bz;
+assign iob_in_10 = iot_012 & n_t_13x? 1'b0: 1'bz;
+assign iob_in_11 = n_t_14x & iot_012? 1'b0: 1'bz;
+assign iob_in_4 = iot_012 & n_t_2x? 1'b0: 1'bz;
+assign iob_in_5 = n_t_3x & iot_012? 1'b0: 1'bz;
+assign iob_in_6 = n_t_9x & iot_012? 1'b0: 1'bz;
+assign iob_in_7 = n_t_10x & iot_012? 1'b0: 1'bz;
+assign iob_in_8 = n_t_11x & iot_012? 1'b0: 1'bz;
+assign iob_in_9 = iot_012 & n_t_12x? 1'b0: 1'bz;
 assign n_t_31x = feed_hole? ~feed_hole: 1'bz;
-assign skip = (rdr_flag & iot_011)? 1'b0: 1'bz;
+assign skip = rdr_flag & iot_011? 1'b0: 1'bz;
 endmodule

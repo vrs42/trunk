@@ -16,7 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v3;
 
 /* Output Pins */
 pin = n_t_10x;
@@ -71,33 +70,34 @@ $ENDIF
 /* e1: sn7472 */
 n_t_15x.ar = !n_t_2x;
 n_t_15x.ap = !n_t_9x;
-n_t_15x.ck = n_t_12x;
-n_t_15x.j = n_t_14x & n_t_10x & n3v3;
-n_t_15x.k = n_t_13x & n3v3 & n3v3;
+n_t_15x.ck = !n_t_12x;
+n_t_15x.j = n_t_14x & n_t_10x;
+n_t_15x.k = n_t_13x;
 n_t_11x = !n_t_15x;
 
 /* e2: sn7472 */
 n_t_7x.ar = !n_t_2x;
 n_t_7x.ap = !n_t_1x;
-n_t_7x.ck = n_t_4x;
-n_t_7x.j = n3v3 & n_t_3x;
-n_t_7x.k = n_t_5x & n3v3 & n3v3;
+n_t_7x.ck = !n_t_4x;
+n_t_7x.j = n_t_3x;
+n_t_7x.k = n_t_5x;
 n_t_6x = !n_t_7x;
 
 /* e3: sn7472 */
 n_t_30x.ar = !n_t_2x;
 n_t_30x.ap = !n_t_34x;
-n_t_30x.ck = n_t_35x;
-n_t_30x.j = n_t_28x & n_t_29x & n3v3;
-n_t_30x.k = n_t_17x & n_t_32x & n3v3;
+n_t_30x.ck = !n_t_35x;
+n_t_30x.j = n_t_28x & n_t_29x;
+n_t_30x.k = n_t_17x & n_t_32x;
 n_t_31x = !n_t_30x;
 
 /* e4: sn7472 */
 n_t_27x.ar = !n_t_2x;
 n_t_27x.ap = !n_t_20x;
-n_t_27x.ck = n_t_23x;
+n_t_27x.ck = !n_t_23x;
 n_t_27x.j = n_t_21x & n_t_22x & n_t_16x;
 n_t_27x.k = n_t_24x & n_t_26x & n_t_25x;
 n_t_8x = !n_t_27x;
 
 /* Open collector 'wire-or's */
+

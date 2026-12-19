@@ -16,33 +16,33 @@ input b1;
 input c1;
 input d1;
 input d2;
-inout reg e1;
+output reg e1;
 input e2;
 output f1;
 input f2;
 input h1;
-inout reg h2;
+output reg h2;
 input j1;
 output j2;
 input k1;
 input k2;
-inout reg l1;
+output reg l1;
 input l2;
 output m1;
 input m2;
 input n1;
 input n2;
 input p1;
-inout reg p2;
+output reg p2;
 input r1;
 output r2;
-inout reg s1;
+output reg s1;
 input s2;
 input t2;
 output u1;
 input u2;
 output v1;
-inout reg v2;
+output reg v2;
 
 reg e1_m;
 reg h2_m;
@@ -58,7 +58,7 @@ always @(b1, a1, d1, c1)
   if (~d1) begin
     e1_m <= 1'b1;
   end else
-  if (~(b1)) begin
+  if (~b1) begin
     e1_m <= c1;
   end
 always @(b1, a1, d1, e1_m)
@@ -79,7 +79,7 @@ always @(d2, ff1, f2, e2)
   if (~f2) begin
     h2_m <= 1'b1;
   end else
-  if (~(d2)) begin
+  if (~d2) begin
     h2_m <= e2;
   end
 always @(d2, ff1, f2, h2_m)
@@ -101,7 +101,7 @@ always @(h1, ff2, k1, j1)
   if (~k1) begin
     l1_m <= 1'b1;
   end else
-  if (~(h1)) begin
+  if (~h1) begin
     l1_m <= j1;
   end
 always @(h1, ff2, k1, l1_m)
@@ -122,7 +122,7 @@ always @(l2, k2, n2, m2)
   if (~n2) begin
     p2_m <= 1'b1;
   end else
-  if (~(l2)) begin
+  if (~l2) begin
     p2_m <= m2;
   end
 always @(l2, k2, n2, p2_m)
@@ -144,7 +144,7 @@ always @(n1, k2, r1, p1)
   if (~r1) begin
     s1_m <= 1'b1;
   end else
-  if (~(n1)) begin
+  if (~n1) begin
     s1_m <= p1;
   end
 always @(n1, k2, r1, s1_m)
@@ -165,7 +165,7 @@ always @(s2, k2, u2, t2)
   if (~u2) begin
     v2_m <= 1'b1;
   end else
-  if (~(s2)) begin
+  if (~s2) begin
     v2_m <= t2;
   end
 always @(s2, k2, u2, v2_m)

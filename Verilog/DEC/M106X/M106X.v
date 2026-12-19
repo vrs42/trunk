@@ -57,16 +57,16 @@ output u2;
 output v2;
 
 
-assign d1 = (c1 & a1)? 1'b0: 1'bz;
-assign e1 = (b1 & c1)? 1'b0: 1'bz;
-assign h2 = (d2 & f2)? 1'b0: 1'bz;
-assign j2 = (f2 & e2)? 1'b0: 1'bz;
-assign k1 = (j1 & f1)? 1'b0: 1'bz;
-assign l1 = (h1 & j1)? 1'b0: 1'bz;
-assign n2 = (k2 & m2)? 1'b0: 1'bz;
-assign p2 = (m2 & l2)? 1'b0: 1'bz;
-assign r1 = (p1 & m1)? 1'b0: 1'bz;
-assign s1 = (n1 & p1)? 1'b0: 1'bz;
-assign u2 = (r2 & t2)? 1'b0: 1'bz;
-assign v2 = (t2 & s2)? 1'b0: 1'bz;
+assign d1 = c1 & a1? 1'b0: 1'bz;
+assign e1 = b1 & c1? 1'b0: 1'bz;
+assign h2 = d2 & f2? 1'b0: 1'bz;
+assign j2 = f2 & e2? 1'b0: 1'bz;
+assign k1 = j1 & f1? 1'b0: 1'bz;
+assign l1 = h1 & j1? 1'b0: 1'bz;
+assign n2 = k2 & m2? 1'b0: 1'bz;
+assign p2 = m2 & l2? 1'b0: 1'bz;
+assign r1 = p1 & m1? 1'b0: 1'bz;
+assign s1 = n1 & p1? 1'b0: 1'bz;
+assign u2 = r2 & t2? 1'b0: 1'bz;
+assign v2 = t2 & s2? 1'b0: 1'bz;
 endmodule

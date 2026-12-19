@@ -18,21 +18,21 @@
 // c13: cpol_use 
 // c14: cpol_use 
 // e1: sn7430 
-module m703e (n_t_10x, n_t_30x, n_t_4x, n_t_6x, n_t_7x, n_t_9x, initialize_l, iop2, mb3=0, mb4=0, mb5=1, mb6=0, mb7=0, mb8=0, n_t_15x, n_t_16x, n_t_17x, n_t_23x, n_t_24x, n_t_26x, n_t_28x, n_t_2x, n_t_3x, pwr_low=0, pwr_low=1, pwr_skip, restart, shutdown_l, stop_ok);
+module m703e (n_t_10x, n_t_30x, n_t_4x, n_t_6x, n_t_7x, n_t_9x, initialize_l, iop2, mb3_eq_0, mb4_eq_0, mb5_eq_1, mb6_eq_0, mb7_eq_0, mb8_eq_0, n_t_15x, n_t_16x, n_t_17x, n_t_23x, n_t_24x, n_t_26x, n_t_28x, n_t_2x, n_t_3x, pwr_low_eq_0, pwr_low_eq_1, pwr_skip, restart, shutdown_l, stop_ok);
 input n_t_10x;
 input n_t_30x;
 input n_t_4x;
 input n_t_6x;
 input n_t_7x;
 input n_t_9x;
-output initialize_l;
-output iop2;
-input mb3=0;
-input mb4=0;
-input mb5=1;
-input mb6=0;
-input mb7=0;
-input mb8=0;
+input initialize_l;
+input iop2;
+input mb3_eq_0;
+input mb4_eq_0;
+input mb5_eq_1;
+input mb6_eq_0;
+input mb7_eq_0;
+input mb8_eq_0;
 inout n_t_15x;
 output n_t_16x;
 input n_t_17x;
@@ -42,8 +42,8 @@ inout n_t_26x;
 output n_t_28x;
 inout n_t_2x;
 output n_t_3x;
-output pwr_low=0;
-output pwr_low=1;
+inout pwr_low_eq_0;
+inout pwr_low_eq_1;
 output pwr_skip;
 output restart;
 input shutdown_l;
@@ -56,7 +56,7 @@ wire n_t_19x;
 wire n_t_1x;
 wire n_t_20x;
 wire n_t_29x;
-assign pwr_skip = ~(mb8=0 & mb7=0 & mb6=0 & mb5=1 & mb4=0 & mb3=0 & pwr_low=);
+assign pwr_skip = ~(mb8_eq_0 & mb7_eq_0 & mb6_eq_0 & mb5_eq_1 & mb4_eq_0 & mb3_eq_0 & pwr_low_eq_1 & iop2);
 // e2: sn7400 
 assign n_t_16x = ~(shutdown_l & n_t_14x);
 assign n_t_14x = ~(n_t_2x & ~n_t_10x);
@@ -67,10 +67,10 @@ assign n_t_12x = ~(~n_t_4x & ~n_t_10x);
 // n_t_26x = n_t_26x; 
 // n_t_28x = !n_t_26x; 
 // e4: sn7400 
-assign pwr_low=1 = ~(shutdown_l & pwr_low=);
-assign pwr_low=0 = ~pwr_low=;
+assign pwr_low_eq_1 = ~(shutdown_l & pwr_low_eq_0);
+assign pwr_low_eq_0 = ~(pwr_low_eq_1 & initialize_l);
 assign n_t_3x = ~n_t_1x;
-assign n_t_1x = ~(stop_ok & pwr_low=);
+assign n_t_1x = ~(stop_ok & pwr_low_eq_0);
 // e5: sn7400 
 assign stop_ok = ~n_t_9x;
 assign n_t_20x = ~(stop_ok & shutdown_l);
@@ -88,8 +88,8 @@ assign n_t_2x = ~n_t_17x;
 // open collector 'wire-or's 
 assign n_t_23x = n_t_24x? ~n_t_24x: 1'bz;
 assign n_t_24x = n_t_7x
-                  | (~(1'b0))? 1'b0: 1'bz;
+                  | ~(1'b0)? 1'b0: 1'bz;
 assign n_t_26x = n_t_6x
-                  | (~(1'b0))? 1'b0: 1'bz;
+                  | ~(1'b0)? 1'b0: 1'bz;
 assign n_t_28x = n_t_26x? ~n_t_26x: 1'bz;
 endmodule

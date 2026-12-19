@@ -31,26 +31,8 @@
 //       # rs_msc2
 //       # rsw2 & enable_rsw
 //       # enable_pc & pc2_h); 
-// n_t_4x = !ps_2; 
+// !ps_2 = !ps_2; 
 // e2: sn7453 
-// reg_bus2 = !(rot_right & adder1
-//          # rot_left & adder3
-//          # no_rot & adder2
-//          # !lsw2 & lsw); 
-// !reg_bus2 = !reg_bus2; 
-// e3: sn7453 
-// addr_match = !(lsw2 & ma2_l
-//          # lsw3 & ma3_l
-//          # !lsw3 & ma3_h
-//          # !lsw2 & ma2_h); 
-// !addr_match = !addr_match; 
-// e4: sn7453 
-// ps_2 = !(data_add_2 & data_add
-//       # mb2_h & enable_mb2
-//       # ma2_h & enable_ma2
-//       # enable_mem & mem2); 
-// n_t_4x = !ps_2; 
-// e5: sn7482 
 module m221d (a_eq_b, ac_2, ac_2_l, ac_3, ac_3_l, adder1, adder2, adder3, adder4, addr_match, carry_in, carry_ok_l, carry_out_2, data_add, data_add_2, data_add_3, enable_ac, enable_ac_l, enable_ac_r, enable_bcl, enable_bse, enable_ma2, enable_ma3, enable_mb2, enable_mb3, enable_mem, enable_mq, enable_pc, enable_rsw, load_ac, load_ma, load_mb, load_pc, ls_msc2, ls_msc3, lsw, lsw2, lsw3, ma2_h, ma2_l, ma3_h, ma3_l, mb_2, mb_2_l, mb_3, mb_3_l, mem2, mem3, mq2, mq3, no_rot, pc2_l, pc3_l, ps_2, ps_3, ps_left_2, ps_left_3, reg_bus2, reg_bus3, rot_left, rot_right, rs_msc2, rs_msc3, rsw2, rsw3);
 output a_eq_b;
 output ac_2;
@@ -61,7 +43,7 @@ input adder1;
 inout adder2;
 inout adder3;
 input adder4;
-inout addr_match;
+output addr_match;
 input carry_in;
 output carry_ok_l;
 output carry_out_2;
@@ -90,9 +72,9 @@ input ls_msc3;
 input lsw;
 input lsw2;
 input lsw3;
-inout reg ma2_h;
+output reg ma2_h;
 inout ma2_l;
-inout reg ma3_h;
+output reg ma3_h;
 inout ma3_l;
 output mb_2;
 output mb_2_l;
@@ -125,32 +107,46 @@ reg mb3_h;
 reg mb2_h;
 reg pc3_h;
 reg pc2_h;
-wire n_t_2x;
-wire n_t_5x;
+wire gdollar_0;
+assign reg_bus2 = ~(rot_right & adder1
+                     | rot_left & adder3
+                     | no_rot & adder2
+                     | ~lsw2 & lsw);
+// e3: sn7453 
+assign addr_match = ~(lsw2 & ma2_l
+                       | lsw3 & ma3_l
+                       | ~lsw3 & ma3_h
+                       | ~lsw2 & ma2_h);
+// e4: sn7453 
+// ps_2 = !(data_add_2 & data_add
+//       # mb2_h & enable_mb2
+//       # ma2_h & enable_ma2
+//       # enable_mem & mem2); 
+// !ps_2 = !ps_2; 
+// e5: sn7482 
 assign adder3 = carry_in
                  ^ ps_left_3
                  ^ ps_3;
-assign gdollar_4 = carry_in & ps_left_3
+assign gdollar_0 = carry_in & ps_left_3
                     | ps_left_3 & ps_3
                     | carry_in & ps_3;
 assign adder2 = ps_2
                  ^ ps_left_2
-                 ^ gdollar_4;
-assign carry_out_2 = gdollar_4 & ps_2
+                 ^ gdollar_0;
+assign carry_out_2 = gdollar_0 & ps_2
                       | ps_2 & ps_left_2
-                      | ps_left_2 & gdollar_4;
+                      | ps_left_2 & gdollar_0;
 // e6: sn7453 
-// reg_bus3 = !(adder2 & rot_right
-//          # adder4 & rot_left
-//          # lsw & !lsw3
-//          # no_rot & adder3); 
-// !reg_bus3 = !reg_bus3; 
+assign reg_bus3 = ~(adder2 & rot_right
+                     | adder4 & rot_left
+                     | lsw & ~lsw3
+                     | no_rot & adder3);
 // e7: sn7453 
 // ps_left_2 = !(enable_mq & mq2
 //       # ls_msc2
 //       # enable_ac_l & ac2_h
 //       # enable_ac & !ac2_h); 
-// n_t_5x = !ps_left_2; 
+// !ps_left_2 = !ps_left_2; 
 // e8: sn7474 
 always @(posedge load_ac)
   if (load_ac) begin
@@ -162,10 +158,10 @@ always @(posedge load_ac)
   end
 // e9: sn7400 
 // e10: sn7460 
-// ps_left_2 = !(!mb2_h & enable_bcl & enable_bcl & ac2_h); 
-// n_t_5x = !ps_left_2; 
+// ps_left_2 = !(!mb2_h & enable_bcl & ac2_h); 
+// !ps_left_2 = !ps_left_2; 
 // ps_left_3 = !(enable_bcl & !mb3_h & ac3_h); 
-// n_t_2x = !ps_left_3; 
+// !ps_left_3 = !ps_left_3; 
 // e11: sn7474 
 always @(posedge load_mb)
   if (load_mb) begin
@@ -176,16 +172,15 @@ always @(posedge load_mb)
     mb2_h <= reg_bus2;
   end
 // e12: sn7453 
-// carry_ok_l = !(!ac3_h & ps_3
-//          # ac2_h & !ps_2
-//          # !ac2_h & ps_2
-//          # !ps_3 & ac3_h); 
-// !carry_ok_l = !carry_ok_l; 
+assign carry_ok_l = ~(~ac3_h & ps_3
+                       | ac2_h & ~ps_2
+                       | ~ac2_h & ps_2
+                       | ~ps_3 & ac3_h);
 // e13: sn7460 
-// ps_left_2 = !(mb2_h & enable_bse & enable_bse & !ac2_h); 
-// n_t_5x = !ps_left_2; 
+// ps_left_2 = !(mb2_h & enable_bse & !ac2_h); 
+// !ps_left_2 = !ps_left_2; 
 // ps_left_3 = !(enable_bse & !ac3_h & mb3_h); 
-// n_t_2x = !ps_left_3; 
+// !ps_left_3 = !ps_left_3; 
 // e14: sn7474 
 always @(posedge load_pc)
   if (load_pc) begin
@@ -198,17 +193,16 @@ always @(posedge load_pc)
   end
 assign pc2_l = ~pc2_h;
 // e15: sn7453 
-// a_eq_b = !(!ac3_h & mb3_h
-//          # ac2_h & !mb2_h
-//          # !ac2_h & mb2_h
-//          # !mb3_h & ac3_h); 
-// !a_eq_b = !a_eq_b; 
+assign a_eq_b = ~(~ac3_h & mb3_h
+                   | ac2_h & ~mb2_h
+                   | ~ac2_h & mb2_h
+                   | ~mb3_h & ac3_h);
 // e16: sn7453 
 // ps_left_3 = !(enable_mq & mq3
 //       # ls_msc3
 //       # enable_ac_l & ac3_h
 //       # enable_ac & !ac3_h); 
-// n_t_2x = !ps_left_3; 
+// !ps_left_3 = !ps_left_3; 
 // e17: sn7474 
 always @(posedge load_ma)
   if (load_ma) begin
@@ -230,46 +224,25 @@ assign ac_2 = ac2_h;
 //       # mb3_h & enable_mb3
 //       # ma3_h & enable_ma3
 //       # enable_mem & mem3); 
-// n_t_7x = !ps_3; 
+// !ps_3 = !ps_3; 
 // e20: sn7453 
 // ps_3 = !(ac3_h & enable_ac_r
 //       # rs_msc3
 //       # rsw3 & enable_rsw
 //       # enable_pc & pc3_h); 
-// n_t_7x = !ps_3; 
+// !ps_3 = !ps_3; 
 // e21: sn74h00 
 assign mb_3_l = ~mb3_h;
 assign mb_3 = mb3_h;
 assign mb_2 = mb2_h;
 assign mb_2_l = ~mb2_h;
 // open collector 'wire-or's 
-assign reg_bus2 = ~((rot_right & adder1
-                      | rot_left & adder3
-                      | no_rot & adder2
-                      | ~lsw2 & lsw));
-assign addr_match = ~((lsw2 & ma2_l
-                        | lsw3 & ma3_l
-                        | ~lsw3 & ma3_h
-                        | ~lsw2 & ma2_h));
-assign reg_bus3 = ~((adder2 & rot_right
-                      | adder4 & rot_left
-                      | lsw & ~lsw3
-                      | no_rot & adder3));
-assign carry_ok_l = ~((~ac3_h & ps_3
-                        | ac2_h & ~ps_2
-                        | ~ac2_h & ps_2
-                        | ~ps_3 & ac3_h));
-assign a_eq_b = ~((~ac3_h & mb3_h
-                    | ac2_h & ~mb2_h
-                    | ~ac2_h & mb2_h
-                    | ~mb3_h & ac3_h));
 assign ps_left_3 = ~((enable_bcl & ~mb3_h & ac3_h)
                       | (enable_bse & ~ac3_h & mb3_h)
                       | (enable_mq & mq3
                          | ls_msc3
                          | enable_ac_l & ac3_h
                          | enable_ac & ~ac3_h));
-assign n_t_2x = ~ps_left_3;
 assign ps_2 = ~((ac2_h & enable_ac_r
                   | rs_msc2
                   | rsw2 & enable_rsw
@@ -278,15 +251,12 @@ assign ps_2 = ~((ac2_h & enable_ac_r
                     | mb2_h & enable_mb2
                     | ma2_h & enable_ma2
                     | enable_mem & mem2));
-assign n_t_4x = ~ps_2;
-assign n_t_5x = ~ps_left_2;
 assign ps_left_2 = ~((enable_mq & mq2
                        | ls_msc2
                        | enable_ac_l & ac2_h
                        | enable_ac & ~ac2_h)
-                      | (~mb2_h & enable_bcl & enable_bcl & ac2_h)
-                      | (mb2_h & enable_bse & enable_bse & ~ac2_h));
-assign n_t_7x = ~ps_3;
+                      | (~mb2_h & enable_bcl & ac2_h)
+                      | (mb2_h & enable_bse & ~ac2_h));
 assign ps_3 = ~((data_add_3 & data_add
                   | mb3_h & enable_mb3
                   | ma3_h & enable_ma3

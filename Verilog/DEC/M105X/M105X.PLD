@@ -140,6 +140,8 @@ n_t_31x = !(msyn & a17);
 n_t_46x = !n_t_31x;
 
 /* e2: am26s10 */
+c1 = !n_t_6x;
+/* n_t_6x = 'b'1; */
 a1 = !n_t_5x;
 /* n_t_5x = 'b'1; */
 a2 = !n_t_7x;
@@ -148,6 +150,8 @@ a16 = !n_t_8x;
 /* n_t_8x = 'b'1; */
 
 /* e3: am26s10 */
+msyn = !n_t_1x;
+/* n_t_1x = 'b'1; */
 a15 = !n_t_2x;
 /* n_t_2x = 'b'1; */
 a17 = !n_t_3x;
@@ -170,12 +174,15 @@ a12 = !n_t_4x;
 /* n_t_43x = !n_t_30x; */
 
 /* e6: am26s10 */
-/* n_t_45x = 'b'1; */
-/* n_t_28x = 'b'1; */
+/* n_t_27x = !c1; */
+/* n_t_45x = !outlow; */
+/* n_t_28x = !outhigh; */
 a11 = !n_t_16x;
 /* n_t_16x = 'b'1; */
 
 /* e7: am26s10 */
+a13 = !n_t_9x;
+/* n_t_9x = 'b'1; */
 a14 = !n_t_10x;
 /* n_t_10x = 'b'1; */
 c0 = !n_t_11x;
@@ -184,12 +191,12 @@ a0 = !n_t_12x;
 /* n_t_12x = 'b'1; */
 
 /* e8: sn74139 */
-!select0 = [a1,a2]:'b'00;
-!select2 = [a1,a2]:'b'01;
-!select4 = [a1,a2]:'b'10;
-!select6 = [a1,a2]:'b'11;
-!outhigh = !c1_l & [a0,c0]:'b'10;
-!outlow = !c1_l & [a0,c0]:'b'11;
+!select0 = !a2 & !a1;
+!select2 = !a2 & a1;
+!select4 = a2 & !a1;
+!select6 = a2 & a1;
+!outhigh = !c1_l & c0 & !a0;
+!outlow = !c1_l & c0 & a0;
 
 /* e9: sn74266 */
 /* n_t_43x = !(a8
@@ -202,12 +209,14 @@ a0 = !n_t_12x;
         $ n_t_36x); */
 
 /* e10: am26s10 */
-/* n_t_25x = !(select6 & testpoint); */
-/* n_t_26x = !(select0 & testpoint); */
- = !n_t_23x;
-/* n_t_23x = !(select0 & testpoint); */
+/* n_t_24x = !(select2 & !testpoint); */
+/* n_t_25x = !(select4 & !testpoint); */
+/* n_t_26x = !(select6 & !testpoint); */
+/* n_t_23x = !(select0 & !testpoint); */
 
 /* e11: am26s10 */
+a6 = !n_t_19x;
+/* n_t_19x = 'b'1; */
 a4 = !n_t_20x;
 /* n_t_20x = 'b'1; */
 a5 = !n_t_21x;
@@ -216,6 +225,8 @@ a7 = !n_t_13x;
 /* n_t_13x = 'b'1; */
 
 /* e12: am26s10 */
+a3 = !n_t_18x;
+/* n_t_18x = 'b'1; */
 a9 = !n_t_17x;
 /* n_t_17x = 'b'1; */
 a10 = !n_t_14x;
@@ -261,6 +272,15 @@ n_t_16x.oe = 'b'0;
 property atmel {open_collector= n_t_17x};
 !n_t_17x = 'b'0;
 n_t_17x.oe = 'b'0;
+property atmel {open_collector= n_t_18x};
+!n_t_18x = 'b'0;
+n_t_18x.oe = 'b'0;
+property atmel {open_collector= n_t_19x};
+!n_t_19x = 'b'0;
+n_t_19x.oe = 'b'0;
+property atmel {open_collector= n_t_1x};
+!n_t_1x = 'b'0;
+n_t_1x.oe = 'b'0;
 property atmel {open_collector= n_t_20x};
 !n_t_20x = 'b'0;
 n_t_20x.oe = 'b'0;
@@ -271,17 +291,23 @@ property atmel {open_collector= n_t_22x};
 !n_t_22x = testpoint;
 n_t_22x.oe = testpoint;
 property atmel {open_collector= n_t_23x};
-!n_t_23x = (select0 & testpoint);
-n_t_23x.oe = (select0 & testpoint);
+!n_t_23x = (select0 & !testpoint);
+n_t_23x.oe = (select0 & !testpoint);
+property atmel {open_collector= n_t_24x};
+!n_t_24x = (select2 & !testpoint);
+n_t_24x.oe = (select2 & !testpoint);
 property atmel {open_collector= n_t_25x};
-!n_t_25x = (select6 & testpoint);
-n_t_25x.oe = (select6 & testpoint);
+!n_t_25x = (select4 & !testpoint);
+n_t_25x.oe = (select4 & !testpoint);
 property atmel {open_collector= n_t_26x};
-!n_t_26x = (select0 & testpoint);
-n_t_26x.oe = (select0 & testpoint);
+!n_t_26x = (select6 & !testpoint);
+n_t_26x.oe = (select6 & !testpoint);
+property atmel {open_collector= n_t_27x};
+!n_t_27x = c1;
+n_t_27x.oe = c1;
 property atmel {open_collector= n_t_28x};
-!n_t_28x = 'b'0;
-n_t_28x.oe = 'b'0;
+!n_t_28x = outhigh;
+n_t_28x.oe = outhigh;
 property atmel {open_collector= n_t_2x};
 !n_t_2x = 'b'0;
 n_t_2x.oe = 'b'0;
@@ -290,64 +316,70 @@ property atmel {open_collector= n_t_3x};
 n_t_3x.oe = 'b'0;
 property atmel {open_collector= n_t_43x};
 !n_t_43x = (a4
-        $ n_t_34x)
-        # (a3
-        $ n_t_33x)
-           # (n_t_29x)
-           # (n_t_30x)
-        # (a8
-        $ n_t_38x)
-        # (a7
-        $ n_t_37x)
-        # (a5
-        $ n_t_35x)
-        # (a6
-        $ n_t_36x)
-        # (a12
-        $ n_t_42x)
-        # (a11
-        $ n_t_41x)
-        # (a9
-        $ n_t_39x)
-        # (a10
-        $ n_t_40x);
+          $ n_t_34x)
+         # (a3
+            $ n_t_33x)
+         # n_t_29x
+         # n_t_30x
+         # (a8
+            $ n_t_38x)
+         # (a7
+            $ n_t_37x)
+         # (a5
+            $ n_t_35x)
+         # (a6
+            $ n_t_36x)
+         # (a12
+            $ n_t_42x)
+         # (a11
+            $ n_t_41x)
+         # (a9
+            $ n_t_39x)
+         # (a10
+            $ n_t_40x);
 n_t_43x.oe = (a4
-        $ n_t_34x)
-        # (a3
-        $ n_t_33x)
-           # (n_t_29x)
-           # (n_t_30x)
-        # (a8
-        $ n_t_38x)
-        # (a7
-        $ n_t_37x)
-        # (a5
-        $ n_t_35x)
-        # (a6
-        $ n_t_36x)
-        # (a12
-        $ n_t_42x)
-        # (a11
-        $ n_t_41x)
-        # (a9
-        $ n_t_39x)
-        # (a10
-        $ n_t_40x);
+            $ n_t_34x)
+           # (a3
+              $ n_t_33x)
+           # n_t_29x
+           # n_t_30x
+           # (a8
+              $ n_t_38x)
+           # (a7
+              $ n_t_37x)
+           # (a5
+              $ n_t_35x)
+           # (a6
+              $ n_t_36x)
+           # (a12
+              $ n_t_42x)
+           # (a11
+              $ n_t_41x)
+           # (a9
+              $ n_t_39x)
+           # (a10
+              $ n_t_40x);
 property atmel {open_collector= n_t_45x};
-!n_t_45x = 'b'0;
-n_t_45x.oe = 'b'0;
+!n_t_45x = outlow;
+n_t_45x.oe = outlow;
 property atmel {open_collector= n_t_4x};
 !n_t_4x = 'b'0;
 n_t_4x.oe = 'b'0;
 property atmel {open_collector= n_t_5x};
 !n_t_5x = 'b'0;
 n_t_5x.oe = 'b'0;
+property atmel {open_collector= n_t_6x};
+!n_t_6x = 'b'0;
+n_t_6x.oe = 'b'0;
 property atmel {open_collector= n_t_7x};
 !n_t_7x = 'b'0;
 n_t_7x.oe = 'b'0;
 property atmel {open_collector= n_t_8x};
 !n_t_8x = 'b'0;
 n_t_8x.oe = 'b'0;
+property atmel {open_collector= n_t_9x};
+!n_t_9x = 'b'0;
+n_t_9x.oe = 'b'0;
 property atmel {open_collector= syn_l};
 !syn_l = n_t_44x;
 syn_l.oe = n_t_44x;

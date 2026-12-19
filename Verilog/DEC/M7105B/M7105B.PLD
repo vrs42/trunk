@@ -407,12 +407,12 @@ crc13.ap = 'b'0;
 crc13.ar = !ld_disk_addrs & !clr_dsk_ad_l;
 
 /* e5: ds75452n */
-/* dsk_cyl_ad1_l = !(!(crc11 & strobe)); */
-/* dsk_cyl_ad8_l = !(!(crc8 & strobe)); */
+/* dsk_cyl_ad1_l = !(crc11 & strobe); */
+/* dsk_cyl_ad8_l = !(crc8 & strobe); */
 
 /* e6: ds75452n */
-/* dsk_cyl_ad4_l = !(!(strobe & crc9)); */
-/* dsk_cyl_ad2_l = !(!(crc10 & strobe)); */
+/* dsk_cyl_ad4_l = !(strobe & crc9); */
+/* dsk_cyl_ad2_l = !(crc10 & strobe); */
 
 /* e7: n8881n */
 /* ma3_l = !(n_t_39x & mak); */
@@ -422,25 +422,25 @@ crc13.ar = !ld_disk_addrs & !clr_dsk_ad_l;
 
 /* e8: sn74161 */
 n_t_39x.ar = !clr_all_l;
-n_t_39x.ck = !n_t_29x;
+n_t_39x.ck = n_t_29x;
 n_t_39x.j = !(!bdata3 & !n6rk4_l) & (n_t_19x
                                    # !n6rk4_l);
 n_t_39x.k = !(bdata3 & !n6rk4_l) & (n_t_19x
                                   # !n6rk4_l);
 n_t_38x.ar = !clr_all_l;
-n_t_38x.ck = !n_t_29x;
+n_t_38x.ck = n_t_29x;
 n_t_38x.j = !(!bdata2 & !n6rk4_l) & ((n_t_19x & n_t_39x)
                                    # !n6rk4_l);
 n_t_38x.k = !(bdata2 & !n6rk4_l) & ((n_t_19x & n_t_39x)
                                   # !n6rk4_l);
 n_t_37x.ar = !clr_all_l;
-n_t_37x.ck = !n_t_29x;
+n_t_37x.ck = n_t_29x;
 n_t_37x.j = !(!bdata1 & !n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x)
                                    # !n6rk4_l);
 n_t_37x.k = !(bdata1 & !n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x)
                                   # !n6rk4_l);
 n_t_26x.ar = !clr_all_l;
-n_t_26x.ck = !n_t_29x;
+n_t_26x.ck = n_t_29x;
 n_t_26x.j = !(!bdata0 & !n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x & n_t_37x)
                                    # !n6rk4_l);
 n_t_26x.k = !(bdata0 & !n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x & n_t_37x)
@@ -458,12 +458,12 @@ drive2_l = !(unit_sel0 & !unit_sel1 & !ld_cmd_reg & n3v);
 drive3_l = !(unit_sel0 & unit_sel1 & !ld_cmd_reg & n3v);
 
 /* e11: ds75451n */
-/* dsk_drive1_l = !drive1_l; */
-/* dsk_drive0_l = !drive0_l; */
+/* dsk_drive1_l = drive1_l; */
+/* dsk_drive0_l = drive0_l; */
 
 /* e12: ds75451n */
-/* dsk_drive3_l = !drive3_l; */
-/* dsk_drive2_l = !drive2_l; */
+/* dsk_drive3_l = drive3_l; */
+/* dsk_drive2_l = drive2_l; */
 
 /* e13: sp380n */
 !bdata3 = data_enab_l
@@ -498,12 +498,12 @@ crc8.ap = ld_disk_addrs & bdata3;
 crc8.ar = !ld_disk_addrs & !clr_dsk_ad_l;
 
 /* e15: ds75452n */
-/* dsk_cyl_ad16_l = !(!(strobe & crc7)); */
-/* dsk_cyl_ad32_l = !(!(strobe & crc6)); */
+/* dsk_cyl_ad16_l = !(strobe & crc7); */
+/* dsk_cyl_ad32_l = !(strobe & crc6); */
 
 /* e16: ds75452n */
-/* dsk_cyl_ad128_l = !(!(strobe & crc4)); */
-/* dsk_cyl_ad64_l = !(!(crc5 & strobe)); */
+/* dsk_cyl_ad128_l = !(strobe & crc4); */
+/* dsk_cyl_ad64_l = !(crc5 & strobe); */
 
 /* e17: dec8271 */
 ema2.ar = !clr_all_l;
@@ -529,25 +529,25 @@ ext_cyl_addrs.ck = !ld_shft_cmd_reg_l;
 
 /* e18: sn74161 */
 n_t_47x.ar = !clr_all_l;
-n_t_47x.ck = !n_t_29x;
+n_t_47x.ck = n_t_29x;
 n_t_47x.j = !(!bdata11 & !n6rk4_l) & (n3v
                                     # !n6rk4_l);
 n_t_47x.k = !(bdata11 & !n6rk4_l) & (n3v
                                    # !n6rk4_l);
 n_t_44x.ar = !clr_all_l;
-n_t_44x.ck = !n_t_29x;
+n_t_44x.ck = n_t_29x;
 n_t_44x.j = !(!bdata10 & !n6rk4_l) & ((n3v & n_t_47x)
                                     # !n6rk4_l);
 n_t_44x.k = !(bdata10 & !n6rk4_l) & ((n3v & n_t_47x)
                                    # !n6rk4_l);
 n_t_45x.ar = !clr_all_l;
-n_t_45x.ck = !n_t_29x;
+n_t_45x.ck = n_t_29x;
 n_t_45x.j = !(!bdata9 & !n6rk4_l) & ((n3v & n_t_47x & n_t_44x)
                                    # !n6rk4_l);
 n_t_45x.k = !(bdata9 & !n6rk4_l) & ((n3v & n_t_47x & n_t_44x)
                                   # !n6rk4_l);
 n_t_42x.ar = !clr_all_l;
-n_t_42x.ck = !n_t_29x;
+n_t_42x.ck = n_t_29x;
 n_t_42x.j = !(!bdata8 & !n6rk4_l) & ((n3v & n_t_47x & n_t_44x & n_t_45x)
                                    # !n6rk4_l);
 n_t_42x.k = !(bdata8 & !n6rk4_l) & ((n3v & n_t_47x & n_t_44x & n_t_45x)
@@ -566,25 +566,25 @@ drive_status_bad = !(file_rdy & rdy_s_r_w);
 
 /* e21: sn74161 */
 n_t_48x.ar = !clr_all_l;
-n_t_48x.ck = !n_t_29x;
+n_t_48x.ck = n_t_29x;
 n_t_48x.j = !(!bdata7 & !n6rk4_l) & (n_t_18x
                                    # !n6rk4_l);
 n_t_48x.k = !(bdata7 & !n6rk4_l) & (n_t_18x
                                   # !n6rk4_l);
 n_t_41x.ar = !clr_all_l;
-n_t_41x.ck = !n_t_29x;
+n_t_41x.ck = n_t_29x;
 n_t_41x.j = !(!bdata6 & !n6rk4_l) & ((n_t_18x & n_t_48x)
                                    # !n6rk4_l);
 n_t_41x.k = !(bdata6 & !n6rk4_l) & ((n_t_18x & n_t_48x)
                                   # !n6rk4_l);
 n_t_43x.ar = !clr_all_l;
-n_t_43x.ck = !n_t_29x;
+n_t_43x.ck = n_t_29x;
 n_t_43x.j = !(!bdata5 & !n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x)
                                    # !n6rk4_l);
 n_t_43x.k = !(bdata5 & !n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x)
                                   # !n6rk4_l);
 n_t_40x.ar = !clr_all_l;
-n_t_40x.ck = !n_t_29x;
+n_t_40x.ck = n_t_29x;
 n_t_40x.j = !(!bdata4 & !n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x & n_t_43x)
                                    # !n6rk4_l);
 n_t_40x.k = !(bdata4 & !n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x & n_t_43x)
@@ -828,41 +828,41 @@ property atmel {open_collector= data_enab_l};
 !data_enab_l = device_rk;
 data_enab_l.oe = device_rk;
 property atmel {open_collector= dsk_cyl_ad128_l};
-!dsk_cyl_ad128_l = (!(strobe & crc4));
-dsk_cyl_ad128_l.oe = (!(strobe & crc4));
+!dsk_cyl_ad128_l = (strobe & crc4);
+dsk_cyl_ad128_l.oe = (strobe & crc4);
 property atmel {open_collector= dsk_cyl_ad16_l};
-!dsk_cyl_ad16_l = (!(strobe & crc7));
-dsk_cyl_ad16_l.oe = (!(strobe & crc7));
+!dsk_cyl_ad16_l = (strobe & crc7);
+dsk_cyl_ad16_l.oe = (strobe & crc7);
 property atmel {open_collector= dsk_cyl_ad1_l};
-!dsk_cyl_ad1_l = (!(crc11 & strobe));
-dsk_cyl_ad1_l.oe = (!(crc11 & strobe));
+!dsk_cyl_ad1_l = (crc11 & strobe);
+dsk_cyl_ad1_l.oe = (crc11 & strobe);
 property atmel {open_collector= dsk_cyl_ad2_l};
-!dsk_cyl_ad2_l = (!(crc10 & strobe));
-dsk_cyl_ad2_l.oe = (!(crc10 & strobe));
+!dsk_cyl_ad2_l = (crc10 & strobe);
+dsk_cyl_ad2_l.oe = (crc10 & strobe);
 property atmel {open_collector= dsk_cyl_ad32_l};
-!dsk_cyl_ad32_l = (!(strobe & crc6));
-dsk_cyl_ad32_l.oe = (!(strobe & crc6));
+!dsk_cyl_ad32_l = (strobe & crc6);
+dsk_cyl_ad32_l.oe = (strobe & crc6);
 property atmel {open_collector= dsk_cyl_ad4_l};
-!dsk_cyl_ad4_l = (!(strobe & crc9));
-dsk_cyl_ad4_l.oe = (!(strobe & crc9));
+!dsk_cyl_ad4_l = (strobe & crc9);
+dsk_cyl_ad4_l.oe = (strobe & crc9);
 property atmel {open_collector= dsk_cyl_ad64_l};
-!dsk_cyl_ad64_l = (!(crc5 & strobe));
-dsk_cyl_ad64_l.oe = (!(crc5 & strobe));
+!dsk_cyl_ad64_l = (crc5 & strobe);
+dsk_cyl_ad64_l.oe = (crc5 & strobe);
 property atmel {open_collector= dsk_cyl_ad8_l};
-!dsk_cyl_ad8_l = (!(crc8 & strobe));
-dsk_cyl_ad8_l.oe = (!(crc8 & strobe));
+!dsk_cyl_ad8_l = (crc8 & strobe);
+dsk_cyl_ad8_l.oe = (crc8 & strobe);
 property atmel {open_collector= dsk_drive0_l};
-!dsk_drive0_l = drive0_l;
-dsk_drive0_l.oe = drive0_l;
+!dsk_drive0_l = !drive0_l;
+dsk_drive0_l.oe = !drive0_l;
 property atmel {open_collector= dsk_drive1_l};
-!dsk_drive1_l = drive1_l;
-dsk_drive1_l.oe = drive1_l;
+!dsk_drive1_l = !drive1_l;
+dsk_drive1_l.oe = !drive1_l;
 property atmel {open_collector= dsk_drive2_l};
-!dsk_drive2_l = drive2_l;
-dsk_drive2_l.oe = drive2_l;
+!dsk_drive2_l = !drive2_l;
+dsk_drive2_l.oe = !drive2_l;
 property atmel {open_collector= dsk_drive3_l};
-!dsk_drive3_l = drive3_l;
-dsk_drive3_l.oe = drive3_l;
+!dsk_drive3_l = !drive3_l;
+dsk_drive3_l.oe = !drive3_l;
 property atmel {open_collector= ema0_l};
 !ema0_l = (data_enable & ema0);
 ema0_l.oe = (data_enable & ema0);

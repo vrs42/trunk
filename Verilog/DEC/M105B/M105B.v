@@ -21,7 +21,7 @@
 // c14: c_us 
 // c15: cpol_use 
 // e1: sp380n 
-module m105b (n_t_21x, n_t_31x, n_t_32x, n_t_33x, n_t_34x, n_t_35x, n_t_36x, n_t_37x, n_t_39x, n_t_40x, n_t_48x, c1_l, n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_20x, n_t_22x, n_t_23x, n_t_24x, n_t_2x, n_t_3x, n_t_43x, n_t_44x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x, out_high, out_l, select0, select2, select4, select6, ssyn_l);
+module m105b (n_t_21x, n_t_31x, n_t_32x, n_t_33x, n_t_34x, n_t_35x, n_t_36x, n_t_37x, n_t_39x, n_t_40x, n_t_48x, c1_l, n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_22x, n_t_23x, n_t_24x, n_t_2x, n_t_3x, n_t_43x, n_t_44x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x, out_high, out_l, select0, select2, select4, select6, ssyn_l);
 input n_t_21x;
 input n_t_31x;
 input n_t_32x;
@@ -45,7 +45,6 @@ input n_t_17x;
 input n_t_18x;
 input n_t_19x;
 input n_t_1x;
-output n_t_20x;
 output n_t_22x;
 input n_t_23x;
 input n_t_24x;
@@ -105,14 +104,14 @@ assign a11 = ~n_t_8x;
 assign c1 = ~n_t_24x;
 assign a12 = ~n_t_7x;
 // e4: dec8242 
-// n_t_43x = !(!n_t_31x & !a11
-//        # n_t_31x & a11); 
-// n_t_43x = !(!n_t_32x & !a1314
-//        # n_t_32x & a1314); 
-// n_t_43x = !(!a1516 & !n_t_32x
-//        # a1516 & n_t_32x); 
-// n_t_43x = !(!a12 & !n_t_21x
-//        # a12 & n_t_21x); 
+// n_t_43x = !(n_t_31x
+//        $ a11); 
+// n_t_43x = !(n_t_32x
+//        $ a1314); 
+// n_t_43x = !(a1516
+//        $ n_t_32x); 
+// n_t_43x = !(a12
+//        $ n_t_21x); 
 // e5: sn74h00 
 assign n_t_25x = ~(n_t_43x & a17syn);
 assign c1_l = ~c1;
@@ -131,31 +130,27 @@ assign a08 = ~n_t_10x;
 assign a10 = ~n_t_9x;
 assign a09 = ~n_t_11x;
 // e8: dec8242 
-// n_t_43x = !(!n_t_48x & !a07
-//        # n_t_48x & a07); 
-// n_t_43x = !(!a08 & !n_t_37x
-//        # a08 & n_t_37x); 
-// n_t_43x = !(!a10 & !n_t_40x
-//        # a10 & n_t_40x); 
-// n_t_43x = !(!a09 & !n_t_39x
-//        # a09 & n_t_39x); 
+// n_t_43x = !(n_t_48x
+//        $ a07); 
+// n_t_43x = !(a08
+//        $ n_t_37x); 
+// n_t_43x = !(a10
+//        $ n_t_40x); 
+// n_t_43x = !(a09
+//        $ n_t_39x); 
 // e9: n8815 
 assign select6 = ~(n_t_25x
                     | ~a02
-                    | n_t_25x
                     | ~a01);
 assign select4 = ~(n_t_25x
                     | a01
-                    | ~a02
                     | ~a02);
 // e10: n8815 
 assign select2 = ~(n_t_25x
                     | ~a01
-                    | ~a01
                     | a02);
 assign select0 = ~(a02
                     | a01
-                    | n_t_25x
                     | n_t_25x);
 // e11: sp380n 
 assign a03 = ~n_t_16x;
@@ -163,42 +158,42 @@ assign a04 = ~n_t_15x;
 assign a06 = ~n_t_13x;
 assign a05 = ~n_t_14x;
 // e12: dec8242 
-// n_t_43x = !(!n_t_33x & !a03
-//        # n_t_33x & a03); 
-// n_t_43x = !(!a04 & !n_t_34x
-//        # a04 & n_t_34x); 
-// n_t_43x = !(!a06 & !n_t_36x
-//        # a06 & n_t_36x); 
-// n_t_43x = !(!a05 & !n_t_35x
-//        # a05 & n_t_35x); 
+// n_t_43x = !(n_t_33x
+//        $ a03); 
+// n_t_43x = !(a04
+//        $ n_t_34x); 
+// n_t_43x = !(a06
+//        $ n_t_36x); 
+// n_t_43x = !(a05
+//        $ n_t_35x); 
 // e13: n8881n 
 // n_t_22x = !n_t_25x; 
 // ssyn_l = !n_t_44x; 
 // open collector 'wire-or's 
 assign n_t_22x = n_t_25x? ~n_t_25x: 1'bz;
-assign n_t_43x = (~n_t_31x & ~a11
-                   | n_t_31x & a11)
-                  | (~n_t_32x & ~a1314
-                     | n_t_32x & a1314)
-                  | (~a1516 & ~n_t_32x
-                     | a1516 & n_t_32x)
-                  | (~a12 & ~n_t_21x
-                     | a12 & n_t_21x)
-                  | (~n_t_48x & ~a07
-                     | n_t_48x & a07)
-                  | (~a08 & ~n_t_37x
-                     | a08 & n_t_37x)
-                  | (~a10 & ~n_t_40x
-                     | a10 & n_t_40x)
-                  | (~a09 & ~n_t_39x
-                     | a09 & n_t_39x)
-                  | (~n_t_33x & ~a03
-                     | n_t_33x & a03)
-                  | (~a04 & ~n_t_34x
-                     | a04 & n_t_34x)
-                  | (~a06 & ~n_t_36x
-                     | a06 & n_t_36x)
-                  | (~a05 & ~n_t_35x
-                     | a05 & n_t_35x)? 1'b0: 1'bz;
+assign n_t_43x = (n_t_31x
+                   ^ a11)
+                  | (n_t_32x
+                     ^ a1314)
+                  | (a1516
+                     ^ n_t_32x)
+                  | (a12
+                     ^ n_t_21x)
+                  | (n_t_48x
+                     ^ a07)
+                  | (a08
+                     ^ n_t_37x)
+                  | (a10
+                     ^ n_t_40x)
+                  | (a09
+                     ^ n_t_39x)
+                  | (n_t_33x
+                     ^ a03)
+                  | (a04
+                     ^ n_t_34x)
+                  | (a06
+                     ^ n_t_36x)
+                  | (a05
+                     ^ n_t_35x)? 1'b0: 1'bz;
 assign ssyn_l = n_t_44x? ~n_t_44x: 1'bz;
 endmodule

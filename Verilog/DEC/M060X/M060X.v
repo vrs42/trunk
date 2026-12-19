@@ -8,26 +8,15 @@
 // c1: cpol_use 
 // c2: c_us 
 // e1: sn7400 
-module m060x (n_t_10x, n_t_11x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_23x, n_t_24x, n_t_25x, n_t_26x, n_t_2x, n_t_30x, n_t_31x, n_t_3x, n_t_7x, n_t_8x, n_t_9x);
+module m060x (n_t_10x, n_t_11x, n_t_17x, n_t_18x, n_t_1x, n_t_25x, n_t_26x, n_t_2x);
 input n_t_10x;
 output n_t_11x;
-output n_t_15x;
-output n_t_16x;
 input n_t_17x;
 output n_t_18x;
-output n_t_19x;
 input n_t_1x;
-output n_t_23x;
-output n_t_24x;
 input n_t_25x;
 output n_t_26x;
 output n_t_2x;
-output n_t_30x;
-output n_t_31x;
-output n_t_3x;
-output n_t_7x;
-output n_t_8x;
-output n_t_9x;
 
 
 assign n_t_11x = ~n_t_10x;

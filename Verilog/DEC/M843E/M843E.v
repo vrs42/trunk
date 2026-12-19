@@ -58,8 +58,7 @@
 // c51: c_us 
 // c52: c_us 
 // e1: sn7402 
-module m843e (data_strobe, i00, i01, i02, i03, i04, i05, i06, i07, i08, i09, i10, i11, n3v, n_t_13x, n_t_18x, n_t_22x, n_t_25x, n_t_34x, aj2, ak2, al2, c1_l, data0_l, data10_l, data11_l, data1_l, data2_l, data3_l, data4_l, data5_l, data6_l, data7_l, data8_l, data9_l, dclr, initialize, int_rqst_l, internal_io_l, io_pause_l, itclk, md03_l, md04_l, md05_l, md06_l, md07_l, md08_l, md09_l, md10_l, md11_l, n_t_11x, n_t_12x, n_t_14x, n_t_28x, n_t_6x, n_t_7x, n_t_9x, rcni, rcra, rcrb, rcrc, rcse, rdy, rdy2_l, read, skip_l, tclr_l, tp3);
-output data_strobe;
+module m843e (i00, i01, i02, i03, i04, i05, i06, i07, i08, i09, i10, i11, n_t_13x, n_t_18x, n_t_22x, n_t_25x, n_t_34x, c1_l, data0_l, data10_l, data11_l, data1_l, data2_l, data3_l, data4_l, data5_l, data6_l, data7_l, data8_l, data9_l, dclr, initialize, int_rqst_l, internal_io_l, io_pause_l, itclk, md03_l, md04_l, md05_l, md06_l, md07_l, md08_l, md09_l, md10_l, md11_l, n_t_28x, n_t_6x, rcni, rcra, rcrb, rcrc, rcse, rdy, rdy2_l, read, skip_l, tclr_l, tp3);
 input i00;
 input i01;
 input i02;
@@ -72,15 +71,11 @@ input i08;
 input i09;
 input i10;
 input i11;
-input n3v;
 input n_t_13x;
 input n_t_18x;
 input n_t_22x;
 input n_t_25x;
 input n_t_34x;
-output aj2;
-output ak2;
-output al2;
 output c1_l;
 output data0_l;
 inout data10_l;
@@ -109,13 +104,8 @@ input md08_l;
 input md09_l;
 input md10_l;
 input md11_l;
-output n_t_11x;
-output n_t_12x;
-output n_t_14x;
 inout n_t_28x;
 input n_t_6x;
-output n_t_7x;
-output n_t_9x;
 inout rcni;
 inout rcra;
 inout rcrb;
@@ -132,20 +122,7 @@ reg cdone_m;
 reg drdy_m;
 reg int_m;
 reg read_l_m;
-reg transit_m;
 reg trbl_m;
-reg zone1_m;
-reg zone10_m;
-reg zone11_m;
-reg zone12_m;
-reg zone2_m;
-reg zone3_m;
-reg zone4_m;
-reg zone5_m;
-reg zone6_m;
-reg zone7_m;
-reg zone8_m;
-reg zone9_m;
 
 reg read_l;
 reg transit;
@@ -232,7 +209,6 @@ assign rcsd_l = ~(iot67 & ~md09p & ~md10p & md11p);
 assign rcse_l = ~(iot67 & ~md09p & md10p & ~md11p);
 assign rcrd_l = ~(iot67 & md09p & ~md10p & ~md11p);
 assign rcsi_l = ~(iot67 & md09p & ~md10p & md11p);
-assign  = ~(iot67 & md09p & md10p & ~md11p);
 assign rctf_l = ~(iot67 & md09p & md10p & md11p);
 // e4: sp380n 
 assign md09p = ~(md09_l
@@ -251,14 +227,14 @@ assign n_t_20x = ~(~zone10 & ~zone12);
 assign n_t_23x = ~(~zone12 & ~zone11);
 assign n_t_4x = ~(n_t_29x & ~initialize);
 // e7: sn7474 
-always @(dclr, n_t_38x, n_t_35x, 1'b1)
+always @(dclr, n_t_38x, n_t_35x)
   if (~n_t_38x) begin
     read_l_m <= 1'b0;
   end else
   if (~n_t_35x) begin
     read_l_m <= 1'b1;
   end else
-  if (~(dclr)) begin
+  if (~dclr) begin
     read_l_m <= 1'b1;
   end
 always @(dclr, n_t_38x, n_t_35x, read_l_m)
@@ -271,25 +247,12 @@ always @(dclr, n_t_38x, n_t_35x, read_l_m)
   if (dclr) begin
     read_l <= read_l_m;
   end
-always @(tclr_l, n_t_31x, 1'b0)
-  if (~tclr_l) begin
-    transit_m <= 1'b0;
-  end else
-  if (~n_t_31x) begin
-    transit_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    transit_m <= 1'b0;
-  end
-always @(tclr_l, n_t_31x, transit_m)
+always @(tclr_l, n_t_31x)
   if (~tclr_l) begin
     transit <= 1'b0;
   end else
   if (~n_t_31x) begin
     transit <= 1'b1;
-  end else
-  if (1'b0) begin
-    transit <= transit_m;
   end
 // e8: sn7404 
 assign rdy2_l = ~rdy;
@@ -299,123 +262,59 @@ assign rdy2_l = ~rdy;
 // data1_l = !(zone11 & rcrb); 
 // data0_l = !(zone12 & rcrb); 
 // e10: sn7475 
-always @(strobe, i03, strobe, i03, 1'b0)
-  if (strobe & ~i03) begin
-    zone1_m <= 1'b0;
-  end else
-  if (strobe & i03) begin
-    zone1_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone1_m <= 1'b0;
-  end
-always @(strobe, i03, strobe, i03, zone1_m)
+always @(strobe, i03)
   if (strobe & ~i03) begin
     zone1 <= 1'b0;
   end else
   if (strobe & i03) begin
     zone1 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone1 <= zone1_m;
   end
-always @(strobe, i02, strobe, i02, 1'b0)
-  if (strobe & ~i02) begin
-    zone10_m <= 1'b0;
-  end else
-  if (strobe & i02) begin
-    zone10_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone10_m <= 1'b0;
-  end
-always @(strobe, i02, strobe, i02, zone10_m)
+always @(strobe, i02)
   if (strobe & ~i02) begin
     zone10 <= 1'b0;
   end else
   if (strobe & i02) begin
     zone10 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone10 <= zone10_m;
   end
-always @(strobe, i01, strobe, i01, 1'b0)
-  if (strobe & ~i01) begin
-    zone11_m <= 1'b0;
-  end else
-  if (strobe & i01) begin
-    zone11_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone11_m <= 1'b0;
-  end
-always @(strobe, i01, strobe, i01, zone11_m)
+always @(strobe, i01)
   if (strobe & ~i01) begin
     zone11 <= 1'b0;
   end else
   if (strobe & i01) begin
     zone11 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone11 <= zone11_m;
   end
-always @(strobe, i00, strobe, i00, 1'b0)
-  if (strobe & ~i00) begin
-    zone12_m <= 1'b0;
-  end else
-  if (strobe & i00) begin
-    zone12_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone12_m <= 1'b0;
-  end
-always @(strobe, i00, strobe, i00, zone12_m)
+always @(strobe, i00)
   if (strobe & ~i00) begin
     zone12 <= 1'b0;
   end else
   if (strobe & i00) begin
     zone12 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone12 <= zone12_m;
   end
 // e11: sn7474 
-always @(strobe, n_t_4x, n3v, n_t_34x)
+always @(strobe, n_t_4x, n_t_34x)
   if (n_t_4x) begin
     drdy_m <= 1'b0;
   end else
-  if (~n3v) begin
-    drdy_m <= 1'b1;
-  end else
-  if (~(strobe)) begin
+  if (~strobe) begin
     drdy_m <= n_t_34x;
   end
-always @(strobe, n_t_4x, n3v, drdy_m)
+always @(strobe, n_t_4x, drdy_m)
   if (n_t_4x) begin
     drdy <= 1'b0;
-  end else
-  if (~n3v) begin
-    drdy <= 1'b1;
   end else
   if (strobe) begin
     drdy <= drdy_m;
   end
-always @(dclr, n_t_28x, n3v, n_t_34x)
+always @(dclr, n_t_28x, n_t_34x)
   if (n_t_28x) begin
     cdone_m <= 1'b0;
   end else
-  if (~n3v) begin
-    cdone_m <= 1'b1;
-  end else
-  if (~(~dclr)) begin
+  if (dclr) begin
     cdone_m <= n_t_34x;
   end
-always @(dclr, n_t_28x, n3v, cdone_m)
+always @(dclr, n_t_28x, cdone_m)
   if (n_t_28x) begin
     cdone <= 1'b0;
-  end else
-  if (~n3v) begin
-    cdone <= 1'b1;
   end else
   if (~dclr) begin
     cdone <= cdone_m;
@@ -453,85 +352,33 @@ assign iot63 = ~(md08_l
 // data4_l = !(zone9 & rcrc); 
 // data5_l = !(rcrc & zone12); 
 // e18: sn7475 
-always @(strobe, i07, strobe, i07, 1'b0)
-  if (strobe & ~i07) begin
-    zone5_m <= 1'b0;
-  end else
-  if (strobe & i07) begin
-    zone5_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone5_m <= 1'b0;
-  end
-always @(strobe, i07, strobe, i07, zone5_m)
+always @(strobe, i07)
   if (strobe & ~i07) begin
     zone5 <= 1'b0;
   end else
   if (strobe & i07) begin
     zone5 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone5 <= zone5_m;
   end
-always @(strobe, i06, strobe, i06, 1'b0)
-  if (strobe & ~i06) begin
-    zone4_m <= 1'b0;
-  end else
-  if (strobe & i06) begin
-    zone4_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone4_m <= 1'b0;
-  end
-always @(strobe, i06, strobe, i06, zone4_m)
+always @(strobe, i06)
   if (strobe & ~i06) begin
     zone4 <= 1'b0;
   end else
   if (strobe & i06) begin
     zone4 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone4 <= zone4_m;
   end
-always @(strobe, i05, strobe, i05, 1'b0)
-  if (strobe & ~i05) begin
-    zone3_m <= 1'b0;
-  end else
-  if (strobe & i05) begin
-    zone3_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone3_m <= 1'b0;
-  end
-always @(strobe, i05, strobe, i05, zone3_m)
+always @(strobe, i05)
   if (strobe & ~i05) begin
     zone3 <= 1'b0;
   end else
   if (strobe & i05) begin
     zone3 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone3 <= zone3_m;
   end
-always @(strobe, i04, strobe, i04, 1'b0)
-  if (strobe & ~i04) begin
-    zone2_m <= 1'b0;
-  end else
-  if (strobe & i04) begin
-    zone2_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone2_m <= 1'b0;
-  end
-always @(strobe, i04, strobe, i04, zone2_m)
+always @(strobe, i04)
   if (strobe & ~i04) begin
     zone2 <= 1'b0;
   end else
   if (strobe & i04) begin
     zone2 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone2 <= zone2_m;
   end
 // e19: sn7450 
 assign n_t_15x = ~(trbl & transit
@@ -552,42 +399,30 @@ assign n_t_31x = ~(rdy & n_t_22x
 assign bcd2 = ~(~zone6 & ~zone3 & ~zone7 & ~zone2);
 assign bcd1 = ~(~zone1 & ~zone7 & ~zone3 & ~zone5);
 // e23: sn7474 
-always @(itclk, n3v, initialize, n_t_37x)
-  if (~n3v) begin
-    int_m <= 1'b0;
-  end else
+always @(itclk, initialize, n_t_37x)
   if (initialize) begin
     int_m <= 1'b1;
   end else
-  if (~(itclk)) begin
+  if (~itclk) begin
     int_m <= n_t_37x;
   end
-always @(itclk, n3v, initialize, int_m)
-  if (~n3v) begin
-    int <= 1'b0;
-  end else
+always @(itclk, initialize, int_m)
   if (initialize) begin
     int <= 1'b1;
   end else
   if (itclk) begin
     int <= int_m;
   end
-always @(itclk, initialize, n3v, n_t_45x)
+always @(itclk, initialize, n_t_45x)
   if (initialize) begin
     trbl_m <= 1'b0;
   end else
-  if (~n3v) begin
-    trbl_m <= 1'b1;
-  end else
-  if (~(itclk)) begin
+  if (~itclk) begin
     trbl_m <= n_t_45x;
   end
-always @(itclk, initialize, n3v, trbl_m)
+always @(itclk, initialize, trbl_m)
   if (initialize) begin
     trbl <= 1'b0;
-  end else
-  if (~n3v) begin
-    trbl <= 1'b1;
   end else
   if (itclk) begin
     trbl <= trbl_m;
@@ -631,7 +466,7 @@ assign n_t_1x = ~(bcd2 & n_t_33x);
 // data10_l = !(zone8 & rcrb); 
 // data11_l = !(rcrb & zone9); 
 // e34: sn7420 
-assign n_t_10x = ~(~zone2 & ~zone4 & ~zone6 & ~zone6);
+assign n_t_10x = ~(~zone2 & ~zone4 & ~zone6);
 assign bcd4 = ~(~zone7 & ~zone6 & ~zone4 & ~zone5);
 // e35: sn7402 
 assign n_t_5x = ~(rcni_l
@@ -645,91 +480,39 @@ assign n_t_35x = ~(initialize
 // data8_l = !(zone8 & rcrc); 
 // data9_l = !(rcrc & bcd4); 
 // e38: sn7475 
-always @(strobe, i11, strobe, i11, 1'b0)
-  if (strobe & ~i11) begin
-    zone9_m <= 1'b0;
-  end else
-  if (strobe & i11) begin
-    zone9_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone9_m <= 1'b0;
-  end
-always @(strobe, i11, strobe, i11, zone9_m)
+always @(strobe, i11)
   if (strobe & ~i11) begin
     zone9 <= 1'b0;
   end else
   if (strobe & i11) begin
     zone9 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone9 <= zone9_m;
   end
-always @(strobe, i10, strobe, i10, 1'b0)
-  if (strobe & ~i10) begin
-    zone8_m <= 1'b0;
-  end else
-  if (strobe & i10) begin
-    zone8_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone8_m <= 1'b0;
-  end
-always @(strobe, i10, strobe, i10, zone8_m)
+always @(strobe, i10)
   if (strobe & ~i10) begin
     zone8 <= 1'b0;
   end else
   if (strobe & i10) begin
     zone8 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone8 <= zone8_m;
   end
-always @(strobe, i09, strobe, i09, 1'b0)
-  if (strobe & ~i09) begin
-    zone7_m <= 1'b0;
-  end else
-  if (strobe & i09) begin
-    zone7_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone7_m <= 1'b0;
-  end
-always @(strobe, i09, strobe, i09, zone7_m)
+always @(strobe, i09)
   if (strobe & ~i09) begin
     zone7 <= 1'b0;
   end else
   if (strobe & i09) begin
     zone7 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone7 <= zone7_m;
   end
-always @(strobe, i08, strobe, i08, 1'b0)
-  if (strobe & ~i08) begin
-    zone6_m <= 1'b0;
-  end else
-  if (strobe & i08) begin
-    zone6_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    zone6_m <= 1'b0;
-  end
-always @(strobe, i08, strobe, i08, zone6_m)
+always @(strobe, i08)
   if (strobe & ~i08) begin
     zone6 <= 1'b0;
   end else
   if (strobe & i08) begin
     zone6 <= 1'b1;
-  end else
-  if (1'b0) begin
-    zone6 <= zone6_m;
   end
 // e39: sn7440 
 assign read = ~read_l;
 assign strobe = ~n_t_6x;
 // e40: sp380n 
-assign dclr = ~(~n_t_13x);
+assign dclr = n_t_13x;
 assign rdy1_l = ~(n_t_25x
                    | n_t_18x);
 assign rdy = ~rdy1_l;

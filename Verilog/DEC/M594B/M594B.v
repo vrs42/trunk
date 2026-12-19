@@ -27,37 +27,17 @@
 // c20: cpol_use 
 // c21: cpol_use 
 // e1: sn7404 
-module m594b (n_t_18x, n_t_20x, n_t_21x, n_t_22x, n_t_23x, n_t_24x, n_t_25x, n_t_26x, a1, b1, b2, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, n3v3, n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x, p1, p2, r1, r2, s1, s2, t2, u1, u2, v1, v2);
-output n_t_18x;
-output n_t_20x;
-output n_t_21x;
-output n_t_22x;
-output n_t_23x;
-output n_t_24x;
-output n_t_25x;
-output n_t_26x;
-output a1;
+module m594b (b1, c1, d1, d2, e1, f2, h1, k1, l1, m1, n3v3, n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x, p2, r1, s2, u2, v2);
 output b1;
-output b2;
 output c1;
 output d1;
 output d2;
 output e1;
-output e2;
-output f1;
 output f2;
 output h1;
-output h2;
-output j1;
-output j2;
 output k1;
-output k2;
 input l1;
-output l2;
 input m1;
-output m2;
-output n1;
-output n2;
 output n3v3;
 output n_t_10x;
 input n_t_11x;
@@ -74,16 +54,10 @@ output n_t_6x;
 output n_t_7x;
 output n_t_8x;
 output n_t_9x;
-output p1;
 input p2;
 input r1;
-output r2;
-output s1;
 input s2;
-output t2;
-output u1;
 input u2;
-output v1;
 input v2;
 
 

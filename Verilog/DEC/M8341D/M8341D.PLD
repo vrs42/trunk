@@ -37,7 +37,6 @@ pin = mq0_l;
 pin = mq10_l;
 pin = mq11_l;
 pin = mq_0;
-pin = n3vd;
 pin = next_loc;
 pin = rom_11_l;
 pin = rom_12_l;
@@ -297,7 +296,6 @@ n_t_63x = !(eae_on & tp & rom_12);
 n_t_6x = !ac4_11_0;
 n3vc = 'b'1;
 n_t_29x = !n_t_28x;
-n3vc = 'b'1;
 
 /* e5: sn74h74 */
 n_t_65x.ar = !n3vc;
@@ -326,11 +324,9 @@ n_t_28x = !(n_t_27x
           # n_t_18x);
 
 /* e8: sn74h53 */
-/* gdollar_0 = !(ac0_ne_ac1 & n_t_18x
-          # modeb & n_t_30x & norms_or_shl_or_asr_or_lsr
-          # ac2_mq11_0 & n_t_29x); */
-/* gdollar_1 = !gdollar_0; */
-shift_ok = gdollar_0;
+shift_ok = !(ac0_ne_ac1 & n_t_18x
+           # modeb & n_t_30x & norms_or_shl_or_asr_or_lsr
+           # ac2_mq11_0 & n_t_29x);
 
 /* e9: sn7402 */
 etp_or_tp3 = !(etp
@@ -361,13 +357,13 @@ n_t_34x = n_t_70x
 /* e12: sn74h11 */
 ac2_mq11_0 = mq_0 & ac2_8_0 & n_t_6x;
 n_t_64x = etp & shift_ok;
-bac0 = ac0 & n3vc & n3vc;
+bac0 = ac0 & n3vc;
 
 /* e13: sn74h74 */
 n_t_42x.ap = !dvi;
 n_t_42x.d = !ad0_l;
 n_t_42x.ck = n_t_37x;
-n_t_42x.ar = !n3vd;
+n_t_42x.ar = 'b'0;
 n_t_84x.ar = !n_t_73x;
 n_t_84x.d = n_t_74x;
 n_t_84x.ck = etp;
@@ -376,7 +372,7 @@ n_t_7x = !n_t_84x;
 
 /* e14: sn7410 */
 n_t_74x = !(dcm_or_dpic_l & last_step_l & shift_ok);
-n_t_33x = !(n_t_31x & ts3_l & ts3_l);
+n_t_33x = !(n_t_31x & ts3_l);
 n_t_15x = !(eae_on & norms_or_shl_or_asr_or_lsr & fetch_l);
 
 /* e15: sn7412 */
@@ -397,11 +393,11 @@ n_t_15x = !(eae_on & norms_or_shl_or_asr_or_lsr & fetch_l);
 n_t_69x.ar = !n_t_68x;
 n_t_69x.d = n_t_67x;
 n_t_69x.ck = n_t_59x;
-n_t_69x.ap = !n3vd;
-tp2_d.ar = !n3vd;
+n_t_69x.ap = 'b'0;
+tp2_d.ar = 'b'0;
 tp2_d.d = n_t_60x;
 tp2_d.ck = clock_l;
-tp2_d.ap = !n3vd;
+tp2_d.ap = 'b'0;
 n_t_59x = !tp2_d;
 
 /* e18: sn97401 */
@@ -430,12 +426,12 @@ n_t_14x = !rom_24_l;
 eae_on.ar = !init_l;
 eae_on.d = n_t_7x;
 eae_on.ck = etp_or_tp3;
-eae_on.ap = !n3vd;
+eae_on.ap = 'b'0;
 eae_on_l = !eae_on;
 n_t_60x.ar = !n_t_59x;
-n_t_60x.d = n3vd;
+n_t_60x.d = 'b'1;
 n_t_60x.ck = n_t_2x;
-n_t_60x.ap = !n3vd;
+n_t_60x.ap = 'b'0;
 
 /* e22: n8881n */
 /* link_data = !(n_t_50x & bac0); */
@@ -590,16 +586,14 @@ n_t_41x = !n_t_43x;
 n_t_1x = !mq11_l;
 
 /* e43: dm8093 */
-mq_load = etp_or_tp3;
-mq_load.oe = !n_t_52x;
 
 /* Open collector 'wire-or's */
 property atmel {open_collector= ac_load_l};
 !ac_load_l = (n_t_12x & btp3)
-             # (etp)
-             # (n_t_4x & btp3);
+           # etp
+           # (n_t_4x & btp3);
 ac_load_l.oe = (n_t_12x & btp3)
-             # (etp)
+             # etp
              # (n_t_4x & btp3);
 property atmel {open_collector= ac_to_bus_l};
 !ac_to_bus_l = (ts3_l & shift3);
@@ -609,16 +603,16 @@ property atmel {open_collector= ac_to_mq_ena_l};
 ac_to_mq_ena_l.oe = n_t_31x;
 property atmel {open_collector= ad_lk_l};
 !ad_lk_l = (!mq0_l & !lp_shl_or_norms_rp_and_eae_on_l
-        # n_t_34x & !dvi_and_ts3);
+          # n_t_34x & !dvi_and_ts3);
 ad_lk_l.oe = (!mq0_l & !lp_shl_or_norms_rp_and_eae_on_l
-        # n_t_34x & !dvi_and_ts3);
+            # n_t_34x & !dvi_and_ts3);
 property atmel {open_collector= c0};
 !c0 = (n_t_20x & modeb);
 c0.oe = (n_t_20x & modeb);
 property atmel {open_collector= carry_in};
 !carry_in = (ts3_l & n_t_53x)
-            # (n_t_56x & next_loc)
-            # (lp_dcm_or_dpic_or_sam_rp_and_ts3 & eae_on_l);
+          # (n_t_56x & next_loc)
+          # (lp_dcm_or_dpic_or_sam_rp_and_ts3 & eae_on_l);
 carry_in.oe = (ts3_l & n_t_53x)
             # (n_t_56x & next_loc)
             # (lp_dcm_or_dpic_or_sam_rp_and_ts3 & eae_on_l);
@@ -627,58 +621,54 @@ property atmel {open_collector= data1};
 data1.oe = (n_t_13x & gtf_or_ind);
 property atmel {open_collector= data_f};
 !data_f = (lp_dcm_or_dpic_or_sam_rp_and_ts3 & eir2)
-       # (!mq10_l & !last_dvi_l
-       # n_t_82x & !normal_dvi_l);
+        # (!mq10_l & !last_dvi_l
+           # n_t_82x & !normal_dvi_l);
 data_f.oe = (lp_dcm_or_dpic_or_sam_rp_and_ts3 & eir2)
-       # (!mq10_l & !last_dvi_l
-       # n_t_82x & !normal_dvi_l);
+          # (!mq10_l & !last_dvi_l
+             # n_t_82x & !normal_dvi_l);
 property atmel {open_collector= data_t};
 !data_t = (!eir3 & !n_t_5x);
 data_t.oe = (!eir3 & !n_t_5x);
 property atmel {open_collector= en0};
-!en0 = (n_t_57x)
-       # (n_t_56x & next_loc);
-en0.oe = (n_t_57x)
+!en0 = n_t_57x
+     # (n_t_56x & next_loc);
+en0.oe = n_t_57x
        # (n_t_56x & next_loc);
 property atmel {open_collector= en1};
 !en1 = (!n3vc & !n_t_5x
-    # eir3 & !n_t_33x)
-    # (!n_t_1x & !last_dvi_l
-    # n3vb & !normal_dvi_l)
-       # (!mq11_l & !muy_and_eae_on_l);
+      # eir3 & !n_t_33x)
+     # (!n_t_1x & !last_dvi_l
+        # n3vb & !normal_dvi_l)
+     # (!mq11_l & !muy_and_eae_on_l);
 en1.oe = (!n3vc & !n_t_5x
-    # eir3 & !n_t_33x)
-    # (!n_t_1x & !last_dvi_l
-    # n3vb & !normal_dvi_l)
+        # eir3 & !n_t_33x)
+       # (!n_t_1x & !last_dvi_l
+          # n3vb & !normal_dvi_l)
        # (!mq11_l & !muy_and_eae_on_l);
 property atmel {open_collector= en2};
 !en2 = (!n3vc & !rtf
-    # n3vc & !sam_l);
+      # n3vc & !sam_l);
 en2.oe = (!n3vc & !rtf
-    # n3vc & !sam_l);
-!gdollar_0 = (ac0_ne_ac1 & n_t_18x
-          # modeb & n_t_30x & norms_or_shl_or_asr_or_lsr
-          # ac2_mq11_0 & n_t_29x);
-!gdollar_1 = gdollar_0;
+        # n3vc & !sam_l);
 property atmel {open_collector= left_l};
 !left_l = (!n_t_47x & !lp_shl_or_norms_rp_and_eae_on_l)
-       # (!n3vb & !last_dvi_l
-       # div_12_l & !normal_dvi_l);
+        # (!n3vb & !last_dvi_l
+           # div_12_l & !normal_dvi_l);
 left_l.oe = (!n_t_47x & !lp_shl_or_norms_rp_and_eae_on_l)
-       # (!n3vb & !last_dvi_l
-       # div_12_l & !normal_dvi_l);
+          # (!n3vb & !last_dvi_l
+             # div_12_l & !normal_dvi_l);
 property atmel {open_collector= link_data};
 !link_data = (n_t_50x & bac0)
-             # (eae_on_l & dvi)
-             # (n_t_49x);
+           # (eae_on_l & dvi)
+           # n_t_49x;
 link_data.oe = (n_t_50x & bac0)
              # (eae_on_l & dvi)
-             # (n_t_49x);
+             # n_t_49x;
 property atmel {open_collector= link_load};
 !link_load = (btp3 & n_t_71x)
-             # (n_t_44x & n_t_64x)
-             # (n_t_64x & n_t_44x)
-             # (n_t_71x & btp3);
+           # (n_t_44x & n_t_64x)
+           # (n_t_64x & n_t_44x)
+           # (n_t_71x & btp3);
 link_load.oe = (btp3 & n_t_71x)
              # (n_t_44x & n_t_64x)
              # (n_t_64x & n_t_44x)
@@ -688,72 +678,74 @@ property atmel {open_collector= md_disable};
 md_disable.oe = (!eir3 & !n_t_5x);
 property atmel {open_collector= mq_data_l};
 !mq_data_l = (!n3vc & !lp_shl_or_norms_rp_and_eae_on_l
-          # n_t_66x & !dvi_and_ts3);
+            # n_t_66x & !dvi_and_ts3);
 mq_data_l.oe = (!n3vc & !lp_shl_or_norms_rp_and_eae_on_l
-          # n_t_66x & !dvi_and_ts3);
+              # n_t_66x & !dvi_and_ts3);
 property atmel {open_collector= mq_to_bus_l};
 !mq_to_bus_l = (!n_t_5x
-            # n3vc & !n_t_33x);
+              # n3vc & !n_t_33x);
 mq_to_bus_l.oe = (!n_t_5x
-            # n3vc & !n_t_33x);
+                # n3vc & !n_t_33x);
 property atmel {open_collector= n_t_40x};
 !n_t_40x = (!data1 & !rtf
-        # mq0_gt_ac0 & !sam_l)
-        # (!n3vc & !rtf
-        # mq_ge_ac & !sam_l)
-        # (!n3vb & !muy_and_eae_on_l
-        # n_t_1x & !lp_asr_or_lsr_rp_and_eae_on_l);
+          # mq0_gt_ac0 & !sam_l)
+         # (!n3vc & !rtf
+            # mq_ge_ac & !sam_l)
+         # (!n3vb & !muy_and_eae_on_l
+            # n_t_1x & !lp_asr_or_lsr_rp_and_eae_on_l);
 n_t_40x.oe = (!data1 & !rtf
-        # mq0_gt_ac0 & !sam_l)
-        # (!n3vc & !rtf
-        # mq_ge_ac & !sam_l)
-        # (!n3vb & !muy_and_eae_on_l
-        # n_t_1x & !lp_asr_or_lsr_rp_and_eae_on_l);
+            # mq0_gt_ac0 & !sam_l)
+           # (!n3vc & !rtf
+              # mq_ge_ac & !sam_l)
+           # (!n3vb & !muy_and_eae_on_l
+              # n_t_1x & !lp_asr_or_lsr_rp_and_eae_on_l);
 property atmel {open_collector= n_t_43x};
 !n_t_43x = (!n_t_25x & !rtf
-        # btp3 & !sam_l)
-        # (!n3vb & !muy_and_eae_on_l
-        # n_t_64x & !lp_asr_or_lsr_rp_and_eae_on_l);
+          # btp3 & !sam_l)
+         # (!n3vb & !muy_and_eae_on_l
+            # n_t_64x & !lp_asr_or_lsr_rp_and_eae_on_l);
 n_t_43x.oe = (!n_t_25x & !rtf
-        # btp3 & !sam_l)
-        # (!n3vb & !muy_and_eae_on_l
-        # n_t_64x & !lp_asr_or_lsr_rp_and_eae_on_l);
+            # btp3 & !sam_l)
+           # (!n3vb & !muy_and_eae_on_l
+              # n_t_64x & !lp_asr_or_lsr_rp_and_eae_on_l);
 property atmel {open_collector= n_t_46x};
-!n_t_46x = (n_t_12x)
-        # (!n3vb & !last_dvi_l
-        # n3vb & !normal_dvi_l)
-           # (last_dvi_l & eae_on);
-n_t_46x.oe = (n_t_12x)
-        # (!n3vb & !last_dvi_l
-        # n3vb & !normal_dvi_l)
+!n_t_46x = n_t_12x
+         # (!n3vb & !last_dvi_l
+            # n3vb & !normal_dvi_l)
+         # (last_dvi_l & eae_on);
+n_t_46x.oe = n_t_12x
+           # (!n3vb & !last_dvi_l
+              # n3vb & !normal_dvi_l)
            # (last_dvi_l & eae_on);
 property atmel {open_collector= n_t_4x};
 !n_t_4x = (dvi & carry_out_l & n_t_84x)
-          # (dcm_or_dpic_l & rom_15_l);
+        # (dcm_or_dpic_l & rom_15_l);
 n_t_4x.oe = (dvi & carry_out_l & n_t_84x)
           # (dcm_or_dpic_l & rom_15_l);
 property atmel {open_collector= not_last_xfer};
 !not_last_xfer = (n_t_69x & n_t_4x);
 not_last_xfer.oe = (n_t_69x & n_t_4x);
 property atmel {open_collector= restart};
-!restart = (n_t_3x)
-           # (n_t_3x);
-restart.oe = (n_t_3x)
-           # (n_t_3x);
+!restart = n_t_3x;
+restart.oe = n_t_3x;
 property atmel {open_collector= right_l};
 !right_l = (!muy_and_eae_on_l
-        # shift_ok & !lp_asr_or_lsr_rp_and_eae_on_l);
+          # shift_ok & !lp_asr_or_lsr_rp_and_eae_on_l);
 right_l.oe = (!muy_and_eae_on_l
-        # shift_ok & !lp_asr_or_lsr_rp_and_eae_on_l);
+            # shift_ok & !lp_asr_or_lsr_rp_and_eae_on_l);
 property atmel {open_collector= shl_ena_l};
 !shl_ena_l = (!n_t_47x & !lp_shl_or_norms_rp_and_eae_on_l
-          # n3vb & !dvi_and_ts3);
+            # n3vb & !dvi_and_ts3);
 shl_ena_l.oe = (!n_t_47x & !lp_shl_or_norms_rp_and_eae_on_l
-          # n3vb & !dvi_and_ts3);
+              # n3vb & !dvi_and_ts3);
 property atmel {open_collector= skip};
 !skip = (ac2_8_0 & ac_0 & n_t_14x)
-        # (next_loc)
-        # (n_t_13x & n_t_39x);
+      # next_loc
+      # (n_t_13x & n_t_39x);
 skip.oe = (ac2_8_0 & ac_0 & n_t_14x)
-        # (next_loc)
+        # next_loc
         # (n_t_13x & n_t_39x);
+
+/* Tri-state outputs */
+mq_load = etp_or_tp3;
+mq_load.oe = !n_t_52x;

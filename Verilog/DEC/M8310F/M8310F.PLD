@@ -32,7 +32,6 @@ pin = link_data_l;
 pin = mq00_03eq0_l;
 pin = mq04_11eq0_l;
 pin = n3b;
-pin = n3va;
 pin = n_t_26x;
 pin = n_t_2x;
 
@@ -479,14 +478,14 @@ n_t_36x = !(pause_l
 /* twice_l = !(op1ts3 & bmd10); */
 
 /* e24: sn74151 */
-!n_t_13x = n_t_16x & !'b'0 & !right_l & !left_l & !twice_l
-    # n_t_16x  & !'b'0 & !right_l & !left_l &  twice_l
-    # ad10_l  & !'b'0 & !right_l &  left_l & !twice_l
-    # ad11_l  & !'b'0 & !right_l &  left_l &  twice_l
-    # ad01_l & !'b'0 &  right_l & !left_l & !twice_l
-    # ad00_l & !'b'0 &  right_l & !left_l &  twice_l
-    # n_t_16x & !'b'0 &  right_l &  left_l & !twice_l
-    # n_t_16x & !'b'0 &  right_l &  left_l &  twice_l;
+!n_t_13x = n_t_16x & !right_l & !left_l & !twice_l
+         # n_t_16x & !right_l & !left_l & twice_l
+         # ad10_l & !right_l & left_l & !twice_l
+         # ad11_l & !right_l & left_l & twice_l
+         # ad01_l & right_l & !left_l & !twice_l
+         # ad00_l & right_l & !left_l & twice_l
+         # n_t_16x & right_l & left_l & !twice_l
+         # n_t_16x & right_l & left_l & twice_l;
 
 /* e25: sn7402 */
 n_t_55x = !(ind2
@@ -531,7 +530,7 @@ ets3_l = ts3_l
 btp2 = tp2;
 
 /* e30: sn7420 */
-n_t_12x = !(n_t_13x & n_t_15x & n_t_15x);
+n_t_12x = !(n_t_13x & n_t_15x);
 n_t_72x = !(opr_iot_l & bf & n_t_76x & jmp_l);
 
 /* e31: sn7410 */
@@ -549,12 +548,12 @@ n_t_24x = !carry_out_l;
 link.ar = !n_t_7x;
 link.d = n_t_8x;
 link.ck = n_t_6x;
-link.ap = !n3va;
+link.ap = 'b'0;
 n_t_22x = !link;
-ov.ar = !n3va;
+ov.ar = 'b'0;
 ov.d = carry_out_l;
 ov.ck = btp2;
-ov.ap = !n3va;
+ov.ap = 'b'0;
 
 /* e34: sn7404 */
 bf = !f_l;
@@ -719,77 +718,77 @@ iszets3 = !(isz_l
 /* Open collector 'wire-or's */
 property atmel {open_collector= ac2bus_l};
 !ac2bus_l = (n_t_56x & c2_l)
-            # (n_t_55x & bts1)
-            # (bf & bts2)
-            # (bf & n_t_45x & n_t_42x)
-            # (dcaets2)
-            # (tadets3);
+          # (n_t_55x & bts1)
+          # (bf & bts2)
+          # (bf & n_t_45x & n_t_42x)
+          # dcaets2
+          # tadets3;
 ac2bus_l.oe = (n_t_56x & c2_l)
             # (n_t_55x & bts1)
             # (bf & bts2)
             # (bf & n_t_45x & n_t_42x)
-            # (dcaets2)
-            # (tadets3);
+            # dcaets2
+            # tadets3;
 property atmel {open_collector= ac_load_l};
 !ac_load_l = (btp3 & n_t_28x)
-             # (c2_l & bus_strobe);
+           # (c2_l & bus_strobe);
 ac_load_l.oe = (btp3 & n_t_28x)
              # (c2_l & bus_strobe);
 property atmel {open_collector= carry_in_l};
 !carry_in_l = (skip1 & ts4fset_not_ms_dis)
-              # (jmsets2 & skip1)
-              # (bf_kc & bts1)
-              # (bmd11 & op1ts3)
-              # (bd & bts2)
-              # (iszets2)
-              # (rom_l & cpma_dis_l & jmsets3);
+            # (jmsets2 & skip1)
+            # (bf_kc & bts1)
+            # (bmd11 & op1ts3)
+            # (bd & bts2)
+            # iszets2
+            # (rom_l & cpma_dis_l & jmsets3);
 carry_in_l.oe = (skip1 & ts4fset_not_ms_dis)
               # (jmsets2 & skip1)
               # (bf_kc & bts1)
               # (bmd11 & op1ts3)
               # (bd & bts2)
-              # (iszets2)
+              # iszets2
               # (rom_l & cpma_dis_l & jmsets3);
 property atmel {open_collector= cpma_load_l};
-!cpma_load_l = (tp4_not_malc)
-               # (pulse_la & keycontrol_l);
-cpma_load_l.oe = (tp4_not_malc)
+!cpma_load_l = tp4_not_malc
+             # (pulse_la & keycontrol_l);
+cpma_load_l.oe = tp4_not_malc
                # (pulse_la & keycontrol_l);
 !d_l = (n_t_77x & ms_dis_l);
 property atmel {open_collector= data_f};
 !data_f = (bmd06 & op1ts3)
-          # (data_t);
+        # data_t;
 data_f.oe = (bmd06 & op1ts3)
-          # (data_t);
+          # data_t;
 property atmel {open_collector= data_t};
 !data_t = (bts2 & bms_dis)
-          # (dcaets2)
-          # (tadets3)
-          # (bts3 & opr_iot & n_t_39x)
-          # (n_t_38x);
+        # dcaets2
+        # tadets3
+        # (bts3 & opr_iot & n_t_39x)
+        # n_t_38x;
 data_t.oe = (bts2 & bms_dis)
-          # (dcaets2)
-          # (tadets3)
+          # dcaets2
+          # tadets3
           # (bts3 & opr_iot & n_t_39x)
-          # (n_t_38x);
+          # n_t_38x;
 !e_l = (n_t_73x & ms_dis_l);
 property atmel {open_collector= en0};
 !en0 = (bts1 & bf_kc)
-       # (n_t_49x)
-       # (n_t_48x)
-       # (jmsets3);
+     # n_t_49x
+     # n_t_48x
+     # jmsets3;
 en0.oe = (bts1 & bf_kc)
-       # (n_t_49x)
-       # (n_t_48x)
-       # (jmsets3);
+       # n_t_49x
+       # n_t_48x
+       # jmsets3;
 property atmel {open_collector= en1};
 !en1 = (bts4 & d_not_jmp)
-       # (n_t_48x)
-       # (tadets3)
-       # (bd & bts3 & jmp);
+     # n_t_48x
+     # tadets3
+     # (bd & bts3 & jmp);
 en1.oe = (bts4 & d_not_jmp)
-       # (n_t_48x)
-       # (tadets3)
+       # n_t_48x
+       # tadets3
        # (bd & bts3 & jmp);
 property atmel {open_collector= en2};
 !en2 = n_t_48x;
@@ -815,11 +814,11 @@ property atmel {open_collector= ir2_l};
 ir2_l.oe = (ms_dis_l & n_t_62x);
 property atmel {open_collector= left_l};
 !left_l = (bmd09 & op1ts3)
-          # (andets3)
-          # (n_t_3x);
+        # andets3
+        # n_t_3x;
 left_l.oe = (bmd09 & op1ts3)
-          # (andets3)
-          # (n_t_3x);
+          # andets3
+          # n_t_3x;
 property atmel {open_collector= link_l};
 !link_l = link;
 link_l.oe = link;
@@ -828,7 +827,7 @@ property atmel {open_collector= md_dis};
 md_dis.oe = (bms_dis & bk_dc_l);
 property atmel {open_collector= mq2bus_l};
 !mq2bus_l = (ind1 & bts1 & n_t_47x)
-            # (opets3 & bmd05 & pause_l);
+          # (opets3 & bmd05 & pause_l);
 mq2bus_l.oe = (ind1 & bts1 & n_t_47x)
             # (opets3 & bmd05 & pause_l);
 property atmel {open_collector= mq_load_l};
@@ -845,34 +844,34 @@ property atmel {open_collector= n_t_17x};
 n_t_17x.oe = (n_t_25x & run);
 property atmel {open_collector= n_t_30x};
 !n_t_30x = (op2ts3 & n_t_43x)
-           # (n_t_29x)
-           # (ov & iszets3);
+         # n_t_29x
+         # (ov & iszets3);
 n_t_30x.oe = (op2ts3 & n_t_43x)
-           # (n_t_29x)
+           # n_t_29x
            # (ov & iszets3);
 property atmel {open_collector= n_t_34x};
-!n_t_34x = (initialize)
-           # (bf & tp1)
-           # (jmse & btp2);
-n_t_34x.oe = (initialize)
+!n_t_34x = initialize
+         # (bf & tp1)
+         # (jmse & btp2);
+n_t_34x.oe = initialize
            # (bf & tp1)
            # (jmse & btp2);
 property atmel {open_collector= n_t_35x};
 !n_t_35x = (aceq0 & bmd06)
-           # (ac00 & bmd05)
-           # (bmd07 & link);
+         # (ac00 & bmd05)
+         # (bmd07 & link);
 n_t_35x.oe = (aceq0 & bmd06)
            # (ac00 & bmd05)
            # (bmd07 & link);
 property atmel {open_collector= n_t_37x};
 !n_t_37x = (bts4 & bkc)
-           # (fe_fd_l & ts4fset_not_ms_dis)
-           # (n_t_36x & c1_l)
-           # (jmsets2);
+         # (fe_fd_l & ts4fset_not_ms_dis)
+         # (n_t_36x & c1_l)
+         # jmsets2;
 n_t_37x.oe = (bts4 & bkc)
            # (fe_fd_l & ts4fset_not_ms_dis)
            # (n_t_36x & c1_l)
-           # (jmsets2);
+           # jmsets2;
 property atmel {open_collector= n_t_44x};
 !n_t_44x = (bts3 & md04_l & oprf);
 n_t_44x.oe = (bts3 & md04_l & oprf);
@@ -881,30 +880,30 @@ property atmel {open_collector= n_t_6x};
 n_t_6x.oe = n_t_9x;
 property atmel {open_collector= n_t_9x};
 !n_t_9x = (n_t_81x & btp3)
-          # (n_t_10x);
+        # n_t_10x;
 n_t_9x.oe = (n_t_81x & btp3)
-          # (n_t_10x);
+          # n_t_10x;
 property atmel {open_collector= overflow_l};
 !overflow_l = (ov & bts3);
 overflow_l.oe = (ov & bts3);
 property atmel {open_collector= pc_load_l};
 !pc_load_l = (bus_strobe & n_t_31x)
-             # (jmp & btp3)
-             # (bf_kc & tp1)
-             # (jmse & btp3);
+           # (jmp & btp3)
+           # (bf_kc & tp1)
+           # (jmse & btp3);
 pc_load_l.oe = (bus_strobe & n_t_31x)
              # (jmp & btp3)
              # (bf_kc & tp1)
              # (jmse & btp3);
 property atmel {open_collector= right_l};
 !right_l = (bmd08 & op1ts3)
-           # (andets3)
-           # (n_t_3x);
+         # andets3
+         # n_t_3x;
 right_l.oe = (bmd08 & op1ts3)
-           # (andets3)
-           # (n_t_3x);
+           # andets3
+           # n_t_3x;
 property atmel {open_collector= twice_l};
 !twice_l = (op1ts3 & bmd10)
-           # (n_t_3x);
+         # n_t_3x;
 twice_l.oe = (op1ts3 & bmd10)
-           # (n_t_3x);
+           # n_t_3x;

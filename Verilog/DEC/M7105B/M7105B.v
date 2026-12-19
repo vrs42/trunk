@@ -101,7 +101,7 @@ output brk_in_prog_l;
 output brk_rq;
 output clr_sector_ad_l;
 output cpma_dis_l;
-inout reg crc16;
+output reg crc16;
 input data0_l;
 input data1_l;
 input data2_l;
@@ -111,7 +111,7 @@ input data5_l;
 input data6_l;
 input data7_l;
 inout data_enab_l;
-inout reg data_enable;
+output reg data_enable;
 output drive_status_bad;
 output dsk_cyl_ad128_l;
 output dsk_cyl_ad16_l;
@@ -128,17 +128,17 @@ output dsk_drive3_l;
 output ema0_l;
 output ema1_l;
 output ema2_l;
-inout reg enab_int;
-inout reg enab_seek_done;
-inout reg function00;
-inout reg function01;
-inout reg function02;
-inout reg half_block;
+output reg enab_int;
+output reg enab_seek_done;
+output reg function00;
+output reg function01;
+output reg function02;
+output reg half_block;
 output hi_data_in;
 inout hi_main_shft_l;
 output hi_rd_clk;
 input int_strobe;
-inout reg last_brk;
+output reg last_brk;
 inout ld_cmd_reg;
 output lo_main_data;
 output lo_main_shft_l;
@@ -154,7 +154,7 @@ output ma6_l;
 output ma7_l;
 output ma8_l;
 output ma9_l;
-inout reg main;
+output reg main;
 inout main_l;
 inout main_pl;
 output mak_l;
@@ -274,7 +274,6 @@ wire bdata3;
 wire bdata4;
 wire bdata5;
 wire bdata6;
-wire btp4;
 wire clr_dsk_ad_l;
 wire crc_main_data_l;
 wire crc_main_shft_l;
@@ -317,15 +316,14 @@ wire n_t_55x;
 wire n_t_5x;
 wire n_t_6x;
 wire n_t_7x;
-wire n_t_9x;
 wire set_main_brk_l;
 wire shft_cmd_reg;
 wire start_clr_l;
-always @(ld_shft_cmd_reg_l, clr_all_l, bdata0, n6rk6, n6rk7, function00, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, bdata0, n6rk6, n6rk7, function00)
   if (~clr_all_l) begin
     function00_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     function00_m <= bdata0 & n6rk6 & ~n6rk7
                        | function00 & ~n6rk6 & ~n6rk7;
   end
@@ -336,11 +334,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, function00_m)
   if (~ld_shft_cmd_reg_l) begin
     function00 <= function00_m;
   end
-always @(ld_shft_cmd_reg_l, clr_all_l, function00, n6rk7, bdata1, n6rk6, n6rk7, function01, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, function00, n6rk7, bdata1, n6rk6, function01)
   if (~clr_all_l) begin
     function01_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     function01_m <= function00 & n6rk7
                        | bdata1 & n6rk6 & ~n6rk7
                        | function01 & ~n6rk6 & ~n6rk7;
@@ -352,11 +350,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, function01_m)
   if (~ld_shft_cmd_reg_l) begin
     function01 <= function01_m;
   end
-always @(ld_shft_cmd_reg_l, clr_all_l, function01, n6rk7, bdata2, n6rk6, n6rk7, function02, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, function01, n6rk7, bdata2, n6rk6, function02)
   if (~clr_all_l) begin
     function02_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     function02_m <= function01 & n6rk7
                        | bdata2 & n6rk6 & ~n6rk7
                        | function02 & ~n6rk6 & ~n6rk7;
@@ -368,11 +366,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, function02_m)
   if (~ld_shft_cmd_reg_l) begin
     function02 <= function02_m;
   end
-always @(ld_shft_cmd_reg_l, clr_all_l, function02, n6rk7, bdata3, n6rk6, n6rk7, enab_int, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, function02, n6rk7, bdata3, n6rk6, enab_int)
   if (~clr_all_l) begin
     enab_int_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     enab_int_m <= function02 & n6rk7
                      | bdata3 & n6rk6 & ~n6rk7
                      | enab_int & ~n6rk6 & ~n6rk7;
@@ -385,11 +383,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, enab_int_m)
     enab_int <= enab_int_m;
   end
 // e3: dec8271 
-always @(ld_shft_cmd_reg_l, clr_all_l, enab_int, n6rk7, bdata4, n6rk6, n6rk7, enab_seek_done, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, enab_int, n6rk7, bdata4, n6rk6, enab_seek_done)
   if (~clr_all_l) begin
     enab_seek_done_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     enab_seek_done_m <= enab_int & n6rk7
                            | bdata4 & n6rk6 & ~n6rk7
                            | enab_seek_done & ~n6rk6 & ~n6rk7;
@@ -401,11 +399,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, enab_seek_done_m)
   if (~ld_shft_cmd_reg_l) begin
     enab_seek_done <= enab_seek_done_m;
   end
-always @(ld_shft_cmd_reg_l, clr_all_l, enab_seek_done, n6rk7, bdata5, n6rk6, n6rk7, half_block, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, enab_seek_done, n6rk7, bdata5, n6rk6, half_block)
   if (~clr_all_l) begin
     half_block_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     half_block_m <= enab_seek_done & n6rk7
                        | bdata5 & n6rk6 & ~n6rk7
                        | half_block & ~n6rk6 & ~n6rk7;
@@ -417,11 +415,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, half_block_m)
   if (~ld_shft_cmd_reg_l) begin
     half_block <= half_block_m;
   end
-always @(ld_shft_cmd_reg_l, clr_all_l, half_block, n6rk7, bdata6, n6rk6, n6rk7, ema0, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, half_block, n6rk7, bdata6, n6rk6, ema0)
   if (~clr_all_l) begin
     ema0_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     ema0_m <= half_block & n6rk7
                  | bdata6 & n6rk6 & ~n6rk7
                  | ema0 & ~n6rk6 & ~n6rk7;
@@ -433,11 +431,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, ema0_m)
   if (~ld_shft_cmd_reg_l) begin
     ema0 <= ema0_m;
   end
-always @(ld_shft_cmd_reg_l, clr_all_l, ema0, n6rk7, bdata7, n6rk6, n6rk7, ema1, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, ema0, n6rk7, bdata7, n6rk6, ema1)
   if (~clr_all_l) begin
     ema1_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     ema1_m <= ema0 & n6rk7
                  | bdata7 & n6rk6 & ~n6rk7
                  | ema1 & ~n6rk6 & ~n6rk7;
@@ -450,17 +448,17 @@ always @(ld_shft_cmd_reg_l, clr_all_l, ema1_m)
     ema1 <= ema1_m;
   end
 // e4: sn7496 
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata4, crc8)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata4, crc8)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc9_m <= 1'b0;
   end else
   if (ld_disk_addrs & bdata4) begin
     crc9_m <= 1'b1;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc9_m <= crc8;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata4, crc9_m)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata4, crc9_m)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc9 <= 1'b0;
   end else
@@ -470,17 +468,17 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata4, crc9_m)
   if (n_t_2x) begin
     crc9 <= crc9_m;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata5, crc9)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata5, crc9)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc10_m <= 1'b0;
   end else
   if (ld_disk_addrs & bdata5) begin
     crc10_m <= 1'b1;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc10_m <= crc9;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata5, crc10_m)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata5, crc10_m)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc10 <= 1'b0;
   end else
@@ -490,17 +488,17 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata5, crc10_m)
   if (n_t_2x) begin
     crc10 <= crc10_m;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata6, crc10)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata6, crc10)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc11_m <= 1'b0;
   end else
   if (ld_disk_addrs & bdata6) begin
     crc11_m <= 1'b1;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc11_m <= crc10;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata6, crc11_m)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata6, crc11_m)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc11 <= 1'b0;
   end else
@@ -514,7 +512,7 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, crc11)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc12_m <= 1'b0;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc12_m <= crc11;
   end
 always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, crc12_m)
@@ -528,7 +526,7 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, crc12)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc13_m <= 1'b0;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc13_m <= crc12;
   end
 always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, crc13_m)
@@ -539,22 +537,22 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, crc13_m)
     crc13 <= crc13_m;
   end
 // e5: ds75452n 
-// dsk_cyl_ad1_l = !(!(crc11 & strobe)); 
-// dsk_cyl_ad8_l = !(!(crc8 & strobe)); 
+// dsk_cyl_ad1_l = !(crc11 & strobe); 
+// dsk_cyl_ad8_l = !(crc8 & strobe); 
 // e6: ds75452n 
-// dsk_cyl_ad4_l = !(!(strobe & crc9)); 
-// dsk_cyl_ad2_l = !(!(crc10 & strobe)); 
+// dsk_cyl_ad4_l = !(strobe & crc9); 
+// dsk_cyl_ad2_l = !(crc10 & strobe); 
 // e7: n8881n 
 // ma3_l = !(n_t_39x & mak); 
 // ma2_l = !(n_t_38x & mak); 
 // ma1_l = !(mak & n_t_37x); 
 // ma0_l = !(mak & n_t_26x); 
 // e8: sn74161 
-always @(n_t_29x, clr_all_l, bdata3, n6rk4_l, n_t_19x, n6rk4_l, bdata3, n6rk4_l, n_t_19x, n6rk4_l, n_t_39x)
+always @(n_t_29x, clr_all_l, bdata3, n6rk4_l, n_t_19x, n_t_39x)
   if (~clr_all_l) begin
     n_t_39x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_39x_m <= ~(~bdata3 & ~n6rk4_l) & (n_t_19x
                                              | ~n6rk4_l)? (~(bdata3 & ~n6rk4_l) & (n_t_19x
                                             | ~n6rk4_l)? ~n_t_39x: 1'b1) : (~(bdata3 & ~n6rk4_l) & (n_t_19x
@@ -564,14 +562,14 @@ always @(n_t_29x, clr_all_l, n_t_39x_m)
   if (~clr_all_l) begin
     n_t_39x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_39x <= n_t_39x_m;
   end
-always @(n_t_29x, clr_all_l, bdata2, n6rk4_l, n_t_19x, n_t_39x, n6rk4_l, bdata2, n6rk4_l, n_t_19x, n_t_39x, n6rk4_l, n_t_38x)
+always @(n_t_29x, clr_all_l, bdata2, n6rk4_l, n_t_19x, n_t_39x, n_t_38x)
   if (~clr_all_l) begin
     n_t_38x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_38x_m <= ~(~bdata2 & ~n6rk4_l) & ((n_t_19x & n_t_39x)
                                              | ~n6rk4_l)? (~(bdata2 & ~n6rk4_l) & ((n_t_19x & n_t_39x)
                                             | ~n6rk4_l)? ~n_t_38x: 1'b1) : (~(bdata2 & ~n6rk4_l) & ((n_t_19x & n_t_39x)
@@ -581,14 +579,14 @@ always @(n_t_29x, clr_all_l, n_t_38x_m)
   if (~clr_all_l) begin
     n_t_38x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_38x <= n_t_38x_m;
   end
-always @(n_t_29x, clr_all_l, bdata1, n6rk4_l, n_t_19x, n_t_39x, n_t_38x, n6rk4_l, bdata1, n6rk4_l, n_t_19x, n_t_39x, n_t_38x, n6rk4_l, n_t_37x)
+always @(n_t_29x, clr_all_l, bdata1, n6rk4_l, n_t_19x, n_t_39x, n_t_38x, n_t_37x)
   if (~clr_all_l) begin
     n_t_37x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_37x_m <= ~(~bdata1 & ~n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x)
                                              | ~n6rk4_l)? (~(bdata1 & ~n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x)
                                             | ~n6rk4_l)? ~n_t_37x: 1'b1) : (~(bdata1 & ~n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x)
@@ -598,14 +596,14 @@ always @(n_t_29x, clr_all_l, n_t_37x_m)
   if (~clr_all_l) begin
     n_t_37x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_37x <= n_t_37x_m;
   end
-always @(n_t_29x, clr_all_l, bdata0, n6rk4_l, n_t_19x, n_t_39x, n_t_38x, n_t_37x, n6rk4_l, bdata0, n6rk4_l, n_t_19x, n_t_39x, n_t_38x, n_t_37x, n6rk4_l, n_t_26x)
+always @(n_t_29x, clr_all_l, bdata0, n6rk4_l, n_t_19x, n_t_39x, n_t_38x, n_t_37x, n_t_26x)
   if (~clr_all_l) begin
     n_t_26x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_26x_m <= ~(~bdata0 & ~n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x & n_t_37x)
                                              | ~n6rk4_l)? (~(bdata0 & ~n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x & n_t_37x)
                                             | ~n6rk4_l)? ~n_t_26x: 1'b1) : (~(bdata0 & ~n6rk4_l) & ((n_t_19x & n_t_39x & n_t_38x & n_t_37x)
@@ -615,7 +613,7 @@ always @(n_t_29x, clr_all_l, n_t_26x_m)
   if (~clr_all_l) begin
     n_t_26x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_26x <= n_t_26x_m;
   end
 // e9: sn7452 
@@ -628,11 +626,11 @@ assign drive1_l = ~(~unit_sel0 & unit_sel1 & ~ld_cmd_reg);
 assign drive2_l = ~(unit_sel0 & ~unit_sel1 & ~ld_cmd_reg);
 assign drive3_l = ~(unit_sel0 & unit_sel1 & ~ld_cmd_reg);
 // e11: ds75451n 
-// dsk_drive1_l = !drive1_l; 
-// dsk_drive0_l = !drive0_l; 
+// dsk_drive1_l = drive1_l; 
+// dsk_drive0_l = drive0_l; 
 // e12: ds75451n 
-// dsk_drive3_l = !drive3_l; 
-// dsk_drive2_l = !drive2_l; 
+// dsk_drive3_l = drive3_l; 
+// dsk_drive2_l = drive2_l; 
 // e13: sp380n 
 assign bdata3 = ~(data_enab_l
                    | data3_l);
@@ -643,17 +641,17 @@ assign bdata0 = ~(data_enab_l
 assign bdata1 = ~(data_enab_l
                    | data1_l);
 // e14: sn7496 
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, ext_cyl_addrs, crc3)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ext_cyl_addrs, crc3)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc4_m <= 1'b0;
   end else
   if (ld_disk_addrs & ext_cyl_addrs) begin
     crc4_m <= 1'b1;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc4_m <= crc3;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, ext_cyl_addrs, crc4_m)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ext_cyl_addrs, crc4_m)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc4 <= 1'b0;
   end else
@@ -663,17 +661,17 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, ext_cyl_addrs, crc4
   if (n_t_2x) begin
     crc4 <= crc4_m;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata0, crc4)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata0, crc4)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc5_m <= 1'b0;
   end else
   if (ld_disk_addrs & bdata0) begin
     crc5_m <= 1'b1;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc5_m <= crc4;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata0, crc5_m)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata0, crc5_m)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc5 <= 1'b0;
   end else
@@ -683,17 +681,17 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata0, crc5_m)
   if (n_t_2x) begin
     crc5 <= crc5_m;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata1, crc5)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata1, crc5)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc6_m <= 1'b0;
   end else
   if (ld_disk_addrs & bdata1) begin
     crc6_m <= 1'b1;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc6_m <= crc5;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata1, crc6_m)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata1, crc6_m)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc6 <= 1'b0;
   end else
@@ -703,17 +701,17 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata1, crc6_m)
   if (n_t_2x) begin
     crc6 <= crc6_m;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata2, crc6)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata2, crc6)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc7_m <= 1'b0;
   end else
   if (ld_disk_addrs & bdata2) begin
     crc7_m <= 1'b1;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc7_m <= crc6;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata2, crc7_m)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata2, crc7_m)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc7 <= 1'b0;
   end else
@@ -723,17 +721,17 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata2, crc7_m)
   if (n_t_2x) begin
     crc7 <= crc7_m;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata3, crc7)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata3, crc7)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc8_m <= 1'b0;
   end else
   if (ld_disk_addrs & bdata3) begin
     crc8_m <= 1'b1;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc8_m <= crc7;
   end
-always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata3, crc8_m)
+always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, bdata3, crc8_m)
   if (~ld_disk_addrs & ~clr_dsk_ad_l) begin
     crc8 <= 1'b0;
   end else
@@ -744,17 +742,17 @@ always @(n_t_2x, ld_disk_addrs, clr_dsk_ad_l, ld_disk_addrs, bdata3, crc8_m)
     crc8 <= crc8_m;
   end
 // e15: ds75452n 
-// dsk_cyl_ad16_l = !(!(strobe & crc7)); 
-// dsk_cyl_ad32_l = !(!(strobe & crc6)); 
+// dsk_cyl_ad16_l = !(strobe & crc7); 
+// dsk_cyl_ad32_l = !(strobe & crc6); 
 // e16: ds75452n 
-// dsk_cyl_ad128_l = !(!(strobe & crc4)); 
-// dsk_cyl_ad64_l = !(!(crc5 & strobe)); 
+// dsk_cyl_ad128_l = !(strobe & crc4); 
+// dsk_cyl_ad64_l = !(crc5 & strobe); 
 // e17: dec8271 
-always @(ld_shft_cmd_reg_l, clr_all_l, ema1, n6rk7, bdata8, n6rk6, n6rk7, ema2, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, ema1, n6rk7, bdata8, n6rk6, ema2)
   if (~clr_all_l) begin
     ema2_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     ema2_m <= ema1 & n6rk7
                  | bdata8 & n6rk6 & ~n6rk7
                  | ema2 & ~n6rk6 & ~n6rk7;
@@ -766,11 +764,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, ema2_m)
   if (~ld_shft_cmd_reg_l) begin
     ema2 <= ema2_m;
   end
-always @(ld_shft_cmd_reg_l, clr_all_l, ema2, n6rk7, bdata9, n6rk6, n6rk7, unit_sel0, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, ema2, n6rk7, bdata9, n6rk6, unit_sel0)
   if (~clr_all_l) begin
     unit_sel0_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     unit_sel0_m <= ema2 & n6rk7
                       | bdata9 & n6rk6 & ~n6rk7
                       | unit_sel0 & ~n6rk6 & ~n6rk7;
@@ -782,11 +780,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, unit_sel0_m)
   if (~ld_shft_cmd_reg_l) begin
     unit_sel0 <= unit_sel0_m;
   end
-always @(ld_shft_cmd_reg_l, clr_all_l, unit_sel0, n6rk7, bdata10, n6rk6, n6rk7, unit_sel1, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, unit_sel0, n6rk7, bdata10, n6rk6, unit_sel1)
   if (~clr_all_l) begin
     unit_sel1_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     unit_sel1_m <= unit_sel0 & n6rk7
                       | bdata10 & n6rk6 & ~n6rk7
                       | unit_sel1 & ~n6rk6 & ~n6rk7;
@@ -798,11 +796,11 @@ always @(ld_shft_cmd_reg_l, clr_all_l, unit_sel1_m)
   if (~ld_shft_cmd_reg_l) begin
     unit_sel1 <= unit_sel1_m;
   end
-always @(ld_shft_cmd_reg_l, clr_all_l, unit_sel1, n6rk7, bdata11, n6rk6, n6rk7, ext_cyl_addrs, n6rk6, n6rk7)
+always @(ld_shft_cmd_reg_l, clr_all_l, unit_sel1, n6rk7, bdata11, n6rk6, ext_cyl_addrs)
   if (~clr_all_l) begin
     ext_cyl_addrs_m <= 1'b0;
   end else
-  if (~(~ld_shft_cmd_reg_l)) begin
+  if (ld_shft_cmd_reg_l) begin
     ext_cyl_addrs_m <= unit_sel1 & n6rk7
                           | bdata11 & n6rk6 & ~n6rk7
                           | ext_cyl_addrs & ~n6rk6 & ~n6rk7;
@@ -815,25 +813,25 @@ always @(ld_shft_cmd_reg_l, clr_all_l, ext_cyl_addrs_m)
     ext_cyl_addrs <= ext_cyl_addrs_m;
   end
 // e18: sn74161 
-always @(n_t_29x, clr_all_l, bdata11, n6rk4_l, bdata11, n6rk4_l, n_t_47x)
+always @(n_t_29x, clr_all_l, bdata11, n6rk4_l, n_t_47x)
   if (~clr_all_l) begin
     n_t_47x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_47x_m <= ~(~bdata11 & ~n6rk4_l)? (~(bdata11 & ~n6rk4_l)? ~n_t_47x: 1'b1) : (~(bdata11 & ~n6rk4_l)? 1'b0: n_t_47x);
   end
 always @(n_t_29x, clr_all_l, n_t_47x_m)
   if (~clr_all_l) begin
     n_t_47x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_47x <= n_t_47x_m;
   end
-always @(n_t_29x, clr_all_l, bdata10, n6rk4_l, n_t_47x, n6rk4_l, bdata10, n6rk4_l, n_t_47x, n6rk4_l, n_t_44x)
+always @(n_t_29x, clr_all_l, bdata10, n6rk4_l, n_t_47x, n_t_44x)
   if (~clr_all_l) begin
     n_t_44x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_44x_m <= ~(~bdata10 & ~n6rk4_l) & (n_t_47x
                                               | ~n6rk4_l)? (~(bdata10 & ~n6rk4_l) & (n_t_47x
                                              | ~n6rk4_l)? ~n_t_44x: 1'b1) : (~(bdata10 & ~n6rk4_l) & (n_t_47x
@@ -843,14 +841,14 @@ always @(n_t_29x, clr_all_l, n_t_44x_m)
   if (~clr_all_l) begin
     n_t_44x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_44x <= n_t_44x_m;
   end
-always @(n_t_29x, clr_all_l, bdata9, n6rk4_l, n_t_47x, n_t_44x, n6rk4_l, bdata9, n6rk4_l, n_t_47x, n_t_44x, n6rk4_l, n_t_45x)
+always @(n_t_29x, clr_all_l, bdata9, n6rk4_l, n_t_47x, n_t_44x, n_t_45x)
   if (~clr_all_l) begin
     n_t_45x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_45x_m <= ~(~bdata9 & ~n6rk4_l) & ((n_t_47x & n_t_44x)
                                              | ~n6rk4_l)? (~(bdata9 & ~n6rk4_l) & ((n_t_47x & n_t_44x)
                                             | ~n6rk4_l)? ~n_t_45x: 1'b1) : (~(bdata9 & ~n6rk4_l) & ((n_t_47x & n_t_44x)
@@ -860,14 +858,14 @@ always @(n_t_29x, clr_all_l, n_t_45x_m)
   if (~clr_all_l) begin
     n_t_45x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_45x <= n_t_45x_m;
   end
-always @(n_t_29x, clr_all_l, bdata8, n6rk4_l, n_t_47x, n_t_44x, n_t_45x, n6rk4_l, bdata8, n6rk4_l, n_t_47x, n_t_44x, n_t_45x, n6rk4_l, n_t_42x)
+always @(n_t_29x, clr_all_l, bdata8, n6rk4_l, n_t_47x, n_t_44x, n_t_45x, n_t_42x)
   if (~clr_all_l) begin
     n_t_42x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_42x_m <= ~(~bdata8 & ~n6rk4_l) & ((n_t_47x & n_t_44x & n_t_45x)
                                              | ~n6rk4_l)? (~(bdata8 & ~n6rk4_l) & ((n_t_47x & n_t_44x & n_t_45x)
                                             | ~n6rk4_l)? ~n_t_42x: 1'b1) : (~(bdata8 & ~n6rk4_l) & ((n_t_47x & n_t_44x & n_t_45x)
@@ -877,12 +875,12 @@ always @(n_t_29x, clr_all_l, n_t_42x_m)
   if (~clr_all_l) begin
     n_t_42x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_42x <= n_t_42x_m;
   end
 assign n_t_18x = n_t_42x & n_t_45x & n_t_44x & n_t_47x;
 // e19: sn74h00 
-assign clr_sector_ad_l = ~(n_t_9x & idle);
+assign clr_sector_ad_l = ~(~clr_dsk_ad_l & idle);
 assign drive_status_bad = ~(file_rdy & rdy_s_r_w);
 // e20: n8881n 
 // ma7_l = !(mak & n_t_48x); 
@@ -890,11 +888,11 @@ assign drive_status_bad = ~(file_rdy & rdy_s_r_w);
 // ma4_l = !(mak & n_t_40x); 
 // ma5_l = !(mak & n_t_43x); 
 // e21: sn74161 
-always @(n_t_29x, clr_all_l, bdata7, n6rk4_l, n_t_18x, n6rk4_l, bdata7, n6rk4_l, n_t_18x, n6rk4_l, n_t_48x)
+always @(n_t_29x, clr_all_l, bdata7, n6rk4_l, n_t_18x, n_t_48x)
   if (~clr_all_l) begin
     n_t_48x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_48x_m <= ~(~bdata7 & ~n6rk4_l) & (n_t_18x
                                              | ~n6rk4_l)? (~(bdata7 & ~n6rk4_l) & (n_t_18x
                                             | ~n6rk4_l)? ~n_t_48x: 1'b1) : (~(bdata7 & ~n6rk4_l) & (n_t_18x
@@ -904,14 +902,14 @@ always @(n_t_29x, clr_all_l, n_t_48x_m)
   if (~clr_all_l) begin
     n_t_48x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_48x <= n_t_48x_m;
   end
-always @(n_t_29x, clr_all_l, bdata6, n6rk4_l, n_t_18x, n_t_48x, n6rk4_l, bdata6, n6rk4_l, n_t_18x, n_t_48x, n6rk4_l, n_t_41x)
+always @(n_t_29x, clr_all_l, bdata6, n6rk4_l, n_t_18x, n_t_48x, n_t_41x)
   if (~clr_all_l) begin
     n_t_41x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_41x_m <= ~(~bdata6 & ~n6rk4_l) & ((n_t_18x & n_t_48x)
                                              | ~n6rk4_l)? (~(bdata6 & ~n6rk4_l) & ((n_t_18x & n_t_48x)
                                             | ~n6rk4_l)? ~n_t_41x: 1'b1) : (~(bdata6 & ~n6rk4_l) & ((n_t_18x & n_t_48x)
@@ -921,14 +919,14 @@ always @(n_t_29x, clr_all_l, n_t_41x_m)
   if (~clr_all_l) begin
     n_t_41x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_41x <= n_t_41x_m;
   end
-always @(n_t_29x, clr_all_l, bdata5, n6rk4_l, n_t_18x, n_t_48x, n_t_41x, n6rk4_l, bdata5, n6rk4_l, n_t_18x, n_t_48x, n_t_41x, n6rk4_l, n_t_43x)
+always @(n_t_29x, clr_all_l, bdata5, n6rk4_l, n_t_18x, n_t_48x, n_t_41x, n_t_43x)
   if (~clr_all_l) begin
     n_t_43x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_43x_m <= ~(~bdata5 & ~n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x)
                                              | ~n6rk4_l)? (~(bdata5 & ~n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x)
                                             | ~n6rk4_l)? ~n_t_43x: 1'b1) : (~(bdata5 & ~n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x)
@@ -938,14 +936,14 @@ always @(n_t_29x, clr_all_l, n_t_43x_m)
   if (~clr_all_l) begin
     n_t_43x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_43x <= n_t_43x_m;
   end
-always @(n_t_29x, clr_all_l, bdata4, n6rk4_l, n_t_18x, n_t_48x, n_t_41x, n_t_43x, n6rk4_l, bdata4, n6rk4_l, n_t_18x, n_t_48x, n_t_41x, n_t_43x, n6rk4_l, n_t_40x)
+always @(n_t_29x, clr_all_l, bdata4, n6rk4_l, n_t_18x, n_t_48x, n_t_41x, n_t_43x, n_t_40x)
   if (~clr_all_l) begin
     n_t_40x_m <= 1'b0;
   end else
-  if (~(~n_t_29x)) begin
+  if (~n_t_29x) begin
     n_t_40x_m <= ~(~bdata4 & ~n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x & n_t_43x)
                                              | ~n6rk4_l)? (~(bdata4 & ~n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x & n_t_43x)
                                             | ~n6rk4_l)? ~n_t_40x: 1'b1) : (~(bdata4 & ~n6rk4_l) & ((n_t_18x & n_t_48x & n_t_41x & n_t_43x)
@@ -955,7 +953,7 @@ always @(n_t_29x, clr_all_l, n_t_40x_m)
   if (~clr_all_l) begin
     n_t_40x <= 1'b0;
   end else
-  if (~n_t_29x) begin
+  if (n_t_29x) begin
     n_t_40x <= n_t_40x_m;
   end
 assign n_t_19x = n_t_18x & n_t_40x & n_t_43x & n_t_41x & n_t_48x;
@@ -973,7 +971,7 @@ always @(n_t_2x, clr_dsk_ad_l, n_t_21x)
   if (~clr_dsk_ad_l) begin
     crc1_m <= 1'b0;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc1_m <= n_t_21x;
   end
 always @(n_t_2x, clr_dsk_ad_l, crc1_m)
@@ -987,7 +985,7 @@ always @(n_t_2x, clr_dsk_ad_l, crc1)
   if (~clr_dsk_ad_l) begin
     crc2_m <= 1'b0;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc2_m <= crc1;
   end
 always @(n_t_2x, clr_dsk_ad_l, crc2_m)
@@ -1001,7 +999,7 @@ always @(n_t_2x, clr_dsk_ad_l, n_t_20x)
   if (~clr_dsk_ad_l) begin
     crc3_m <= 1'b0;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc3_m <= n_t_20x;
   end
 always @(n_t_2x, clr_dsk_ad_l, crc3_m)
@@ -1015,7 +1013,7 @@ always @(n_t_2x, clr_dsk_ad_l, crc13)
   if (~clr_dsk_ad_l) begin
     crc14_m <= 1'b0;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc14_m <= crc13;
   end
 always @(n_t_2x, clr_dsk_ad_l, crc14_m)
@@ -1029,7 +1027,7 @@ always @(n_t_2x, clr_dsk_ad_l, crc14)
   if (~clr_dsk_ad_l) begin
     crc15_m <= 1'b0;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc15_m <= crc14;
   end
 always @(n_t_2x, clr_dsk_ad_l, crc15_m)
@@ -1043,7 +1041,7 @@ always @(n_t_2x, clr_dsk_ad_l, n_t_17x)
   if (~clr_dsk_ad_l) begin
     crc16_m <= 1'b0;
   end else
-  if (~(n_t_2x)) begin
+  if (~n_t_2x) begin
     crc16_m <= n_t_17x;
   end
 always @(n_t_2x, clr_dsk_ad_l, crc16_m)
@@ -1054,7 +1052,6 @@ always @(n_t_2x, clr_dsk_ad_l, crc16_m)
     crc16 <= crc16_m;
   end
 // e24: sn7486 
-assign n_t_9x = ~clr_dsk_ad_l;
 assign n_t_20x = n_t_10x
                   ^ crc2;
 assign n_t_6x = crc_data
@@ -1062,10 +1059,10 @@ assign n_t_6x = crc_data
 assign n_t_17x = crc15
                   ^ n_t_12x;
 // e25: sn7408 
-assign n_t_13x = (clr_cntrs_l & start_clr_l);
-assign main_pl = (main_enab & n6rk7_ok);
-assign n_t_14x = (rd_clk1 & state_enab_b);
-assign shft_surf = (main_pl & bdata4);
+assign n_t_13x = clr_cntrs_l & start_clr_l;
+assign main_pl = main_enab & n6rk7_ok;
+assign n_t_14x = rd_clk1 & state_enab_b;
+assign shft_surf = main_pl & bdata4;
 // e26: n8881n 
 // bk_cycle_l = !data_enable; 
 // msir_dis_l = !data_enable; 
@@ -1076,7 +1073,7 @@ assign shft_surf = (main_pl & bdata4);
 assign n_t_49x = ~(clr_all
                     | tp1);
 assign n_t_22x = ~(n_t_24x
-                    | btp4);
+                    | tp4);
 assign start_clr_l = ~(ld_disk_addrs
                         | clr_all);
 assign n_t_29x = ~(n_t_22x
@@ -1087,10 +1084,10 @@ assign n_t_3x = ~(data_state_l & mux_input);
 assign n_t_21x = ~(n_t_3x & n_t_5x);
 assign clr_dsk_ad_l = ~(n_t_7x & n_t_8x);
 // e30: sn7408 
-assign n_t_10x = (b_data_state & n_t_6x);
-assign main_enab = (ac7_l & main);
-assign lo_main_data = (n_t_1x & main);
-assign n_t_12x = (n_t_6x & b_data_state);
+assign n_t_10x = b_data_state & n_t_6x;
+assign main_enab = ac7_l & main;
+assign lo_main_data = n_t_1x & main;
+assign n_t_12x = n_t_6x & b_data_state;
 // e31: sn7400 
 assign n_t_16x = ~(n_t_11x & ~bdata2);
 assign lo_main_shft_l = ~(main_pl & n_t_16x);
@@ -1101,14 +1098,13 @@ assign rdy_s_r_w = ~dsk_rdy_s_r_w_l;
 assign n_t_30x = ~n_t_31x;
 // e33: sn74h11 
 assign mad = disk_priority & nbr;
-assign btp4 = tp4;
-assign n_t_55x = btp4 & n_t_34x;
+assign n_t_55x = tp4 & n_t_34x;
 // e34: sn74h74 
 always @(tp1, clr_all_l, data_enable)
   if (~clr_all_l) begin
     malc_m <= 1'b0;
   end else
-  if (~(tp1)) begin
+  if (~tp1) begin
     malc_m <= data_enable;
   end
 always @(tp1, clr_all_l, malc_m)
@@ -1125,7 +1121,7 @@ always @(n_t_14x, n_t_13x, not_equal_l, n_t_6x)
   if (~not_equal_l) begin
     not_equal_m <= 1'b1;
   end else
-  if (~(n_t_14x)) begin
+  if (~n_t_14x) begin
     not_equal_m <= n_t_6x;
   end
 always @(n_t_14x, n_t_13x, not_equal_l, not_equal_m)
@@ -1144,7 +1140,7 @@ always @(tp1, clr_all_l, brk_in_l)
   if (~clr_all_l) begin
     brk_dir_m <= 1'b0;
   end else
-  if (~(tp1)) begin
+  if (~tp1) begin
     brk_dir_m <= ~brk_in_l;
   end
 always @(tp1, clr_all_l, brk_dir_m)
@@ -1159,7 +1155,7 @@ always @(int_strobe, n_t_49x, b_brk_rq)
   if (~n_t_49x) begin
     nbr_m <= 1'b0;
   end else
-  if (~(int_strobe)) begin
+  if (~int_strobe) begin
     nbr_m <= b_brk_rq;
   end
 always @(int_strobe, n_t_49x, nbr_m)
@@ -1190,7 +1186,7 @@ always @(n6rk7_ok, clr_all_l, main_l, bdata0)
   if (~main_l) begin
     main_m <= 1'b1;
   end else
-  if (~(n6rk7_ok)) begin
+  if (~n6rk7_ok) begin
     main_m <= bdata0;
   end
 always @(n6rk7_ok, clr_all_l, main_l, main_m)
@@ -1208,7 +1204,7 @@ always @(n_t_55x, clr_all_l, mad)
   if (~clr_all_l) begin
     data_enable_m <= 1'b0;
   end else
-  if (~(n_t_55x)) begin
+  if (~n_t_55x) begin
     data_enable_m <= mad;
   end
 always @(n_t_55x, clr_all_l, data_enable_m)
@@ -1224,10 +1220,10 @@ assign crc_main_shft_l = ~(bdata2 & main_pl);
 assign n_t_35x = ~(mak & main);
 assign n_t_24x = ~(~ts4 & data_enable);
 // e41: sn7408 
-assign shft_cmd_reg = (main_pl & bdata3);
-assign ld_cmd_reg = (btp3_ok & n6rk6);
-assign n_t_23x = (n_t_25x & btp3_l);
-assign n_t_33x = (n_t_35x & start_clr_l);
+assign shft_cmd_reg = main_pl & bdata3;
+assign ld_cmd_reg = btp3_ok & n6rk6;
+assign n_t_23x = n_t_25x & btp3_l;
+assign n_t_33x = n_t_35x & start_clr_l;
 // e42: sn7404 
 assign seek_fail = ~dsk_seek_fail_l;
 assign disk_priority = ~n_t_27x;
@@ -1247,7 +1243,7 @@ always @(n_t_55x, clr_all_l, mad)
   if (~clr_all_l) begin
     mak_m <= 1'b0;
   end else
-  if (~(n_t_55x)) begin
+  if (~n_t_55x) begin
     mak_m <= mad;
   end
 always @(n_t_55x, clr_all_l, mak_m)
@@ -1258,11 +1254,11 @@ always @(n_t_55x, clr_all_l, mak_m)
     mak <= mak_m;
   end
 assign mak_l = ~mak;
-always @(b_last_brk, start_clr_l, 1'b1)
+always @(b_last_brk, start_clr_l)
   if (~start_clr_l) begin
     last_brk_m <= 1'b0;
   end else
-  if (~(~b_last_brk)) begin
+  if (b_last_brk) begin
     last_brk_m <= 1'b1;
   end
 always @(b_last_brk, start_clr_l, last_brk_m)
@@ -1284,14 +1280,14 @@ assign main_data = ~(bdata10_l
 assign n_t_25x = ~(n6rk4_l
                     | idle_l);
 // e48: sn74h74 
-always @(brk_enab_clk, set_main_brk_l, n_t_33x, 1'b0)
+always @(brk_enab_clk, set_main_brk_l, n_t_33x)
   if (~set_main_brk_l) begin
     brk_enable_l_m <= 1'b0;
   end else
   if (~n_t_33x) begin
     brk_enable_l_m <= 1'b1;
   end else
-  if (~(brk_enab_clk)) begin
+  if (~brk_enab_clk) begin
     brk_enable_l_m <= 1'b0;
   end
 always @(brk_enab_clk, set_main_brk_l, n_t_33x, brk_enable_l_m)
@@ -1304,14 +1300,14 @@ always @(brk_enab_clk, set_main_brk_l, n_t_33x, brk_enable_l_m)
   if (brk_enab_clk) begin
     brk_enable_l <= brk_enable_l_m;
   end
-always @(brk_in_clk, n_t_32x, start_clr_l, 1'b0)
+always @(brk_in_clk, n_t_32x, start_clr_l)
   if (~n_t_32x) begin
     brk_in_l_m <= 1'b0;
   end else
   if (~start_clr_l) begin
     brk_in_l_m <= 1'b1;
   end else
-  if (~(brk_in_clk)) begin
+  if (~brk_in_clk) begin
     brk_in_l_m <= 1'b0;
   end
 always @(brk_in_clk, n_t_32x, start_clr_l, brk_in_l_m)
@@ -1334,35 +1330,35 @@ assign bk_cycle_l = data_enable? ~data_enable: 1'bz;
 assign brk_in_prog_l = nbr? ~nbr: 1'bz;
 assign cpma_dis_l = nbr? ~nbr: 1'bz;
 assign data_enab_l = device_rk? ~device_rk: 1'bz;
-assign dsk_cyl_ad128_l = (~(strobe & crc4))? 1'b0: 1'bz;
-assign dsk_cyl_ad16_l = (~(strobe & crc7))? 1'b0: 1'bz;
-assign dsk_cyl_ad1_l = (~(crc11 & strobe))? 1'b0: 1'bz;
-assign dsk_cyl_ad2_l = (~(crc10 & strobe))? 1'b0: 1'bz;
-assign dsk_cyl_ad32_l = (~(strobe & crc6))? 1'b0: 1'bz;
-assign dsk_cyl_ad4_l = (~(strobe & crc9))? 1'b0: 1'bz;
-assign dsk_cyl_ad64_l = (~(crc5 & strobe))? 1'b0: 1'bz;
-assign dsk_cyl_ad8_l = (~(crc8 & strobe))? 1'b0: 1'bz;
-assign dsk_drive0_l = drive0_l? ~drive0_l: 1'bz;
-assign dsk_drive1_l = drive1_l? ~drive1_l: 1'bz;
-assign dsk_drive2_l = drive2_l? ~drive2_l: 1'bz;
-assign dsk_drive3_l = drive3_l? ~drive3_l: 1'bz;
-assign ema0_l = (data_enable & ema0)? 1'b0: 1'bz;
-assign ema1_l = (ema1 & data_enable)? 1'b0: 1'bz;
-assign ema2_l = (ema2 & data_enable)? 1'b0: 1'bz;
-assign ma0_l = (mak & n_t_26x)? 1'b0: 1'bz;
-assign ma10_l = (n_t_44x & mak)? 1'b0: 1'bz;
-assign ma11_l = (mak & n_t_47x)? 1'b0: 1'bz;
-assign ma1_l = (mak & n_t_37x)? 1'b0: 1'bz;
-assign ma2_l = (n_t_38x & mak)? 1'b0: 1'bz;
-assign ma3_l = (n_t_39x & mak)? 1'b0: 1'bz;
-assign ma4_l = (mak & n_t_40x)? 1'b0: 1'bz;
-assign ma5_l = (mak & n_t_43x)? 1'b0: 1'bz;
-assign ma6_l = (n_t_41x & mak)? 1'b0: 1'bz;
-assign ma7_l = (mak & n_t_48x)? 1'b0: 1'bz;
-assign ma8_l = (n_t_42x & mak)? 1'b0: 1'bz;
-assign ma9_l = (n_t_45x & mak)? 1'b0: 1'bz;
+assign dsk_cyl_ad128_l = strobe & crc4? 1'b0: 1'bz;
+assign dsk_cyl_ad16_l = strobe & crc7? 1'b0: 1'bz;
+assign dsk_cyl_ad1_l = crc11 & strobe? 1'b0: 1'bz;
+assign dsk_cyl_ad2_l = crc10 & strobe? 1'b0: 1'bz;
+assign dsk_cyl_ad32_l = strobe & crc6? 1'b0: 1'bz;
+assign dsk_cyl_ad4_l = strobe & crc9? 1'b0: 1'bz;
+assign dsk_cyl_ad64_l = crc5 & strobe? 1'b0: 1'bz;
+assign dsk_cyl_ad8_l = crc8 & strobe? 1'b0: 1'bz;
+assign dsk_drive0_l = ~drive0_l? drive0_l: 1'bz;
+assign dsk_drive1_l = ~drive1_l? drive1_l: 1'bz;
+assign dsk_drive2_l = ~drive2_l? drive2_l: 1'bz;
+assign dsk_drive3_l = ~drive3_l? drive3_l: 1'bz;
+assign ema0_l = data_enable & ema0? 1'b0: 1'bz;
+assign ema1_l = ema1 & data_enable? 1'b0: 1'bz;
+assign ema2_l = ema2 & data_enable? 1'b0: 1'bz;
+assign ma0_l = mak & n_t_26x? 1'b0: 1'bz;
+assign ma10_l = n_t_44x & mak? 1'b0: 1'bz;
+assign ma11_l = mak & n_t_47x? 1'b0: 1'bz;
+assign ma1_l = mak & n_t_37x? 1'b0: 1'bz;
+assign ma2_l = n_t_38x & mak? 1'b0: 1'bz;
+assign ma3_l = n_t_39x & mak? 1'b0: 1'bz;
+assign ma4_l = mak & n_t_40x? 1'b0: 1'bz;
+assign ma5_l = mak & n_t_43x? 1'b0: 1'bz;
+assign ma6_l = n_t_41x & mak? 1'b0: 1'bz;
+assign ma7_l = mak & n_t_48x? 1'b0: 1'bz;
+assign ma8_l = n_t_42x & mak? 1'b0: 1'bz;
+assign ma9_l = n_t_45x & mak? 1'b0: 1'bz;
 assign mams_load_cont_l = malc? ~malc: 1'bz;
-assign md_dir_l = (data_enable & brk_dir_l)? 1'b0: 1'bz;
+assign md_dir_l = data_enable & brk_dir_l? 1'b0: 1'bz;
 assign msir_dis_l = data_enable? ~data_enable: 1'bz;
-assign priority = (nbr & ~ts4)? 1'b0: 1'bz;
+assign priority = nbr & ~ts4? 1'b0: 1'bz;
 endmodule

@@ -25,7 +25,7 @@
 // c18: c_us 
 // c19: c_us 
 // e1: sn7474 
-module m710b (n_t_21x, n_t_4x, ac10, ac11, ac4, ac5, ac6, ac7, ac8, ac9, clear_l, clocka, clockb, del_pun1, feed_sw_l, initialize_l, io_in_int_l, io_in_skip_l, iop1, iop2, iop4, iop_02, mb3_lp_0_rp, mb4_lp_0_rp, mb5_lp_0_rp, mb6_lp_0_rp, mb7_lp_1_rp, mb8_lp_0_rp, n4_5usec, n_t_10x, n_t_11x, n_t_12x, n_t_19x, n_t_1x, n_t_23x, n_t_6x, n_t_9x, pb0, pb1, pb2, pb3, pb4, pb5, pb6, pb7, pun_active_l, pun_done, sync_bias, sync_pun);
+module m710b (n_t_21x, n_t_4x, ac10, ac11, ac4, ac5, ac6, ac7, ac8, ac9, clear_l, clocka, clockb, del_pun1, feed_sw_l, initialize_l, iop1, iop2, iop4, iop_02, mb3_lp_0_rp, mb4_lp_0_rp, mb5_lp_0_rp, mb6_lp_0_rp, mb7_lp_1_rp, mb8_lp_0_rp, n_t_10x, n_t_11x, n_t_12x, n_t_19x, n_t_1x, n_t_23x, n_t_6x, n_t_9x, pb0, pb1, pb2, pb3, pb4, pb5, pb6, pb7, pun_active_l, pun_done);
 input n_t_21x;
 input n_t_4x;
 input ac10;
@@ -42,8 +42,6 @@ inout clockb;
 input del_pun1;
 input feed_sw_l;
 input initialize_l;
-output io_in_int_l;
-output io_in_skip_l;
 input iop1;
 input iop2;
 input iop4;
@@ -54,7 +52,6 @@ input mb5_lp_0_rp;
 input mb6_lp_0_rp;
 input mb7_lp_1_rp;
 input mb8_lp_0_rp;
-output n4_5usec;
 output n_t_10x;
 inout n_t_11x;
 inout n_t_12x;
@@ -73,8 +70,6 @@ output reg pb6;
 output reg pb7;
 inout pun_active_l;
 output pun_done;
-output sync_bias;
-output sync_pun;
 
 reg n_t_26x_m;
 reg pb0_m;
@@ -97,7 +92,7 @@ always @(clocka, clear_l, ac4)
   if (~clear_l) begin
     pb0_m <= 1'b0;
   end else
-  if (~(clocka)) begin
+  if (~clocka) begin
     pb0_m <= ac4;
   end
 always @(clocka, clear_l, pb0_m)
@@ -111,7 +106,7 @@ always @(clocka, clear_l, ac5)
   if (~clear_l) begin
     pb1_m <= 1'b0;
   end else
-  if (~(clocka)) begin
+  if (~clocka) begin
     pb1_m <= ac5;
   end
 always @(clocka, clear_l, pb1_m)
@@ -126,7 +121,7 @@ always @(clocka, clear_l, ac6)
   if (~clear_l) begin
     pb2_m <= 1'b0;
   end else
-  if (~(clocka)) begin
+  if (~clocka) begin
     pb2_m <= ac6;
   end
 always @(clocka, clear_l, pb2_m)
@@ -140,7 +135,7 @@ always @(clocka, clear_l, ac7)
   if (~clear_l) begin
     pb3_m <= 1'b0;
   end else
-  if (~(clocka)) begin
+  if (~clocka) begin
     pb3_m <= ac7;
   end
 always @(clocka, clear_l, pb3_m)
@@ -155,7 +150,7 @@ always @(clockb, clear_l, ac8)
   if (~clear_l) begin
     pb4_m <= 1'b0;
   end else
-  if (~(clockb)) begin
+  if (~clockb) begin
     pb4_m <= ac8;
   end
 always @(clockb, clear_l, pb4_m)
@@ -169,7 +164,7 @@ always @(clockb, clear_l, ac9)
   if (~clear_l) begin
     pb5_m <= 1'b0;
   end else
-  if (~(clockb)) begin
+  if (~clockb) begin
     pb5_m <= ac9;
   end
 always @(clockb, clear_l, pb5_m)
@@ -184,7 +179,7 @@ always @(clockb, clear_l, ac10)
   if (~clear_l) begin
     pb6_m <= 1'b0;
   end else
-  if (~(clockb)) begin
+  if (~clockb) begin
     pb6_m <= ac10;
   end
 always @(clockb, clear_l, pb6_m)
@@ -198,7 +193,7 @@ always @(clockb, clear_l, ac11)
   if (~clear_l) begin
     pb7_m <= 1'b0;
   end else
-  if (~(clockb)) begin
+  if (~clockb) begin
     pb7_m <= ac11;
   end
 always @(clockb, clear_l, pb7_m)
@@ -211,28 +206,28 @@ always @(clockb, clear_l, pb7_m)
 // e5: sn7400 
 assign clock_l = ~(iop4 & ~n_t_5x);
 assign n_t_7x = ~(iop2 & ~n_t_5x);
-assign iop_02 = ~(~(~n_t_5x & iop1));
+assign iop_02 = ~n_t_5x & iop1;
 // e6: sn7410 
 assign clocka = ~clock_l;
-assign clear_l = ~(~(initialize_l & feed_sw_l & n_t_7x));
+assign clear_l = initialize_l & feed_sw_l & n_t_7x;
 assign clockb = ~clock_l;
 // e7: sn7400 
 assign n_t_1x = ~n_t_21x;
 assign n_t_23x = ~(del_pun1 & n_t_22x);
 assign n_t_22x = ~(pun_active_l & feed_sw_l);
 // e8: sn7430 
-assign n_t_5x = ~(mb4_lp_0_rp & mb5_lp_0_rp & mb6_lp_0_rp & mb8_lp_0_rp & mb3_lp_0_rp & mb3_lp_0_rp & mb8_lp_0_rp & mb7_lp_1_rp);
+assign n_t_5x = ~(mb4_lp_0_rp & mb5_lp_0_rp & mb6_lp_0_rp & mb8_lp_0_rp & mb3_lp_0_rp & mb7_lp_1_rp);
 // e9: sn7440 
 assign pun_done = ~n_t_1x;
 // e10: sn7474 
-always @(n_t_1x, clear_l, clock_l, 1'b0)
+always @(n_t_1x, clear_l, clock_l)
   if (~clear_l) begin
     n_t_26x_m <= 1'b0;
   end else
   if (~clock_l) begin
     n_t_26x_m <= 1'b1;
   end else
-  if (~(n_t_1x)) begin
+  if (~n_t_1x) begin
     n_t_26x_m <= 1'b0;
   end
 always @(n_t_1x, clear_l, clock_l, n_t_26x_m)
@@ -250,7 +245,7 @@ always @(n_t_1x, clear_l, n_t_26x)
   if (~clear_l) begin
     pun_flag_m <= 1'b0;
   end else
-  if (~(n_t_1x)) begin
+  if (~n_t_1x) begin
     pun_flag_m <= n_t_26x;
   end
 always @(n_t_1x, clear_l, pun_flag_m)
@@ -272,10 +267,10 @@ always @(n_t_1x, clear_l, pun_flag_m)
 // n_t_19x = !n_t_6x; 
 // open collector 'wire-or's 
 assign n_t_10x = n_t_11x? ~n_t_11x: 1'bz;
-assign n_t_11x = (pun_flag & iop_02)? 1'b0: 1'bz;
+assign n_t_11x = pun_flag & iop_02? 1'b0: 1'bz;
 assign n_t_12x = pun_flag? ~pun_flag: 1'bz;
 assign n_t_19x = n_t_6x? ~n_t_6x: 1'bz;
 assign n_t_6x = n_t_4x
-                 | (~(1'b0))? 1'b0: 1'bz;
+                 | ~(1'b0)? 1'b0: 1'bz;
 assign n_t_9x = n_t_12x? ~n_t_12x: 1'bz;
 endmodule

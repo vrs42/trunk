@@ -272,8 +272,8 @@ y04.ar = !load_y & !di04;
 y04.t = 'b'1;
 y04.ck = !(!n_t_12x & !y05 & !y07 & !y06
          # !n_t_14x & y05 & y07 & y06);
-n_t_10x = y07 & y06 & y05 & y04;
-n_t_6x = !y07 & !y06 & !y05 & !y04;
+n_t_10x = !(y07 & y06 & y05 & y04 & !n_t_14x);
+n_t_6x = !(!y07 & !y06 & !y05 & !y04 & !n_t_12x);
 
 /* e5: sn74193 */
 x07.ap = !load_x & di07;
@@ -296,8 +296,8 @@ x04.ar = !load_x & !di04;
 x04.t = 'b'1;
 x04.ck = !(!n_t_23x & !x05 & !x07 & !x06
          # !n_t_24x & x05 & x07 & x06);
-n_t_22x = x07 & x06 & x05 & x04;
-n_t_21x = !x07 & !x06 & !x05 & !x04;
+n_t_22x = !(x07 & x06 & x05 & x04 & !n_t_24x);
+n_t_21x = !(!x07 & !x06 & !x05 & !x04 & !n_t_23x);
 
 /* e6: sp380n */
 !di04 = data04_l
@@ -330,8 +330,8 @@ y08.ar = !load_y & !di08;
 y08.t = 'b'1;
 y08.ck = !(!y_dec & !y09 & !y11 & !y10
          # !y_inc & y09 & y11 & y10);
-n_t_14x = y11 & y10 & y09 & y08;
-n_t_12x = !y11 & !y10 & !y09 & !y08;
+n_t_14x = !(y11 & y10 & y09 & y08 & !y_inc);
+n_t_12x = !(!y11 & !y10 & !y09 & !y08 & !y_dec);
 
 /* e8: sn74193 */
 x11.ap = !load_x & bit11;
@@ -354,8 +354,8 @@ x08.ar = !load_x & !di08;
 x08.t = 'b'1;
 x08.ck = !(!x_dec & !x09 & !x11 & !x10
          # !x_inc & x09 & x11 & x10);
-n_t_24x = x11 & x10 & x09 & x08;
-n_t_23x = !x11 & !x10 & !x09 & !x08;
+n_t_24x = !(x11 & x10 & x09 & x08 & !x_inc);
+n_t_23x = !(!x11 & !x10 & !x09 & !x08 & !x_dec);
 
 /* e9: dec8235 */
 /* data10_l = !(!n_t_1x & !y_ac_l
@@ -402,51 +402,51 @@ n_t_91x = !y02;
 /* Open collector 'wire-or's */
 property atmel {open_collector= data02_l};
 !data02_l = (!n_t_13x & !y_ac_l
-         # x02 & !x_ac_l);
+           # x02 & !x_ac_l);
 data02_l.oe = (!n_t_13x & !y_ac_l
-         # x02 & !x_ac_l);
+             # x02 & !x_ac_l);
 property atmel {open_collector= data03_l};
 !data03_l = (!n_t_11x & !y_ac_l
-         # x03 & !x_ac_l);
+           # x03 & !x_ac_l);
 data03_l.oe = (!n_t_11x & !y_ac_l
-         # x03 & !x_ac_l);
+             # x03 & !x_ac_l);
 property atmel {open_collector= data04_l};
 !data04_l = (!n_t_9x & !y_ac_l
-         # x04 & !x_ac_l);
+           # x04 & !x_ac_l);
 data04_l.oe = (!n_t_9x & !y_ac_l
-         # x04 & !x_ac_l);
+             # x04 & !x_ac_l);
 property atmel {open_collector= data05_l};
 !data05_l = (!n_t_8x & !y_ac_l
-         # x05 & !x_ac_l);
+           # x05 & !x_ac_l);
 data05_l.oe = (!n_t_8x & !y_ac_l
-         # x05 & !x_ac_l);
+             # x05 & !x_ac_l);
 property atmel {open_collector= data06_l};
 !data06_l = (!n_t_7x & !y_ac_l
-         # x06 & !x_ac_l);
+           # x06 & !x_ac_l);
 data06_l.oe = (!n_t_7x & !y_ac_l
-         # x06 & !x_ac_l);
+             # x06 & !x_ac_l);
 property atmel {open_collector= data07_l};
 !data07_l = (!n_t_5x & !y_ac_l
-         # x07 & !x_ac_l);
+           # x07 & !x_ac_l);
 data07_l.oe = (!n_t_5x & !y_ac_l
-         # x07 & !x_ac_l);
+             # x07 & !x_ac_l);
 property atmel {open_collector= data08_l};
 !data08_l = (!n_t_4x & !y_ac_l
-         # x08 & !x_ac_l);
+           # x08 & !x_ac_l);
 data08_l.oe = (!n_t_4x & !y_ac_l
-         # x08 & !x_ac_l);
+             # x08 & !x_ac_l);
 property atmel {open_collector= data09_l};
 !data09_l = (!n_t_3x & !y_ac_l
-         # x09 & !x_ac_l);
+           # x09 & !x_ac_l);
 data09_l.oe = (!n_t_3x & !y_ac_l
-         # x09 & !x_ac_l);
+             # x09 & !x_ac_l);
 property atmel {open_collector= data10_l};
 !data10_l = (!n_t_1x & !y_ac_l
-         # x11 & !x_ac_l);
+           # x11 & !x_ac_l);
 data10_l.oe = (!n_t_1x & !y_ac_l
-         # x11 & !x_ac_l);
+             # x11 & !x_ac_l);
 property atmel {open_collector= data11_l};
 !data11_l = (!n_t_2x & !y_ac_l
-         # x10 & !x_ac_l);
+           # x10 & !x_ac_l);
 data11_l.oe = (!n_t_2x & !y_ac_l
-         # x10 & !x_ac_l);
+             # x10 & !x_ac_l);

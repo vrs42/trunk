@@ -78,6 +78,6 @@ assign n_t_13x = n_t_35x & n_t_29x & n_t_28x & n_t_33x;
 assign n_t_14x = n_t_28x & n_t_29x & n_t_35x & n_t_34x;
 // e9: sn74h20 
 assign n_t_28x = ~(n_t_2x & n_t_4x);
-assign n_t_21x = ~(n_t_1x & n_t_3x & n_t_1x);
+assign n_t_21x = ~(n_t_1x & n_t_3x);
 // open collector 'wire-or's 
 endmodule

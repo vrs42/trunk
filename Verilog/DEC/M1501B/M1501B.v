@@ -17,7 +17,7 @@
 // c10: c_us 
 // c11: cpol_use 
 // e1: sn7474 
-module m1501b (b, d, dd, f, ff, j, jj, l, ll, n, nn, r, rr, t, tt, vv, a1, b1, bb, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, n3v3, p1, p2, r1, r2, s1, s2, t2, u2, x, z);
+module m1501b (b, d, dd, f, ff, j, jj, l, ll, n, nn, r, rr, t, tt, vv, a1, b1, bb, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, n3v3, p1, p2, r1, r2, s1, s2, t2, u2);
 input b;
 input d;
 input dd;
@@ -65,8 +65,6 @@ output s1;
 output s2;
 output t2;
 output u2;
-output x;
-output z;
 
 reg n_t_164x_m;
 reg n_t_71x_m;
@@ -84,7 +82,7 @@ always @(n_t_69x, n_t_158x, n3v3, e1)
   if (~n3v3) begin
     n_t_71x_m <= 1'b1;
   end else
-  if (~(n_t_69x)) begin
+  if (~n_t_69x) begin
     n_t_71x_m <= ~e1;
   end
 always @(n_t_69x, n_t_158x, n3v3, n_t_71x_m)
@@ -97,7 +95,7 @@ always @(n_t_69x, n_t_158x, n3v3, n_t_71x_m)
   if (n_t_69x) begin
     n_t_71x <= n_t_71x_m;
   end
-assign d1 = ~(~n_t_71x);
+assign d1 = n_t_71x;
 always @(d2, b1, n_t_154x, h1)
   if (b1) begin
     n_t_164x_m <= 1'b0;
@@ -105,7 +103,7 @@ always @(d2, b1, n_t_154x, h1)
   if (~n_t_154x) begin
     n_t_164x_m <= 1'b1;
   end else
-  if (~(d2)) begin
+  if (~d2) begin
     n_t_164x_m <= h1;
   end
 always @(d2, b1, n_t_154x, n_t_164x_m)
@@ -151,20 +149,20 @@ assign n_t_69x = ~(f2 & ~h2);
 // t2 = !(!n_t_1x & l); 
 // u2 = !(!n_t_1x & n); 
 // open collector 'wire-or's 
-assign j1 = (jj & ~n_t_1x)? 1'b0: 1'bz;
-assign k1 = (ll & ~n_t_1x)? 1'b0: 1'bz;
-assign l1 = (nn & ~n_t_1x)? 1'b0: 1'bz;
-assign l2 = (~n_t_1x & ff)? 1'b0: 1'bz;
-assign m1 = (rr & ~n_t_1x)? 1'b0: 1'bz;
-assign m2 = (dd & ~n_t_1x)? 1'b0: 1'bz;
-assign n1 = (d & ~n_t_1x)? 1'b0: 1'bz;
-assign n2 = (~n_t_1x & tt)? 1'b0: 1'bz;
-assign p1 = (b & ~n_t_1x)? 1'b0: 1'bz;
-assign p2 = (~n_t_1x & vv)? 1'b0: 1'bz;
-assign r1 = (r & ~n_t_1x)? 1'b0: 1'bz;
-assign r2 = (~n_t_1x & f)? 1'b0: 1'bz;
-assign s1 = (t & ~n_t_1x)? 1'b0: 1'bz;
-assign s2 = (~n_t_1x & j)? 1'b0: 1'bz;
-assign t2 = (~n_t_1x & l)? 1'b0: 1'bz;
-assign u2 = (~n_t_1x & n)? 1'b0: 1'bz;
+assign j1 = jj & ~n_t_1x? 1'b0: 1'bz;
+assign k1 = ll & ~n_t_1x? 1'b0: 1'bz;
+assign l1 = nn & ~n_t_1x? 1'b0: 1'bz;
+assign l2 = ~n_t_1x & ff? 1'b0: 1'bz;
+assign m1 = rr & ~n_t_1x? 1'b0: 1'bz;
+assign m2 = dd & ~n_t_1x? 1'b0: 1'bz;
+assign n1 = d & ~n_t_1x? 1'b0: 1'bz;
+assign n2 = ~n_t_1x & tt? 1'b0: 1'bz;
+assign p1 = b & ~n_t_1x? 1'b0: 1'bz;
+assign p2 = ~n_t_1x & vv? 1'b0: 1'bz;
+assign r1 = r & ~n_t_1x? 1'b0: 1'bz;
+assign r2 = ~n_t_1x & f? 1'b0: 1'bz;
+assign s1 = t & ~n_t_1x? 1'b0: 1'bz;
+assign s2 = ~n_t_1x & j? 1'b0: 1'bz;
+assign t2 = ~n_t_1x & l? 1'b0: 1'bz;
+assign u2 = ~n_t_1x & n? 1'b0: 1'bz;
 endmodule

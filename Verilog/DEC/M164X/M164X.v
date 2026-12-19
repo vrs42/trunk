@@ -66,6 +66,12 @@ wire n_t_44x;
 wire n_t_45x;
 wire n_t_46x;
 wire n_t_47x;
+wire gdollar_0;
+wire gdollar_1;
+wire gdollar_2;
+wire gdollar_3;
+wire gdollar_4;
+wire gdollar_5;
 assign n_t_14x = n_t_19x
                   ^ n_t_5x
                   ^ n_t_6x;

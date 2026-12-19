@@ -141,13 +141,13 @@ ak2 = n_t_11x;
 /* e3: sn7460 */
 /* n_t_13x = !(n3v & and_h & n_t_1x); */
 /* n_t_10x = !n_t_13x; */
-/* n_t_13x = !(adder4 & n3v & n3v & shift_l2); */
+/* n_t_13x = !(adder4 & n3v & shift_l2); */
 /* n_t_10x = !n_t_13x; */
 
 /* e4: sn7460 */
 /* n_t_11x = !(n3v & and_h & n_t_3x); */
 /* n_t_9x = !n_t_11x; */
-/* n_t_11x = !(adder5 & n3v & n3v & shift_l2); */
+/* n_t_11x = !(adder5 & n3v & shift_l2); */
 /* n_t_9x = !n_t_11x; */
 
 /* e5: sn7400 */
@@ -206,7 +206,6 @@ c2 = gdollar_0 & n_t_12x
        # ac2_l & ac_enabl_l
        # mq2_h & mq_enabl); */
 /* n_t_7x = !n_t_6x; */
- = n_t_6x;
 
 /* e13: sn7453 */
 /* n_t_6x = !(sr_enabl & sr2
@@ -222,7 +221,6 @@ n_t_5x = n_t_6x;
        # ac3_l & ac_enabl_l
        # mq3_h & mq_enabl); */
 /* n_t_2x = !n_t_4x; */
- = n_t_4x;
 
 /* e15: sn7474 */
 ac2_h.d = aj1;
@@ -233,20 +231,16 @@ ac3_h.ck = au1;
 ac3_l = !ac3_h;
 
 /* e16: sn7453 */
-/* gdollar_1 = !(ma_enabl & ma2_h
+n_t_12x = !(ma_enabl & ma2_h
           # pc2_h & pc_enabl
           # mem2 & mem_enabl
-          # da2 & da_enabl); */
-/* gdollar_2 = !gdollar_1; */
-n_t_12x = gdollar_1;
+          # da2 & da_enabl);
 
 /* e17: sn7453 */
-/* gdollar_3 = !(br2 & ma3_h
+n_t_14x = !(br2 & ma3_h
           # pc3_h & pc_enabl
           # bv2 & bv1
-          # bu1 & da_enabl); */
-/* gdollar_4 = !gdollar_3; */
-n_t_14x = gdollar_3;
+          # bu1 & da_enabl);
 
 /* e18: sn7453 */
 /* n_t_4x = !(sr_enabl & sr3
@@ -257,50 +251,34 @@ n_t_14x = gdollar_3;
 n_t_8x = n_t_4x;
 
 /* Open collector 'wire-or's */
-!gdollar_1 = (ma_enabl & ma2_h
-          # pc2_h & pc_enabl
-          # mem2 & mem_enabl
-          # da2 & da_enabl);
-!gdollar_2 = gdollar_1;
-!gdollar_3 = (br2 & ma3_h
-          # pc3_h & pc_enabl
-          # bv2 & bv1
-          # bu1 & da_enabl);
-!gdollar_4 = gdollar_3;
-!n_t_10x = (n_t_13x)
-           # (n_t_13x)
-           # (n_t_13x);
+!n_t_10x = n_t_13x;
 !n_t_11x = (shift_r1 & adder2
-        # adder1 & shift_r2
-        # adder3 & no_shift
-        # adder4 & shift_l1)
-           # (n3v & and_h & n_t_3x)
-           # (adder5 & n3v & n3v & shift_l2);
+          # adder1 & shift_r2
+          # adder3 & no_shift
+          # adder4 & shift_l1)
+         # (n3v & and_h & n_t_3x)
+         # (adder5 & n3v & shift_l2);
 !n_t_13x = (shift_r1 & adder1
-        # adder0 & shift_r2
-        # adder2 & no_shift
-        # adder3 & shift_l1)
-           # (n3v & and_h & n_t_1x)
-           # (adder4 & n3v & n3v & shift_l2);
-!n_t_2x = (n_t_4x)
-          # (n_t_4x);
+          # adder0 & shift_r2
+          # adder2 & no_shift
+          # adder3 & shift_l1)
+         # (n3v & and_h & n_t_1x)
+         # (adder4 & n3v & shift_l2);
+!n_t_2x = n_t_4x;
 !n_t_4x = (n3v & be2
-       # ac3_h & ac_enabl
-       # ac3_l & ac_enabl_l
-       # mq3_h & mq_enabl)
-       # (sr_enabl & sr3
-       # sc3 & sc_enabl
-       # data3 & data_enabl
-       # io3 & io_enabl);
+         # ac3_h & ac_enabl
+         # ac3_l & ac_enabl_l
+         # mq3_h & mq_enabl)
+        # (sr_enabl & sr3
+           # sc3 & sc_enabl
+           # data3 & data_enabl
+           # io3 & io_enabl);
 !n_t_6x = (ac2_h & ac_enabl
-       # ac2_l & ac_enabl_l
-       # mq2_h & mq_enabl)
-       # (sr_enabl & sr2
-       # sc2 & sc_enabl
-       # data2 & data_enabl
-       # io2 & io_enabl);
-!n_t_7x = (n_t_6x)
-          # (n_t_6x);
-!n_t_9x = (n_t_11x)
-          # (n_t_11x)
-          # (n_t_11x);
+         # ac2_l & ac_enabl_l
+         # mq2_h & mq_enabl)
+        # (sr_enabl & sr2
+           # sc2 & sc_enabl
+           # data2 & data_enabl
+           # io2 & io_enabl);
+!n_t_7x = n_t_6x;
+!n_t_9x = n_t_11x;

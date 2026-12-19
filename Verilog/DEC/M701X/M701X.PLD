@@ -22,6 +22,7 @@ pin = n_t_32x;
 
 /* Output Pins */
 pin = ;
+pin = _net2;
 pin = clear_x;
 pin = clear_y;
 pin = initialize;
@@ -32,17 +33,17 @@ pin = iop4;
 pin = light_pen;
 pin = load_x;
 pin = load_y;
-pin = mb10=1;
-pin = mb11=1;
-pin = mb3=0;
-pin = mb4=0;
-pin = mb5=0;
-pin = mb6=1;
-pin = mb7=0;
-pin = mb7=1;
-pin = mb8=0;
-pin = mb8=1;
-pin = mb9=0;
+pin = mb10_eq_1;
+pin = mb11_eq_1;
+pin = mb3_eq_0;
+pin = mb4_eq_0;
+pin = mb5_eq_0;
+pin = mb6_eq_1;
+pin = mb7_eq_0;
+pin = mb7_eq_1;
+pin = mb8_eq_0;
+pin = mb8_eq_1;
+pin = mb9_eq_0;
 pin = n15v;
 pin = n_t_18x;
 pin = n_t_19x;
@@ -57,13 +58,13 @@ pin = n_t_8x;
 pin = skip_l;
 pin = z_axis;
 node light_pen_flag;
-node br0=1;
-node br1=1;
+node br0_eq_1;
+node br1_eq_1;
 
 /* Internal nodes */
 $IFNDEF OPTIMIZE
-node br0=0;
-node br1=0;
+node br0_eq_0;
+node br1_eq_0;
 node n_t_10x;
 node n_t_11x;
 node n_t_12x;
@@ -133,9 +134,8 @@ $ENDIF
 /* c22: cpol_use */
 
 /* e1: sn7400 */
-n_t_13x = !( & n_t_25x);
- = !;
- = !n_t_26x;
+n_t_13x = !n_t_25x;
+_net2 = !n_t_26x;
 n_t_25x = !n_t_14x;
 
 /* e2: sn7474 */
@@ -153,7 +153,7 @@ n_t_7x = !n_t_4x;
 /* e4: sn7460 */
 /* n_t_20x = !light_pen_flag; */
 /* n_t_8x = !n_t_20x; */
-/* n_t_19x = !(light_pen_flag & n_t_15x & mb9= 0 & iop1; */
+/* n_t_19x = !(light_pen_flag & n_t_15x & mb9_eq_0 & iop1); */
 /* n_t_18x = !n_t_19x; */
 
 /* e5: sn7420 */
@@ -162,46 +162,46 @@ load_y = !n_t_10x;
 
 /* e6: sn7410 */
 n_t_22x = !initialize;
-n_t_16x = !(mb9= 0 & n_t_15x & iop2;
+n_t_16x = !(mb9_eq_0 & n_t_15x & iop2);
 
 /* e7: sn7420 */
 clear_y = !(n_t_7x & iop1 & n_t_47x);
 clear_x = !(n_t_6x & n_t_47x & iop1);
 
 /* e8: sn7410 */
-n_t_38x = !(br1=1 & br0= 1 & n_t_24x;
-n_t_39x = !(br1=0 & br0= 1 & n_t_24x;
-n_t_40x = !(br0=0 & n_t_24x & br1= 1;
+n_t_38x = !(br1_eq_1 & br0_eq_1 & n_t_24x);
+n_t_39x = !(br1_eq_0 & br0_eq_1 & n_t_24x);
+n_t_40x = !(br0_eq_0 & n_t_24x & br1_eq_1);
 
 /* e9: sn7400 */
 n_t_15x = !n_t_3x;
 n_t_49x = 'b'1;
 n_t_11x = !(n_t_5x & n_t_4x);
-n_t_47x = !(n_t_49x & mb10= 1;
+n_t_47x = !(n_t_49x & mb10_eq_1);
 
 /* e10: sn7474 */
-br0=1.d = mb10= 1;
-br0=1.ck = n_t_21x;
-br0=1.ap = !n_t_22x;
-br0=0 = !br0= 1;
-br1=1.d = mb11= 1;
-br1=1.ck = n_t_21x;
-br1=1.ap = !n_t_22x;
-br1=0 = !br1= 1;
+br0_eq_1.d = mb10_eq_1;
+br0_eq_1.ck = n_t_21x;
+br0_eq_1.ap = !n_t_22x;
+br0_eq_0 = !br0_eq_1;
+br1_eq_1.d = mb11_eq_1;
+br1_eq_1.ck = n_t_21x;
+br1_eq_1.ap = !n_t_22x;
+br1_eq_0 = !br1_eq_1;
 
 /* e11: sn7410 */
-n_t_3x = !(n_t_2x & mb8=1 & mb7= 1;
-n_t_5x = !(mb8=1 & mb7= 0 & n_t_2x;
-n_t_4x = !(mb8=0 & n_t_2x & mb7= 1;
+n_t_3x = !(n_t_2x & mb8_eq_1 & mb7_eq_1);
+n_t_5x = !(mb8_eq_1 & mb7_eq_0 & n_t_2x);
+n_t_4x = !(mb8_eq_0 & n_t_2x & mb7_eq_1);
 
 /* e12: sn7400 */
-n_t_27x = !( & n_t_30x);
+n_t_27x = !(_net2 & n_t_30x);
 n_t_33x = !(n_t_36x & n_t_31x);
 n_t_31x = !n_t_32x;
 n_t_30x = !n_t_31x;
 
 /* e13: sn7420 */
-n_t_1x = !(mb4=0 & mb5=0 & mb6=1 & mb3= 0;
+n_t_1x = !(mb4_eq_0 & mb5_eq_0 & mb6_eq_1 & mb3_eq_0);
 
 /* e14: sn7400 */
 n_t_12x = !(iop4 & n_t_15x);
@@ -214,8 +214,8 @@ property atmel {open_collector= n_t_18x};
 !n_t_18x = n_t_19x;
 n_t_18x.oe = n_t_19x;
 property atmel {open_collector= n_t_19x};
-!n_t_19x = (light_pen_flag & n_t_15x & mb9= 0 & iop1;
-n_t_19x.oe = (light_pen_flag & n_t_15x & mb9= 0 & iop1;
+!n_t_19x = (light_pen_flag & n_t_15x & mb9_eq_0 & iop1);
+n_t_19x.oe = (light_pen_flag & n_t_15x & mb9_eq_0 & iop1);
 property atmel {open_collector= n_t_20x};
 !n_t_20x = light_pen_flag;
 n_t_20x.oe = light_pen_flag;

@@ -13,18 +13,16 @@
 // c7: c_us 
 // c8: c_us 
 // e1: sn7400 
-module m405b (n3v, n_t_11x, n_t_12x, n_t_13x, n_t_16x, n_t_4x, n_t_7x);
-input n3v;
+module m405b (n_t_11x, n_t_12x, n_t_13x, n_t_4x, n_t_7x);
 input n_t_11x;
 input n_t_12x;
 output n_t_13x;
-output n_t_16x;
 output n_t_4x;
 inout n_t_7x;
 
 
 assign n_t_13x = n_t_11x;
-assign n_t_4x = ~(n3v & n_t_7x);
+assign n_t_4x = ~n_t_7x;
 assign n_t_7x = ~n_t_12x;
 // open collector 'wire-or's 
 endmodule

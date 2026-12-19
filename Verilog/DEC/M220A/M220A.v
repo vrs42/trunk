@@ -18,28 +18,28 @@
 //        # adder0 & shift_r2
 //        # adder2 & no_shift
 //        # adder3 & shift_l1); 
-// n_t_10x = !aj1; 
+// !aj1 = !aj1; 
 // e2: sn7453 
 // ak2 = !(shift_r1 & adder2
 //        # adder1 & shift_r2
 //        # adder3 & no_shift
 //        # adder4 & shift_l1); 
-// n_t_9x = !ak2; 
+// !ak2 = !ak2; 
 // e3: sn7460 
 // aj1 = !('b'1 & and_h & n_t_1x); 
-// n_t_10x = !aj1; 
-// aj1 = !(adder4 & 'b'1 & 'b'1 & shift_l2); 
-// n_t_10x = !aj1; 
+// !aj1 = !aj1; 
+// aj1 = !(adder4 & 'b'1 & shift_l2); 
+// !aj1 = !aj1; 
 // e4: sn7460 
 // ak2 = !('b'1 & and_h & n_t_3x); 
-// n_t_9x = !ak2; 
-// ak2 = !(adder5 & 'b'1 & 'b'1 & shift_l2); 
-// n_t_9x = !ak2; 
+// !ak2 = !ak2; 
+// ak2 = !(adder5 & 'b'1 & shift_l2); 
+// !ak2 = !ak2; 
 // e5: sn7400 
 module m220a (ac2_h, ac2_l, ac3_h, ac3_l, ac_enabl, ac_enabl_l, adder0, adder1, adder2, adder3, adder4, adder5, aj1, ak1, ak2, an2, and_h, ar1, as2, at2, au1, au2, be2, br2, bu1, bv1, bv2, c0, c2, da2, da_enabl, data2, data3, data_enabl, io2, io3, io_enabl, ma2_h, ma2_l, ma3_h, ma3_l, ma_enabl, mem2, mem_enabl, mq2_h, mq3_h, mq_enabl, n_t_15x, no_shift, pc2_h, pc2_l, pc3_h, pc3_l, pc_enabl, sc2, sc3, sc_enabl, shift_l1, shift_l2, shift_r1, shift_r2, sr2, sr3, sr_enabl);
-inout reg ac2_h;
+output reg ac2_h;
 inout ac2_l;
-inout reg ac3_h;
+output reg ac3_h;
 inout ac3_l;
 input ac_enabl;
 input ac_enabl_l;
@@ -74,9 +74,9 @@ input data_enabl;
 input io2;
 input io3;
 input io_enabl;
-inout reg ma2_h;
+output reg ma2_h;
 output ma2_l;
-inout reg ma3_h;
+output reg ma3_h;
 output ma3_l;
 input ma_enabl;
 input mem2;
@@ -86,9 +86,9 @@ input mq3_h;
 input mq_enabl;
 output n_t_15x;
 input no_shift;
-inout reg pc2_h;
+output reg pc2_h;
 output pc2_l;
-inout reg pc3_h;
+output reg pc3_h;
 output pc3_l;
 input pc_enabl;
 input sc2;
@@ -105,10 +105,13 @@ input sr_enabl;
 
 reg mb2_h;
 reg mb3_h;
-wire n_t_10x;
+wire n_t_12x;
+wire n_t_14x;
 wire n_t_1x;
 wire n_t_3x;
-wire n_t_9x;
+wire gdollar_0;
+wire n_t_4x;
+wire n_t_6x;
 assign n_t_3x = ~(ac3_h & mb3_h);
 assign n_t_1x = ~(ac2_h & mb2_h);
 // e6: sn7474 
@@ -151,33 +154,33 @@ assign at2 = mb2_h;
 // e11: sn7482 
 assign adder3 = c0
                  ^ n_t_4x
-                 ^ gdollar_3;
+                 ^ n_t_14x;
 assign gdollar_0 = c0 & n_t_4x
-                    | n_t_4x & gdollar_3
-                    | c0 & gdollar_3;
-assign adder2 = gdollar_1
+                    | n_t_4x & n_t_14x
+                    | c0 & n_t_14x;
+assign adder2 = n_t_12x
                  ^ n_t_6x
                  ^ gdollar_0;
-assign c2 = gdollar_0 & gdollar_1
-             | gdollar_1 & n_t_6x
+assign c2 = gdollar_0 & n_t_12x
+             | n_t_12x & n_t_6x
              | n_t_6x & gdollar_0;
 // e12: sn7453 
 // n_t_6x = !(ac2_h & ac_enabl
 //       # ac2_l & ac_enabl_l
 //       # mq2_h & mq_enabl); 
-// n_t_7x = !n_t_6x; 
+// !n_t_6x = !n_t_6x; 
 // e13: sn7453 
 // n_t_6x = !(sr_enabl & sr2
 //       # sc2 & sc_enabl
 //       # data2 & data_enabl
 //       # io2 & io_enabl); 
-// n_t_7x = !n_t_6x; 
+// !n_t_6x = !n_t_6x; 
 // e14: sn7453 
 // n_t_4x = !('b'1 & be2
 //       # ac3_h & ac_enabl
 //       # ac3_l & ac_enabl_l
 //       # mq3_h & mq_enabl); 
-// n_t_2x = !n_t_4x; 
+// !n_t_4x = !n_t_4x; 
 // e15: sn7474 
 always @(posedge au1)
   if (au1) begin
@@ -190,33 +193,22 @@ always @(posedge au1)
   end
 assign ac3_l = ~ac3_h;
 // e16: sn7453 
-// gdollar_1 = !(ma_enabl & ma2_h
-//          # pc2_h & pc_enabl
-//          # mem2 & mem_enabl
-//          # da2 & da_enabl); 
-// !gdollar_1 = !gdollar_1; 
+assign n_t_12x = ~(ma_enabl & ma2_h
+                    | pc2_h & pc_enabl
+                    | mem2 & mem_enabl
+                    | da2 & da_enabl);
 // e17: sn7453 
-// gdollar_3 = !(br2 & ma3_h
-//          # pc3_h & pc_enabl
-//          # bv2 & bv1
-//          # bu1 & da_enabl); 
-// !gdollar_3 = !gdollar_3; 
+assign n_t_14x = ~(br2 & ma3_h
+                    | pc3_h & pc_enabl
+                    | bv2 & bv1
+                    | bu1 & da_enabl);
 // e18: sn7453 
 // n_t_4x = !(sr_enabl & sr3
 //       # sc3 & sc_enabl
 //       # data3 & data_enabl
 //       # io3 & io_enabl); 
-// n_t_2x = !n_t_4x; 
+// !n_t_4x = !n_t_4x; 
 // open collector 'wire-or's 
-assign gdollar_1 = ~((ma_enabl & ma2_h
-                       | pc2_h & pc_enabl
-                       | mem2 & mem_enabl
-                       | da2 & da_enabl));
-assign gdollar_3 = ~((br2 & ma3_h
-                       | pc3_h & pc_enabl
-                       | bv2 & bv1
-                       | bu1 & da_enabl));
-assign n_t_10x = ~aj1;
 assign ak2 = ~((shift_r1 & adder2
                  | adder1 & shift_r2
                  | adder3 & no_shift
@@ -229,7 +221,6 @@ assign aj1 = ~((shift_r1 & adder1
                  | adder3 & shift_l1)
                 | (and_h & n_t_1x)
                 | (adder4 & shift_l2));
-assign n_t_2x = ~n_t_4x;
 assign n_t_4x = ~((be2
                     | ac3_h & ac_enabl
                     | ac3_l & ac_enabl_l
@@ -245,6 +236,4 @@ assign n_t_6x = ~((ac2_h & ac_enabl
                       | sc2 & sc_enabl
                       | data2 & data_enabl
                       | io2 & io_enabl));
-assign n_t_7x = ~n_t_6x;
-assign n_t_9x = ~ak2;
 endmodule

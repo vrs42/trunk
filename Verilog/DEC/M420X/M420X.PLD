@@ -16,7 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v3;
 pin = n_t_15x;
 pin = n_t_18x;
 pin = n_t_24x;
@@ -116,14 +115,14 @@ n_t_31x = !(n_t_30x & n_t_32x);
 
 /* e2: sn74h74 */
 n_t_9x.ar = !n_t_1x;
-n_t_9x.d = n3v3;
+n_t_9x.d = 'b'1;
 n_t_9x.ck = n_t_5x;
-n_t_9x.ap = !n3v3;
+n_t_9x.ap = 'b'0;
 n_t_4x = !n_t_9x;
 n_t_8x.ar = !n_t_1x;
-n_t_8x.d = n3v3;
+n_t_8x.d = 'b'1;
 n_t_8x.ck = n_t_10x;
-n_t_8x.ap = !n3v3;
+n_t_8x.ap = 'b'0;
 n_t_3x = !n_t_8x;
 
 /* e3: sn74h50 */
@@ -133,3 +132,4 @@ n_t_3x = !n_t_8x;
         # n_t_1x & n_t_4x;
 
 /* Open collector 'wire-or's */
+

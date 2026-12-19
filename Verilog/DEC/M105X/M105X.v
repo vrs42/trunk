@@ -21,7 +21,7 @@
 // c14: cpol_use 
 // c15: c_us 
 // e1: sn7400 
-module m105x (n_t_33x, n_t_34x, n_t_35x, n_t_36x, n_t_37x, n_t_38x, n_t_39x, n_t_40x, n_t_41x, n_t_42x, c1_l, extgnd, n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_20x, n_t_21x, n_t_22x, n_t_23x, n_t_24x, n_t_25x, n_t_26x, n_t_27x, n_t_28x, n_t_2x, n_t_3x, n_t_43x, n_t_44x, n_t_45x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x, syn_l, testpoint);
+module m105x (n_t_33x, n_t_34x, n_t_35x, n_t_36x, n_t_37x, n_t_38x, n_t_39x, n_t_40x, n_t_41x, n_t_42x, c1_l, n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_20x, n_t_21x, n_t_22x, n_t_23x, n_t_24x, n_t_25x, n_t_26x, n_t_27x, n_t_28x, n_t_2x, n_t_3x, n_t_43x, n_t_44x, n_t_45x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x, syn_l, testpoint);
 input n_t_33x;
 input n_t_34x;
 input n_t_35x;
@@ -33,7 +33,6 @@ input n_t_40x;
 input n_t_41x;
 input n_t_42x;
 inout c1_l;
-output extgnd;
 inout n_t_10x;
 inout n_t_11x;
 inout n_t_12x;
@@ -42,13 +41,13 @@ inout n_t_14x;
 inout n_t_15x;
 inout n_t_16x;
 inout n_t_17x;
-output n_t_18x;
-output n_t_19x;
-output n_t_1x;
+inout n_t_18x;
+inout n_t_19x;
+inout n_t_1x;
 inout n_t_20x;
 inout n_t_21x;
 output n_t_22x;
-inout n_t_23x;
+output n_t_23x;
 output n_t_24x;
 output n_t_25x;
 output n_t_26x;
@@ -61,10 +60,10 @@ input n_t_44x;
 output n_t_45x;
 inout n_t_4x;
 inout n_t_5x;
-output n_t_6x;
+inout n_t_6x;
 inout n_t_7x;
 inout n_t_8x;
-output n_t_9x;
+inout n_t_9x;
 output syn_l;
 inout testpoint;
 
@@ -103,6 +102,8 @@ assign n_t_29x = ~(a13 & a14);
 assign n_t_30x = ~(a15 & a16);
 assign n_t_31x = ~(msyn & a17);
 // e2: am26s10 
+assign c1 = ~n_t_6x;
+// n_t_6x = 'b'1; 
 assign a1 = ~n_t_5x;
 // n_t_5x = 'b'1; 
 assign a2 = ~n_t_7x;
@@ -110,6 +111,8 @@ assign a2 = ~n_t_7x;
 assign a16 = ~n_t_8x;
 // n_t_8x = 'b'1; 
 // e3: am26s10 
+assign msyn = ~n_t_1x;
+// n_t_1x = 'b'1; 
 assign a15 = ~n_t_2x;
 // n_t_2x = 'b'1; 
 assign a17 = ~n_t_3x;
@@ -129,11 +132,14 @@ assign a12 = ~n_t_4x;
 // n_t_43x = !n_t_29x; 
 // n_t_43x = !n_t_30x; 
 // e6: am26s10 
-// n_t_45x = 'b'1; 
-// n_t_28x = 'b'1; 
+// n_t_27x = !c1; 
+// n_t_45x = !outlow; 
+// n_t_28x = !outhigh; 
 assign a11 = ~n_t_16x;
 // n_t_16x = 'b'1; 
 // e7: am26s10 
+assign a13 = ~n_t_9x;
+// n_t_9x = 'b'1; 
 assign a14 = ~n_t_10x;
 // n_t_10x = 'b'1; 
 assign c0 = ~n_t_11x;
@@ -141,12 +147,12 @@ assign c0 = ~n_t_11x;
 assign a0 = ~n_t_12x;
 // n_t_12x = 'b'1; 
 // e8: sn74139 
-assign select0 = ~[a1,a2]:'b'00;
-assign select2 = ~[a1,a2]:'b'01;
-assign select4 = ~[a1,a2]:'b'10;
-assign select6 = ~[a1,a2]:'b'11;
-assign outhigh = ~(~c1_l & [a0,c0]:'b'10);
-assign outlow = ~(~c1_l & [a0,c0]:'b'11);
+assign select0 = ~(~a2 & ~a1);
+assign select2 = ~(~a2 & a1);
+assign select4 = ~(a2 & ~a1);
+assign select6 = ~(a2 & a1);
+assign outhigh = ~(~c1_l & c0 & ~a0);
+assign outlow = ~(~c1_l & c0 & a0);
 // e9: sn74266 
 // n_t_43x = !(a8
 //        $ n_t_38x); 
@@ -157,10 +163,13 @@ assign outlow = ~(~c1_l & [a0,c0]:'b'11);
 // n_t_43x = !(a6
 //        $ n_t_36x); 
 // e10: am26s10 
-// n_t_25x = !(select6 & testpoint); 
-// n_t_26x = !(select0 & testpoint); 
-// n_t_23x = !(select0 & testpoint); 
+// n_t_24x = !(select2 & !testpoint); 
+// n_t_25x = !(select4 & !testpoint); 
+// n_t_26x = !(select6 & !testpoint); 
+// n_t_23x = !(select0 & !testpoint); 
 // e11: am26s10 
+assign a6 = ~n_t_19x;
+// n_t_19x = 'b'1; 
 assign a4 = ~n_t_20x;
 // n_t_20x = 'b'1; 
 assign a5 = ~n_t_21x;
@@ -168,6 +177,8 @@ assign a5 = ~n_t_21x;
 assign a7 = ~n_t_13x;
 // n_t_13x = 'b'1; 
 // e12: am26s10 
+assign a3 = ~n_t_18x;
+// n_t_18x = 'b'1; 
 assign a9 = ~n_t_17x;
 // n_t_17x = 'b'1; 
 assign a10 = ~n_t_14x;
@@ -185,23 +196,28 @@ assign a8 = ~n_t_15x;
 //        $ n_t_40x); 
 // open collector 'wire-or's 
 assign c1_l = c1? ~c1: 1'bz;
-assign n_t_10x = 1'b0? 1'b1: 1'bz;
-assign n_t_11x = 1'b0? 1'b1: 1'bz;
-assign n_t_12x = 1'b0? 1'b1: 1'bz;
-assign n_t_13x = 1'b0? 1'b1: 1'bz;
-assign n_t_14x = 1'b0? 1'b1: 1'bz;
-assign n_t_15x = 1'b0? 1'b1: 1'bz;
-assign n_t_16x = 1'b0? 1'b1: 1'bz;
-assign n_t_17x = 1'b0? 1'b1: 1'bz;
-assign n_t_20x = 1'b0? 1'b1: 1'bz;
-assign n_t_21x = 1'b0? 1'b1: 1'bz;
+assign n_t_10x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_11x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_12x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_13x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_14x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_15x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_16x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_17x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_18x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_19x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_1x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_20x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_21x = 1'b0 ? 1'b1: 1'bz;
 assign n_t_22x = testpoint? ~testpoint: 1'bz;
-assign n_t_23x = (select0 & testpoint)? 1'b0: 1'bz;
-assign n_t_25x = (select6 & testpoint)? 1'b0: 1'bz;
-assign n_t_26x = (select0 & testpoint)? 1'b0: 1'bz;
-assign n_t_28x = 1'b0? 1'b1: 1'bz;
-assign n_t_2x = 1'b0? 1'b1: 1'bz;
-assign n_t_3x = 1'b0? 1'b1: 1'bz;
+assign n_t_23x = select0 & ~testpoint? 1'b0: 1'bz;
+assign n_t_24x = select2 & ~testpoint? 1'b0: 1'bz;
+assign n_t_25x = select4 & ~testpoint? 1'b0: 1'bz;
+assign n_t_26x = select6 & ~testpoint? 1'b0: 1'bz;
+assign n_t_27x = c1? ~c1: 1'bz;
+assign n_t_28x = outhigh? ~outhigh: 1'bz;
+assign n_t_2x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_3x = 1'b0 ? 1'b1: 1'bz;
 assign n_t_43x = (a4
                    ^ n_t_34x)
                   | (a3
@@ -224,11 +240,13 @@ assign n_t_43x = (a4
                      ^ n_t_39x)
                   | (a10
                      ^ n_t_40x)? 1'b0: 1'bz;
-assign n_t_45x = 1'b0? 1'b1: 1'bz;
-assign n_t_4x = 1'b0? 1'b1: 1'bz;
-assign n_t_5x = 1'b0? 1'b1: 1'bz;
-assign n_t_7x = 1'b0? 1'b1: 1'bz;
-assign n_t_8x = 1'b0? 1'b1: 1'bz;
+assign n_t_45x = outlow? ~outlow: 1'bz;
+assign n_t_4x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_5x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_6x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_7x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_8x = 1'b0 ? 1'b1: 1'bz;
+assign n_t_9x = 1'b0 ? 1'b1: 1'bz;
 assign syn_l = n_t_44x? ~n_t_44x: 1'bz;
-assign testpoint = (~n_t_31x & n_t_43x)? 1'b0: 1'bz;
+assign testpoint = ~n_t_31x & n_t_43x? 1'b0: 1'bz;
 endmodule

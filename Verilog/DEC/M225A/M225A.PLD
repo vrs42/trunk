@@ -244,12 +244,10 @@ n_t_89x = !(n_t_90x
           # n_t_26x);
 
 /* e7: sn74h53 */
-/* gdollar_0 = !(n_t_53x & n_t_45x
+n_t_66x = !(n_t_53x & n_t_45x
           # n_t_47x & n_t_63x
-          # n_t_20x & n_t_64x & 
-          # n_t_62x & n_t_52x); */
-/* gdollar_1 = !gdollar_0; */
-n_t_66x = gdollar_0;
+          # n_t_20x & n_t_64x
+          # n_t_62x & n_t_52x);
 
 /* e8: sn7402 */
 n_t_82x = !(n_t_26x
@@ -278,12 +276,10 @@ n_t_79x = !(n_t_80x
 /* n_t_23x = !(n_t_66x & n_t_65x); */
 
 /* e11: sn74h53 */
-/* gdollar_2 = !(n_t_60x & n_t_45x
+n_t_65x = !(n_t_60x & n_t_45x
           # n_t_47x & n_t_59x
-          # n_t_20x & n_t_61x & 
-          # n_t_58x & n_t_52x); */
-/* gdollar_3 = !gdollar_2; */
-n_t_65x = gdollar_2;
+          # n_t_20x & n_t_61x
+          # n_t_58x & n_t_52x);
 
 /* e16: sn74h00 */
 n_t_72x = !n_t_67x;
@@ -296,12 +292,10 @@ n_t_30x = !n_t_11x;
 n_t_26x = !n_t_69x;
 
 /* e18: sn74h53 */
-/* gdollar_4 = !(n_t_46x & n_t_45x
+n_t_68x = !(n_t_46x & n_t_45x
           # n_t_47x & n_t_48x
-          # n_t_20x & n_t_50x & 
-          # n_t_51x & n_t_52x); */
-/* gdollar_5 = !gdollar_4; */
-n_t_68x = gdollar_4;
+          # n_t_20x & n_t_50x
+          # n_t_51x & n_t_52x);
 
 /* e19: sn7402 */
 n_t_99x = !(n_t_30x
@@ -330,12 +324,10 @@ n_t_108x = !(n_t_116x
 /* n_t_31x = !(n_t_68x & n_t_67x); */
 
 /* e22: sn74h53 */
-/* gdollar_6 = !(n_t_55x & n_t_45x
+n_t_67x = !(n_t_55x & n_t_45x
           # n_t_47x & n_t_56x
-          # n_t_20x & n_t_54x & 
-          # n_t_57x & n_t_52x); */
-/* gdollar_7 = !gdollar_6; */
-n_t_67x = gdollar_6;
+          # n_t_20x & n_t_54x
+          # n_t_57x & n_t_52x);
 
 /* e27: sn7402 */
 n_t_109x = !(n_t_30x
@@ -358,26 +350,6 @@ n_t_95x = !(n_t_96x
           # n_t_30x);
 
 /* Open collector 'wire-or's */
-!gdollar_0 = (n_t_53x & n_t_45x
-          # n_t_47x & n_t_63x
-          # n_t_20x & n_t_64x & 
-          # n_t_62x & n_t_52x);
-!gdollar_1 = gdollar_0;
-!gdollar_2 = (n_t_60x & n_t_45x
-          # n_t_47x & n_t_59x
-          # n_t_20x & n_t_61x & 
-          # n_t_58x & n_t_52x);
-!gdollar_3 = gdollar_2;
-!gdollar_4 = (n_t_46x & n_t_45x
-          # n_t_47x & n_t_48x
-          # n_t_20x & n_t_50x & 
-          # n_t_51x & n_t_52x);
-!gdollar_5 = gdollar_4;
-!gdollar_6 = (n_t_55x & n_t_45x
-          # n_t_47x & n_t_56x
-          # n_t_20x & n_t_54x & 
-          # n_t_57x & n_t_52x);
-!gdollar_7 = gdollar_6;
 property atmel {open_collector= n_t_16x};
 !n_t_16x = (n_t_70x & n_t_71x);
 n_t_16x.oe = (n_t_70x & n_t_71x);

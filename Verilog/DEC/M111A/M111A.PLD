@@ -16,7 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v3;
 
 /* Output Pins */
 pin = a1;
@@ -70,27 +69,28 @@ $ENDIF
 /* c4: c_us */
 
 /* e1: sn7400 */
-b1 = !(n3v3 & a1);
-d2 = !(c1 & n3v3);
-f2 = !(n3v3 & e2);
-e1 = !(n3v3 & d1);
+b1 = !a1;
+d2 = !c1;
+f2 = !e2;
+e1 = !d1;
 
 /* e2: sn7400 */
-h1 = !(n3v3 & f1);
-j2 = !(h2 & n3v3);
-l2 = !(n3v3 & k2);
-k1 = !(n3v3 & j1);
+h1 = !f1;
+j2 = !h2;
+l2 = !k2;
+k1 = !j1;
 
 /* e3: sn7400 */
-m1 = !(n3v3 & l1);
-n2 = !(m2 & n3v3);
-r2 = !(n3v3 & p2);
-p1 = !(n3v3 & n1);
+m1 = !l1;
+n2 = !m2;
+r2 = !p2;
+p1 = !n1;
 
 /* e4: sn7400 */
-s1 = !(n3v3 & r1);
-t2 = !(s2 & n3v3);
-u1 = !(n3v3 & v1);
-v2 = !(n3v3 & u2);
+s1 = !r1;
+t2 = !s2;
+u1 = !v1;
+v2 = !u2;
 
 /* Open collector 'wire-or's */
+

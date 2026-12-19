@@ -15,7 +15,7 @@
 // c8: c_us 
 // c9: cpol_use 
 // e1: sp380n 
-module m1091x (n_t_101x, n_t_10x, n_t_136x, n_t_2x, n_t_77x, n_t_91x, n_t_96x, n_t_98x, a1, b1, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, n_t_17x, n_t_18x, n_t_45x, n_t_46x, n_t_47x, n_t_4x, n_t_56x, n_t_57x, n_t_59x, n_t_68x, n_t_76x, n_t_78x, n_t_82x, n_t_84x, n_t_86x, p1, p2, r1, r2, s1, s2, t2, u1, u2, v1, v2);
+module m1091x (n_t_101x, n_t_10x, n_t_136x, n_t_2x, n_t_77x, n_t_91x, n_t_96x, n_t_98x, a1, b1, c1, d1, d2, e1, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, n_t_17x, n_t_18x, n_t_45x, n_t_46x, n_t_47x, n_t_4x, n_t_56x, n_t_57x, n_t_59x, n_t_68x, n_t_76x, n_t_78x, n_t_82x, n_t_84x, n_t_86x, p1, p2, r1, r2, s1, s2, t2, u1, u2, v1, v2);
 input n_t_101x;
 input n_t_10x;
 input n_t_136x;
@@ -30,7 +30,6 @@ input c1;
 input d1;
 input d2;
 input e1;
-output e2;
 output f1;
 input f2;
 output h1;
@@ -101,7 +100,7 @@ assign n_t_76x = ~d2;
 assign n_t_68x = ~n_t_46x;
 assign n_t_78x = ~n_t_77x;
 // e7: sn74h30 
-assign n_t_4x = ~(n_t_10x & n_t_101x & n_t_136x & n_t_96x & n_t_96x & n_t_98x & n_t_91x & n_t_2x);
+assign n_t_4x = ~(n_t_10x & n_t_101x & n_t_136x & n_t_96x & n_t_98x & n_t_91x & n_t_2x);
 // e8: sn74h04 
 assign n_t_82x = ~n_t_57x;
 assign n_t_84x = ~n_t_59x;

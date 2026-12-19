@@ -41,7 +41,7 @@ input cpma_load_l;
 input data_f;
 input data_t;
 input en0;
-output en1;
+input en1;
 input en2;
 input left_l;
 input mac_l;
@@ -54,10 +54,10 @@ input pc_load_l;
 input right_l;
 input shl_ena_l;
 input twice_l;
-inout reg ac00;
-inout reg ac01;
-inout reg ac02;
-inout reg ac03;
+output reg ac00;
+output reg ac01;
+output reg ac02;
+output reg ac03;
 output ac04_11eq0_l;
 inout ad00_l;
 inout ad01_l;
@@ -103,10 +103,10 @@ inout md10_l;
 inout md11_l;
 input md_dir_l;
 output mq00_03eq0_l;
-inout reg mq00_l;
+output reg mq00_l;
 output mq04_11eq0_l;
-inout reg mq10_l;
-inout reg mq11_l;
+output reg mq10_l;
+output reg mq11_l;
 
 reg ac00_m;
 reg ac01_m;
@@ -265,6 +265,15 @@ wire regbus08_l;
 wire regbus09_l;
 wire regbus10_l;
 wire regbus11_l;
+wire gdollar_0;
+wire gdollar_1;
+wire gdollar_2;
+wire gdollar_3;
+wire gdollar_4;
+wire gdollar_5;
+wire gdollar_6;
+wire gdollar_7;
+wire gdollar_8;
 always @(negedge mb_load_l)
   if (~mb_load_l) begin
     mb02 <= ~regbus02_l;
@@ -299,14 +308,10 @@ always @(negedge cpma_load_l)
     cpma1 <= ~regbus01_l;
   end
 // e5: mc8266 
-assign pg02_l = ~(~ma02_l & ~pagez
-                   |  & pagez & ~pagez);
-assign pg03_l = ~(~ma03_l & ~pagez
-                   |  & pagez & ~pagez);
-assign pg01_l = ~(~ma01_l & ~pagez
-                   | pagez & ~pagez);
-assign pg00_l = ~(~ma00_l & ~pagez
-                   | pagez & ~pagez);
+assign pg02_l = ~(~ma02_l & ~pagez);
+assign pg03_l = ~(~ma03_l & ~pagez);
+assign pg01_l = ~(~ma01_l & ~pagez);
+assign pg00_l = ~(~ma00_l & ~pagez);
 // e6: sn74151 
 assign regbus00_l = ad00_l & right_l & left_l & twice_l
                      | ad06_l & right_l & left_l & ~twice_l
@@ -330,7 +335,7 @@ always @(ac_load_l, init, regbus02_l)
   if (init) begin
     ac02_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac02_m <= ~regbus02_l;
   end
 always @(ac_load_l, init, ac02_m)
@@ -344,7 +349,7 @@ always @(ac_load_l, init, regbus03_l)
   if (init) begin
     ac03_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac03_m <= ~regbus03_l;
   end
 always @(ac_load_l, init, ac03_m)
@@ -358,7 +363,7 @@ always @(ac_load_l, init, regbus01_l)
   if (init) begin
     ac01_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac01_m <= ~regbus01_l;
   end
 always @(ac_load_l, init, ac01_m)
@@ -372,7 +377,7 @@ always @(ac_load_l, init, regbus00_l)
   if (init) begin
     ac00_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac00_m <= ~regbus00_l;
   end
 always @(ac_load_l, init, ac00_m)
@@ -383,27 +388,27 @@ always @(ac_load_l, init, ac00_m)
     ac00 <= ac00_m;
   end
 // e9: sn74153 
-assign n_t_9x = (~pad{1} & ~en2 & pc00_l
-                         | ~pad{1} & en2 & md00_l
-                         | pad{1} & ~en2 & mq00_l
-                         | pad{1} & en2 & ma00_l);
-assign n_t_8x = (~pad{1} & ~en2 & pc01_l
-                         | ~pad{1} & en2 & md01_l
-                         | pad{1} & ~en2 & mq01_l
-                         | pad{1} & en2 & ma01_l);
+assign n_t_9x = ~en1 & ~en2 & pc00_l
+                 | ~en1 & en2 & md00_l
+                 | en1 & ~en2 & mq00_l
+                 | en1 & en2 & ma00_l;
+assign n_t_8x = ~en1 & ~en2 & pc01_l
+                 | ~en1 & en2 & md01_l
+                 | en1 & ~en2 & mq01_l
+                 | en1 & en2 & ma01_l;
 // e10: sn7487 
 assign b02_l = data_t & ~data_f
-                | data_f & data02
-                | ~data_f & ~data02;
+                | ~data_t & data_f & data02
+                | ~data_t & ~data_f & ~data02;
 assign b03_l = data_t & ~data_f
-                | data_f & data03
-                | ~data_f & ~data03;
+                | ~data_t & data_f & data03
+                | ~data_t & ~data_f & ~data03;
 assign b01_l = data_t & ~data_f
-                | data_f & data01
-                | ~data_f & ~data01;
+                | ~data_t & data_f & data01
+                | ~data_t & ~data_f & ~data01;
 assign b00_l = data_t & ~data_f
-                | data_f & data00
-                | ~data_f & ~data00;
+                | ~data_t & data_f & data00
+                | ~data_t & ~data_f & ~data00;
 // e11: sn74151 
 assign regbus01_l = ad01_l & right_l & left_l & twice_l
                      | ad07_l & right_l & left_l & ~twice_l
@@ -428,39 +433,35 @@ assign and01_l = ~(ac01 & mb01);
 assign and03_l = ~(mb03 & ac03);
 assign and02_l = ~(mb02 & ac02);
 // e14: mc8266 
-assign a02_l = ~(~n_t_21x & ~en0
-                  | n_t_21x & en0 & ~en0);
-assign a03_l = ~(~n_t_13x & ~en0
-                  | n_t_13x & en0 & ~en0);
-assign a01_l = ~(~n_t_8x & ~en0
-                  | n_t_8x & en0 & ~en0);
-assign a00_l = ~(~n_t_9x & ~en0
-                  | n_t_9x & en0 & ~en0);
+assign a02_l = ~(~n_t_21x & ~en0);
+assign a03_l = ~(~n_t_13x & ~en0);
+assign a01_l = ~(~n_t_8x & ~en0);
+assign a00_l = ~(~n_t_9x & ~en0);
 // e15: sn7483 
 assign ad03_l = a03_l
                  ^ b03_l
                  ^ carry04_l;
 assign gdollar_0 = a03_l & b03_l
                     | a03_l & carry04_l
-                    | pad{11} & carry04_l;
+                    | b03_l & carry04_l;
 assign ad02_l = a02_l
                  ^ b02_l
                  ^ gdollar_0;
 assign gdollar_1 = a02_l & b02_l
                     | a02_l & gdollar_0
-                    | pad{7} & gdollar_0;
+                    | b02_l & gdollar_0;
 assign ad01_l = b01_l
                  ^ a01_l
                  ^ gdollar_1;
 assign gdollar_2 = b01_l & a01_l
                     | b01_l & gdollar_1
-                    | pad{4} & gdollar_1;
+                    | a01_l & gdollar_1;
 assign ad00_l = b00_l
                  ^ a00_l
                  ^ gdollar_2;
 assign carry_out_l = b00_l & a00_l
                       | b00_l & gdollar_2
-                      | pad{16} & gdollar_2;
+                      | a00_l & gdollar_2;
 // e16: sn74151 
 assign regbus02_l = ad02_l & right_l & left_l & twice_l
                      | ad08_l & right_l & left_l & ~twice_l
@@ -495,14 +496,14 @@ always @(negedge mq_load_l)
 assign ac04_11eq0_l = ~(n_t_31x & n_t_29x & n_t_28x & n_t_30x);
 assign mq00_03eq0_l = ~(mq03_l & mq02_l & mq00_l & mq01_l);
 // e19: sn74153 
-assign n_t_21x = (~pad{1} & ~en2 & pc02_l
-                          | ~pad{1} & en2 & md02_l
-                          | pad{1} & ~en2 & mq02_l
-                          | pad{1} & en2 & ma02_l);
-assign n_t_13x = (~pad{1} & ~en2 & pc03_l
-                          | ~pad{1} & en2 & md03_l
-                          | pad{1} & ~en2 & mq03_l
-                          | pad{1} & en2 & ma03_l);
+assign n_t_21x = ~en1 & ~en2 & pc02_l
+                  | ~en1 & en2 & md02_l
+                  | en1 & ~en2 & mq02_l
+                  | en1 & en2 & ma02_l;
+assign n_t_13x = ~en1 & ~en2 & pc03_l
+                  | ~en1 & en2 & md03_l
+                  | en1 & ~en2 & mq03_l
+                  | en1 & en2 & ma03_l;
 // e20: dec8271 
 always @(negedge pc_load_l)
   if (~pc_load_l) begin
@@ -578,8 +579,7 @@ always @(negedge cpma_load_l)
     cpma5 <= ~regbus05_l;
   end
 // e26: mc8266 
-assign pg04_l = ~(~ma04_l & ~pagez
-                   | pagez & ~pagez);
+assign pg04_l = ~(~ma04_l & ~pagez);
 // e27: n8881n 
 // md07_l = !(mb07 & md_dir_l); 
 // md06_l = !(md_dir_l & mb06); 
@@ -599,7 +599,7 @@ always @(ac_load_l, init, regbus06_l)
   if (init) begin
     ac06_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac06_m <= ~regbus06_l;
   end
 always @(ac_load_l, init, ac06_m)
@@ -613,7 +613,7 @@ always @(ac_load_l, init, regbus07_l)
   if (init) begin
     ac07_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac07_m <= ~regbus07_l;
   end
 always @(ac_load_l, init, ac07_m)
@@ -627,7 +627,7 @@ always @(ac_load_l, init, regbus05_l)
   if (init) begin
     ac05_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac05_m <= ~regbus05_l;
   end
 always @(ac_load_l, init, ac05_m)
@@ -641,7 +641,7 @@ always @(ac_load_l, init, regbus04_l)
   if (init) begin
     ac04_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac04_m <= ~regbus04_l;
   end
 always @(ac_load_l, init, ac04_m)
@@ -652,27 +652,27 @@ always @(ac_load_l, init, ac04_m)
     ac04 <= ac04_m;
   end
 // e30: sn74153 
-assign n_t_36x = (~pad{1} & ~en2 & pc04_l
-                          | ~pad{1} & en2 & md04_l
-                          | pad{1} & ~en2 & mq04_l
-                          | pad{1} & en2 & ma04_l);
-assign n_t_37x = (~pad{1} & ~en2 & pc05_l
-                          | ~pad{1} & en2 & md05_l
-                          | pad{1} & ~en2 & mq05_l
-                          | pad{1} & en2 & ma05_l);
+assign n_t_36x = ~en1 & ~en2 & pc04_l
+                  | ~en1 & en2 & md04_l
+                  | en1 & ~en2 & mq04_l
+                  | en1 & en2 & ma04_l;
+assign n_t_37x = ~en1 & ~en2 & pc05_l
+                  | ~en1 & en2 & md05_l
+                  | en1 & ~en2 & mq05_l
+                  | en1 & en2 & ma05_l;
 // e31: sn7487 
 assign b04_l = data_t & ~data_f
-                | data_f & data04
-                | ~data_f & ~data04;
+                | ~data_t & data_f & data04
+                | ~data_t & ~data_f & ~data04;
 assign b07_l = data_t & ~data_f
-                | data_f & data07
-                | ~data_f & ~data07;
+                | ~data_t & data_f & data07
+                | ~data_t & ~data_f & ~data07;
 assign b06_l = data_t & ~data_f
-                | data_f & data06
-                | ~data_f & ~data06;
+                | ~data_t & data_f & data06
+                | ~data_t & ~data_f & ~data06;
 assign b05_l = data_t & ~data_f
-                | data_f & data05
-                | ~data_f & ~data05;
+                | ~data_t & data_f & data05
+                | ~data_t & ~data_f & ~data05;
 // e32: dec8235 
 // data07 = !(!mq07_l & !mq2bus_l
 //       # ac07 & !ac2bus_l); 
@@ -706,39 +706,35 @@ assign and05_l = ~(ac05 & mb05);
 assign and07_l = ~(mb07 & ac07);
 assign and06_l = ~(mb06 & ac06);
 // e36: mc8266 
-assign a06_l = ~(~n_t_39x & ~en0
-                  | n_t_39x & en0 & ~en0);
-assign a07_l = ~(~n_t_38x & ~en0
-                  | n_t_38x & en0 & ~en0);
-assign a05_l = ~(~n_t_37x & ~en0
-                  | n_t_37x & en0 & ~en0);
-assign a04_l = ~(~n_t_36x & ~en0
-                  | n_t_36x & en0 & ~en0);
+assign a06_l = ~(~n_t_39x & ~en0);
+assign a07_l = ~(~n_t_38x & ~en0);
+assign a05_l = ~(~n_t_37x & ~en0);
+assign a04_l = ~(~n_t_36x & ~en0);
 // e37: sn7483 
 assign ad07_l = a07_l
                  ^ b07_l
                  ^ carry08_l;
 assign gdollar_3 = a07_l & b07_l
                     | a07_l & carry08_l
-                    | pad{11} & carry08_l;
+                    | b07_l & carry08_l;
 assign ad06_l = a06_l
                  ^ b06_l
                  ^ gdollar_3;
 assign gdollar_4 = a06_l & b06_l
                     | a06_l & gdollar_3
-                    | pad{7} & gdollar_3;
+                    | b06_l & gdollar_3;
 assign ad05_l = b05_l
                  ^ a05_l
                  ^ gdollar_4;
 assign gdollar_5 = b05_l & a05_l
                     | b05_l & gdollar_4
-                    | pad{4} & gdollar_4;
+                    | a05_l & gdollar_4;
 assign ad04_l = b04_l
                  ^ a04_l
                  ^ gdollar_5;
 assign carry04_l = b04_l & a04_l
                     | b04_l & gdollar_5
-                    | pad{16} & gdollar_5;
+                    | a04_l & gdollar_5;
 // e38: sn74151 
 assign regbus07_l = ad07_l & right_l & left_l & twice_l
                      | ad01_l & right_l & left_l & ~twice_l
@@ -779,14 +775,14 @@ assign n_t_31x = ~(ac05
 assign n_t_29x = ~(ac07
                     | ac06);
 // e41: sn74153 
-assign n_t_39x = (~pad{1} & ~en2 & pc06_l
-                          | ~pad{1} & en2 & md06_l
-                          | pad{1} & ~en2 & mq06_l
-                          | pad{1} & en2 & ma06_l);
-assign n_t_38x = (~pad{1} & ~en2 & pc07_l
-                          | ~pad{1} & en2 & md07_l
-                          | pad{1} & ~en2 & mq07_l
-                          | pad{1} & en2 & ma07_l);
+assign n_t_39x = ~en1 & ~en2 & pc06_l
+                  | ~en1 & en2 & md06_l
+                  | en1 & ~en2 & mq06_l
+                  | en1 & en2 & ma06_l;
+assign n_t_38x = ~en1 & ~en2 & pc07_l
+                  | ~en1 & en2 & md07_l
+                  | en1 & ~en2 & mq07_l
+                  | en1 & en2 & ma07_l;
 // e42: dec8271 
 always @(negedge pc_load_l)
   if (~pc_load_l) begin
@@ -886,39 +882,39 @@ always @(negedge mb_load_l)
     mb08 <= ~regbus08_l;
   end
 // e51: sn74153 
-assign n_t_10x = (~pad{1} & ~en2 & pc08_l
-                          | ~pad{1} & en2 & md08_l
-                          | pad{1} & ~en2 & mq08_l
-                          | pad{1} & en2 & ma08_l);
-assign n_t_40x = (~pad{1} & ~en2 & pc09_l
-                          | ~pad{1} & en2 & md09_l
-                          | pad{1} & ~en2 & mq09_l
-                          | pad{1} & en2 & ma09_l);
+assign n_t_10x = ~en1 & ~en2 & pc08_l
+                  | ~en1 & en2 & md08_l
+                  | en1 & ~en2 & mq08_l
+                  | en1 & en2 & ma08_l;
+assign n_t_40x = ~en1 & ~en2 & pc09_l
+                  | ~en1 & en2 & md09_l
+                  | en1 & ~en2 & mq09_l
+                  | en1 & en2 & ma09_l;
 // e52: sn7483 
 assign ad11_l = a11_l
                  ^ b11_l
                  ^ carry_in_l;
 assign gdollar_6 = a11_l & b11_l
                     | a11_l & carry_in_l
-                    | pad{11} & carry_in_l;
+                    | b11_l & carry_in_l;
 assign ad10_l = a10_l
                  ^ b10_l
                  ^ gdollar_6;
 assign gdollar_7 = a10_l & b10_l
                     | a10_l & gdollar_6
-                    | pad{7} & gdollar_6;
+                    | b10_l & gdollar_6;
 assign ad09_l = b09_l
                  ^ a09_l
                  ^ gdollar_7;
 assign gdollar_8 = b09_l & a09_l
                     | b09_l & gdollar_7
-                    | pad{4} & gdollar_7;
+                    | a09_l & gdollar_7;
 assign ad08_l = a08_l
                  ^ b08_l
                  ^ gdollar_8;
 assign carry08_l = a08_l & b08_l
                     | a08_l & gdollar_8
-                    | pad{16} & gdollar_8;
+                    | b08_l & gdollar_8;
 // e53: sn74151 
 assign regbus10_l = ad10_l & right_l & left_l & twice_l
                      | ad04_l & right_l & left_l & ~twice_l
@@ -954,7 +950,7 @@ always @(ac_load_l, init, regbus10_l)
   if (init) begin
     ac10_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac10_m <= ~regbus10_l;
   end
 always @(ac_load_l, init, ac10_m)
@@ -968,7 +964,7 @@ always @(ac_load_l, init, regbus11_l)
   if (init) begin
     ac11_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac11_m <= ~regbus11_l;
   end
 always @(ac_load_l, init, ac11_m)
@@ -982,7 +978,7 @@ always @(ac_load_l, init, regbus09_l)
   if (init) begin
     ac09_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac09_m <= ~regbus09_l;
   end
 always @(ac_load_l, init, ac09_m)
@@ -996,7 +992,7 @@ always @(ac_load_l, init, regbus08_l)
   if (init) begin
     ac08_m <= 1'b0;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     ac08_m <= ~regbus08_l;
   end
 always @(ac_load_l, init, ac08_m)
@@ -1007,27 +1003,23 @@ always @(ac_load_l, init, ac08_m)
     ac08 <= ac08_m;
   end
 // e56: mc8266 
-assign a11_l = ~(~n_t_43x & ~en0
-                  | n_t_43x & en0 & ~en0);
-assign a10_l = ~(~n_t_42x & ~en0
-                  | n_t_42x & en0 & ~en0);
-assign a08_l = ~(~n_t_10x & ~en0
-                  | n_t_10x & en0 & ~en0);
-assign a09_l = ~(~n_t_40x & ~en0
-                  | n_t_40x & en0 & ~en0);
+assign a11_l = ~(~n_t_43x & ~en0);
+assign a10_l = ~(~n_t_42x & ~en0);
+assign a08_l = ~(~n_t_10x & ~en0);
+assign a09_l = ~(~n_t_40x & ~en0);
 // e57: sn7487 
 assign b08_l = data_t & ~data_f
-                | data_f & data08
-                | ~data_f & ~data08;
+                | ~data_t & data_f & data08
+                | ~data_t & ~data_f & ~data08;
 assign b11_l = data_t & ~data_f
-                | data_f & data11
-                | ~data_f & ~data11;
+                | ~data_t & data_f & data11
+                | ~data_t & ~data_f & ~data11;
 assign b10_l = data_t & ~data_f
-                | data_f & data10
-                | ~data_f & ~data10;
+                | ~data_t & data_f & data10
+                | ~data_t & ~data_f & ~data10;
 assign b09_l = data_t & ~data_f
-                | data_f & data09
-                | ~data_f & ~data09;
+                | ~data_t & data_f & data09
+                | ~data_t & ~data_f & ~data09;
 // e58: sn74151 
 assign regbus11_l = ad11_l & right_l & left_l & twice_l
                      | ad05_l & right_l & left_l & ~twice_l
@@ -1061,63 +1053,63 @@ assign and09_l = ~(mb09 & ac09);
 assign and11_l = ~(ac11 & mb11);
 assign and10_l = ~(ac10 & mb10);
 // e62: sn74153 
-assign n_t_42x = (~pad{1} & ~en2 & pc10_l
-                          | ~pad{1} & en2 & md10_l
-                          | pad{1} & ~en2 & mq10_l
-                          | pad{1} & en2 & ma10_l);
-assign n_t_43x = (~pad{1} & ~en2 & pc11_l
-                          | ~pad{1} & en2 & md11_l
-                          | pad{1} & ~en2 & mq11_l
-                          | pad{1} & en2 & ma11_l);
+assign n_t_42x = ~en1 & ~en2 & pc10_l
+                  | ~en1 & en2 & md10_l
+                  | en1 & ~en2 & mq10_l
+                  | en1 & en2 & ma10_l;
+assign n_t_43x = ~en1 & ~en2 & pc11_l
+                  | ~en1 & en2 & md11_l
+                  | en1 & ~en2 & mq11_l
+                  | en1 & en2 & ma11_l;
 // e63: sn74h04 
 // e64: sn74h04 
 // open collector 'wire-or's 
-assign data00 = (~mq00_l & ~mq2bus_l
-                  | ac00 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data01 = (~mq01_l & ~mq2bus_l
-                  | ac01 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data02 = (~mq02_l & ~mq2bus_l
-                  | ac02 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data03 = (~mq03_l & ~mq2bus_l
-                  | ac03 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data04 = (~mq04_l & ~mq2bus_l
-                  | ac04 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data05 = (~mq05_l & ~mq2bus_l
-                  | ac05 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data06 = (~mq06_l & ~mq2bus_l
-                  | ac06 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data07 = (~mq07_l & ~mq2bus_l
-                  | ac07 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data08 = (~mq08_l & ~mq2bus_l
-                  | ac08 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data09 = (~mq09_l & ~mq2bus_l
-                  | ac09 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data10 = (~mq10_l & ~mq2bus_l
-                  | ac10 & ~ac2bus_l)? 1'b0: 1'bz;
-assign data11 = (~mq11_l & ~mq2bus_l
-                  | ac11 & ~ac2bus_l)? 1'b0: 1'bz;
-assign ma00_l = (~mac_l & cpma0)? 1'b0: 1'bz;
-assign ma01_l = (~mac_l & cpma1)? 1'b0: 1'bz;
-assign ma02_l = (~mac_l & cpma2)? 1'b0: 1'bz;
-assign ma03_l = (cpma3 & ~mac_l)? 1'b0: 1'bz;
-assign ma04_l = (~mac_l & cpma4)? 1'b0: 1'bz;
-assign ma05_l = (~mac_l & cpma5)? 1'b0: 1'bz;
-assign ma06_l = (~mac_l & cpma6)? 1'b0: 1'bz;
-assign ma07_l = (cpma7 & ~mac_l)? 1'b0: 1'bz;
-assign ma08_l = (cpma8 & ~mac_l)? 1'b0: 1'bz;
-assign ma09_l = (~mac_l & cpma9)? 1'b0: 1'bz;
-assign ma10_l = (~mac_l & cpma10)? 1'b0: 1'bz;
-assign ma11_l = (cpma11 & ~mac_l)? 1'b0: 1'bz;
-assign md00_l = (md_dir_l & mb00)? 1'b0: 1'bz;
-assign md01_l = (md_dir_l & mb01)? 1'b0: 1'bz;
-assign md02_l = (md_dir_l & mb02)? 1'b0: 1'bz;
-assign md03_l = (mb03 & md_dir_l)? 1'b0: 1'bz;
-assign md04_l = (md_dir_l & mb04)? 1'b0: 1'bz;
-assign md05_l = (md_dir_l & mb05)? 1'b0: 1'bz;
-assign md06_l = (md_dir_l & mb06)? 1'b0: 1'bz;
-assign md07_l = (mb07 & md_dir_l)? 1'b0: 1'bz;
-assign md08_l = (mb08 & md_dir_l)? 1'b0: 1'bz;
-assign md09_l = (mb09 & md_dir_l)? 1'b0: 1'bz;
-assign md10_l = (md_dir_l & mb10)? 1'b0: 1'bz;
-assign md11_l = (mb11 & md_dir_l)? 1'b0: 1'bz;
+assign data00 = ~mq00_l & ~mq2bus_l
+                 | ac00 & ~ac2bus_l? 1'b0: 1'bz;
+assign data01 = ~mq01_l & ~mq2bus_l
+                 | ac01 & ~ac2bus_l? 1'b0: 1'bz;
+assign data02 = ~mq02_l & ~mq2bus_l
+                 | ac02 & ~ac2bus_l? 1'b0: 1'bz;
+assign data03 = ~mq03_l & ~mq2bus_l
+                 | ac03 & ~ac2bus_l? 1'b0: 1'bz;
+assign data04 = ~mq04_l & ~mq2bus_l
+                 | ac04 & ~ac2bus_l? 1'b0: 1'bz;
+assign data05 = ~mq05_l & ~mq2bus_l
+                 | ac05 & ~ac2bus_l? 1'b0: 1'bz;
+assign data06 = ~mq06_l & ~mq2bus_l
+                 | ac06 & ~ac2bus_l? 1'b0: 1'bz;
+assign data07 = ~mq07_l & ~mq2bus_l
+                 | ac07 & ~ac2bus_l? 1'b0: 1'bz;
+assign data08 = ~mq08_l & ~mq2bus_l
+                 | ac08 & ~ac2bus_l? 1'b0: 1'bz;
+assign data09 = ~mq09_l & ~mq2bus_l
+                 | ac09 & ~ac2bus_l? 1'b0: 1'bz;
+assign data10 = ~mq10_l & ~mq2bus_l
+                 | ac10 & ~ac2bus_l? 1'b0: 1'bz;
+assign data11 = ~mq11_l & ~mq2bus_l
+                 | ac11 & ~ac2bus_l? 1'b0: 1'bz;
+assign ma00_l = ~mac_l & cpma0? 1'b0: 1'bz;
+assign ma01_l = ~mac_l & cpma1? 1'b0: 1'bz;
+assign ma02_l = ~mac_l & cpma2? 1'b0: 1'bz;
+assign ma03_l = cpma3 & ~mac_l? 1'b0: 1'bz;
+assign ma04_l = ~mac_l & cpma4? 1'b0: 1'bz;
+assign ma05_l = ~mac_l & cpma5? 1'b0: 1'bz;
+assign ma06_l = ~mac_l & cpma6? 1'b0: 1'bz;
+assign ma07_l = cpma7 & ~mac_l? 1'b0: 1'bz;
+assign ma08_l = cpma8 & ~mac_l? 1'b0: 1'bz;
+assign ma09_l = ~mac_l & cpma9? 1'b0: 1'bz;
+assign ma10_l = ~mac_l & cpma10? 1'b0: 1'bz;
+assign ma11_l = cpma11 & ~mac_l? 1'b0: 1'bz;
+assign md00_l = md_dir_l & mb00? 1'b0: 1'bz;
+assign md01_l = md_dir_l & mb01? 1'b0: 1'bz;
+assign md02_l = md_dir_l & mb02? 1'b0: 1'bz;
+assign md03_l = mb03 & md_dir_l? 1'b0: 1'bz;
+assign md04_l = md_dir_l & mb04? 1'b0: 1'bz;
+assign md05_l = md_dir_l & mb05? 1'b0: 1'bz;
+assign md06_l = md_dir_l & mb06? 1'b0: 1'bz;
+assign md07_l = mb07 & md_dir_l? 1'b0: 1'bz;
+assign md08_l = mb08 & md_dir_l? 1'b0: 1'bz;
+assign md09_l = mb09 & md_dir_l? 1'b0: 1'bz;
+assign md10_l = md_dir_l & mb10? 1'b0: 1'bz;
+assign md11_l = mb11 & md_dir_l? 1'b0: 1'bz;
 endmodule

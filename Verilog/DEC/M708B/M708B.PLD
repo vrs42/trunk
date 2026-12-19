@@ -16,7 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v1;
 
 /* Output Pins */
 pin = clock;
@@ -115,15 +114,15 @@ n_t_41x = !n_t_40x;
 n_t_40x = !(n_t_36x & overflow);
 
 /* e5: sn7400 */
-iop1 = !(iop1_l & n3v1);
-iop4 = !(iop4_l & n3v1);
+iop1 = !iop1_l;
+iop4 = !iop4_l;
 
 /* e6: sn7430 */
-n_t_26x = !(mb3_l & mb4_l & mb5 & mb6_l & mb7 & mb8 & n3v1 & n3v1);
+n_t_26x = !(mb3_l & mb4_l & mb5 & mb6_l & mb7 & mb8);
 
 /* e7: sn7400 */
 n_t_29x = !(clock_iot & iop2);
-iop2 = !(n3v1 & iop2_l);
+iop2 = !iop2_l;
 clock_iot = !n_t_26x;
 n_t_34x = !(mb9_l & mb11);
 
@@ -140,9 +139,9 @@ load_counter = !n_t_35x;
 /* Open collector 'wire-or's */
 property atmel {open_collector= clr_flag_l};
 !clr_flag_l = (n_t_32x & flag_buffer)
-              # (n_t_14x);
+            # n_t_14x;
 clr_flag_l.oe = (n_t_32x & flag_buffer)
-              # (n_t_14x);
+              # n_t_14x;
 property atmel {open_collector= io_irq_l};
 !io_irq_l = (flag & irq_enb);
 io_irq_l.oe = (flag & irq_enb);

@@ -15,18 +15,17 @@
 // c8: cpol_use 
 // c9: c_us 
 // e1: sn7401 
-// f1 = !(d1 & u2_l); 
-// c1 = !(v2_l & b1); 
-// c1 = !(a1 & u2_l); 
-// f1 = !(v2_l & e1); 
+// f1 = !(d1 & !u2); 
+// c1 = !(!v2 & b1); 
+// c1 = !(a1 & !u2); 
+// f1 = !(!v2 & e1); 
 // e2: sn7401 
-// k2 = !(h2 & u2_l); 
-// f2 = !(v2_l & e2); 
-// f2 = !(d2 & u2_l); 
-// k2 = !(v2_l & j2); 
+// k2 = !(h2 & !u2); 
+// f2 = !(!v2 & e2); 
+// f2 = !(d2 & !u2); 
+// k2 = !(!v2 & j2); 
 // e3: sn7400 
-module m149a (n3v3, a1, b1, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, p1, p2, r1, r2, s1, s2, u1, u2, v1, v2);
-input n3v3;
+module m149a (a1, b1, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, p1, p2, r1, r2, s1, s2, u1, u2, v1, v2);
 input a1;
 input b1;
 output c1;
@@ -60,41 +59,37 @@ output v1;
 input v2;
 
 
-wire u2_l;
-wire v2_l;
-assign v1 = ~(n3v3 & u1);
-assign u2_l = ~(n3v3 & u2);
-assign v2_l = ~(v2 & n3v3);
+assign v1 = ~u1;
 // e4: sn7401 
-// n1 = !(l1 & u2_l); 
-// k1 = !(v2_l & j1); 
-// k1 = !(h1 & u2_l); 
-// n1 = !(v2_l & m1); 
+// n1 = !(l1 & !u2); 
+// k1 = !(!v2 & j1); 
+// k1 = !(h1 & !u2); 
+// n1 = !(!v2 & m1); 
 // e5: sn7401 
-// s1 = !(r1 & v2_l); 
-// n2 = !(v2_l & m2); 
-// n2 = !(l2 & u2_l); 
-// s1 = !(u2_l & p1); 
+// s1 = !(r1 & !v2); 
+// n2 = !(!v2 & m2); 
+// n2 = !(l2 & !u2); 
+// s1 = !(!u2 & p1); 
 // e6: sn7401 
-// s2 = !(r2 & v2_l); 
-// s2 = !(u2_l & p2); 
+// s2 = !(r2 & !v2); 
+// s2 = !(!u2 & p2); 
 // open collector 'wire-or's 
-assign c1 = (v2_l & b1)
-             | (a1 & u2_l)? 1'b0: 1'bz;
-assign f1 = (d1 & u2_l)
-             | (v2_l & e1)? 1'b0: 1'bz;
-assign f2 = (v2_l & e2)
-             | (d2 & u2_l)? 1'b0: 1'bz;
-assign k1 = (v2_l & j1)
-             | (h1 & u2_l)? 1'b0: 1'bz;
-assign k2 = (h2 & u2_l)
-             | (v2_l & j2)? 1'b0: 1'bz;
-assign n1 = (l1 & u2_l)
-             | (v2_l & m1)? 1'b0: 1'bz;
-assign n2 = (v2_l & m2)
-             | (l2 & u2_l)? 1'b0: 1'bz;
-assign s1 = (r1 & v2_l)
-             | (u2_l & p1)? 1'b0: 1'bz;
-assign s2 = (r2 & v2_l)
-             | (u2_l & p2)? 1'b0: 1'bz;
+assign c1 = (~v2 & b1)
+             | (a1 & ~u2)? 1'b0: 1'bz;
+assign f1 = (d1 & ~u2)
+             | (~v2 & e1)? 1'b0: 1'bz;
+assign f2 = (~v2 & e2)
+             | (d2 & ~u2)? 1'b0: 1'bz;
+assign k1 = (~v2 & j1)
+             | (h1 & ~u2)? 1'b0: 1'bz;
+assign k2 = (h2 & ~u2)
+             | (~v2 & j2)? 1'b0: 1'bz;
+assign n1 = (l1 & ~u2)
+             | (~v2 & m1)? 1'b0: 1'bz;
+assign n2 = (~v2 & m2)
+             | (l2 & ~u2)? 1'b0: 1'bz;
+assign s1 = (r1 & ~v2)
+             | (~u2 & p1)? 1'b0: 1'bz;
+assign s2 = (r2 & ~v2)
+             | (~u2 & p2)? 1'b0: 1'bz;
 endmodule

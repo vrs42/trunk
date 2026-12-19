@@ -23,10 +23,10 @@
 module m7075x (a1, b1, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, m2_l, n1, n2, p1, p1_l, p2, r1, r2, s1, s2, t2, u1, u2, v1, v2);
 input a1;
 input b1;
-inout reg c1;
+output reg c1;
 input d1;
 input d2;
-inout reg e1;
+output reg e1;
 input e2;
 input f1;
 input f2;
@@ -58,14 +58,6 @@ input v2;
 
 reg c1_m;
 reg e1_m;
-reg gdollar_0_m;
-reg gdollar_1_m;
-reg gdollar_2_m;
-reg gdollar_3_m;
-reg gdollar_4_m;
-reg gdollar_5_m;
-reg gdollar_6_m;
-reg gdollar_7_m;
 reg k1_m;
 reg n_t_101x_m;
 reg n_t_38x_m;
@@ -118,85 +110,33 @@ wire n_t_86x;
 wire n_t_99x;
 wire s_t_1;
 wire s_t_4;
-always @(p1_l, h2, p1_l, h2, 1'b0)
-  if (p1_l & ~h2) begin
-    gdollar_0_m <= 1'b0;
-  end else
-  if (p1_l & h2) begin
-    gdollar_0_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gdollar_0_m <= 1'b0;
-  end
-always @(p1_l, h2, p1_l, h2, gdollar_0_m)
+always @(p1_l, h2)
   if (p1_l & ~h2) begin
     gdollar_0 <= 1'b0;
   end else
   if (p1_l & h2) begin
     gdollar_0 <= 1'b1;
-  end else
-  if (1'b0) begin
-    gdollar_0 <= gdollar_0_m;
   end
-always @(p1_l, f2, p1_l, f2, 1'b0)
-  if (p1_l & ~f2) begin
-    gdollar_1_m <= 1'b0;
-  end else
-  if (p1_l & f2) begin
-    gdollar_1_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gdollar_1_m <= 1'b0;
-  end
-always @(p1_l, f2, p1_l, f2, gdollar_1_m)
+always @(p1_l, f2)
   if (p1_l & ~f2) begin
     gdollar_1 <= 1'b0;
   end else
   if (p1_l & f2) begin
     gdollar_1 <= 1'b1;
-  end else
-  if (1'b0) begin
-    gdollar_1 <= gdollar_1_m;
   end
-always @(p1_l, d2, p1_l, d2, 1'b0)
-  if (p1_l & ~d2) begin
-    gdollar_2_m <= 1'b0;
-  end else
-  if (p1_l & d2) begin
-    gdollar_2_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gdollar_2_m <= 1'b0;
-  end
-always @(p1_l, d2, p1_l, d2, gdollar_2_m)
+always @(p1_l, d2)
   if (p1_l & ~d2) begin
     gdollar_2 <= 1'b0;
   end else
   if (p1_l & d2) begin
     gdollar_2 <= 1'b1;
-  end else
-  if (1'b0) begin
-    gdollar_2 <= gdollar_2_m;
   end
-always @(p1_l, e2, p1_l, e2, 1'b0)
-  if (p1_l & ~e2) begin
-    gdollar_3_m <= 1'b0;
-  end else
-  if (p1_l & e2) begin
-    gdollar_3_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gdollar_3_m <= 1'b0;
-  end
-always @(p1_l, e2, p1_l, e2, gdollar_3_m)
+always @(p1_l, e2)
   if (p1_l & ~e2) begin
     gdollar_3 <= 1'b0;
   end else
   if (p1_l & e2) begin
     gdollar_3 <= 1'b1;
-  end else
-  if (1'b0) begin
-    gdollar_3 <= gdollar_3_m;
   end
 assign s_t_4 = ~gdollar_0;
 // e2: dec8266 
@@ -209,11 +149,11 @@ assign s_t_4 = ~gdollar_0;
 // n_t_152x = !(!f1 & !e1
 //         # !gdollar_2 & e1); 
 // e3: dec8271 
-always @(v2, m2_l, n_t_54x, n_t_74x, n_t_133x, n_t_74x)
+always @(v2, m2_l, n_t_54x, n_t_74x, n_t_133x)
   if (~m2_l) begin
     n_t_52x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_52x_m <= n_t_54x & n_t_74x
                     | n_t_133x & ~n_t_74x;
   end
@@ -224,11 +164,11 @@ always @(v2, m2_l, n_t_52x_m)
   if (~v2) begin
     n_t_52x <= n_t_52x_m;
   end
-always @(v2, m2_l, n_t_52x, n_t_74x, n_t_136x, n_t_74x)
+always @(v2, m2_l, n_t_52x, n_t_74x, n_t_136x)
   if (~m2_l) begin
     n_t_50x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_50x_m <= n_t_52x & n_t_74x
                     | n_t_136x & ~n_t_74x;
   end
@@ -239,11 +179,11 @@ always @(v2, m2_l, n_t_50x_m)
   if (~v2) begin
     n_t_50x <= n_t_50x_m;
   end
-always @(v2, m2_l, n_t_50x, n_t_74x, n_t_153x, n_t_74x)
+always @(v2, m2_l, n_t_50x, n_t_74x, n_t_153x)
   if (~m2_l) begin
     n_t_38x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_38x_m <= n_t_50x & n_t_74x
                     | n_t_153x & ~n_t_74x;
   end
@@ -254,11 +194,11 @@ always @(v2, m2_l, n_t_38x_m)
   if (~v2) begin
     n_t_38x <= n_t_38x_m;
   end
-always @(v2, m2_l, n_t_38x, n_t_74x, n_t_152x, n_t_74x)
+always @(v2, m2_l, n_t_38x, n_t_74x, n_t_152x)
   if (~m2_l) begin
     n_t_42x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_42x_m <= n_t_38x & n_t_74x
                     | n_t_152x & ~n_t_74x;
   end
@@ -270,15 +210,15 @@ always @(v2, m2_l, n_t_42x_m)
     n_t_42x <= n_t_42x_m;
   end
 // e4: dec4015 
-always @(v2, m2_l, n_t_115x, n_t_92x)
+always @(v2, m2_l, n_t_115x)
   if (~m2_l) begin
     n_t_84x_m <= 1'b0;
   end else
   if (~n_t_115x) begin
     n_t_84x_m <= 1'b1;
   end else
-  if (~(~v2)) begin
-    n_t_84x_m <= n_t_92x;
+  if (v2) begin
+    n_t_84x_m <= n_t_115x;
   end
 always @(v2, m2_l, n_t_115x, n_t_84x_m)
   if (~m2_l) begin
@@ -290,22 +230,16 @@ always @(v2, m2_l, n_t_115x, n_t_84x_m)
   if (~v2) begin
     n_t_84x <= n_t_84x_m;
   end
-always @(v2, m2_l, m2_l, n_t_92x)
+always @(v2, m2_l, n_t_92x)
   if (~m2_l) begin
     k1_m <= 1'b0;
   end else
-  if (~m2_l) begin
-    k1_m <= 1'b1;
-  end else
-  if (~(~v2)) begin
+  if (v2) begin
     k1_m <= n_t_92x;
   end
-always @(v2, m2_l, m2_l, k1_m)
+always @(v2, m2_l, k1_m)
   if (~m2_l) begin
     k1 <= 1'b0;
-  end else
-  if (~m2_l) begin
-    k1 <= 1'b1;
   end else
   if (~v2) begin
     k1 <= k1_m;
@@ -314,7 +248,7 @@ always @(v2, m2_l, b1)
   if (~m2_l) begin
     n_t_82x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_82x_m <= b1;
   end
 always @(v2, m2_l, n_t_82x_m)
@@ -328,7 +262,7 @@ always @(v2, m2_l, n_t_86x)
   if (~m2_l) begin
     n_t_92x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_92x_m <= n_t_86x;
   end
 always @(v2, m2_l, n_t_92x_m)
@@ -340,7 +274,7 @@ always @(v2, m2_l, n_t_92x_m)
   end
 // e5: sn7410 
 assign n_t_86x = ~(~e1 & m1 & a1);
-assign n_t_99x = ~(b1 & n_t_86x & n_t_86x);
+assign n_t_99x = ~(b1 & n_t_86x);
 assign n_t_115x = ~(l1 & n_t_86x & m1);
 // e6: sn7400 
 assign n_t_133x = ~(k2 & n_t_132x);
@@ -363,16 +297,16 @@ assign n_t_132x = ~(k2 & n_t_20x);
 assign n_t_69x = ~(e1 & m1);
 assign n_t_74x = ~(~n_t_99x & m1);
 assign n_t_54x = ~(v1 & n_t_84x);
-assign u1 = ~(~(n_t_82x & ~n_t_101x));
+assign u1 = n_t_82x & ~n_t_101x;
 // e10: sn7474 
-always @(n_t_69x, m2_l, p1, 1'b0)
+always @(n_t_69x, m2_l, p1)
   if (~m2_l) begin
     c1_m <= 1'b0;
   end else
   if (~p1) begin
     c1_m <= 1'b1;
   end else
-  if (~(n_t_69x)) begin
+  if (~n_t_69x) begin
     c1_m <= 1'b0;
   end
 always @(n_t_69x, m2_l, p1, c1_m)
@@ -389,7 +323,7 @@ always @(v2, m2_l, c1)
   if (~m2_l) begin
     e1_m <= 1'b0;
   end else
-  if (~(v2)) begin
+  if (~v2) begin
     e1_m <= c1;
   end
 always @(v2, m2_l, e1_m)
@@ -400,85 +334,33 @@ always @(v2, m2_l, e1_m)
     e1 <= e1_m;
   end
 // e11: sn7475 
-always @(p1_l, s2, p1_l, s2, 1'b0)
-  if (p1_l & ~s2) begin
-    gdollar_4_m <= 1'b0;
-  end else
-  if (p1_l & s2) begin
-    gdollar_4_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gdollar_4_m <= 1'b0;
-  end
-always @(p1_l, s2, p1_l, s2, gdollar_4_m)
+always @(p1_l, s2)
   if (p1_l & ~s2) begin
     gdollar_4 <= 1'b0;
   end else
   if (p1_l & s2) begin
     gdollar_4 <= 1'b1;
-  end else
-  if (1'b0) begin
-    gdollar_4 <= gdollar_4_m;
   end
-always @(p1_l, r2, p1_l, r2, 1'b0)
-  if (p1_l & ~r2) begin
-    gdollar_5_m <= 1'b0;
-  end else
-  if (p1_l & r2) begin
-    gdollar_5_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gdollar_5_m <= 1'b0;
-  end
-always @(p1_l, r2, p1_l, r2, gdollar_5_m)
+always @(p1_l, r2)
   if (p1_l & ~r2) begin
     gdollar_5 <= 1'b0;
   end else
   if (p1_l & r2) begin
     gdollar_5 <= 1'b1;
-  end else
-  if (1'b0) begin
-    gdollar_5 <= gdollar_5_m;
   end
-always @(p1_l, n2, p1_l, n2, 1'b0)
-  if (p1_l & ~n2) begin
-    gdollar_6_m <= 1'b0;
-  end else
-  if (p1_l & n2) begin
-    gdollar_6_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gdollar_6_m <= 1'b0;
-  end
-always @(p1_l, n2, p1_l, n2, gdollar_6_m)
+always @(p1_l, n2)
   if (p1_l & ~n2) begin
     gdollar_6 <= 1'b0;
   end else
   if (p1_l & n2) begin
     gdollar_6 <= 1'b1;
-  end else
-  if (1'b0) begin
-    gdollar_6 <= gdollar_6_m;
   end
-always @(p1_l, p2, p1_l, p2, 1'b0)
-  if (p1_l & ~p2) begin
-    gdollar_7_m <= 1'b0;
-  end else
-  if (p1_l & p2) begin
-    gdollar_7_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gdollar_7_m <= 1'b0;
-  end
-always @(p1_l, p2, p1_l, p2, gdollar_7_m)
+always @(p1_l, p2)
   if (p1_l & ~p2) begin
     gdollar_7 <= 1'b0;
   end else
   if (p1_l & p2) begin
     gdollar_7 <= 1'b1;
-  end else
-  if (1'b0) begin
-    gdollar_7 <= gdollar_7_m;
   end
 assign s_t_1 = ~gdollar_7;
 // e12: dec8266 
@@ -491,11 +373,11 @@ assign s_t_1 = ~gdollar_7;
 // n_t_34x = !(!r1 & !e1
 //        # !gdollar_6 & e1); 
 // e13: dec8271 
-always @(v2, m2_l, n_t_42x, n_t_74x, n_t_21x, n_t_74x)
+always @(v2, m2_l, n_t_42x, n_t_74x, n_t_21x)
   if (~m2_l) begin
     n_t_39x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_39x_m <= n_t_42x & n_t_74x
                     | n_t_21x & ~n_t_74x;
   end
@@ -506,11 +388,11 @@ always @(v2, m2_l, n_t_39x_m)
   if (~v2) begin
     n_t_39x <= n_t_39x_m;
   end
-always @(v2, m2_l, n_t_39x, n_t_74x, n_t_31x, n_t_74x)
+always @(v2, m2_l, n_t_39x, n_t_74x, n_t_31x)
   if (~m2_l) begin
     n_t_41x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_41x_m <= n_t_39x & n_t_74x
                     | n_t_31x & ~n_t_74x;
   end
@@ -521,11 +403,11 @@ always @(v2, m2_l, n_t_41x_m)
   if (~v2) begin
     n_t_41x <= n_t_41x_m;
   end
-always @(v2, m2_l, n_t_41x, n_t_74x, n_t_36x, n_t_74x)
+always @(v2, m2_l, n_t_41x, n_t_74x, n_t_36x)
   if (~m2_l) begin
     n_t_51x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_51x_m <= n_t_41x & n_t_74x
                     | n_t_36x & ~n_t_74x;
   end
@@ -536,11 +418,11 @@ always @(v2, m2_l, n_t_51x_m)
   if (~v2) begin
     n_t_51x <= n_t_51x_m;
   end
-always @(v2, m2_l, n_t_51x, n_t_74x, n_t_34x, n_t_74x)
+always @(v2, m2_l, n_t_51x, n_t_74x, n_t_34x)
   if (~m2_l) begin
     n_t_101x_m <= 1'b0;
   end else
-  if (~(~v2)) begin
+  if (v2) begin
     n_t_101x_m <= n_t_51x & n_t_74x
                      | n_t_34x & ~n_t_74x;
   end
@@ -563,21 +445,21 @@ assign m1 = n_t_50x
              | n_t_38x? 1'b0: 1'bz;
 assign m2_l = m2? ~m2: 1'bz;
 assign n1 = n_t_51x? ~n_t_51x: 1'bz;
-assign n_t_152x = ~((~f1 & ~e1
-                      | ~gdollar_2 & e1));
-assign n_t_153x = ~((~d1 & ~e1
-                      | ~gdollar_1 & e1));
-assign n_t_20x = ~((~j1 & ~e1
-                     | ~gdollar_3 & e1));
-assign n_t_21x = ~((~u2 & ~e1
-                     | s_t_1 & e1));
-assign n_t_31x = ~((~t2 & ~e1
-                     | ~gdollar_4 & e1));
-assign n_t_34x = ~((~r1 & ~e1
-                     | ~gdollar_6 & e1));
-assign n_t_35x = ~((~h1 & ~e1
-                     | s_t_4 & e1));
-assign n_t_36x = ~((~s1 & ~e1
-                     | ~gdollar_5 & e1));
+assign n_t_152x = ~(~f1 & ~e1
+                     | ~gdollar_2 & e1);
+assign n_t_153x = ~(~d1 & ~e1
+                     | ~gdollar_1 & e1);
+assign n_t_20x = ~(~j1 & ~e1
+                    | ~gdollar_3 & e1);
+assign n_t_21x = ~(~u2 & ~e1
+                    | s_t_1 & e1);
+assign n_t_31x = ~(~t2 & ~e1
+                    | ~gdollar_4 & e1);
+assign n_t_34x = ~(~r1 & ~e1
+                    | ~gdollar_6 & e1);
+assign n_t_35x = ~(~h1 & ~e1
+                    | s_t_4 & e1);
+assign n_t_36x = ~(~s1 & ~e1
+                    | ~gdollar_5 & e1);
 assign p1_l = p1? ~p1: 1'bz;
 endmodule

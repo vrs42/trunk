@@ -17,7 +17,6 @@ $UNDEF  OPTIMIZE
 
 /* Input Pins */
 pin = multi_out_l;
-pin = n3vr40;
 pin = n_t_101x;
 pin = n_t_108x;
 pin = n_t_116x;
@@ -431,7 +430,7 @@ n_t_125x = !(clock_pulse_l & rdr_run & motor_stopping_l);
 riop4_l = !(btp3 & have_tape & n_t_25x);
 
 /* e12: sn7474 */
-n_t_78x.ap = !n3vr40;
+n_t_78x.ap = 'b'0;
 n_t_78x.d = 'b'1;
 n_t_78x.ck = motor_stopping_l;
 n_t_78x.ar = !shift_pulse_l;
@@ -451,7 +450,7 @@ int_ena.ar = !n_t_80x;
 int_ena.d = n_t_81x;
 int_ena.ck = n_t_79x;
 int_ena.ap = !initialize_l;
-n_t_129x.ap = !n3vr40;
+n_t_129x.ap = 'b'0;
 n_t_129x.d = !n_t_128x;
 n_t_129x.ck = n_t_22x;
 n_t_129x.ar = !punch_done_l;
@@ -596,8 +595,8 @@ n_t_28x.d = rd_hole5 & n_t_34x
 n_t_28x.ck = !n_t_37x;
 
 /* e35: sn7420 */
-n_t_110x = !(n_t_90x & n_t_111x & n_t_111x);
-n_t_123x = !(initialize_l & n_t_122x & n_t_122x);
+n_t_110x = !(n_t_90x & n_t_111x);
+n_t_123x = !(initialize_l & n_t_122x);
 
 /* e36: sp380n */
 !n_t_50x = data07_l
@@ -732,13 +731,13 @@ property atmel {open_collector= data11_l};
 !data11_l = (rdata_to_bus & n_t_32x);
 data11_l.oe = (rdata_to_bus & n_t_32x);
 property atmel {open_collector= internal_io_l};
-!internal_io_l = (iot02)
-                 # (iot01);
-internal_io_l.oe = (iot02)
-                 # (iot01);
+!internal_io_l = iot02
+               # iot01;
+internal_io_l.oe = iot02
+                 # iot01;
 property atmel {open_collector= interrupt_l};
 !interrupt_l = (n_t_23x & int_ena)
-               # (int_ena & punch_flag);
+             # (int_ena & punch_flag);
 interrupt_l.oe = (n_t_23x & int_ena)
                # (int_ena & punch_flag);
 property atmel {open_collector= n_t_93x};
@@ -746,6 +745,6 @@ property atmel {open_collector= n_t_93x};
 n_t_93x.oe = (n_t_109x & n_t_107x);
 property atmel {open_collector= skip_l};
 !skip_l = (piop1 & punch_flag)
-          # (n_t_23x & riop1);
+        # (n_t_23x & riop1);
 skip_l.oe = (piop1 & punch_flag)
           # (n_t_23x & riop1);

@@ -29,7 +29,6 @@ pin = i08;
 pin = i09;
 pin = i10;
 pin = i11;
-pin = n3v;
 pin = n_t_13x;
 pin = n_t_18x;
 pin = n_t_22x;
@@ -321,7 +320,6 @@ itclk = !(tp3_l
 !rcse_l = !iot67_l & !md09p & md10p & !md11p;
 !rcrd_l = !iot67_l & md09p & !md10p & !md11p;
 !rcsi_l = !iot67_l & md09p & !md10p & md11p;
-! = !iot67_l & md09p & md10p & !md11p;
 !rctf_l = !iot67_l & md09p & md10p & md11p;
 
 /* e4: sp380n */
@@ -396,12 +394,12 @@ zone12_l = !zone12;
 drdy.ar = !n_t_30x;
 drdy.d = n_t_34x;
 drdy.ck = strobe;
-drdy.ap = !n3v;
+drdy.ap = 'b'0;
 drdy_l = !drdy;
 cdone.ar = !n_t_27x;
 cdone.d = n_t_34x;
 cdone.ck = n_t_3x;
-cdone.ap = !n3v;
+cdone.ap = 'b'0;
 cdone_l = !cdone;
 
 /* e12: sp314n */
@@ -487,14 +485,14 @@ bcd2 = !(zone6_l & zone3_l & zone7_l & zone2_l);
 bcd1 = !(zone1_l & zone7_l & zone3_l & zone5_l);
 
 /* e23: sn7474 */
-int.ar = !n3v;
+int.ar = 'b'0;
 int.d = n_t_37x;
 int.ck = itclk;
 int.ap = !initialize_l;
 trbl.ar = !initialize_l;
 trbl.d = n_t_45x;
 trbl.ck = itclk;
-trbl.ap = !n3v;
+trbl.ap = 'b'0;
 
 /* e24: sn7400 */
 n_t_28x = !(initialize_l & n_t_41x);
@@ -550,7 +548,7 @@ n_t_1x = !(bcd2 & n_t_33x);
 /* data11_l = !(rcrb & zone9); */
 
 /* e34: sn7420 */
-n_t_10x = !(zone2_l & zone4_l & zone6_l & zone6_l);
+n_t_10x = !(zone2_l & zone4_l & zone6_l);
 bcd4 = !(zone7_l & zone6_l & zone4_l & zone5_l);
 
 /* e35: sn7402 */
@@ -619,101 +617,101 @@ n_t_40x = !(drdy_l & cdone_l);
 
 /* Open collector 'wire-or's */
 property atmel {open_collector= c1_l};
-!c1_l = (rcr)
-        # (rcni);
-c1_l.oe = (rcr)
-        # (rcni);
+!c1_l = rcr
+      # rcni;
+c1_l.oe = rcr
+        # rcni;
 property atmel {open_collector= data0_l};
 !data0_l = (rcni & drdy)
-           # (zone12 & rcrb)
-           # (rcrc & cerr);
+         # (zone12 & rcrb)
+         # (rcrc & cerr);
 data0_l.oe = (rcni & drdy)
            # (zone12 & rcrb)
            # (rcrc & cerr);
 property atmel {open_collector= data10_l};
 !data10_l = (rcrc & bcd2)
-            # (zone8 & rcrb)
-            # (rcra & bcd2);
+          # (zone8 & rcrb)
+          # (rcra & bcd2);
 data10_l.oe = (rcrc & bcd2)
             # (zone8 & rcrb)
             # (rcra & bcd2);
 property atmel {open_collector= data11_l};
 !data11_l = (bcd1 & rcrc)
-            # (rcrb & zone9)
-            # (n_t_21x & rcra);
+          # (rcrb & zone9)
+          # (n_t_21x & rcra);
 data11_l.oe = (bcd1 & rcrc)
             # (rcrb & zone9)
             # (n_t_21x & rcra);
 property atmel {open_collector= data1_l};
 !data1_l = (cdone & rcni)
-           # (zone11 & rcrb);
+         # (zone11 & rcrb);
 data1_l.oe = (cdone & rcni)
            # (zone11 & rcrb);
 property atmel {open_collector= data2_l};
 !data2_l = (rdy2_l & n_t_5x)
-           # (rcrb & zone10);
+         # (rcrb & zone10);
 data2_l.oe = (rdy2_l & n_t_5x)
            # (rcrb & zone10);
 property atmel {open_collector= data3_l};
 !data3_l = (rdy & n_t_5x)
-           # (rcrb & zone1);
+         # (rcrb & zone1);
 data3_l.oe = (rdy & n_t_5x)
            # (rcrb & zone1);
 property atmel {open_collector= data4_l};
 !data4_l = (rcrb & zone2)
-           # (zone9 & rcrc);
+         # (zone9 & rcrc);
 data4_l.oe = (rcrb & zone2)
            # (zone9 & rcrc);
 property atmel {open_collector= data5_l};
 !data5_l = (zone3 & rcrb)
-           # (rcrc & zone12);
+         # (rcrc & zone12);
 data5_l.oe = (zone3 & rcrb)
            # (rcrc & zone12);
 property atmel {open_collector= data6_l};
 !data6_l = (rcrb & zone4)
-           # (rcrc & zone11)
-           # (n_t_23x & rcra);
+         # (rcrc & zone11)
+         # (n_t_23x & rcra);
 data6_l.oe = (rcrb & zone4)
            # (rcrc & zone11)
            # (n_t_23x & rcra);
 property atmel {open_collector= data7_l};
 !data7_l = (zone5 & rcrb)
-           # (zone10 & rcrc)
-           # (rcra & n_t_20x);
+         # (zone10 & rcrc)
+         # (rcra & n_t_20x);
 data7_l.oe = (zone5 & rcrb)
            # (zone10 & rcrc)
            # (rcra & n_t_20x);
 property atmel {open_collector= data8_l};
 !data8_l = (rcrb & zone6)
-           # (zone8 & rcrc)
-           # (n_t_24x & rcra);
+         # (zone8 & rcrc)
+         # (n_t_24x & rcra);
 data8_l.oe = (rcrb & zone6)
            # (zone8 & rcrc)
            # (n_t_24x & rcra);
 property atmel {open_collector= data9_l};
 !data9_l = (zone7 & rcrb)
-           # (rcrc & bcd4)
-           # (rcra & bcd4);
+         # (rcrc & bcd4)
+         # (rcra & bcd4);
 data9_l.oe = (zone7 & rcrb)
            # (rcrc & bcd4)
            # (rcra & bcd4);
 property atmel {open_collector= int_rqst_l};
 !int_rqst_l = (transit & trbl)
-              # (int & drdy)
-              # (int & cdone);
+            # (int & drdy)
+            # (int & cdone);
 int_rqst_l.oe = (transit & trbl)
               # (int & drdy)
               # (int & cdone);
 property atmel {open_collector= internal_io_l};
-!internal_io_l = (iot67)
-                 # (iot63);
-internal_io_l.oe = (iot67)
-                 # (iot63);
+!internal_io_l = iot67
+               # iot63;
+internal_io_l.oe = iot67
+                 # iot63;
 property atmel {open_collector= skip_l};
 !skip_l = (rdy & rcse)
-          # (rcsi & n_t_39x)
-          # (drdy & n_t_42x)
-          # (cdone & n_t_43x);
+        # (rcsi & n_t_39x)
+        # (drdy & n_t_42x)
+        # (cdone & n_t_43x);
 skip_l.oe = (rdy & rcse)
           # (rcsi & n_t_39x)
           # (drdy & n_t_42x)

@@ -16,24 +16,24 @@ module m452x (n_t_14x, x16_rate, bd109, bd115200, bd1200, bd150, bd19200, bd2304
 input n_t_14x;
 input x16_rate;
 output reg bd109;
-inout reg bd115200;
-inout reg bd1200;
+output reg bd115200;
+output reg bd1200;
 output reg bd150;
-inout reg bd19200;
+output reg bd19200;
 input bd230400;
-inout reg bd2400;
-inout reg bd300;
-inout reg bd38400;
-inout reg bd4800;
-inout reg bd600;
-inout reg bd76800;
-inout reg bd9600;
+output reg bd2400;
+output reg bd300;
+output reg bd38400;
+output reg bd4800;
+output reg bd600;
+output reg bd76800;
+output reg bd9600;
 input n_t_12x;
 output n_t_16x;
 output n_t_21x;
-inout reg x2_rate;
+output reg x2_rate;
 output x2_rate_l;
-inout reg x4_rate;
+output reg x4_rate;
 output x8_rate_l;
 
 reg bd115200_m;
@@ -61,21 +61,21 @@ always @(bd230400, div3, bd115200)
   if (div3) begin
     bd115200_m <= 1'b0;
   end else
-  if (~(bd230400)) begin
+  if (bd230400) begin
     bd115200_m <= ~bd115200;
   end
 always @(bd230400, div3, bd115200_m)
   if (div3) begin
     bd115200 <= 1'b0;
   end else
-  if (bd230400) begin
+  if (~bd230400) begin
     bd115200 <= bd115200_m;
   end
 always @(bd115200, div3, bd76800)
   if (div3) begin
     bd76800_m <= 1'b0;
   end else
-  if (~(~bd115200)) begin
+  if (bd115200) begin
     bd76800_m <= ~bd76800;
   end
 always @(bd115200, div3, bd76800_m)
@@ -89,7 +89,7 @@ always @(bd76800, div3, bd38400)
   if (div3) begin
     bd38400_m <= 1'b0;
   end else
-  if (~(~bd76800)) begin
+  if (bd76800) begin
     bd38400_m <= ~bd38400;
   end
 always @(bd76800, div3, bd38400_m)
@@ -99,8 +99,8 @@ always @(bd76800, div3, bd38400_m)
   if (~bd76800) begin
     bd38400 <= bd38400_m;
   end
-always @(posedge x16_rate)
-  if (x16_rate) begin
+always @(negedge x16_rate)
+  if (~x16_rate) begin
     x8_rate <= ~x8_rate;
   end
 always @(negedge x8_rate)
@@ -112,8 +112,8 @@ always @(negedge x4_rate)
     x2_rate <= ~x2_rate;
   end
 // e3: sn74393 
-always @(posedge bd38400)
-  if (bd38400) begin
+always @(negedge bd38400)
+  if (~bd38400) begin
     bd19200 <= ~bd19200;
   end
 always @(negedge bd19200)
@@ -128,8 +128,8 @@ always @(negedge bd4800)
   if (~bd4800) begin
     bd2400 <= ~bd2400;
   end
-always @(posedge bd2400)
-  if (bd2400) begin
+always @(negedge bd2400)
+  if (~bd2400) begin
     bd1200 <= ~bd1200;
   end
 always @(negedge bd1200)
@@ -149,21 +149,21 @@ always @(bd19200, div11, n_t_24x)
   if (div11) begin
     n_t_24x_m <= 1'b0;
   end else
-  if (~(bd19200)) begin
+  if (bd19200) begin
     n_t_24x_m <= ~n_t_24x;
   end
 always @(bd19200, div11, n_t_24x_m)
   if (div11) begin
     n_t_24x <= 1'b0;
   end else
-  if (bd19200) begin
+  if (~bd19200) begin
     n_t_24x <= n_t_24x_m;
   end
 always @(n_t_24x, div11, n_t_25x)
   if (div11) begin
     n_t_25x_m <= 1'b0;
   end else
-  if (~(~n_t_24x)) begin
+  if (n_t_24x) begin
     n_t_25x_m <= ~n_t_25x;
   end
 always @(n_t_24x, div11, n_t_25x_m)
@@ -177,7 +177,7 @@ always @(n_t_25x, div11, gdollar_0)
   if (div11) begin
     gdollar_0_m <= 1'b0;
   end else
-  if (~(~n_t_25x)) begin
+  if (n_t_25x) begin
     gdollar_0_m <= ~gdollar_0;
   end
 always @(n_t_25x, div11, gdollar_0_m)
@@ -191,7 +191,7 @@ always @(gdollar_0, div11, bd1745)
   if (div11) begin
     bd1745_m <= 1'b0;
   end else
-  if (~(~gdollar_0)) begin
+  if (gdollar_0) begin
     bd1745_m <= ~bd1745;
   end
 always @(gdollar_0, div11, bd1745_m)
@@ -201,8 +201,8 @@ always @(gdollar_0, div11, bd1745_m)
   if (~gdollar_0) begin
     bd1745 <= bd1745_m;
   end
-always @(posedge bd1745)
-  if (bd1745) begin
+always @(negedge bd1745)
+  if (~bd1745) begin
     bd873 <= ~bd873;
   end
 always @(negedge bd873)

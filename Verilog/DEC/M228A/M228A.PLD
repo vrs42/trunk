@@ -16,8 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v_r1;
-pin = n3v_r3;
 
 /* Output Pins */
 pin = as2;
@@ -157,29 +155,33 @@ w1_and_w5 = !(w5_l
 w6.ar = !n0_to_state_l;
 w6.d = w7;
 w6.ck = tp1;
-w6.ap = !n3v_r1;
+w6.ap = 'b'0;
 w6_l = !w6;
 w7.ar = !n0_to_state_l;
 w7.d = w8;
 w7.ck = tp1;
-w7.ap = !n3v_r1;
+w7.ap = 'b'0;
 w7_l = !w7;
 
 /* e6: sn7430 */
 mk_data_sync_l = !(w3_l & w4_l & w6 & w7_l & w8 & w9_l & w1_and_w5 & w2);
 
 /* e7: sn7450 */
+/* n_t_2x = !(mk_blk_start & st_blk_mk
+       # shift_i & st_idle); */
+/* n_t_1x = !n_t_2x; */
+n_t_3x = n_t_2x;
 
 /* e8: sn7474 */
 w9.ar = !n0_to_w_l;
 w9.d = as2;
 w9.ck = tp1;
-w9.ap = !n3v_r1;
+w9.ap = 'b'0;
 w9_l = !w9;
 w4.ar = !n0_to_state_l;
 w4.d = w5;
 w4.ck = tp1;
-w4.ap = !n3v_r1;
+w4.ap = 'b'0;
 w4_l = !w4;
 
 /* e9: sn7430 */
@@ -189,8 +191,8 @@ mk_blk_start_l = !(w3_l & w8_l & w6 & w7_l & w5_l & w9_l & w4_l & w1);
 st_blk_mk.ar = !n0_to_state_l;
 st_blk_mk.d = st_idle_in;
 st_blk_mk.ck = sh_st;
-st_blk_mk.ap = !n3v_r3;
-st_idle.ar = !n3v_r3;
+st_blk_mk.ap = 'b'0;
+st_idle.ar = 'b'0;
 st_idle.d = st_ck;
 st_idle.ck = sh_st;
 st_idle.ap = !n0_to_state_l;
@@ -199,7 +201,7 @@ st_idle.ap = !n0_to_state_l;
 w8.ar = !n0_to_w_l;
 w8.d = w9;
 w8.ck = tp1;
-w8.ap = !n3v_r1;
+w8.ap = 'b'0;
 w8_l = !w8;
 
 /* e12: sn7430 */
@@ -209,22 +211,22 @@ mk_data_l = !(w3_l & w8_l & w2_l & w7_l & w9_l & w1_and_w5 & w4 & w6);
 data.ar = !n0_to_state_l;
 data.d = st_rev_ck;
 data.ck = sh_st;
-data.ap = !n3v_r3;
+data.ap = 'b'0;
 st_rev_ck.ar = !n0_to_state_l;
 st_rev_ck.d = st_blk_mk;
 st_rev_ck.ck = sh_st;
-st_rev_ck.ap = !n3v_r3;
+st_rev_ck.ap = 'b'0;
 
 /* e14: sn7474 */
 w2.ar = !n0_to_w_l;
 w2.d = w3;
 w2.ck = tp1;
-w2.ap = !n3v_r1;
+w2.ap = 'b'0;
 w2_l = !w2;
 w3.ar = !n0_to_w_l;
 w3.d = w4;
 w3.ck = tp1;
-w3.ap = !n3v_r1;
+w3.ap = 'b'0;
 w3_l = !w3;
 
 /* e15: sn7430 */
@@ -234,26 +236,26 @@ sync_l = !(bh1 & w3 & w6_l & w9 & w7 & w1_and_w5 & w8_l & w4_l);
 st_ck.ar = !n0_to_state_l;
 st_ck.d = st_final;
 st_ck.ck = sh_st;
-st_ck.ap = !n3v_r3;
+st_ck.ap = 'b'0;
 st_final.ar = !n0_to_state_l;
 st_final.d = data;
 st_final.ck = sh_st;
-st_final.ap = !n3v_r3;
+st_final.ap = 'b'0;
 
 /* e17: sn7474 */
 w5.ar = !n0_to_w_l;
 w5.d = w6;
 w5.ck = tp1;
-w5.ap = !n3v_r1;
+w5.ap = 'b'0;
 w5_l = !w5;
 w1.ar = !n0_to_w_l;
-w1.d = n3v_r1;
+w1.d = 'b'1;
 w1.ck = w2;
-w1.ap = !n3v_r1;
+w1.ap = 'b'0;
 w1_l = !w1;
 
 /* e18: sn7430 */
-mk_blk_end_l = !(w1 & w4 & w6 & w7_l & w8 & w5 & w9 & w9);
+mk_blk_end_l = !(w1 & w4 & w6 & w7_l & w8 & w5 & w9);
 
 /* e19: sn7453 */
 /* n_t_2x = !(mk_blk_end & data
@@ -261,7 +263,6 @@ mk_blk_end_l = !(w1 & w4 & w6 & w7_l & w8 & w5 & w9 & w9);
        # mk_blk_start & st_rev_ck
        # shift_ck & st_ck); */
 /* n_t_1x = !n_t_2x; */
-n_t_3x = n_t_2x;
 
 /* e20: sn7400 */
 mk_blk_end = !mk_blk_end_l;
@@ -274,7 +275,9 @@ mk_blk_sync_l = !(w1 & w4 & w2 & w5_l & w3 & au1 & w7_l & w6);
 
 /* Open collector 'wire-or's */
 !n_t_1x = n_t_2x;
-!n_t_2x = (mk_blk_end & data
-       # mk_blk_end & st_final
-       # mk_blk_start & st_rev_ck
-       # shift_ck & st_ck);
+!n_t_2x = (mk_blk_start & st_blk_mk
+         # shift_i & st_idle)
+        # (mk_blk_end & data
+           # mk_blk_end & st_final
+           # mk_blk_start & st_rev_ck
+           # shift_ck & st_ck);

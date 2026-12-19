@@ -16,14 +16,13 @@
 // c10: cpol_use 
 // c11: cpol_use 
 // e1: sn7452 
-module m688x (n_t_12x, n_t_22x, n_t_3x, b1, c1, d1, d2, e1, e2, f2, h1, h2, j2, k1, k2, l1, l2, m2, n1, n2, n_t_11x, n_t_14x, n_t_1x, n_t_20x, n_t_23x, n_t_2x, n_t_5x, p1, p2, r1, r2, s1, t2, u2, v2);
+module m688x (n_t_12x, n_t_22x, n_t_3x, b1, c1, d1, e1, e2, f2, h1, h2, j2, k1, k2, l1, l2, m2, n1, n2, n_t_11x, n_t_14x, n_t_1x, n_t_20x, n_t_23x, n_t_2x, n_t_5x, p2, r1, r2, s1, t2, u2, v2);
 input n_t_12x;
 input n_t_22x;
 input n_t_3x;
 input b1;
 input c1;
 input d1;
-output d2;
 inout e1;
 input e2;
 input f2;
@@ -44,7 +43,6 @@ inout n_t_20x;
 output n_t_23x;
 output n_t_2x;
 output n_t_5x;
-output p1;
 input p2;
 input r1;
 inout r2;

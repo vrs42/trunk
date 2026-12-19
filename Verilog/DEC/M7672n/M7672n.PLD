@@ -38,7 +38,6 @@ pin = br2;
 pin = bs2;
 pin = bt2;
 pin = bv1;
-pin = n3v;
 pin = n_t_13x;
 pin = n_t_14x;
 pin = n_t_17x;
@@ -185,13 +184,12 @@ bf2 = !ba1;
 
 /* e5: sn7420 */
 n_t_12x = !(bu1 & bf2 & bh2 & bj2);
-n_t_16x = !(n_t_10x & n_t_9x & n_t_4x & n3v);
+n_t_16x = !(n_t_10x & n_t_9x & n_t_4x);
 
 /* e6: sn7486 */
 n_t_4x = bs2
        $ bp2;
-bl2 = n_t_3x
-    $ n3v;
+bl2 = !n_t_3x;
 n_t_10x = br2
         $ br1;
 n_t_9x = bu2
@@ -210,8 +208,8 @@ bp1.ap = bs1 & br2;
 bp1.ar = bs1 & !br2;
 bp1.ck = 'b'0;
 bp1.d = 'b'0;
-gdollar_0.ap = bs1 & n3v;
-gdollar_0.ar = bs1 & !n3v;
+gdollar_0.ap = bs1;
+gdollar_0.ar = 'b'0;
 gdollar_0.ck = 'b'0;
 gdollar_0.d = 'b'0;
 bu2 = !bm2;

@@ -24,33 +24,17 @@
 // c19: c_us 
 // c20: c_us 
 // e1: sn74h40 
-module m302x (n_t_2x, n_t_4x, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k2, l2, m2, n1, n2, p1, p2, r1, r2, s1, s2, t2, u1, v2);
+module m302x (n_t_2x, n_t_4x, h2, j2, k2, l2, m2, n2, p2, s2);
 input n_t_2x;
 input n_t_4x;
-output d1;
-output d2;
-output e1;
-output e2;
-output f1;
-output f2;
-output h1;
 input h2;
-output j1;
 input j2;
 input k2;
 output l2;
 input m2;
-output n1;
 input n2;
-output p1;
 input p2;
-output r1;
-output r2;
-output s1;
 output s2;
-output t2;
-output u1;
-output v2;
 
 
 assign s2 = ~(m2 & n2 & p2 & n_t_4x);

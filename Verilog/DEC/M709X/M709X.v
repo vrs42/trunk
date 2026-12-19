@@ -41,7 +41,7 @@ inout clk_count;
 input clock;
 input clock_iop4;
 input clock_iot;
-inout reg gate;
+output reg gate;
 input load_counter;
 input mb10;
 input mb10_l;
@@ -73,11 +73,10 @@ input n_t_78x;
 input n_t_79x;
 output n_t_87x;
 inout n_t_89x;
-inout reg overflow;
+output reg overflow;
 inout set_count;
 inout transfer;
 
-reg gate_m;
 reg n_t_28x_m;
 reg n_t_29x_m;
 reg n_t_30x_m;
@@ -222,7 +221,7 @@ always @(n_t_39x, n_t_55x, set_count, n_t_38x)
   if (~set_count) begin
     n_t_38x_m <= 1'b1;
   end else
-  if (~(~n_t_39x)) begin
+  if (n_t_39x) begin
     n_t_38x_m <= ~n_t_38x;
   end
 always @(n_t_39x, n_t_55x, set_count, n_t_38x_m)
@@ -242,7 +241,7 @@ always @(clk_count, n_t_56x, set_count, n_t_39x)
   if (~set_count) begin
     n_t_39x_m <= 1'b1;
   end else
-  if (~(clk_count)) begin
+  if (~clk_count) begin
     n_t_39x_m <= ~n_t_39x;
   end
 always @(clk_count, n_t_56x, set_count, n_t_39x_m)
@@ -263,7 +262,7 @@ always @(n_t_37x, n_t_53x, set_count, n_t_36x)
   if (~set_count) begin
     n_t_36x_m <= 1'b1;
   end else
-  if (~(~n_t_37x)) begin
+  if (n_t_37x) begin
     n_t_36x_m <= ~n_t_36x;
   end
 always @(n_t_37x, n_t_53x, set_count, n_t_36x_m)
@@ -283,7 +282,7 @@ always @(n_t_38x, n_t_54x, set_count, n_t_37x)
   if (~set_count) begin
     n_t_37x_m <= 1'b1;
   end else
-  if (~(~n_t_38x)) begin
+  if (n_t_38x) begin
     n_t_37x_m <= ~n_t_37x;
   end
 always @(n_t_38x, n_t_54x, set_count, n_t_37x_m)
@@ -304,7 +303,7 @@ always @(n_t_35x, n_t_63x, set_count, n_t_34x)
   if (~set_count) begin
     n_t_34x_m <= 1'b1;
   end else
-  if (~(~n_t_35x)) begin
+  if (n_t_35x) begin
     n_t_34x_m <= ~n_t_34x;
   end
 always @(n_t_35x, n_t_63x, set_count, n_t_34x_m)
@@ -324,7 +323,7 @@ always @(n_t_36x, n_t_64x, set_count, n_t_35x)
   if (~set_count) begin
     n_t_35x_m <= 1'b1;
   end else
-  if (~(~n_t_36x)) begin
+  if (n_t_36x) begin
     n_t_35x_m <= ~n_t_35x;
   end
 always @(n_t_36x, n_t_64x, set_count, n_t_35x_m)
@@ -345,7 +344,7 @@ always @(n_t_33x, n_t_61x, set_count, n_t_32x)
   if (~set_count) begin
     n_t_32x_m <= 1'b1;
   end else
-  if (~(~n_t_33x)) begin
+  if (n_t_33x) begin
     n_t_32x_m <= ~n_t_32x;
   end
 always @(n_t_33x, n_t_61x, set_count, n_t_32x_m)
@@ -365,7 +364,7 @@ always @(n_t_34x, n_t_62x, set_count, n_t_33x)
   if (~set_count) begin
     n_t_33x_m <= 1'b1;
   end else
-  if (~(~n_t_34x)) begin
+  if (n_t_34x) begin
     n_t_33x_m <= ~n_t_33x;
   end
 always @(n_t_34x, n_t_62x, set_count, n_t_33x_m)
@@ -386,7 +385,7 @@ always @(n_t_31x, n_t_66x, set_count, n_t_30x)
   if (~set_count) begin
     n_t_30x_m <= 1'b1;
   end else
-  if (~(~n_t_31x)) begin
+  if (n_t_31x) begin
     n_t_30x_m <= ~n_t_30x;
   end
 always @(n_t_31x, n_t_66x, set_count, n_t_30x_m)
@@ -406,7 +405,7 @@ always @(n_t_32x, n_t_65x, set_count, n_t_31x)
   if (~set_count) begin
     n_t_31x_m <= 1'b1;
   end else
-  if (~(~n_t_32x)) begin
+  if (n_t_32x) begin
     n_t_31x_m <= ~n_t_31x;
   end
 always @(n_t_32x, n_t_65x, set_count, n_t_31x_m)
@@ -427,7 +426,7 @@ always @(n_t_29x, n_t_68x, set_count, n_t_28x)
   if (~set_count) begin
     n_t_28x_m <= 1'b1;
   end else
-  if (~(~n_t_29x)) begin
+  if (n_t_29x) begin
     n_t_28x_m <= ~n_t_28x;
   end
 always @(n_t_29x, n_t_68x, set_count, n_t_28x_m)
@@ -447,7 +446,7 @@ always @(n_t_30x, n_t_67x, set_count, n_t_29x)
   if (~set_count) begin
     n_t_29x_m <= 1'b1;
   end else
-  if (~(~n_t_30x)) begin
+  if (n_t_30x) begin
     n_t_29x_m <= ~n_t_29x;
   end
 always @(n_t_30x, n_t_67x, set_count, n_t_29x_m)
@@ -470,17 +469,17 @@ assign n_t_89x = ~n_t_84x;
 assign n_t_87x = ~(n_t_89x & n_t_85x);
 // e21: sn7410 
 assign n_t_81x = ~(mb10 & clock_iop4 & clock_iot);
-assign n_t_85x = ~(~clk_count & clk_cla & clk_cla);
+assign n_t_85x = ~(~clk_count & clk_cla);
 assign clk_cla = ~(mb10_l & clock_iop4 & clock_iot);
 // e22: sn7400 
 assign n_t_59x = ~(gate & clock);
-assign clk_count = ~(~(n_t_81x & n_t_59x));
+assign clk_count = n_t_81x & n_t_59x;
 // e23: sn7474 
 always @(n_t_28x, gate, overflow)
   if (~gate) begin
     overflow_m <= 1'b0;
   end else
-  if (~(~n_t_28x)) begin
+  if (n_t_28x) begin
     overflow_m <= ~overflow;
   end
 always @(n_t_28x, gate, overflow_m)
@@ -490,37 +489,24 @@ always @(n_t_28x, gate, overflow_m)
   if (~n_t_28x) begin
     overflow <= overflow_m;
   end
-always @(set_count, n_t_81x, 1'b0)
-  if (~set_count) begin
-    gate_m <= 1'b0;
-  end else
-  if (~n_t_81x) begin
-    gate_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gate_m <= 1'b0;
-  end
-always @(set_count, n_t_81x, gate_m)
+always @(set_count, n_t_81x)
   if (~set_count) begin
     gate <= 1'b0;
   end else
   if (~n_t_81x) begin
     gate <= 1'b1;
-  end else
-  if (1'b0) begin
-    gate <= gate_m;
   end
 // open collector 'wire-or's 
-assign n_t_14x = (n_t_4x & n_t_27x)? 1'b0: 1'bz;
-assign n_t_15x = (n_t_27x & n_t_3x)? 1'b0: 1'bz;
-assign n_t_16x = (n_t_27x & n_t_2x)? 1'b0: 1'bz;
-assign n_t_17x = (n_t_27x & n_t_1x)? 1'b0: 1'bz;
-assign n_t_18x = (n_t_27x & n_t_7x)? 1'b0: 1'bz;
-assign n_t_19x = (n_t_13x & n_t_9x)? 1'b0: 1'bz;
-assign n_t_20x = (n_t_8x & n_t_13x)? 1'b0: 1'bz;
-assign n_t_21x = (n_t_27x & n_t_6x)? 1'b0: 1'bz;
-assign n_t_22x = (n_t_5x & n_t_13x)? 1'b0: 1'bz;
-assign n_t_23x = (n_t_13x & n_t_12x)? 1'b0: 1'bz;
-assign n_t_24x = (n_t_13x & n_t_10x)? 1'b0: 1'bz;
-assign n_t_25x = (n_t_13x & n_t_11x)? 1'b0: 1'bz;
+assign n_t_14x = n_t_4x & n_t_27x? 1'b0: 1'bz;
+assign n_t_15x = n_t_27x & n_t_3x? 1'b0: 1'bz;
+assign n_t_16x = n_t_27x & n_t_2x? 1'b0: 1'bz;
+assign n_t_17x = n_t_27x & n_t_1x? 1'b0: 1'bz;
+assign n_t_18x = n_t_27x & n_t_7x? 1'b0: 1'bz;
+assign n_t_19x = n_t_13x & n_t_9x? 1'b0: 1'bz;
+assign n_t_20x = n_t_8x & n_t_13x? 1'b0: 1'bz;
+assign n_t_21x = n_t_27x & n_t_6x? 1'b0: 1'bz;
+assign n_t_22x = n_t_5x & n_t_13x? 1'b0: 1'bz;
+assign n_t_23x = n_t_13x & n_t_12x? 1'b0: 1'bz;
+assign n_t_24x = n_t_13x & n_t_10x? 1'b0: 1'bz;
+assign n_t_25x = n_t_13x & n_t_11x? 1'b0: 1'bz;
 endmodule

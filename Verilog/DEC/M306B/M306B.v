@@ -9,14 +9,11 @@
 // c2: c_us 
 // c3: c_us 
 // e1: sn74h10 
-module m306b (n_t_33x, n_t_8x, d2, e2, h2, j2, l2, n3v3, n_t_2x, s2, t2);
+module m306b (n_t_33x, n_t_8x, h2, j2, n3v3, n_t_2x, s2, t2);
 input n_t_33x;
 input n_t_8x;
-output d2;
-output e2;
 input h2;
 input j2;
-output l2;
 input n3v3;
 output n_t_2x;
 output s2;

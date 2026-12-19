@@ -9,11 +9,8 @@
 // c2: cpol_use 
 // c3: c_us 
 // e1: sn74h40 
-module m515c (n_t_12x, n_t_5x, n_t_8x, n_t_11x, n_t_6x, n_t_7x);
-output n_t_12x;
-output n_t_5x;
+module m515c (n_t_8x, n_t_6x, n_t_7x);
 input n_t_8x;
-output n_t_11x;
 output n_t_6x;
 inout n_t_7x;
 

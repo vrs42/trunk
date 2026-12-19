@@ -78,7 +78,7 @@ x2_rate_l = !x2_rate;
 
 /* e2: sn74393 */
 bd115200.t  = 'b'1;
-bd115200.ck = bd230400;
+bd115200.ck = !bd230400;
 bd115200.ar = div3;
 bd76800.t  = 'b'1;
 bd76800.ck = !bd115200;
@@ -87,7 +87,7 @@ bd38400.t  = 'b'1;
 bd38400.ck = !bd76800;
 bd38400.ar = div3;
 x8_rate.t  = 'b'1;
-x8_rate.ck = x16_rate;
+x8_rate.ck = !x16_rate;
 x8_rate.ar = 'b'0;
 x4_rate.t  = 'b'1;
 x4_rate.ck = !x8_rate;
@@ -98,7 +98,7 @@ x2_rate.ar = 'b'0;
 
 /* e3: sn74393 */
 bd19200.t  = 'b'1;
-bd19200.ck = bd38400;
+bd19200.ck = !bd38400;
 bd19200.ar = 'b'0;
 bd9600.t  = 'b'1;
 bd9600.ck = !bd19200;
@@ -110,7 +110,7 @@ bd2400.t  = 'b'1;
 bd2400.ck = !bd4800;
 bd2400.ar = 'b'0;
 bd1200.t  = 'b'1;
-bd1200.ck = bd2400;
+bd1200.ck = !bd2400;
 bd1200.ar = 'b'0;
 bd600.t  = 'b'1;
 bd600.ck = !bd1200;
@@ -124,7 +124,7 @@ bd150.ar = 'b'0;
 
 /* e4: sn74393 */
 n_t_24x.t  = 'b'1;
-n_t_24x.ck = bd19200;
+n_t_24x.ck = !bd19200;
 n_t_24x.ar = div11;
 n_t_25x.t  = 'b'1;
 n_t_25x.ck = !n_t_24x;
@@ -136,7 +136,7 @@ bd1745.t  = 'b'1;
 bd1745.ck = !gdollar_0;
 bd1745.ar = div11;
 bd873.t  = 'b'1;
-bd873.ck = bd1745;
+bd873.ck = !bd1745;
 bd873.ar = 'b'0;
 bd436.t  = 'b'1;
 bd436.ck = !bd873;
@@ -158,3 +158,4 @@ n_t_17x = !n_t_14x;
 n_t_16x = !(n_t_17x & n_t_12x);
 
 /* Open collector 'wire-or's */
+

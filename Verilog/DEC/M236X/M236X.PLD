@@ -16,7 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v3;
 
 /* Output Pins */
 pin = n_t_10x;
@@ -76,78 +75,79 @@ $ENDIF
 /* e1: sn74191 */
 n_t_4x.ap = n_t_8x & !n_t_25x;
 n_t_4x.ar = !n_t_8x & !n_t_25x;
-n_t_4x.t  = !n_t_29x & ;
+n_t_4x.t  = !n_t_29x;
 n_t_4x.ck = n_t_36x;
 n_t_3x.ap = n_t_7x & !n_t_25x;
 n_t_3x.ar = !n_t_7x & !n_t_25x;
-n_t_3x.t  = !n_t_29x & !n_t_26x & !n_t_4x
-          # !n_t_29x? & n_t_26x & n_t_4x;
+n_t_3x.t  = !n_t_29x & !n_t_26x & n_t_4x
+          # !n_t_29x & n_t_26x & !n_t_4x;
 n_t_3x.ck = n_t_36x;
 n_t_2x.ap = n_t_6x & !n_t_25x;
 n_t_2x.ar = !n_t_6x & !n_t_25x;
-n_t_2x.t  = !n_t_29x & !n_t_26x & !n_t_4x & !n_t_3x
-          # !n_t_29x? & n_t_26x & n_t_4x & n_t_3x;
+n_t_2x.t  = !n_t_29x & !n_t_26x & n_t_4x & n_t_3x
+          # !n_t_29x & n_t_26x & !n_t_4x & !n_t_3x;
 n_t_2x.ck = n_t_36x;
 n_t_1x.ap = n_t_5x & !n_t_25x;
 n_t_1x.ar = !n_t_5x & !n_t_25x;
-n_t_1x.t  = !n_t_29x & !n_t_26x & !n_t_4x & !n_t_3x & !n_t_2x
-          # !n_t_29x? & n_t_26x & n_t_4x & n_t_3x & n_t_2x;
+n_t_1x.t  = !n_t_29x & !n_t_26x & n_t_4x & n_t_3x & n_t_2x
+          # !n_t_29x & n_t_26x & !n_t_4x & !n_t_3x & !n_t_2x;
 n_t_1x.ck = n_t_36x;
 n_t_35x = n_t_4x & n_t_3x & n_t_2x & n_t_1x & !n_t_26x
         # !n_t_4x & !n_t_3x & !n_t_2x & !n_t_1x & n_t_26x;
-n_t_37x = !( & !n_t_29x & n_t_36x);
+n_t_37x = !(n_t_35x & !n_t_29x & !n_t_36x);
 
 /* e3: sn74191 */
 n_t_16x.ap = n_t_24x & !n_t_25x;
 n_t_16x.ar = !n_t_24x & !n_t_25x;
-n_t_16x.t  = !n_t_29x & ;
+n_t_16x.t  = !n_t_29x;
 n_t_16x.ck = n_t_37x;
 n_t_15x.ap = n_t_23x & !n_t_25x;
 n_t_15x.ar = !n_t_23x & !n_t_25x;
-n_t_15x.t  = !n_t_29x & !n_t_26x & !n_t_16x
-           # !n_t_29x? & n_t_26x & n_t_16x;
+n_t_15x.t  = !n_t_29x & !n_t_26x & n_t_16x
+           # !n_t_29x & n_t_26x & !n_t_16x;
 n_t_15x.ck = n_t_37x;
 n_t_9x.ap = n_t_22x & !n_t_25x;
 n_t_9x.ar = !n_t_22x & !n_t_25x;
-n_t_9x.t  = !n_t_29x & !n_t_26x & !n_t_16x & !n_t_15x
-          # !n_t_29x? & n_t_26x & n_t_16x & n_t_15x;
+n_t_9x.t  = !n_t_29x & !n_t_26x & n_t_16x & n_t_15x
+          # !n_t_29x & n_t_26x & !n_t_16x & !n_t_15x;
 n_t_9x.ck = n_t_37x;
 n_t_10x.ap = n_t_21x & !n_t_25x;
 n_t_10x.ar = !n_t_21x & !n_t_25x;
-n_t_10x.t  = !n_t_29x & !n_t_26x & !n_t_16x & !n_t_15x & !n_t_9x
-           # !n_t_29x? & n_t_26x & n_t_16x & n_t_15x & n_t_9x;
+n_t_10x.t  = !n_t_29x & !n_t_26x & n_t_16x & n_t_15x & n_t_9x
+           # !n_t_29x & n_t_26x & !n_t_16x & !n_t_15x & !n_t_9x;
 n_t_10x.ck = n_t_37x;
 n_t_33x = n_t_16x & n_t_15x & n_t_9x & n_t_10x & !n_t_26x
         # !n_t_16x & !n_t_15x & !n_t_9x & !n_t_10x & n_t_26x;
-n_t_30x = !( & !n_t_29x & n_t_37x);
+n_t_30x = !(n_t_33x & !n_t_29x & !n_t_37x);
 
 /* e4: sn74191 */
 n_t_11x.ap = n_t_20x & !n_t_25x;
 n_t_11x.ar = !n_t_20x & !n_t_25x;
-n_t_11x.t  = !n_t_29x & ;
+n_t_11x.t  = !n_t_29x;
 n_t_11x.ck = n_t_30x;
 n_t_12x.ap = n_t_19x & !n_t_25x;
 n_t_12x.ar = !n_t_19x & !n_t_25x;
-n_t_12x.t  = !n_t_29x & !n_t_26x & !n_t_11x
-           # !n_t_29x? & n_t_26x & n_t_11x;
+n_t_12x.t  = !n_t_29x & !n_t_26x & n_t_11x
+           # !n_t_29x & n_t_26x & !n_t_11x;
 n_t_12x.ck = n_t_30x;
 n_t_13x.ap = n_t_18x & !n_t_25x;
 n_t_13x.ar = !n_t_18x & !n_t_25x;
-n_t_13x.t  = !n_t_29x & !n_t_26x & !n_t_11x & !n_t_12x
-           # !n_t_29x? & n_t_26x & n_t_11x & n_t_12x;
+n_t_13x.t  = !n_t_29x & !n_t_26x & n_t_11x & n_t_12x
+           # !n_t_29x & n_t_26x & !n_t_11x & !n_t_12x;
 n_t_13x.ck = n_t_30x;
 n_t_14x.ap = n_t_17x & !n_t_25x;
 n_t_14x.ar = !n_t_17x & !n_t_25x;
-n_t_14x.t  = !n_t_29x & !n_t_26x & !n_t_11x & !n_t_12x & !n_t_13x
-           # !n_t_29x? & n_t_26x & n_t_11x & n_t_12x & n_t_13x;
+n_t_14x.t  = !n_t_29x & !n_t_26x & n_t_11x & n_t_12x & n_t_13x
+           # !n_t_29x & n_t_26x & !n_t_11x & !n_t_12x & !n_t_13x;
 n_t_14x.ck = n_t_30x;
 n_t_32x = n_t_11x & n_t_12x & n_t_13x & n_t_14x & !n_t_26x
         # !n_t_11x & !n_t_12x & !n_t_13x & !n_t_14x & n_t_26x;
-n_t_27x = !( & !n_t_29x & n_t_30x);
+n_t_27x = !(n_t_32x & !n_t_29x & !n_t_30x);
 
 /* e: sn7410 */
 n_t_34x = !(n_t_33x & n_t_32x & n_t_35x);
-n_t_29x = !(n_t_31x & n3v3 & n3v3);
+n_t_29x = !n_t_31x;
 n_t_28x = !n_t_34x;
 
 /* Open collector 'wire-or's */
+

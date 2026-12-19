@@ -20,25 +20,22 @@
 // c13: c_us 
 // c14: c_us 
 // e1: sn7474 
-module m700e (n_t_17x, n_t_20x, n_t_26x, n_t_30x, n_t_33x, n_t_3x, filter_input, mftp0, mftp1, mftp2, mfts0_h, mfts0_l, mfts1_h, mfts1_l, mfts2_h, mfts2_l, n_t_11x, n_t_12x, n_t_22x, n_t_25x, n_t_28x, n_t_32x, n_t_4x, power_clear_l, restart, run);
+module m700e (n_t_17x, n_t_20x, n_t_26x, n_t_30x, n_t_33x, n_t_3x, mftp0, mftp1, mftp2, mfts0_h, mfts0_l, mfts1_h, mfts1_l, mfts2_h, mfts2_l, n_t_22x, n_t_25x, n_t_28x, n_t_32x, n_t_4x, power_clear_l, restart, run);
 input n_t_17x;
 input n_t_20x;
 input n_t_26x;
 input n_t_30x;
 input n_t_33x;
 input n_t_3x;
-output filter_input;
 output mftp0;
 inout mftp1;
 output mftp2;
 inout mfts0_h;
 inout mfts0_l;
-inout reg mfts1_h;
+output reg mfts1_h;
 output mfts1_l;
-inout reg mfts2_h;
+output reg mfts2_h;
 inout mfts2_l;
-output n_t_11x;
-output n_t_12x;
 output n_t_22x;
 output n_t_25x;
 output n_t_28x;
@@ -56,11 +53,11 @@ wire n_t_19x;
 wire n_t_21x;
 wire n_t_35x;
 wire n_t_5x;
-always @(mfts0_h, n_t_35x, 1'b1)
+always @(mfts0_h, n_t_35x)
   if (n_t_35x) begin
     mfts1_h_m <= 1'b0;
   end else
-  if (~(mfts0_h)) begin
+  if (~mfts0_h) begin
     mfts1_h_m <= 1'b1;
   end
 always @(mfts0_h, n_t_35x, mfts1_h_m)
@@ -71,11 +68,11 @@ always @(mfts0_h, n_t_35x, mfts1_h_m)
     mfts1_h <= mfts1_h_m;
   end
 assign mfts1_l = ~mfts1_h;
-always @(mftp1, n_t_5x, 1'b1)
+always @(mftp1, n_t_5x)
   if (n_t_5x) begin
     mfts2_h_m <= 1'b0;
   end else
-  if (~(mftp1)) begin
+  if (~mftp1) begin
     mfts2_h_m <= 1'b1;
   end
 always @(mftp1, n_t_5x, mfts2_h_m)
@@ -99,7 +96,7 @@ assign n_t_25x = ~(~n_t_20x & ~n_t_26x);
 assign mftp0 = n_t_20x;
 // e5: sn7400 
 assign n_t_28x = ~(n_t_26x & ~mftp1);
-assign mftp1 = ~(~n_t_30x);
+assign mftp1 = n_t_30x;
 // e6: sn7400 
 assign n_t_32x = ~(~mftp1 & ~n_t_33x);
 assign n_t_4x = ~(n_t_33x & ~n_t_3x);

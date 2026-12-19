@@ -11,7 +11,7 @@
 // c4: c_us 
 // c5: c_us 
 // e1: sn7450 
-module m121b (a1, b1, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, p1, p2, r1, r2, s1, s2, t2, u1, u2, v1, v2);
+module m121b (a1, b1, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, p1, p2, r1, r2, s1, s2, t2, u2, v2);
 input a1;
 input b1;
 input c1;
@@ -40,9 +40,7 @@ input r2;
 output s1;
 input s2;
 input t2;
-output u1;
 input u2;
-output v1;
 output v2;
 
 

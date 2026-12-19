@@ -20,8 +20,8 @@
 // e1: sn7450 
 module m214a (n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_20x, n_t_21x, n_t_22x, n_t_25x, n_t_26x, n_t_2x, n_t_38x, n_t_39x, n_t_3x, n_t_40x, n_t_41x, n_t_42x, n_t_43x, n_t_47x, n_t_48x, n_t_4x, n_t_55x, n_t_5x, n_t_60x, n_t_61x, n_t_62x, n_t_63x, n_t_64x, n_t_65x, n_t_6x);
 input n_t_15x;
-inout reg n_t_16x;
-inout reg n_t_17x;
+output reg n_t_16x;
+output reg n_t_17x;
 input n_t_18x;
 input n_t_19x;
 input n_t_1x;
@@ -31,8 +31,8 @@ output n_t_22x;
 input n_t_25x;
 input n_t_26x;
 input n_t_2x;
-inout reg n_t_38x;
-inout reg n_t_39x;
+output reg n_t_38x;
+output reg n_t_39x;
 input n_t_3x;
 input n_t_40x;
 input n_t_41x;
@@ -43,8 +43,8 @@ input n_t_48x;
 input n_t_4x;
 input n_t_55x;
 input n_t_5x;
-inout reg n_t_60x;
-inout reg n_t_61x;
+output reg n_t_60x;
+output reg n_t_61x;
 input n_t_62x;
 input n_t_63x;
 input n_t_64x;
@@ -72,6 +72,9 @@ wire n_t_57x;
 wire n_t_7x;
 wire n_t_8x;
 wire n_t_9x;
+wire gdollar_0;
+wire gdollar_1;
+wire gdollar_2;
 assign n_t_9x = ~(n_t_1x & n_t_4x
                    | n_t_2x & n_t_16x);
 assign n_t_10x = ~(n_t_5x & n_t_20x

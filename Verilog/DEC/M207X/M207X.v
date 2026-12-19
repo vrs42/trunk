@@ -18,33 +18,33 @@ input b1;
 input c1;
 input d1;
 input d2;
-inout reg e1;
+output reg e1;
 input e2;
 output f1;
 input f2;
 input h1;
-inout reg h2;
+output reg h2;
 input j1;
 output j2;
 input k1;
 input k2;
-inout reg l1;
+output reg l1;
 input l2;
 output m1;
 input m2;
 input n1;
 input n2;
 input p1;
-inout reg p2;
+output reg p2;
 input r1;
 output r2;
-inout reg s1;
+output reg s1;
 input s2;
 input t2;
 output u1;
 input u2;
 output v1;
-inout reg v2;
+output reg v2;
 
 reg e1_m;
 reg h2_m;
@@ -57,14 +57,14 @@ always @(b1, a1, d1, c1, e1)
   if (~a1) begin
     e1_m <= 1'b0;
   end else
-  if (~(b1)) begin
+  if (b1) begin
     e1_m <= d1? (c1? ~e1: 1'b1) : (c1? 1'b0: e1);
   end
 always @(b1, a1, e1_m)
   if (~a1) begin
     e1 <= 1'b0;
   end else
-  if (b1) begin
+  if (~b1) begin
     e1 <= e1_m;
   end
 assign f1 = ~e1;
@@ -72,14 +72,14 @@ always @(d2, ff1, f2, e2, h2)
   if (~ff1) begin
     h2_m <= 1'b0;
   end else
-  if (~(d2)) begin
+  if (d2) begin
     h2_m <= f2? (e2? ~h2: 1'b1) : (e2? 1'b0: h2);
   end
 always @(d2, ff1, h2_m)
   if (~ff1) begin
     h2 <= 1'b0;
   end else
-  if (d2) begin
+  if (~d2) begin
     h2 <= h2_m;
   end
 assign j2 = ~h2;
@@ -88,14 +88,14 @@ always @(h1, ff2, k1, j1, l1)
   if (~ff2) begin
     l1_m <= 1'b0;
   end else
-  if (~(h1)) begin
+  if (h1) begin
     l1_m <= k1? (j1? ~l1: 1'b1) : (j1? 1'b0: l1);
   end
 always @(h1, ff2, l1_m)
   if (~ff2) begin
     l1 <= 1'b0;
   end else
-  if (h1) begin
+  if (~h1) begin
     l1 <= l1_m;
   end
 assign m1 = ~l1;
@@ -103,14 +103,14 @@ always @(l2, k2, n2, m2, p2)
   if (~k2) begin
     p2_m <= 1'b0;
   end else
-  if (~(l2)) begin
+  if (l2) begin
     p2_m <= n2? (m2? ~p2: 1'b1) : (m2? 1'b0: p2);
   end
 always @(l2, k2, p2_m)
   if (~k2) begin
     p2 <= 1'b0;
   end else
-  if (l2) begin
+  if (~l2) begin
     p2 <= p2_m;
   end
 assign r2 = ~p2;
@@ -119,14 +119,14 @@ always @(n1, k2, r1, p1, s1)
   if (~k2) begin
     s1_m <= 1'b0;
   end else
-  if (~(n1)) begin
+  if (n1) begin
     s1_m <= r1? (p1? ~s1: 1'b1) : (p1? 1'b0: s1);
   end
 always @(n1, k2, s1_m)
   if (~k2) begin
     s1 <= 1'b0;
   end else
-  if (n1) begin
+  if (~n1) begin
     s1 <= s1_m;
   end
 assign u1 = ~s1;
@@ -134,14 +134,14 @@ always @(s2, k2, u2, t2, v2)
   if (~k2) begin
     v2_m <= 1'b0;
   end else
-  if (~(s2)) begin
+  if (s2) begin
     v2_m <= u2? (t2? ~v2: 1'b1) : (t2? 1'b0: v2);
   end
 always @(s2, k2, v2_m)
   if (~k2) begin
     v2 <= 1'b0;
   end else
-  if (s2) begin
+  if (~s2) begin
     v2 <= v2_m;
   end
 assign v1 = ~v2;

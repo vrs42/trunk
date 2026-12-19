@@ -26,30 +26,20 @@
 // c19: c_us 
 // c20: cpol_use 
 // e1: sn7400 
-module m715x (n2_8v, n_t_13x, n_t_16x, n_t_18x, n_t_19x, n_t_43x, be, bh, catch, clk_l, clock_1, enable_l, feed_sw_l, inh_strobe_l, motor_on_ch, n15v, n_t_14x, n_t_29x, n_t_35x, n_t_36x, n_t_38x, n_t_39x, n_t_42x, n_t_9x, run_l, shift, shift_l, stop_complete, stop_delay, strobe, tp_av, tp_bm);
-output n2_8v;
+module m715x (n_t_13x, n_t_16x, n_t_18x, n_t_19x, n_t_43x, catch, clk_l, clock_1, enable_l, feed_sw_l, motor_on_ch, n_t_14x, n_t_29x, n_t_9x, run_l, shift, shift_l, stop_complete, stop_delay, strobe, tp_av, tp_bm);
 input n_t_13x;
 input n_t_16x;
 input n_t_18x;
 input n_t_19x;
 input n_t_43x;
-output be;
-output bh;
 input catch;
 inout clk_l;
 output clock_1;
 input enable_l;
 input feed_sw_l;
-output inh_strobe_l;
 input motor_on_ch;
-output n15v;
 output n_t_14x;
 output n_t_29x;
-output n_t_35x;
-output n_t_36x;
-output n_t_38x;
-output n_t_39x;
-output n_t_42x;
 inout n_t_9x;
 input run_l;
 output shift;

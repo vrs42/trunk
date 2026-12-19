@@ -13,21 +13,17 @@
 // c6: cpol_use 
 // c7: c_us 
 // e1: sn7450 
-module m621x (c1, d1, d2, e1, e2, f1, h1, h2, j1, k1, k2, l1, m1, m2, n1, n_t_1x, n_t_2x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, p1, p2, r1, s1, s2);
+module m621x (c1, d1, d2, e1, f1, h1, j1, k1, l1, m1, n1, n_t_1x, n_t_2x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, p1, r1, s1);
 input c1;
 input d1;
 input d2;
 input e1;
-output e2;
 input f1;
 input h1;
-output h2;
 input j1;
 input k1;
-output k2;
 input l1;
 input m1;
-output m2;
 input n1;
 output n_t_1x;
 output n_t_2x;
@@ -36,10 +32,8 @@ output n_t_4x;
 output n_t_5x;
 output n_t_6x;
 input p1;
-output p2;
 input r1;
 input s1;
-output s2;
 
 
 wire n_t_13x;

@@ -29,7 +29,7 @@
 // c22: c_us 
 // c23: c_us 
 // e1: sn7430 
-module m707a (n_t_2x, ac04, ac05, ac06, ac07, ac08, ac09, ac10, ac11, active, ae1, af1, ah1, al1, ar1, bit6, bit9, bn1, bp1, clr_flag1, clr_flag2, enable, enable_ds, ioclr, irq, line, load_buffer, n2xclk, n3v, n_t_12x, n_t_13x, n_t_15x, n_t_17x, n_t_1x, n_t_40x, n_t_63x, serial_out, size, skip, skp_strobe, stop, wait_l);
+module m707a (n_t_2x, ac04, ac05, ac06, ac07, ac08, ac09, ac10, ac11, active, ae1, af1, ah1, al1, ar1, bit6, bit9, bn1, bp1, clr_flag1, clr_flag2, enable, enable_ds, ioclr, irq, line, load_buffer, n2xclk, n3v, n_t_12x, n_t_13x, n_t_15x, n_t_17x, n_t_1x, n_t_40x, n_t_63x, size, skip, skp_strobe, stop, wait_l);
 input n_t_2x;
 input ac04;
 input ac05;
@@ -39,14 +39,14 @@ input ac08;
 input ac09;
 input ac10;
 input ac11;
-inout reg active;
+output reg active;
 input ae1;
 input af1;
 input ah1;
 output al1;
 inout ar1;
-inout reg bit6;
-inout reg bit9;
+output reg bit6;
+output reg bit9;
 output reg bn1;
 output bp1;
 input clr_flag1;
@@ -54,8 +54,8 @@ input clr_flag2;
 input enable;
 input enable_ds;
 input ioclr;
-inout reg irq;
-inout reg line;
+output reg irq;
+output reg line;
 input load_buffer;
 input n2xclk;
 input n3v;
@@ -66,7 +66,6 @@ input n_t_17x;
 output n_t_1x;
 output n_t_40x;
 output n_t_63x;
-output serial_out;
 input size;
 output skip;
 input skp_strobe;
@@ -121,7 +120,7 @@ wire n_t_65x;
 wire n_t_6x;
 wire n_t_9x;
 wire selected;
-assign n_t_9x = ~(n_t_17x & ae1 & n_t_15x & af1 & n_t_13x & n_t_12x & n3v & n3v);
+assign n_t_9x = ~(n_t_17x & ae1 & n_t_15x & af1 & n_t_13x & n_t_12x & n3v);
 // e2: sn7474 
 always @(n_t_362x, ioclr_l, n_t_3x, bit9)
   if (~ioclr_l) begin
@@ -130,7 +129,7 @@ always @(n_t_362x, ioclr_l, n_t_3x, bit9)
   if (~n_t_3x) begin
     bit8_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     bit8_m <= bit9;
   end
 always @(n_t_362x, ioclr_l, n_t_3x, bit8_m)
@@ -143,14 +142,14 @@ always @(n_t_362x, ioclr_l, n_t_3x, bit8_m)
   if (n_t_362x) begin
     bit8 <= bit8_m;
   end
-always @(n_t_362x, ioclr_l, n_t_20x, 1'b0)
+always @(n_t_362x, ioclr_l, n_t_20x)
   if (~ioclr_l) begin
     bit9_m <= 1'b0;
   end else
   if (~n_t_20x) begin
     bit9_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     bit9_m <= 1'b0;
   end
 always @(n_t_362x, ioclr_l, n_t_20x, bit9_m)
@@ -172,7 +171,7 @@ always @(n_t_362x, ioclr_l, n_t_65x, bit7)
   if (~n_t_65x) begin
     bit6_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     bit6_m <= bit7;
   end
 always @(n_t_362x, ioclr_l, n_t_65x, bit6_m)
@@ -192,7 +191,7 @@ always @(n_t_362x, ioclr_l, n_t_378x, bit8)
   if (~n_t_378x) begin
     bit7_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     bit7_m <= bit8;
   end
 always @(n_t_362x, ioclr_l, n_t_378x, bit7_m)
@@ -213,7 +212,7 @@ always @(n_t_362x, ioclr_l, n_t_147x, bit5)
   if (~n_t_147x) begin
     bit4_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     bit4_m <= bit5;
   end
 always @(n_t_362x, ioclr_l, n_t_147x, bit4_m)
@@ -233,7 +232,7 @@ always @(n_t_362x, ioclr_l, n_t_381x, bit6)
   if (~n_t_381x) begin
     bit5_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     bit5_m <= bit6;
   end
 always @(n_t_362x, ioclr_l, n_t_381x, bit5_m)
@@ -254,7 +253,7 @@ always @(n_t_362x, ioclr_l, n_t_171x, bit3)
   if (~n_t_171x) begin
     bit2_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     bit2_m <= bit3;
   end
 always @(n_t_362x, ioclr_l, n_t_171x, bit2_m)
@@ -274,7 +273,7 @@ always @(n_t_362x, ioclr_l, n_t_387x, bit4)
   if (~n_t_387x) begin
     bit3_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     bit3_m <= bit4;
   end
 always @(n_t_362x, ioclr_l, n_t_387x, bit3_m)
@@ -295,7 +294,7 @@ always @(n_t_362x, n_t_2x, active, bit1)
   if (~active) begin
     line_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     line_m <= bit1;
   end
 always @(n_t_362x, n_t_2x, active, line_m)
@@ -316,7 +315,7 @@ always @(n_t_362x, ioclr_l, n_t_393x, bit2)
   if (~n_t_393x) begin
     bit1_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     bit1_m <= bit2;
   end
 always @(n_t_362x, ioclr_l, n_t_393x, bit1_m)
@@ -362,7 +361,7 @@ always @(n2xclk, ioclr_l, n3v, n_t_178x)
   if (~n3v) begin
     active_m <= 1'b1;
   end else
-  if (~(n2xclk)) begin
+  if (~n2xclk) begin
     active_m <= n_t_178x;
   end
 always @(n2xclk, ioclr_l, n3v, active_m)
@@ -382,7 +381,7 @@ always @(n_t_362x, n3v, n_t_163x, n_t_6x)
   if (n_t_163x) begin
     irq_m <= 1'b1;
   end else
-  if (~(n_t_362x)) begin
+  if (~n_t_362x) begin
     irq_m <= n_t_6x;
   end
 always @(n_t_362x, n3v, n_t_163x, irq_m)
@@ -408,7 +407,7 @@ always @(n2xclk, n_t_362x, n3v, n_t_138x)
   if (~n3v) begin
     bn1_m <= 1'b1;
   end else
-  if (~(n2xclk)) begin
+  if (~n2xclk) begin
     bn1_m <= ~n_t_138x;
   end
 always @(n2xclk, n_t_362x, n3v, bn1_m)
@@ -428,7 +427,7 @@ always @(n2xclk, n3v, n_t_362x, n_t_166x)
   if (~n_t_362x) begin
     n_t_138x_m <= 1'b1;
   end else
-  if (~(n2xclk)) begin
+  if (~n2xclk) begin
     n_t_138x_m <= n_t_166x;
   end
 always @(n2xclk, n3v, n_t_362x, n_t_138x_m)
@@ -450,7 +449,7 @@ always @(n2xclk, n3v, n_t_362x, n_t_161x)
   if (~n_t_362x) begin
     n_t_166x_m <= 1'b1;
   end else
-  if (~(n2xclk)) begin
+  if (~n2xclk) begin
     n_t_166x_m <= n_t_161x;
   end
 always @(n2xclk, n3v, n_t_362x, n_t_166x_m)
@@ -471,7 +470,7 @@ always @(n2xclk, n3v, ioclr_l, n_t_358x)
   if (~ioclr_l) begin
     n_t_362x_m <= 1'b1;
   end else
-  if (~(n2xclk)) begin
+  if (~n2xclk) begin
     n_t_362x_m <= n_t_358x;
   end
 always @(n2xclk, n3v, ioclr_l, n_t_362x_m)

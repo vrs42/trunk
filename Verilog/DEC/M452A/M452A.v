@@ -12,23 +12,21 @@
 // c5: cpol_use 
 // c6: c_us 
 // e1: sn7440 
-module m452a (n_t_14x, n220_baud, n3v, n880_baud, n_t_12x, n_t_13x, n_t_16x, n_t_21x, n_t_22x, n_t_23x, tp_l, tp_m, tp_n);
+module m452a (n_t_14x, n220_baud, n880_baud, n_t_12x, n_t_13x, n_t_16x, n_t_21x, tp_l, tp_m, tp_n);
 input n_t_14x;
-inout reg n220_baud;
-output n3v;
+output n220_baud;
 output n880_baud;
 input n_t_12x;
 input n_t_13x;
 output n_t_16x;
 output n_t_21x;
-output n_t_22x;
-output n_t_23x;
 inout tp_l;
-inout reg tp_m;
+output reg tp_m;
 inout tp_n;
 
-reg n220_baud_m;
 
+reg n_t_4x;
+assign n220_baud = ~n_t_4x;
 assign n880_baud = ~n_t_13x;
 // e2: sn7474 
 always @(posedge n_t_13x)
@@ -36,27 +34,11 @@ always @(posedge n_t_13x)
     tp_m <= tp_n;
   end
 assign tp_n = ~tp_m;
-always @(tp_m, tp_l)
-  if (1'b1) begin
-    n220_baud_m <= 1'b0;
-  end else
-  if (1'b1) begin
-    n220_baud_m <= 1'b1;
-  end else
-  if (~(~tp_m)) begin
-    n220_baud_m <= ~tp_l;
+always @(posedge tp_m)
+  if (tp_m) begin
+    n_t_4x <= tp_l;
   end
-always @(tp_m, n220_baud_m)
-  if (1'b1) begin
-    n220_baud <= 1'b0;
-  end else
-  if (1'b1) begin
-    n220_baud <= 1'b1;
-  end else
-  if (~tp_m) begin
-    n220_baud <= n220_baud_m;
-  end
-assign tp_l = n220_baud;
+assign tp_l = ~n_t_4x;
 // e3: sn7400 
 assign n_t_21x = n_t_14x;
 assign n_t_16x = ~(~n_t_14x & n_t_12x);

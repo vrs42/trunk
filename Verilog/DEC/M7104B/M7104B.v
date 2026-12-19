@@ -62,7 +62,7 @@
 // c55: cpol_use 
 // c56: c_us 
 // e1: sp314n 
-module m7104b (bdata1, bdata10, bdata10_l, bdata11, bdata11_l, brk_dir_l, brk_rq, data_clk_ok, data_enable, data_state, data_state_l, db_cont4_l, drive_status_bad, drv_revo, dsk_capacity_ex_l, dsk_file_rdy_l, dsk_wrt_status_l, enab_int, enab_seek_done, end_state_l, hi_data_in, hi_rd_clk, idle, idle_l, last_word_pl, ld_cmd_reg, ld_disk_addrs, lo_main_data, lo_main_shft_l, main, main_l, main_pl, mak_l, n12th_bit_ok, n_t_102x, n_t_10x, n_t_20x, n_t_24x, n_t_25x, n_t_27x, n_t_6x, n_t_74x, n_t_75x, n_t_76x, n_t_8x, not_equal_l, rd_brk_l, rdy_s_r_w_l, rdy_s_r_w_slo, sector_seek_l, seek_fail, shft_wrt_buff_l, write, wrt_brk_l, wrt_cmd_l, wt_buff_data_l, ac7_l, b_brk_rq, bmd6, bmd7, bmd8, btp2, btp3, btp3_l, btp3_ok, busy_error, c0_l, c1_l, clr_all, clr_all_l, clr_drive_cmd_l, crc_error, data0_l, data10_l, data11_l, data1_l, data2_l, data3_l, data4_l, data5_l, data6_l, data7_l, data8_l, data9_l, db_clk, db_cont1_l, db_cont2, db_cont4, device_rk, error_clr_l, initialize, int_rqst_l, internal_io_l, io_pause_l, md0_l, md10_l, md11_l, md1_l, md2_l, md3_l, md4_l, md5_l, md6_l, md7_l, md8_l, md9_l, md_rd_buff_l, md_rk_l, n3v, n6rk2_l, n6rk3_ok, n6rk3_ok_l, n6rk4_l, n6rk6, n6rk7, n6rk7_ok, n_t_101x, n_t_1x, n_t_22x, n_t_5x, n_t_82x, n_t_93x, power_ok, rk_data11, set_idle_pl_l, skip_l, test_clk, test_clk_l, tp1, tp2, tp3, ts3_l);
+module m7104b (bdata1, bdata10, bdata10_l, bdata11, bdata11_l, brk_dir_l, brk_rq, data_clk_ok, data_enable, data_state, data_state_l, db_cont4_l, drive_status_bad, drv_revo, dsk_capacity_ex_l, dsk_file_rdy_l, dsk_wrt_status_l, enab_int, enab_seek_done, end_state_l, hi_data_in, hi_rd_clk, idle, idle_l, last_word_pl, ld_cmd_reg, ld_disk_addrs, lo_main_data, lo_main_shft_l, main, main_l, main_pl, mak_l, n12th_bit_ok, n_t_102x, n_t_10x, n_t_20x, n_t_6x, n_t_74x, n_t_75x, n_t_76x, not_equal_l, rd_brk_l, rdy_s_r_w_l, rdy_s_r_w_slo, sector_seek_l, seek_fail, shft_wrt_buff_l, write, wrt_brk_l, wrt_cmd_l, wt_buff_data_l, ac7_l, b_brk_rq, bmd6, bmd7, bmd8, btp2, btp3, btp3_l, btp3_ok, busy_error, c0_l, c1_l, clr_all, clr_all_l, clr_drive_cmd_l, crc_error, data0_l, data10_l, data11_l, data1_l, data2_l, data3_l, data4_l, data5_l, data6_l, data7_l, data8_l, data9_l, db_clk, db_cont1_l, db_cont2, db_cont4, device_rk, error_clr_l, initialize, int_rqst_l, internal_io_l, io_pause_l, md0_l, md10_l, md11_l, md1_l, md2_l, md3_l, md4_l, md5_l, md6_l, md7_l, md8_l, md9_l, md_rd_buff_l, md_rk_l, n3v, n6rk2_l, n6rk3_ok, n6rk3_ok_l, n6rk4_l, n6rk6, n6rk7, n6rk7_ok, n_t_101x, n_t_1x, n_t_22x, n_t_5x, n_t_82x, n_t_93x, power_ok, rk_data11, set_idle_pl_l, skip_l, test_clk, tp1, tp2, tp3, ts3_l);
 input bdata1;
 input bdata10;
 input bdata10_l;
@@ -100,14 +100,10 @@ input n12th_bit_ok;
 input n_t_102x;
 input n_t_10x;
 input n_t_20x;
-output n_t_24x;
-output n_t_25x;
-output n_t_27x;
 input n_t_6x;
 input n_t_74x;
 input n_t_75x;
 input n_t_76x;
-output n_t_8x;
 input not_equal_l;
 input rd_brk_l;
 input rdy_s_r_w_l;
@@ -128,13 +124,13 @@ inout btp2;
 inout btp3;
 inout btp3_l;
 inout btp3_ok;
-inout reg busy_error;
+output reg busy_error;
 output c0_l;
 output c1_l;
 inout clr_all;
 inout clr_all_l;
 inout clr_drive_cmd_l;
-inout reg crc_error;
+output reg crc_error;
 output data0_l;
 output data10_l;
 output data11_l;
@@ -149,8 +145,8 @@ output data8_l;
 output data9_l;
 input db_clk;
 inout db_cont1_l;
-inout reg db_cont2;
-inout reg db_cont4;
+output reg db_cont2;
+output reg db_cont4;
 inout device_rk;
 output error_clr_l;
 input initialize;
@@ -171,7 +167,7 @@ input md8_l;
 input md9_l;
 inout md_rd_buff_l;
 inout md_rk_l;
-inout n3v;
+output n3v;
 inout n6rk2_l;
 inout n6rk3_ok;
 output n6rk3_ok_l;
@@ -186,11 +182,10 @@ output n_t_5x;
 input n_t_82x;
 output n_t_93x;
 input power_ok;
-inout reg rk_data11;
+output reg rk_data11;
 inout set_idle_pl_l;
 output skip_l;
 input test_clk;
-output test_clk_l;
 input tp1;
 input tp2;
 input tp3;
@@ -198,46 +193,17 @@ input ts3_l;
 
 reg ac7_m;
 reg b_brk_rq_m;
-reg busy_error_m;
 reg clr_syn_l_m;
-reg crc_error_m;
-reg cyl_addrs_er_m;
 reg data_rqst_late_m;
 reg db_cont1_m;
 reg db_cont2_m;
 reg db_cont3_m;
 reg db_cont4_m;
 reg done_flag_l_m;
-reg drive_status_er_m;
-reg gdollar_4_m;
-reg gdollar_5_m;
-reg gdollar_6_m;
-reg n_t_36x_m;
-reg n_t_39x_m;
-reg n_t_40x_m;
-reg n_t_44x_m;
-reg n_t_45x_m;
-reg n_t_46x_m;
-reg n_t_47x_m;
-reg n_t_48x_m;
-reg n_t_49x_m;
-reg n_t_50x_m;
-reg n_t_51x_m;
-reg n_t_52x_m;
-reg n_t_53x_m;
-reg n_t_54x_m;
-reg n_t_55x_m;
-reg n_t_56x_m;
-reg n_t_57x_m;
-reg n_t_58x_m;
-reg n_t_59x_m;
-reg n_t_60x_m;
-reg n_t_61x_m;
-reg n_t_65x_m;
-reg n_t_66x_m;
-reg n_t_67x_m;
+reg gdollar_0_m;
+reg gdollar_1_m;
+reg gdollar_2_m;
 reg set_time_out_er_m;
-reg time_out_er_m;
 reg wrt_lock_er_m;
 
 reg n_t_18x;
@@ -292,9 +258,9 @@ reg n_t_64x;
 reg ac7;
 reg data_rqst_late;
 reg done_flag_l;
-reg gdollar_4;
-reg gdollar_5;
-reg gdollar_6;
+reg gdollar_0;
+reg gdollar_1;
+reg gdollar_2;
 reg set_time_out_er;
 reg time_out_er;
 reg drive_status_er;
@@ -387,155 +353,93 @@ assign bmd1 = ~(md1_l
 assign bmd3 = ~(md_rd_buff_l
                  | md3_l);
 // e3: sn7495 
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_18x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_18x_ck)
+  if (n_t_18x_ck) begin
     n_t_18x <= bmd0 & ~md_rd_buff_l
                     | hi_data_in & md_rd_buff_l;
   end
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_23x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_23x_ck)
+  if (n_t_23x_ck) begin
     n_t_23x <= bmd1 & ~md_rd_buff_l
                     | n_t_18x & md_rd_buff_l;
   end
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_26x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_26x_ck)
+  if (n_t_26x_ck) begin
     n_t_26x <= bmd2 & ~md_rd_buff_l
                     | n_t_23x & md_rd_buff_l;
   end
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_28x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_28x_ck)
+  if (n_t_28x_ck) begin
     n_t_28x <= bmd3 & ~md_rd_buff_l
                     | n_t_26x & md_rd_buff_l;
   end
 // e4: sn74174 
-always @(db_cont2, n3v, n_t_18x)
-  if (~n3v) begin
-    n_t_45x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_45x_m <= n_t_18x;
-  end
-always @(db_cont2, n3v, n_t_45x_m)
-  if (~n3v) begin
-    n_t_45x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_45x <= n_t_45x_m;
+    n_t_45x <= n_t_18x;
   end
-always @(db_cont2, n3v, n_t_23x)
-  if (~n3v) begin
-    n_t_46x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_46x_m <= n_t_23x;
-  end
-always @(db_cont2, n3v, n_t_46x_m)
-  if (~n3v) begin
-    n_t_46x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_46x <= n_t_46x_m;
+    n_t_46x <= n_t_23x;
   end
-always @(db_cont2, n3v, n_t_26x)
-  if (~n3v) begin
-    n_t_47x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_47x_m <= n_t_26x;
-  end
-always @(db_cont2, n3v, n_t_47x_m)
-  if (~n3v) begin
-    n_t_47x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_47x <= n_t_47x_m;
+    n_t_47x <= n_t_26x;
   end
-always @(db_cont2, n3v, n_t_28x)
-  if (~n3v) begin
-    n_t_48x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_48x_m <= n_t_28x;
-  end
-always @(db_cont2, n3v, n_t_48x_m)
-  if (~n3v) begin
-    n_t_48x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_48x <= n_t_48x_m;
+    n_t_48x <= n_t_28x;
   end
-always @(db_cont2, n3v, n_t_63x)
-  if (~n3v) begin
-    n_t_49x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_49x_m <= n_t_63x;
-  end
-always @(db_cont2, n3v, n_t_49x_m)
-  if (~n3v) begin
-    n_t_49x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_49x <= n_t_49x_m;
+    n_t_49x <= n_t_63x;
   end
-always @(db_cont2, n3v, n_t_62x)
-  if (~n3v) begin
-    n_t_50x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_50x_m <= n_t_62x;
-  end
-always @(db_cont2, n3v, n_t_50x_m)
-  if (~n3v) begin
-    n_t_50x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_50x <= n_t_50x_m;
+    n_t_50x <= n_t_62x;
   end
 // e5: sn7495 
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_63x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_63x_ck)
+  if (n_t_63x_ck) begin
     n_t_63x <= bmd4 & ~md_rd_buff_l
                     | n_t_28x & md_rd_buff_l;
   end
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_62x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_62x_ck)
+  if (n_t_62x_ck) begin
     n_t_62x <= bmd5 & ~md_rd_buff_l
                     | n_t_63x & md_rd_buff_l;
   end
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_37x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_37x_ck)
+  if (n_t_37x_ck) begin
     n_t_37x <= bmd6 & ~md_rd_buff_l
                     | n_t_62x & md_rd_buff_l;
   end
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_38x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_38x_ck)
+  if (n_t_38x_ck) begin
     n_t_38x <= bmd7 & ~md_rd_buff_l
                     | n_t_37x & md_rd_buff_l;
   end
 // e6: sn74h53 
-// gdollar_0 = !(n1_db2
-//          # db4_ena & n1_db4
-//          # n0_db4
-//          # n1_db3); 
-// !gdollar_0 = !gdollar_0; 
-assign n_t_22x = gdollar_0;
+assign n_t_22x = ~(n1_db2
+                    | db4_ena & n1_db4
+                    | n0_db4
+                    | n1_db3);
 // e8: dec8235 
 // data0_l = !(rk_data0 & enab_rk_data
 //        # !done_flag_l & !n6rk5_l); 
@@ -545,137 +449,77 @@ assign n_t_22x = gdollar_0;
 // data3_l = !(rk_data3 & enab_rk_data
 //        # seek_fail & !n6rk5_l); 
 // e9: sn7495 
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data0_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data0_ck)
+  if (rk_data0_ck) begin
     rk_data0 <= n_t_67x & db_cont4_l
                      | lo_main_data & ~db_cont4_l;
   end
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data1_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data1_ck)
+  if (rk_data1_ck) begin
     rk_data1 <= n_t_66x & db_cont4_l
                      | rk_data0 & ~db_cont4_l;
   end
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data2_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data2_ck)
+  if (rk_data2_ck) begin
     rk_data2 <= n_t_65x & db_cont4_l
                      | rk_data1 & ~db_cont4_l;
   end
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data3_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data3_ck)
+  if (rk_data3_ck) begin
     rk_data3 <= n_t_61x & db_cont4_l
                      | rk_data2 & ~db_cont4_l;
   end
 // e10: sn74174 
-always @(db_cont3, n3v, n_t_45x)
-  if (~n3v) begin
-    n_t_67x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_67x_m <= n_t_45x;
-  end
-always @(db_cont3, n3v, n_t_67x_m)
-  if (~n3v) begin
-    n_t_67x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_67x <= n_t_67x_m;
+    n_t_67x <= n_t_45x;
   end
-always @(db_cont3, n3v, n_t_46x)
-  if (~n3v) begin
-    n_t_66x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_66x_m <= n_t_46x;
-  end
-always @(db_cont3, n3v, n_t_66x_m)
-  if (~n3v) begin
-    n_t_66x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_66x <= n_t_66x_m;
+    n_t_66x <= n_t_46x;
   end
-always @(db_cont3, n3v, n_t_47x)
-  if (~n3v) begin
-    n_t_65x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_65x_m <= n_t_47x;
-  end
-always @(db_cont3, n3v, n_t_65x_m)
-  if (~n3v) begin
-    n_t_65x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_65x <= n_t_65x_m;
+    n_t_65x <= n_t_47x;
   end
-always @(db_cont3, n3v, n_t_48x)
-  if (~n3v) begin
-    n_t_61x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_61x_m <= n_t_48x;
-  end
-always @(db_cont3, n3v, n_t_61x_m)
-  if (~n3v) begin
-    n_t_61x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_61x <= n_t_61x_m;
+    n_t_61x <= n_t_48x;
   end
-always @(db_cont3, n3v, n_t_49x)
-  if (~n3v) begin
-    n_t_60x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_60x_m <= n_t_49x;
-  end
-always @(db_cont3, n3v, n_t_60x_m)
-  if (~n3v) begin
-    n_t_60x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_60x <= n_t_60x_m;
+    n_t_60x <= n_t_49x;
   end
-always @(db_cont3, n3v, n_t_50x)
-  if (~n3v) begin
-    n_t_40x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_40x_m <= n_t_50x;
-  end
-always @(db_cont3, n3v, n_t_40x_m)
-  if (~n3v) begin
-    n_t_40x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_40x <= n_t_40x_m;
+    n_t_40x <= n_t_50x;
   end
 // e11: sn7408 
-assign n_t_13x = (n12th_bit_ok & wrt_cmd_l);
-assign n_t_16x = (n1_db2 & db_cont2);
-assign ld_db4 = (n1_db4 & db_clk);
-assign hi_wrt_clk = (~hi_rd_clk & wrt_cmd_l);
+assign n_t_13x = n12th_bit_ok & wrt_cmd_l;
+assign n_t_16x = n1_db2 & db_cont2;
+assign ld_db4 = n1_db4 & db_clk;
+assign hi_wrt_clk = ~hi_rd_clk & wrt_cmd_l;
 // e12: sn7473 
 always @(n_t_14x, n_t_17x, n_t_7x, db_cont1)
   if (~n_t_17x) begin
     db_cont1_m <= 1'b0;
   end else
-  if (~(~n_t_14x)) begin
-    db_cont1_m <= n_t_7x? (1'b0? ~db_cont1: 1'b1) : (1'b0? 1'b0: db_cont1);
+  if (~n_t_14x) begin
+    db_cont1_m <= n_t_7x? 1'b1: db_cont1;
   end
 always @(n_t_14x, n_t_17x, db_cont1_m)
   if (~n_t_17x) begin
     db_cont1 <= 1'b0;
   end else
-  if (~n_t_14x) begin
+  if (n_t_14x) begin
     db_cont1 <= db_cont1_m;
   end
 assign db_cont1_l = ~db_cont1;
@@ -683,14 +527,14 @@ always @(db_clk, clr_all_l, n1_db2, n1_db3, db_cont2)
   if (~clr_all_l) begin
     db_cont2_m <= 1'b0;
   end else
-  if (~(db_clk)) begin
+  if (db_clk) begin
     db_cont2_m <= n1_db2? (n1_db3? ~db_cont2: 1'b1) : (n1_db3? 1'b0: db_cont2);
   end
 always @(db_clk, clr_all_l, db_cont2_m)
   if (~clr_all_l) begin
     db_cont2 <= 1'b0;
   end else
-  if (db_clk) begin
+  if (~db_clk) begin
     db_cont2 <= db_cont2_m;
   end
 // e13: sn7402 
@@ -703,24 +547,18 @@ assign n1_db3 = ~(db_cont3
 assign n1_db4 = ~(~db_cont3
                    | db_cont4);
 // e14: sn7476 
-always @(db_clk, clr_all_l, n3v, n1_db3, n1_db4, db_cont3)
+always @(db_clk, clr_all_l, n1_db3, n1_db4, db_cont3)
   if (~clr_all_l) begin
     db_cont3_m <= 1'b0;
   end else
-  if (~n3v) begin
-    db_cont3_m <= 1'b1;
-  end else
-  if (~(db_clk)) begin
+  if (db_clk) begin
     db_cont3_m <= n1_db3? (n1_db4? ~db_cont3: 1'b1) : (n1_db4? 1'b0: db_cont3);
   end
-always @(db_clk, clr_all_l, n3v, db_cont3_m)
+always @(db_clk, clr_all_l, db_cont3_m)
   if (~clr_all_l) begin
     db_cont3 <= 1'b0;
   end else
-  if (~n3v) begin
-    db_cont3 <= 1'b1;
-  end else
-  if (db_clk) begin
+  if (~db_clk) begin
     db_cont3 <= db_cont3_m;
   end
 always @(db_clk, db4_ena, n_t_34x, n1_db4, n0_db4, db_cont4)
@@ -730,7 +568,7 @@ always @(db_clk, db4_ena, n_t_34x, n1_db4, n0_db4, db_cont4)
   if (~n_t_34x) begin
     db_cont4_m <= 1'b1;
   end else
-  if (~(db_clk)) begin
+  if (db_clk) begin
     db_cont4_m <= n1_db4? (n0_db4? ~db_cont4: 1'b1) : (n0_db4? 1'b0: db_cont4);
   end
 always @(db_clk, db4_ena, n_t_34x, db_cont4_m)
@@ -740,7 +578,7 @@ always @(db_clk, db4_ena, n_t_34x, db_cont4_m)
   if (~n_t_34x) begin
     db_cont4 <= 1'b1;
   end else
-  if (db_clk) begin
+  if (~db_clk) begin
     db_cont4 <= db_cont4_m;
   end
 assign n_t_1x = ~db_cont4;
@@ -753,118 +591,58 @@ assign bmd5 = ~(md5_l
 assign bmd7 = ~md7_l;
 // e16: sn7404 
 // e17: sn7495 
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data4_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data4_ck)
+  if (rk_data4_ck) begin
     rk_data4 <= n_t_60x & db_cont4_l
                      | rk_data3 & ~db_cont4_l;
   end
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data5_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data5_ck)
+  if (rk_data5_ck) begin
     rk_data5 <= n_t_40x & db_cont4_l
                      | rk_data4 & ~db_cont4_l;
   end
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data6_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data6_ck)
+  if (rk_data6_ck) begin
     rk_data6 <= n_t_36x & db_cont4_l
                      | rk_data5 & ~db_cont4_l;
   end
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data7_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data7_ck)
+  if (rk_data7_ck) begin
     rk_data7 <= n_t_39x & db_cont4_l
                      | rk_data6 & ~db_cont4_l;
   end
 // e18: sn74174 
-always @(db_cont3, n3v, n_t_51x)
-  if (~n3v) begin
-    n_t_36x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_36x_m <= n_t_51x;
-  end
-always @(db_cont3, n3v, n_t_36x_m)
-  if (~n3v) begin
-    n_t_36x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_36x <= n_t_36x_m;
+    n_t_36x <= n_t_51x;
   end
-always @(db_cont3, n3v, n_t_52x)
-  if (~n3v) begin
-    n_t_39x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_39x_m <= n_t_52x;
-  end
-always @(db_cont3, n3v, n_t_39x_m)
-  if (~n3v) begin
-    n_t_39x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_39x <= n_t_39x_m;
+    n_t_39x <= n_t_52x;
   end
-always @(db_cont3, n3v, n_t_53x)
-  if (~n3v) begin
-    n_t_44x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_44x_m <= n_t_53x;
-  end
-always @(db_cont3, n3v, n_t_44x_m)
-  if (~n3v) begin
-    n_t_44x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_44x <= n_t_44x_m;
+    n_t_44x <= n_t_53x;
   end
-always @(db_cont3, n3v, n_t_54x)
-  if (~n3v) begin
-    n_t_57x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_57x_m <= n_t_54x;
-  end
-always @(db_cont3, n3v, n_t_57x_m)
-  if (~n3v) begin
-    n_t_57x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_57x <= n_t_57x_m;
+    n_t_57x <= n_t_54x;
   end
-always @(db_cont3, n3v, n_t_55x)
-  if (~n3v) begin
-    n_t_58x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_58x_m <= n_t_55x;
-  end
-always @(db_cont3, n3v, n_t_58x_m)
-  if (~n3v) begin
-    n_t_58x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_58x <= n_t_58x_m;
+    n_t_58x <= n_t_55x;
   end
-always @(db_cont3, n3v, n_t_56x)
-  if (~n3v) begin
-    n_t_59x_m <= 1'b0;
-  end else
-  if (~(db_cont3)) begin
-    n_t_59x_m <= n_t_56x;
-  end
-always @(db_cont3, n3v, n_t_59x_m)
-  if (~n3v) begin
-    n_t_59x <= 1'b0;
-  end else
+always @(posedge db_cont3)
   if (db_cont3) begin
-    n_t_59x <= n_t_59x_m;
+    n_t_59x <= n_t_56x;
   end
 // e19: sn7402 
 assign n6rk7_ok = ~(n6rk7_l
@@ -896,124 +674,63 @@ assign n6rk3_ok_l = ~n6rk3_ok;
 //        # wrt_lock_er & !n6rk5_l); 
 // e23: sn7404 
 // e24: sn7495 
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data8_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data8_ck)
+  if (rk_data8_ck) begin
     rk_data8 <= n_t_44x & db_cont4_l
                      | rk_data7 & ~db_cont4_l;
   end
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                        | ld_db4 & db_cont4_l)) begin
+wire rk_data9_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                        | ld_db4 & db_cont4_l);
+always @(posedge rk_data9_ck)
+  if (rk_data9_ck) begin
     rk_data9 <= n_t_57x & db_cont4_l
                      | rk_data8 & ~db_cont4_l;
   end
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                         | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                         | ld_db4 & db_cont4_l)) begin
+wire rk_data10_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                         | ld_db4 & db_cont4_l);
+always @(posedge rk_data10_ck)
+  if (rk_data10_ck) begin
     rk_data10 <= n_t_58x & db_cont4_l
                       | rk_data9 & ~db_cont4_l;
   end
-always @(negedge (~wrt_buff_shft & ~db_cont4_l
-                         | ld_db4 & db_cont4_l))
-  if (~(~wrt_buff_shft & ~db_cont4_l
-                         | ld_db4 & db_cont4_l)) begin
+wire rk_data11_ck = ~(~wrt_buff_shft & ~db_cont4_l
+                         | ld_db4 & db_cont4_l);
+always @(posedge rk_data11_ck)
+  if (rk_data11_ck) begin
     rk_data11 <= n_t_59x & db_cont4_l
                       | rk_data10 & ~db_cont4_l;
   end
 // e25: sn74174 
-always @(db_cont2, n3v, n_t_37x)
-  if (~n3v) begin
-    n_t_51x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_51x_m <= n_t_37x;
-  end
-always @(db_cont2, n3v, n_t_51x_m)
-  if (~n3v) begin
-    n_t_51x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_51x <= n_t_51x_m;
+    n_t_51x <= n_t_37x;
   end
-always @(db_cont2, n3v, n_t_38x)
-  if (~n3v) begin
-    n_t_52x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_52x_m <= n_t_38x;
-  end
-always @(db_cont2, n3v, n_t_52x_m)
-  if (~n3v) begin
-    n_t_52x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_52x <= n_t_52x_m;
+    n_t_52x <= n_t_38x;
   end
-always @(db_cont2, n3v, n_t_32x)
-  if (~n3v) begin
-    n_t_53x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_53x_m <= n_t_32x;
-  end
-always @(db_cont2, n3v, n_t_53x_m)
-  if (~n3v) begin
-    n_t_53x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_53x <= n_t_53x_m;
+    n_t_53x <= n_t_32x;
   end
-always @(db_cont2, n3v, n_t_31x)
-  if (~n3v) begin
-    n_t_54x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_54x_m <= n_t_31x;
-  end
-always @(db_cont2, n3v, n_t_54x_m)
-  if (~n3v) begin
-    n_t_54x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_54x <= n_t_54x_m;
+    n_t_54x <= n_t_31x;
   end
-always @(db_cont2, n3v, n_t_30x)
-  if (~n3v) begin
-    n_t_55x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_55x_m <= n_t_30x;
-  end
-always @(db_cont2, n3v, n_t_55x_m)
-  if (~n3v) begin
-    n_t_55x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_55x <= n_t_55x_m;
+    n_t_55x <= n_t_30x;
   end
-always @(db_cont2, n3v, n_t_64x)
-  if (~n3v) begin
-    n_t_56x_m <= 1'b0;
-  end else
-  if (~(db_cont2)) begin
-    n_t_56x_m <= n_t_64x;
-  end
-always @(db_cont2, n3v, n_t_56x_m)
-  if (~n3v) begin
-    n_t_56x <= 1'b0;
-  end else
+always @(posedge db_cont2)
   if (db_cont2) begin
-    n_t_56x <= n_t_56x_m;
+    n_t_56x <= n_t_64x;
   end
 // e26: sn74h53 
-// db4_ena = !(!ld_db_ac_l & btp3_ok
-//          # data_state & write & n12th_bit_ok
-//          # clr_all); 
-// !db4_ena = !db4_ena; 
+assign db4_ena = ~(~ld_db_ac_l & btp3_ok
+                    | data_state & write & n12th_bit_ok
+                    | clr_all);
 // e27: sn7404 
 assign n_t_93x = ~idle;
 assign n_t_101x = ~btp3;
@@ -1039,31 +756,31 @@ assign n_t_88x = busy_error
 // e31: sn7404 
 assign n6rk7 = ~n6rk7_l;
 // e32: sn7495 
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_32x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_32x_ck)
+  if (n_t_32x_ck) begin
     n_t_32x <= bmd8 & ~md_rd_buff_l
                     | n_t_38x & md_rd_buff_l;
   end
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_31x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_31x_ck)
+  if (n_t_31x_ck) begin
     n_t_31x <= bmd9 & ~md_rd_buff_l
                     | n_t_32x & md_rd_buff_l;
   end
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_30x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_30x_ck)
+  if (n_t_30x_ck) begin
     n_t_30x <= bmd10 & ~md_rd_buff_l
                     | n_t_31x & md_rd_buff_l;
   end
-always @(negedge (hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l))
-  if (~(hi_wrt_clk & md_rd_buff_l
-                       | ld_rd_buffer & ~md_rd_buff_l)) begin
+wire n_t_64x_ck = ~(hi_wrt_clk & md_rd_buff_l
+                       | ld_rd_buffer & ~md_rd_buff_l);
+always @(posedge n_t_64x_ck)
+  if (n_t_64x_ck) begin
     n_t_64x <= bmd11 & ~md_rd_buff_l
                     | n_t_30x & md_rd_buff_l;
   end
@@ -1097,43 +814,31 @@ assign n6rk5_l = ~(device_rk & bmd9 & ~bmd10 & bmd11);
 assign n6rk6_l = ~(device_rk & bmd9 & bmd10 & ~bmd11);
 assign n6rk7_l = ~(device_rk & bmd9 & bmd10 & bmd11);
 // e38: sn74h74 
-always @(btp2, main, n3v, data7_l)
+always @(btp2, main, data7_l)
   if (~main) begin
     ac7_m <= 1'b0;
   end else
-  if (~n3v) begin
-    ac7_m <= 1'b1;
-  end else
-  if (~(btp2)) begin
+  if (~btp2) begin
     ac7_m <= ~data7_l;
   end
-always @(btp2, main, n3v, ac7_m)
+always @(btp2, main, ac7_m)
   if (~main) begin
     ac7 <= 1'b0;
-  end else
-  if (~n3v) begin
-    ac7 <= 1'b1;
   end else
   if (btp2) begin
     ac7 <= ac7_m;
   end
 assign ac7_l = ~ac7;
-always @(tp1, n_t_70x, n3v, brk_rq)
+always @(tp1, n_t_70x, brk_rq)
   if (~n_t_70x) begin
     b_brk_rq_m <= 1'b0;
   end else
-  if (~n3v) begin
-    b_brk_rq_m <= 1'b1;
-  end else
-  if (~(tp1)) begin
+  if (~tp1) begin
     b_brk_rq_m <= brk_rq;
   end
-always @(tp1, n_t_70x, n3v, b_brk_rq_m)
+always @(tp1, n_t_70x, b_brk_rq_m)
   if (~n_t_70x) begin
     b_brk_rq <= 1'b0;
-  end else
-  if (~n3v) begin
-    b_brk_rq <= 1'b1;
   end else
   if (tp1) begin
     b_brk_rq <= b_brk_rq_m;
@@ -1146,7 +851,7 @@ always @(data_clk_ok, clr_status_l, n_t_99x, db_cont4_l)
   if (~n_t_99x) begin
     data_rqst_late_m <= 1'b1;
   end else
-  if (~(data_clk_ok)) begin
+  if (~data_clk_ok) begin
     data_rqst_late_m <= db_cont4_l;
   end
 always @(data_clk_ok, clr_status_l, n_t_99x, data_rqst_late_m)
@@ -1159,14 +864,14 @@ always @(data_clk_ok, clr_status_l, n_t_99x, data_rqst_late_m)
   if (data_clk_ok) begin
     data_rqst_late <= data_rqst_late_m;
   end
-always @(n_t_97x, n_t_98x, clr_status_l, 1'b0)
+always @(n_t_97x, n_t_98x, clr_status_l)
   if (~n_t_98x) begin
     done_flag_l_m <= 1'b0;
   end else
   if (~clr_status_l) begin
     done_flag_l_m <= 1'b1;
   end else
-  if (~(n_t_97x)) begin
+  if (~n_t_97x) begin
     done_flag_l_m <= 1'b0;
   end
 always @(n_t_97x, n_t_98x, clr_status_l, done_flag_l_m)
@@ -1180,10 +885,10 @@ always @(n_t_97x, n_t_98x, clr_status_l, done_flag_l_m)
     done_flag_l <= done_flag_l_m;
   end
 // e40: sn7408 
-assign b_drive_status_er = (main_l & drive_status_er);
-assign n_t_81x = (idle & n_t_82x);
-assign n_t_35x = (n6rk3_l & ld_db_ac_l);
-assign short_tp3 = (btp3 & n_t_102x);
+assign b_drive_status_er = main_l & drive_status_er;
+assign n_t_81x = idle & n_t_82x;
+assign n_t_35x = n6rk3_l & ld_db_ac_l;
+assign short_tp3 = btp3 & n_t_102x;
 // e41: sn7440 
 assign n_t_73x = ~(btp3 & bdata10_l & ~n6rk2_l & bdata11);
 assign n_t_80x = ~(n6rk3_l & n6rk6_l & n6rk4_l & n_t_79x);
@@ -1196,100 +901,60 @@ assign bmd9 = ~(md9_l
 assign bmd11 = ~(md_rk_l
                   | md11_l);
 // e43: sn74193 
-always @(n3v, drv_revo, idle, n3v, n3v, gdollar_4)
-  if (idle
-                       | ~n3v & ~) begin
-    gdollar_4_m <= 1'b0;
+always @(drv_revo, idle, gdollar_0)
+  if (idle) begin
+    gdollar_0_m <= 1'b0;
   end else
-  if (~n3v & ) begin
-    gdollar_4_m <= 1'b1;
-  end else
-  if (~(~(~n3v
-                         | ~drv_revo))) begin
-    gdollar_4_m <= ~gdollar_4;
+  if (~drv_revo) begin
+    gdollar_0_m <= ~gdollar_0;
   end
-always @(n3v, drv_revo, idle, n3v, n3v, gdollar_4_m)
-  if (idle
-                       | ~n3v & ~) begin
-    gdollar_4 <= 1'b0;
+always @(drv_revo, idle, gdollar_0_m)
+  if (idle) begin
+    gdollar_0 <= 1'b0;
   end else
-  if (~n3v & ) begin
-    gdollar_4 <= 1'b1;
-  end else
-  if (~(~n3v
-                         | ~drv_revo)) begin
-    gdollar_4 <= gdollar_4_m;
+  if (drv_revo) begin
+    gdollar_0 <= gdollar_0_m;
   end
-always @(n3v, gdollar_4, drv_revo, gdollar_4, idle, n3v, n3v, gdollar_5)
-  if (idle
-                       | ~n3v & ~) begin
-    gdollar_5_m <= 1'b0;
+always @(drv_revo, gdollar_0, idle, gdollar_1)
+  if (idle) begin
+    gdollar_1_m <= 1'b0;
   end else
-  if (~n3v & ) begin
-    gdollar_5_m <= 1'b1;
-  end else
-  if (~(~(~n3v & ~gdollar_4
-                         | ~drv_revo & gdollar_4))) begin
-    gdollar_5_m <= ~gdollar_5;
+  if (~(~(~drv_revo & gdollar_0))) begin
+    gdollar_1_m <= ~gdollar_1;
   end
-always @(n3v, gdollar_4, drv_revo, gdollar_4, idle, n3v, n3v, gdollar_5_m)
-  if (idle
-                       | ~n3v & ~) begin
-    gdollar_5 <= 1'b0;
+always @(drv_revo, gdollar_0, idle, gdollar_1_m)
+  if (idle) begin
+    gdollar_1 <= 1'b0;
   end else
-  if (~n3v & ) begin
-    gdollar_5 <= 1'b1;
-  end else
-  if (~(~n3v & ~gdollar_4
-                         | ~drv_revo & gdollar_4)) begin
-    gdollar_5 <= gdollar_5_m;
+  if (~(~drv_revo & gdollar_0)) begin
+    gdollar_1 <= gdollar_1_m;
   end
-always @(n3v, gdollar_4, gdollar_5, drv_revo, gdollar_4, gdollar_5, idle, n3v, n3v, gdollar_6)
-  if (idle
-                       | ~n3v & ~) begin
-    gdollar_6_m <= 1'b0;
+always @(drv_revo, gdollar_0, gdollar_1, idle, gdollar_2)
+  if (idle) begin
+    gdollar_2_m <= 1'b0;
   end else
-  if (~n3v & ) begin
-    gdollar_6_m <= 1'b1;
-  end else
-  if (~(~(~n3v & ~gdollar_4 & ~gdollar_5
-                         | ~drv_revo & gdollar_4 & gdollar_5))) begin
-    gdollar_6_m <= ~gdollar_6;
+  if (~(~(~drv_revo & gdollar_0 & gdollar_1))) begin
+    gdollar_2_m <= ~gdollar_2;
   end
-always @(n3v, gdollar_4, gdollar_5, drv_revo, gdollar_4, gdollar_5, idle, n3v, n3v, gdollar_6_m)
-  if (idle
-                       | ~n3v & ~) begin
-    gdollar_6 <= 1'b0;
+always @(drv_revo, gdollar_0, gdollar_1, idle, gdollar_2_m)
+  if (idle) begin
+    gdollar_2 <= 1'b0;
   end else
-  if (~n3v & ) begin
-    gdollar_6 <= 1'b1;
-  end else
-  if (~(~n3v & ~gdollar_4 & ~gdollar_5
-                         | ~drv_revo & gdollar_4 & gdollar_5)) begin
-    gdollar_6 <= gdollar_6_m;
+  if (~(~drv_revo & gdollar_0 & gdollar_1)) begin
+    gdollar_2 <= gdollar_2_m;
   end
-always @(n3v, gdollar_6, gdollar_4, gdollar_5, drv_revo, gdollar_6, gdollar_4, gdollar_5, idle, n3v, n3v, set_time_out_er)
-  if (idle
-                             | ~n3v & ~) begin
+always @(drv_revo, gdollar_2, gdollar_0, gdollar_1, idle, set_time_out_er)
+  if (idle) begin
     set_time_out_er_m <= 1'b0;
   end else
-  if (~n3v & ) begin
-    set_time_out_er_m <= 1'b1;
-  end else
-  if (~(~(~n3v & ~gdollar_6 & ~gdollar_4 & ~gdollar_5
-                               | ~drv_revo & gdollar_6 & gdollar_4 & gdollar_5))) begin
+  if (~(~(~drv_revo & gdollar_2 & gdollar_0 & gdollar_1))) begin
     set_time_out_er_m <= ~set_time_out_er;
   end
-always @(n3v, gdollar_6, gdollar_4, gdollar_5, drv_revo, gdollar_6, gdollar_4, gdollar_5, idle, n3v, n3v, set_time_out_er_m)
-  if (idle
-                             | ~n3v & ~) begin
+always @(drv_revo, gdollar_2, gdollar_0, gdollar_1, idle, set_time_out_er_m)
+  if (idle) begin
     set_time_out_er <= 1'b0;
   end else
-  if (~n3v & ) begin
-    set_time_out_er <= 1'b1;
-  end else
-  if (~(~n3v & ~gdollar_6 & ~gdollar_4 & ~gdollar_5
-                               | ~drv_revo & gdollar_6 & gdollar_4 & gdollar_5)) begin
+  if (~(~drv_revo & gdollar_2 & gdollar_0 & gdollar_1)) begin
     set_time_out_er <= set_time_out_er_m;
   end
 // e44: sn7440 
@@ -1310,10 +975,10 @@ assign n_t_7x = ~(main_l & md_rd_buff_l & data_state_l);
 assign n_t_95x = ~(rdy_s_r_w_slo & enab_seek_done & idle);
 assign n_t_89x = ~(~data_rqst_late & n_t_87x & n_t_86x);
 // e48: sn7408 
-assign n_t_90x = (n_t_88x & idle);
-assign clr_status_l = (n_t_85x & n_t_84x);
-assign n_t_83x = (short_tp3 & idle_l);
-assign set_busy_er = (n_t_80x & n_t_83x);
+assign n_t_90x = n_t_88x & idle;
+assign clr_status_l = n_t_85x & n_t_84x;
+assign n_t_83x = short_tp3 & idle_l;
+assign set_busy_er = n_t_80x & n_t_83x;
 // e49: dec8235 
 // data8_l = !(rk_data8 & enab_rk_data
 //        # crc_error & !n6rk5_l); 
@@ -1324,105 +989,25 @@ assign set_busy_er = (n_t_80x & n_t_83x);
 // data11_l = !(rk_data11 & enab_rk_data
 //         # cyl_addrs_er & !n6rk5_l); 
 // e50: sn7496 
-always @(n3v, n3v, clr_status_l, n3v, set_busy_er, 1'b1)
-  if (~n3v & ~clr_status_l) begin
-    busy_error_m <= 1'b0;
-  end else
-  if (n3v & set_busy_er) begin
-    busy_error_m <= 1'b1;
-  end else
-  if (~(n3v)) begin
-    busy_error_m <= 1'b1;
-  end
-always @(n3v, n3v, clr_status_l, n3v, set_busy_er, busy_error_m)
-  if (~n3v & ~clr_status_l) begin
-    busy_error <= 1'b0;
-  end else
-  if (n3v & set_busy_er) begin
+always @(set_busy_er)
+  if (set_busy_er) begin
     busy_error <= 1'b1;
-  end else
-  if (n3v) begin
-    busy_error <= busy_error_m;
   end
-always @(n3v, n3v, clr_status_l, n3v, set_crc_er, busy_error)
-  if (~n3v & ~clr_status_l) begin
-    crc_error_m <= 1'b0;
-  end else
-  if (n3v & set_crc_er) begin
-    crc_error_m <= 1'b1;
-  end else
-  if (~(n3v)) begin
-    crc_error_m <= busy_error;
-  end
-always @(n3v, n3v, clr_status_l, n3v, set_crc_er, crc_error_m)
-  if (~n3v & ~clr_status_l) begin
-    crc_error <= 1'b0;
-  end else
-  if (n3v & set_crc_er) begin
+always @(set_crc_er)
+  if (set_crc_er) begin
     crc_error <= 1'b1;
-  end else
-  if (n3v) begin
-    crc_error <= crc_error_m;
   end
-always @(n3v, n3v, clr_status_l, n3v, set_time_out_er, crc_error)
-  if (~n3v & ~clr_status_l) begin
-    time_out_er_m <= 1'b0;
-  end else
-  if (n3v & set_time_out_er) begin
-    time_out_er_m <= 1'b1;
-  end else
-  if (~(n3v)) begin
-    time_out_er_m <= crc_error;
-  end
-always @(n3v, n3v, clr_status_l, n3v, set_time_out_er, time_out_er_m)
-  if (~n3v & ~clr_status_l) begin
-    time_out_er <= 1'b0;
-  end else
-  if (n3v & set_time_out_er) begin
+always @(set_time_out_er)
+  if (set_time_out_er) begin
     time_out_er <= 1'b1;
-  end else
-  if (n3v) begin
-    time_out_er <= time_out_er_m;
   end
-always @(n3v, n3v, clr_status_l, n3v, set_status_er, time_out_er)
-  if (~n3v & ~clr_status_l) begin
-    drive_status_er_m <= 1'b0;
-  end else
-  if (n3v & set_status_er) begin
-    drive_status_er_m <= 1'b1;
-  end else
-  if (~(n3v)) begin
-    drive_status_er_m <= time_out_er;
-  end
-always @(n3v, n3v, clr_status_l, n3v, set_status_er, drive_status_er_m)
-  if (~n3v & ~clr_status_l) begin
-    drive_status_er <= 1'b0;
-  end else
-  if (n3v & set_status_er) begin
+always @(set_status_er)
+  if (set_status_er) begin
     drive_status_er <= 1'b1;
-  end else
-  if (n3v) begin
-    drive_status_er <= drive_status_er_m;
   end
-always @(n3v, n3v, clr_status_l, n3v, set_cyl_addrs_er, drive_status_er)
-  if (~n3v & ~clr_status_l) begin
-    cyl_addrs_er_m <= 1'b0;
-  end else
-  if (n3v & set_cyl_addrs_er) begin
-    cyl_addrs_er_m <= 1'b1;
-  end else
-  if (~(n3v)) begin
-    cyl_addrs_er_m <= drive_status_er;
-  end
-always @(n3v, n3v, clr_status_l, n3v, set_cyl_addrs_er, cyl_addrs_er_m)
-  if (~n3v & ~clr_status_l) begin
-    cyl_addrs_er <= 1'b0;
-  end else
-  if (n3v & set_cyl_addrs_er) begin
+always @(set_cyl_addrs_er)
+  if (set_cyl_addrs_er) begin
     cyl_addrs_er <= 1'b1;
-  end else
-  if (n3v) begin
-    cyl_addrs_er <= cyl_addrs_er_m;
   end
 // e51: sn7402 
 assign md_rk_l = ~(~md_rd_buff_l
@@ -1434,40 +1019,28 @@ assign set_cyl_addrs_er = ~(not_equal_l
 assign n_t_12x = ~(wrt_cmd_l
                     | dsk_wrt_status_l);
 // e52: sn7474 
-always @(ld_disk_addrs, clr_status_l, n3v, n_t_12x)
+always @(ld_disk_addrs, clr_status_l, n_t_12x)
   if (~clr_status_l) begin
     wrt_lock_er_m <= 1'b0;
   end else
-  if (~n3v) begin
-    wrt_lock_er_m <= 1'b1;
-  end else
-  if (~(ld_disk_addrs)) begin
+  if (~ld_disk_addrs) begin
     wrt_lock_er_m <= n_t_12x;
   end
-always @(ld_disk_addrs, clr_status_l, n3v, wrt_lock_er_m)
+always @(ld_disk_addrs, clr_status_l, wrt_lock_er_m)
   if (~clr_status_l) begin
     wrt_lock_er <= 1'b0;
-  end else
-  if (~n3v) begin
-    wrt_lock_er <= 1'b1;
   end else
   if (ld_disk_addrs) begin
     wrt_lock_er <= wrt_lock_er_m;
   end
-always @(n_t_19x, n3v, db_cont4, 1'b0)
-  if (~n3v) begin
-    clr_syn_l_m <= 1'b0;
-  end else
+always @(n_t_19x, db_cont4)
   if (~db_cont4) begin
     clr_syn_l_m <= 1'b1;
   end else
-  if (~(n_t_19x)) begin
+  if (~n_t_19x) begin
     clr_syn_l_m <= 1'b0;
   end
-always @(n_t_19x, n3v, db_cont4, clr_syn_l_m)
-  if (~n3v) begin
-    clr_syn_l <= 1'b0;
-  end else
+always @(n_t_19x, db_cont4, clr_syn_l_m)
   if (~db_cont4) begin
     clr_syn_l <= 1'b1;
   end else
@@ -1489,41 +1062,34 @@ assign enable_status = ~(clr_drive_cmd_l & ~ld_disk_addrs);
 assign n_t_19x = ~(btp2 & ~wt_buff_data_l);
 assign ld_db_ac_l = ~(ac7 & n6rk7);
 // open collector 'wire-or's 
-assign c0_l = (~n_t_35x
-                | n_t_3x)? 1'b0: 1'bz;
-assign c1_l = (~n6rk5_l
-                | enab_rk_data)? 1'b0: 1'bz;
-assign data0_l = (rk_data0 & enab_rk_data
-                   | ~done_flag_l & ~n6rk5_l)? 1'b0: 1'bz;
-assign data10_l = (rk_data10 & enab_rk_data
-                    | drive_status_er & ~n6rk5_l)? 1'b0: 1'bz;
-assign data11_l = (rk_data11 & enab_rk_data
-                    | cyl_addrs_er & ~n6rk5_l)? 1'b0: 1'bz;
-assign data1_l = (rk_data1 & enab_rk_data
-                   | rdy_s_r_w_l & ~n6rk5_l)? 1'b0: 1'bz;
-assign data2_l = (rk_data2 & enab_rk_data)? 1'b0: 1'bz;
-assign data3_l = (rk_data3 & enab_rk_data
-                   | seek_fail & ~n6rk5_l)? 1'b0: 1'bz;
-assign data4_l = (rk_data4 & enab_rk_data
-                   | dsk_file_rdy_l & ~n6rk5_l)? 1'b0: 1'bz;
-assign data5_l = (rk_data5 & enab_rk_data
-                   | busy_error & ~n6rk5_l)? 1'b0: 1'bz;
-assign data6_l = (rk_data6 & enab_rk_data
-                   | time_out_er & ~n6rk5_l)? 1'b0: 1'bz;
-assign data7_l = (rk_data7 & enab_rk_data
-                   | wrt_lock_er & ~n6rk5_l)? 1'b0: 1'bz;
-assign data8_l = (rk_data8 & enab_rk_data
-                   | crc_error & ~n6rk5_l)? 1'b0: 1'bz;
-assign data9_l = (rk_data9 & enab_rk_data
-                   | data_rqst_late & ~n6rk5_l)? 1'b0: 1'bz;
-assign gdollar_0 = ~((n1_db2
-                       | db4_ena & n1_db4
-                       | n0_db4
-                       | n1_db3));
-assign db4_ena = ~((~ld_db_ac_l & btp3_ok
-                     | data_state & write & n12th_bit_ok
-                     | clr_all));
-assign int_rqst_l = (n_t_41x & enab_int)? 1'b0: 1'bz;
+assign c0_l = ~n_t_35x
+               | n_t_3x? 1'b0: 1'bz;
+assign c1_l = ~n6rk5_l
+               | enab_rk_data? 1'b0: 1'bz;
+assign data0_l = rk_data0 & enab_rk_data
+                  | ~done_flag_l & ~n6rk5_l? 1'b0: 1'bz;
+assign data10_l = rk_data10 & enab_rk_data
+                   | drive_status_er & ~n6rk5_l? 1'b0: 1'bz;
+assign data11_l = rk_data11 & enab_rk_data
+                   | cyl_addrs_er & ~n6rk5_l? 1'b0: 1'bz;
+assign data1_l = rk_data1 & enab_rk_data
+                  | rdy_s_r_w_l & ~n6rk5_l? 1'b0: 1'bz;
+assign data2_l = rk_data2 & enab_rk_data? 1'b0: 1'bz;
+assign data3_l = rk_data3 & enab_rk_data
+                  | seek_fail & ~n6rk5_l? 1'b0: 1'bz;
+assign data4_l = rk_data4 & enab_rk_data
+                  | dsk_file_rdy_l & ~n6rk5_l? 1'b0: 1'bz;
+assign data5_l = rk_data5 & enab_rk_data
+                  | busy_error & ~n6rk5_l? 1'b0: 1'bz;
+assign data6_l = rk_data6 & enab_rk_data
+                  | time_out_er & ~n6rk5_l? 1'b0: 1'bz;
+assign data7_l = rk_data7 & enab_rk_data
+                  | wrt_lock_er & ~n6rk5_l? 1'b0: 1'bz;
+assign data8_l = rk_data8 & enab_rk_data
+                  | crc_error & ~n6rk5_l? 1'b0: 1'bz;
+assign data9_l = rk_data9 & enab_rk_data
+                  | data_rqst_late & ~n6rk5_l? 1'b0: 1'bz;
+assign int_rqst_l = n_t_41x & enab_int? 1'b0: 1'bz;
 assign internal_io_l = device_rk? ~device_rk: 1'bz;
-assign skip_l = (n_t_41x & ~n6rk1_l)? 1'b0: 1'bz;
+assign skip_l = n_t_41x & ~n6rk1_l? 1'b0: 1'bz;
 endmodule

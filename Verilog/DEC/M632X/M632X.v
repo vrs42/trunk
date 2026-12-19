@@ -16,36 +16,26 @@
 // c9: c_us 
 // c10: c_us 
 // e1: sn74h50 
-module m632x (n3v3, n15v, n_t_11x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_1x, n_t_21x, n_t_22x, n_t_25x, n_t_26x, n_t_29x, n_t_2x, n_t_30x, n_t_31x, n_t_32x, n_t_33x, n_t_34x, n_t_35x, n_t_36x, n_t_39x, n_t_3x, n_t_40x, n_t_44x, n_t_45x, n_t_48x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_9x);
-input n3v3;
-output n15v;
-output n_t_11x;
-output n_t_13x;
+module m632x (n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_1x, n_t_22x, n_t_26x, n_t_29x, n_t_2x, n_t_30x, n_t_32x, n_t_33x, n_t_34x, n_t_35x, n_t_36x, n_t_3x, n_t_40x, n_t_45x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_9x);
 input n_t_14x;
 input n_t_15x;
 input n_t_16x;
 input n_t_17x;
 output n_t_18x;
 input n_t_1x;
-output n_t_21x;
 output n_t_22x;
-output n_t_25x;
 output n_t_26x;
 input n_t_29x;
 input n_t_2x;
 input n_t_30x;
-output n_t_31x;
 output n_t_32x;
 input n_t_33x;
 input n_t_34x;
 input n_t_35x;
 input n_t_36x;
-output n_t_39x;
 input n_t_3x;
 output n_t_40x;
-output n_t_44x;
 output n_t_45x;
-output n_t_48x;
 input n_t_4x;
 input n_t_5x;
 input n_t_6x;
@@ -53,24 +43,24 @@ output n_t_7x;
 output n_t_9x;
 
 
-assign n_t_7x = ~(n3v3 & n_t_4x
-                   | n_t_3x & n3v3);
-assign n_t_26x = ~(n3v3 & n_t_30x
-                    | n_t_29x & n3v3);
+assign n_t_7x = ~(n_t_4x
+                   | n_t_3x);
+assign n_t_26x = ~(n_t_30x
+                    | n_t_29x);
 // e2: sn74h50 
-assign n_t_9x = ~(n_t_33x & n3v3
-                   | n_t_36x & n3v3);
-assign n_t_32x = ~(n3v3 & n_t_1x
-                    | n_t_2x & n3v3);
+assign n_t_9x = ~(n_t_33x
+                   | n_t_36x);
+assign n_t_32x = ~(n_t_1x
+                    | n_t_2x);
 // e3: sn74h50 
-assign n_t_18x = ~(n_t_16x & n3v3
-                    | n_t_17x & n3v3);
-assign n_t_40x = ~(n3v3 & n_t_34x
-                    | n_t_35x & n3v3);
+assign n_t_18x = ~(n_t_16x
+                    | n_t_17x);
+assign n_t_40x = ~(n_t_34x
+                    | n_t_35x);
 // e4: sn74h50 
-assign n_t_22x = ~(n_t_5x & n3v3
-                    | n_t_6x & n3v3);
-assign n_t_45x = ~(n3v3 & n_t_14x
-                    | n3v3 & n_t_15x);
+assign n_t_22x = ~(n_t_5x
+                    | n_t_6x);
+assign n_t_45x = ~(n_t_14x
+                    | n_t_15x);
 // open collector 'wire-or's 
 endmodule

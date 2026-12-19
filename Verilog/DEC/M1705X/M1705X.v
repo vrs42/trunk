@@ -43,17 +43,12 @@
 // c101: cpol_use 
 // c102: cpol_use 
 // e1: sn7430 
-module m1705x (n3v1, n3v2, n3v3, n3v4, n_t_103x, n_t_165x, n_t_171x, n_t_172x, n_t_24x, n_t_273x, n_t_29x, n_t_31x, n_t_32x, n_t_33x, n_t_36x, n_t_38x, n_t_39x, n_t_40x, n_t_41x, n_t_42x, n_t_45x, n_t_476x, n_t_488x, n_t_491x, n_t_586x, n_t_69x, ad00h, ad01h, ad02h, ad03h, ad04h, ad05h, ad06h, ad07h, ad08h, ad09h, ad10h, ad11h, adoneh, adonel, aflagh, ainith, aiot4l, areadyh, areadyl, astrobeh, astrobel, bd00h, bd01h, bd02h, bd03h, bd04h, bd05h, bd06h, bd07h, bd08h, bd09h, bd10h, bd11h, bdoneh, bdonel, bflagh, binith, biot4l, breadyh, breadyl, bstrobeh, bstrobel, c0_l, c1_l, data0_l, data10_l, data11_l, data1_l, data2_l, data3_l, data4_l, data5_l, data6_l, data7_l, data8_l, data9_l, initialize, initializeh, int_rqst_l, internal_io_l, io_pause_l, md03_l, md03h, md03l, md04_l, md04h, md04l, md05_l, md05h, md05l, md06_l, md06h, md06l, md07_l, md07h, md07l, md08_l, md08h, md08l, md09_l, md10_l, md11_l, n_t_280x, n_t_483x, n_t_526x, n_t_528x, n_t_530x, n_t_57x, n_t_60x, n_t_76x, skip_l, tp3);
-output n3v1;
-input n3v2;
-input n3v3;
-input n3v4;
+module m1705x (n_t_103x, n_t_165x, n_t_171x, n_t_172x, n_t_24x, n_t_29x, n_t_31x, n_t_32x, n_t_33x, n_t_36x, n_t_38x, n_t_39x, n_t_40x, n_t_41x, n_t_42x, n_t_45x, ad00h, ad01h, ad02h, ad03h, ad04h, ad05h, ad06h, ad07h, ad08h, ad09h, ad10h, ad11h, adoneh, adonel, aflagh, ainith, aiot4l, astrobeh, astrobel, bd00h, bd01h, bd02h, bd03h, bd04h, bd05h, bd06h, bd07h, bd08h, bd09h, bd10h, bd11h, bdoneh, bdonel, bflagh, binith, biot4l, bstrobeh, bstrobel, c0_l, c1_l, data0_l, data10_l, data11_l, data1_l, data2_l, data3_l, data4_l, data5_l, data6_l, data7_l, data8_l, data9_l, initialize, initializeh, int_rqst_l, internal_io_l, io_pause_l, md03_l, md03h, md03l, md04_l, md04h, md04l, md05_l, md05h, md05l, md06_l, md06h, md06l, md07_l, md07h, md07l, md08_l, md08h, md08l, md09_l, md10_l, md11_l, n_t_280x, n_t_483x, n_t_526x, n_t_528x, n_t_530x, n_t_57x, n_t_60x, n_t_76x, skip_l, tp3);
 input n_t_103x;
 input n_t_165x;
 input n_t_171x;
 input n_t_172x;
 input n_t_24x;
-output n_t_273x;
 input n_t_29x;
 input n_t_31x;
 input n_t_32x;
@@ -65,11 +60,6 @@ input n_t_40x;
 input n_t_41x;
 input n_t_42x;
 input n_t_45x;
-output n_t_476x;
-output n_t_488x;
-output n_t_491x;
-output n_t_586x;
-output n_t_69x;
 output ad00h;
 output ad01h;
 output ad02h;
@@ -87,8 +77,6 @@ inout adonel;
 output aflagh;
 output ainith;
 output aiot4l;
-output areadyh;
-output areadyl;
 output astrobeh;
 output astrobel;
 output bd00h;
@@ -108,8 +96,6 @@ inout bdonel;
 output bflagh;
 output binith;
 output biot4l;
-output breadyh;
-output breadyl;
 output bstrobeh;
 output bstrobel;
 output c0_l;
@@ -163,7 +149,6 @@ input n_t_76x;
 inout skip_l;
 input tp3;
 
-reg actlflgh_m;
 reg ad00_m;
 reg ad01_m;
 reg ad02_m;
@@ -177,8 +162,6 @@ reg ad09_m;
 reg ad10_m;
 reg ad11_m;
 reg adflag_m;
-reg aintenh_m;
-reg bctlflgh_m;
 reg bd00_m;
 reg bd01_m;
 reg bd02_m;
@@ -192,7 +175,6 @@ reg bd09_m;
 reg bd10_m;
 reg bd11_m;
 reg bdflag_m;
-reg bintenh_m;
 
 reg bd02;
 reg bd03;
@@ -256,21 +238,21 @@ wire n_t_219x;
 wire n_t_332x;
 wire n_t_362x;
 wire n_t_79x;
-assign biotl = ~(n_t_29x & n_t_38x & n_t_24x & n_t_36x & ~io_pause_l & ~io_pause_l & n_t_33x & n_t_32x);
+assign biotl = ~(n_t_29x & n_t_38x & n_t_24x & n_t_36x & ~io_pause_l & n_t_33x & n_t_32x);
 // e2: sn7430 
-assign aiotl = ~(n_t_39x & n_t_40x & n_t_41x & n_t_42x & ~io_pause_l & ~io_pause_l & n_t_31x & n_t_45x);
+assign aiotl = ~(n_t_39x & n_t_40x & n_t_41x & n_t_42x & ~io_pause_l & n_t_31x & n_t_45x);
 // e3: sn7404 
 // e5: ds8838 
-// data3_l = !(bd03 & biot5l & biot5l); 
-// data2_l = !(bd02 & biot5l & biot5l); 
-// data0_l = !(bd00 & biot5l & biot5l); 
-// data1_l = !(bd01 & biot5l & biot5l); 
+// data3_l = !(bd03 & !biot5l); 
+// data2_l = !(bd02 & !biot5l); 
+// data0_l = !(bd00 & !biot5l); 
+// data1_l = !(bd01 & !biot5l); 
 // e6: sn74175 
 always @(n_t_79x, initializeh, data2_l)
   if (initializeh) begin
     bd02_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd02_m <= ~data2_l;
   end
 always @(n_t_79x, initializeh, bd02_m)
@@ -284,7 +266,7 @@ always @(n_t_79x, initializeh, data3_l)
   if (initializeh) begin
     bd03_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd03_m <= ~data3_l;
   end
 always @(n_t_79x, initializeh, bd03_m)
@@ -298,7 +280,7 @@ always @(n_t_79x, initializeh, data1_l)
   if (initializeh) begin
     bd01_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd01_m <= ~data1_l;
   end
 always @(n_t_79x, initializeh, bd01_m)
@@ -312,7 +294,7 @@ always @(n_t_79x, initializeh, data0_l)
   if (initializeh) begin
     bd00_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd00_m <= ~data0_l;
   end
 always @(n_t_79x, initializeh, bd00_m)
@@ -341,7 +323,7 @@ always @(n_t_20x, initializeh, data0_l)
   if (initializeh) begin
     ad00_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad00_m <= ~data0_l;
   end
 always @(n_t_20x, initializeh, ad00_m)
@@ -355,7 +337,7 @@ always @(n_t_20x, initializeh, data1_l)
   if (initializeh) begin
     ad01_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad01_m <= ~data1_l;
   end
 always @(n_t_20x, initializeh, ad01_m)
@@ -369,7 +351,7 @@ always @(n_t_20x, initializeh, data3_l)
   if (initializeh) begin
     ad03_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad03_m <= ~data3_l;
   end
 always @(n_t_20x, initializeh, ad03_m)
@@ -383,7 +365,7 @@ always @(n_t_20x, initializeh, data2_l)
   if (initializeh) begin
     ad02_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad02_m <= ~data2_l;
   end
 always @(n_t_20x, initializeh, ad02_m)
@@ -399,51 +381,39 @@ assign ad03h = ad03;
 assign ad01h = ad01;
 assign ad00h = ad00;
 // e12: sn7474 
-always @(bready, n_t_136x, n3v4, n3v4)
+always @(bready, n_t_136x)
   if (~n_t_136x) begin
     bdflag_m <= 1'b0;
   end else
-  if (~n3v4) begin
+  if (~bready) begin
     bdflag_m <= 1'b1;
-  end else
-  if (~(bready)) begin
-    bdflag_m <= n3v4;
   end
-always @(bready, n_t_136x, n3v4, bdflag_m)
+always @(bready, n_t_136x, bdflag_m)
   if (~n_t_136x) begin
     bdflag <= 1'b0;
-  end else
-  if (~n3v4) begin
-    bdflag <= 1'b1;
   end else
   if (bready) begin
     bdflag <= bdflag_m;
   end
-always @(aready, n_t_146x, n3v4, n3v4)
+always @(aready, n_t_146x)
   if (~n_t_146x) begin
     adflag_m <= 1'b0;
   end else
-  if (~n3v4) begin
+  if (~aready) begin
     adflag_m <= 1'b1;
-  end else
-  if (~(aready)) begin
-    adflag_m <= n3v4;
   end
-always @(aready, n_t_146x, n3v4, adflag_m)
+always @(aready, n_t_146x, adflag_m)
   if (~n_t_146x) begin
     adflag <= 1'b0;
-  end else
-  if (~n3v4) begin
-    adflag <= 1'b1;
   end else
   if (aready) begin
     adflag <= adflag_m;
   end
 // e13: sn7408 
-assign n_t_193x = (biot7l & ~initializeh);
-assign n_t_194x = (~initializeh & aiot7l);
-assign bready = (n_t_219x & ~n_t_57x);
-assign aready = (n_t_217x & ~n_t_60x);
+assign n_t_193x = biot7l & ~initializeh;
+assign n_t_194x = ~initializeh & aiot7l;
+assign bready = n_t_219x & ~n_t_57x;
+assign aready = n_t_217x & ~n_t_60x;
 // e14: ds8837n 
 assign md05h = ~md05_l;
 assign md04h = ~md04_l;
@@ -462,16 +432,16 @@ assign n_t_199x = ~(bdflag & bintenh);
 assign n_t_20x = ~(~aiot3l & ~tp3);
 assign n_t_79x = ~(~tp3 & ~biot3l);
 // e19: ds8838 
-// data7_l = !(bd07 & biot5l & biot5l); 
-// data6_l = !(bd06 & biot5l & biot5l); 
-// data4_l = !(bd04 & biot5l & biot5l); 
-// data5_l = !(bd05 & biot5l & biot5l); 
+// data7_l = !(bd07 & !biot5l); 
+// data6_l = !(bd06 & !biot5l); 
+// data4_l = !(bd04 & !biot5l); 
+// data5_l = !(bd05 & !biot5l); 
 // e20: sn74175 
 always @(n_t_79x, initializeh, data6_l)
   if (initializeh) begin
     bd06_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd06_m <= ~data6_l;
   end
 always @(n_t_79x, initializeh, bd06_m)
@@ -485,7 +455,7 @@ always @(n_t_79x, initializeh, data7_l)
   if (initializeh) begin
     bd07_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd07_m <= ~data7_l;
   end
 always @(n_t_79x, initializeh, bd07_m)
@@ -499,7 +469,7 @@ always @(n_t_79x, initializeh, data5_l)
   if (initializeh) begin
     bd05_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd05_m <= ~data5_l;
   end
 always @(n_t_79x, initializeh, bd05_m)
@@ -513,7 +483,7 @@ always @(n_t_79x, initializeh, data4_l)
   if (initializeh) begin
     bd04_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd04_m <= ~data4_l;
   end
 always @(n_t_79x, initializeh, bd04_m)
@@ -529,9 +499,9 @@ assign bd06h = bd06;
 assign bd04h = bd04;
 assign bd05h = bd05;
 // e23: sn7437 
-assign adoneh = ~(adonel & n3v3);
+assign adoneh = ~adonel;
 assign bdonel = ~(~bdflag & n_t_136x);
-assign bdoneh = ~(bdonel & n3v3);
+assign bdoneh = ~bdonel;
 assign adonel = ~(~adflag & n_t_146x);
 // e24: n8881n 
 // data7_l = !(ad07 & !aiot5l); 
@@ -543,7 +513,7 @@ always @(n_t_20x, initializeh, data4_l)
   if (initializeh) begin
     ad04_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad04_m <= ~data4_l;
   end
 always @(n_t_20x, initializeh, ad04_m)
@@ -557,7 +527,7 @@ always @(n_t_20x, initializeh, data5_l)
   if (initializeh) begin
     ad05_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad05_m <= ~data5_l;
   end
 always @(n_t_20x, initializeh, ad05_m)
@@ -571,7 +541,7 @@ always @(n_t_20x, initializeh, data7_l)
   if (initializeh) begin
     ad07_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad07_m <= ~data7_l;
   end
 always @(n_t_20x, initializeh, ad07_m)
@@ -585,7 +555,7 @@ always @(n_t_20x, initializeh, data6_l)
   if (initializeh) begin
     ad06_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad06_m <= ~data6_l;
   end
 always @(n_t_20x, initializeh, ad06_m)
@@ -618,45 +588,19 @@ assign biot5l = ~(~biotl & ~md09_l & md10_l & ~md11_l);
 assign biot6l = ~(~biotl & ~md09_l & ~md10_l & md11_l);
 assign biot7l = ~(~biotl & ~md09_l & ~md10_l & ~md11_l);
 // e30: sn7474 
-always @(n3v2, n_t_362x, biot1l, 1'b1)
-  if (~n_t_362x) begin
-    bintenh_m <= 1'b0;
-  end else
-  if (~biot1l) begin
-    bintenh_m <= 1'b1;
-  end else
-  if (~(n3v2)) begin
-    bintenh_m <= 1'b1;
-  end
-always @(n3v2, n_t_362x, biot1l, bintenh_m)
+always @(n_t_362x, biot1l)
   if (~n_t_362x) begin
     bintenh <= 1'b0;
   end else
   if (~biot1l) begin
     bintenh <= 1'b1;
-  end else
-  if (n3v2) begin
-    bintenh <= bintenh_m;
   end
-always @(n3v2, n_t_332x, aiot1l, 1'b1)
-  if (~n_t_332x) begin
-    aintenh_m <= 1'b0;
-  end else
-  if (~aiot1l) begin
-    aintenh_m <= 1'b1;
-  end else
-  if (~(n3v2)) begin
-    aintenh_m <= 1'b1;
-  end
-always @(n3v2, n_t_332x, aiot1l, aintenh_m)
+always @(n_t_332x, aiot1l)
   if (~n_t_332x) begin
     aintenh <= 1'b0;
   end else
   if (~aiot1l) begin
     aintenh <= 1'b1;
-  end else
-  if (n3v2) begin
-    aintenh <= aintenh_m;
   end
 // e31: sn7486 
 assign bflagh = ~(n_t_171x
@@ -679,62 +623,36 @@ assign aiot5l = ~(~aiotl & ~md09_l & md10_l & ~md11_l);
 assign aiot6l = ~(~aiotl & ~md09_l & ~md10_l & md11_l);
 assign aiot7l = ~(~aiotl & ~md09_l & ~md10_l & ~md11_l);
 // e34: sn7408 
-assign n_t_146x = (aiot3l & ~initialize);
-assign n_t_332x = (~initialize & aiot0l);
-assign n_t_136x = (biot3l & ~initialize);
-assign n_t_362x = (biot0l & ~initialize);
+assign n_t_146x = aiot3l & ~initialize;
+assign n_t_332x = ~initialize & aiot0l;
+assign n_t_136x = biot3l & ~initialize;
+assign n_t_362x = biot0l & ~initialize;
 // e35: sn7474 
-always @(n3v2, n_t_193x, biot6l, 1'b1)
-  if (~n_t_193x) begin
-    bctlflgh_m <= 1'b0;
-  end else
-  if (~biot6l) begin
-    bctlflgh_m <= 1'b1;
-  end else
-  if (~(n3v2)) begin
-    bctlflgh_m <= 1'b1;
-  end
-always @(n3v2, n_t_193x, biot6l, bctlflgh_m)
+always @(n_t_193x, biot6l)
   if (~n_t_193x) begin
     bctlflgh <= 1'b0;
   end else
   if (~biot6l) begin
     bctlflgh <= 1'b1;
-  end else
-  if (n3v2) begin
-    bctlflgh <= bctlflgh_m;
   end
-always @(n3v2, n_t_194x, aiot6l, 1'b1)
-  if (~n_t_194x) begin
-    actlflgh_m <= 1'b0;
-  end else
-  if (~aiot6l) begin
-    actlflgh_m <= 1'b1;
-  end else
-  if (~(n3v2)) begin
-    actlflgh_m <= 1'b1;
-  end
-always @(n3v2, n_t_194x, aiot6l, actlflgh_m)
+always @(n_t_194x, aiot6l)
   if (~n_t_194x) begin
     actlflgh <= 1'b0;
   end else
   if (~aiot6l) begin
     actlflgh <= 1'b1;
-  end else
-  if (n3v2) begin
-    actlflgh <= actlflgh_m;
   end
 // e36: ds8838 
-// data11_l = !(bd11 & biot5l & biot5l); 
-// data10_l = !(bd10 & biot5l & biot5l); 
-// data8_l = !(bd08 & biot5l & biot5l); 
-// data9_l = !(bd09 & biot5l & biot5l); 
+// data11_l = !(bd11 & !biot5l); 
+// data10_l = !(bd10 & !biot5l); 
+// data8_l = !(bd08 & !biot5l); 
+// data9_l = !(bd09 & !biot5l); 
 // e37: sn74175 
 always @(n_t_79x, initializeh, data10_l)
   if (initializeh) begin
     bd10_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd10_m <= ~data10_l;
   end
 always @(n_t_79x, initializeh, bd10_m)
@@ -748,7 +666,7 @@ always @(n_t_79x, initializeh, data11_l)
   if (initializeh) begin
     bd11_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd11_m <= ~data11_l;
   end
 always @(n_t_79x, initializeh, bd11_m)
@@ -762,7 +680,7 @@ always @(n_t_79x, initializeh, data9_l)
   if (initializeh) begin
     bd09_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd09_m <= ~data9_l;
   end
 always @(n_t_79x, initializeh, bd09_m)
@@ -776,7 +694,7 @@ always @(n_t_79x, initializeh, data8_l)
   if (initializeh) begin
     bd08_m <= 1'b0;
   end else
-  if (~(n_t_79x)) begin
+  if (~n_t_79x) begin
     bd08_m <= ~data8_l;
   end
 always @(n_t_79x, initializeh, bd08_m)
@@ -801,7 +719,7 @@ always @(n_t_20x, initializeh, data8_l)
   if (initializeh) begin
     ad08_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad08_m <= ~data8_l;
   end
 always @(n_t_20x, initializeh, ad08_m)
@@ -815,7 +733,7 @@ always @(n_t_20x, initializeh, data9_l)
   if (initializeh) begin
     ad09_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad09_m <= ~data9_l;
   end
 always @(n_t_20x, initializeh, ad09_m)
@@ -829,7 +747,7 @@ always @(n_t_20x, initializeh, data11_l)
   if (initializeh) begin
     ad11_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad11_m <= ~data11_l;
   end
 always @(n_t_20x, initializeh, ad11_m)
@@ -843,7 +761,7 @@ always @(n_t_20x, initializeh, data10_l)
   if (initializeh) begin
     ad10_m <= 1'b0;
   end else
-  if (~(n_t_20x)) begin
+  if (~n_t_20x) begin
     ad10_m <= ~data10_l;
   end
 always @(n_t_20x, initializeh, ad10_m)
@@ -868,34 +786,34 @@ assign astrobeh = ~n_t_526x;
 // int_rqst_l = int_rqst_l; 
 // initializeh = initialize; 
 // open collector 'wire-or's 
-assign c0_l = ~c1_l? 1'b0: 1'bz;
-assign c1_l = ~(~(~(aiot5l & biot5l)))? ~(~(aiot5l & biot5l)): 1'bz;
-assign data0_l = (bd00 & biot5l & biot5l)
+assign c0_l = ~c1_l? c1_l: 1'bz;
+assign c1_l = ~(aiot5l & biot5l)? aiot5l & biot5l: 1'bz;
+assign data0_l = (bd00 & ~biot5l)
                   | (ad00 & ~aiot5l)? 1'b0: 1'bz;
-assign data10_l = (bd10 & biot5l & biot5l)
+assign data10_l = (bd10 & ~biot5l)
                    | (~aiot5l & ad10)? 1'b0: 1'bz;
-assign data11_l = (bd11 & biot5l & biot5l)
+assign data11_l = (bd11 & ~biot5l)
                    | (ad11 & ~aiot5l)? 1'b0: 1'bz;
-assign data1_l = (bd01 & biot5l & biot5l)
+assign data1_l = (bd01 & ~biot5l)
                   | (~aiot5l & ad01)? 1'b0: 1'bz;
-assign data2_l = (bd02 & biot5l & biot5l)
+assign data2_l = (bd02 & ~biot5l)
                   | (~aiot5l & ad02)? 1'b0: 1'bz;
-assign data3_l = (bd03 & biot5l & biot5l)
+assign data3_l = (bd03 & ~biot5l)
                   | (ad03 & ~aiot5l)? 1'b0: 1'bz;
-assign data4_l = (bd04 & biot5l & biot5l)
+assign data4_l = (bd04 & ~biot5l)
                   | (ad04 & ~aiot5l)? 1'b0: 1'bz;
-assign data5_l = (bd05 & biot5l & biot5l)
+assign data5_l = (bd05 & ~biot5l)
                   | (~aiot5l & ad05)? 1'b0: 1'bz;
-assign data6_l = (bd06 & biot5l & biot5l)
+assign data6_l = (bd06 & ~biot5l)
                   | (~aiot5l & ad06)? 1'b0: 1'bz;
-assign data7_l = (bd07 & biot5l & biot5l)
+assign data7_l = (bd07 & ~biot5l)
                   | (ad07 & ~aiot5l)? 1'b0: 1'bz;
-assign data8_l = (bd08 & biot5l & biot5l)
+assign data8_l = (bd08 & ~biot5l)
                   | (ad08 & ~aiot5l)? 1'b0: 1'bz;
-assign data9_l = (bd09 & biot5l & biot5l)
+assign data9_l = (bd09 & ~biot5l)
                   | (~aiot5l & ad09)? 1'b0: 1'bz;
-assign initializeh = ~initialize? 1'b0: 1'bz;
-assign int_rqst_l = ~(~(~(n_t_118x & n_t_199x)))? ~(~(n_t_118x & n_t_199x)): 1'bz;
-assign internal_io_l = ~(~(~(biotl & aiotl)))? ~(~(biotl & aiotl)): 1'bz;
-assign skip_l = ~(~(~(n_t_120x & n_t_119x)))? ~(~(n_t_120x & n_t_119x)): 1'bz;
+assign initializeh = ~initialize? initialize: 1'bz;
+assign int_rqst_l = ~(n_t_118x & n_t_199x)? n_t_118x & n_t_199x: 1'bz;
+assign internal_io_l = ~(biotl & aiotl)? biotl & aiotl: 1'bz;
+assign skip_l = ~(n_t_120x & n_t_119x)? n_t_120x & n_t_119x: 1'bz;
 endmodule

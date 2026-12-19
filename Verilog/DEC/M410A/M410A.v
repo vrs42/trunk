@@ -15,8 +15,7 @@
 // c8: c_us 
 // c9: c_us 
 // e1: sn7440 
-module m410a (n3v3, n_t_14x, n_t_6x, n_t_10x, n_t_12x, n_t_15x, n_t_16x, n_t_1x, n_t_2x, n_t_3x, n_t_5x, n_t_7x, n_t_8x, n_t_9x);
-input n3v3;
+module m410a (n_t_14x, n_t_6x, n_t_10x, n_t_12x, n_t_15x, n_t_16x, n_t_1x, n_t_2x, n_t_3x, n_t_5x, n_t_7x, n_t_8x, n_t_9x);
 input n_t_14x;
 input n_t_6x;
 inout n_t_10x;
@@ -29,55 +28,21 @@ input n_t_3x;
 output n_t_5x;
 output n_t_7x;
 inout n_t_8x;
-inout reg n_t_9x;
+output reg n_t_9x;
 
-reg n_t_11x_m;
-reg n_t_9x_m;
 
 reg n_t_11x;
 assign n_t_12x = ~n_t_11x;
 assign n_t_15x = ~n_t_14x;
 // e2: sn7474 
-always @(n_t_14x, n3v3, n3v3, n_t_8x)
-  if (~n3v3) begin
-    n_t_9x_m <= 1'b0;
-  end else
-  if (~n3v3) begin
-    n_t_9x_m <= 1'b1;
-  end else
-  if (~(n_t_14x)) begin
-    n_t_9x_m <= n_t_8x;
-  end
-always @(n_t_14x, n3v3, n3v3, n_t_9x_m)
-  if (~n3v3) begin
-    n_t_9x <= 1'b0;
-  end else
-  if (~n3v3) begin
-    n_t_9x <= 1'b1;
-  end else
+always @(posedge n_t_14x)
   if (n_t_14x) begin
-    n_t_9x <= n_t_9x_m;
+    n_t_9x <= n_t_8x;
   end
 assign n_t_8x = ~n_t_9x;
-always @(n_t_9x, n3v3, n3v3, n_t_10x)
-  if (~n3v3) begin
-    n_t_11x_m <= 1'b0;
-  end else
-  if (~n3v3) begin
-    n_t_11x_m <= 1'b1;
-  end else
-  if (~(n_t_9x)) begin
-    n_t_11x_m <= n_t_10x;
-  end
-always @(n_t_9x, n3v3, n3v3, n_t_11x_m)
-  if (~n3v3) begin
-    n_t_11x <= 1'b0;
-  end else
-  if (~n3v3) begin
-    n_t_11x <= 1'b1;
-  end else
+always @(posedge n_t_9x)
   if (n_t_9x) begin
-    n_t_11x <= n_t_11x_m;
+    n_t_11x <= n_t_10x;
   end
 assign n_t_10x = ~n_t_11x;
 // e3: sn7400 

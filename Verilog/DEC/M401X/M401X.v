@@ -18,7 +18,7 @@
 // c11: cpol_use 
 // c12: c_us 
 // e1: sn7400 
-module m401x (n_t_11x, n_t_15x, n_t_21x, n_t_24x, d2, e2, j2, k2, m2, n2, n_t_12x, n_t_16x, n_t_17x, n_t_30x, p2, r2, s2, t2, v2);
+module m401x (n_t_11x, n_t_15x, n_t_21x, n_t_24x, d2, e2, j2, k2, n_t_12x, n_t_16x, n_t_17x, n_t_30x);
 input n_t_11x;
 input n_t_15x;
 input n_t_21x;
@@ -27,17 +27,10 @@ output d2;
 inout e2;
 input j2;
 input k2;
-output m2;
-output n2;
 inout n_t_12x;
 output n_t_16x;
 output n_t_17x;
 output n_t_30x;
-output p2;
-output r2;
-output s2;
-output t2;
-output v2;
 
 
 wire n_t_14x;

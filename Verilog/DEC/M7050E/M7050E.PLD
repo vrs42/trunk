@@ -16,8 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3va;
-pin = n3vb;
 pin = n_t_17x;
 pin = n_t_30x;
 pin = n_t_39x;
@@ -230,7 +228,7 @@ rdr_run_l = !rdr_run;
 rdr_flag.ar = !clr_flag;
 rdr_flag.d = rdr_run;
 rdr_flag.ck = ac1;
-rdr_flag.ap = !n3va;
+rdr_flag.ap = 'b'0;
 
 /* e6: sn7401 */
 /* int_request = !rdr_flag; */
@@ -279,7 +277,7 @@ n_t_8x = !n_t_5x;
 iot_011 = !iot_011_l;
 
 /* e14: sn7430 */
-n_t_5x = !(mb8_lp_1_rp & mb6_lp_0_rp & mb4_lp_0_rp & mb4_lp_0_rp & mb5_lp_0_rp & mb7_lp_0_rp & mb3_lp_0_rp & mb3_lp_0_rp);
+n_t_5x = !(mb8_lp_1_rp & mb6_lp_0_rp & mb4_lp_0_rp & mb5_lp_0_rp & mb7_lp_0_rp & mb3_lp_0_rp);
 
 /* e15: sn7474 */
 n_t_27x.ap = !binit_l;
@@ -307,15 +305,15 @@ ba_lp_1_rp = !ba_l;
 n_t_21x = !n_t_17x;
 
 /* e18: sn7474 */
-bb.ar = !n3vb;
+bb.ar = 'b'0;
 bb.d = ba;
 bb.ck = shift;
-bb.ap = !n3va;
+bb.ap = 'b'0;
 bb_l = !bb;
-ba.ar = !n3vb;
+ba.ar = 'b'0;
 ba.d = bb_l;
 ba.ck = shift;
-ba.ap = !n3va;
+ba.ap = 'b'0;
 ba_l = !ba;
 
 /* e19: sn7400 */

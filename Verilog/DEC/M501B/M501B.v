@@ -10,19 +10,11 @@
 // c3: c_us 
 // c4: c_us 
 // e1: sn7400 
-module m501b (e, f, k, l, m, n, n_t_2x, n_t_4x, n_t_5x, n_t_6x, p, r);
+module m501b (e, f, k, n_t_2x);
 output e;
 inout f;
 input k;
-output l;
-output m;
-output n;
 inout n_t_2x;
-output n_t_4x;
-output n_t_5x;
-output n_t_6x;
-output p;
-output r;
 
 
 assign e = ~f;

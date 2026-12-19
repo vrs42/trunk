@@ -16,7 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v3;
 
 /* Output Pins */
 pin = cs;
@@ -72,6 +71,7 @@ $ENDIF
 /* c6: cpol_use */
 
 /* e4: sn74h00 */
-n_t_1x = !(cs & n3v3);
+n_t_1x = !cs;
 
 /* Open collector 'wire-or's */
+

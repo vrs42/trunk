@@ -9,12 +9,11 @@
 // c2: c_us 
 // c3: c_us 
 // e1: sn74h40 
-module m312b (n_t_1x, n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_20x, n_t_21x, n_t_22x, n_t_23x, n_t_24x, n_t_25x, n_t_26x, n_t_2x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x);
+module m312b (n_t_1x, n_t_10x, n_t_11x, n_t_12x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_20x, n_t_21x, n_t_22x, n_t_23x, n_t_24x, n_t_25x, n_t_2x, n_t_8x, n_t_9x);
 input n_t_1x;
 output n_t_10x;
 output n_t_11x;
 output n_t_12x;
-output n_t_13x;
 input n_t_14x;
 input n_t_15x;
 input n_t_16x;
@@ -27,24 +26,18 @@ input n_t_22x;
 input n_t_23x;
 input n_t_24x;
 input n_t_25x;
-output n_t_26x;
 output n_t_2x;
-output n_t_3x;
-output n_t_4x;
-output n_t_5x;
-output n_t_6x;
-output n_t_7x;
 output n_t_8x;
 output n_t_9x;
 
 
-assign n_t_9x = ~(n_t_1x & n_t_24x & n_t_1x & n_t_15x);
-assign n_t_8x = ~(n_t_22x & n_t_1x & n_t_23x & n_t_1x);
+assign n_t_9x = ~(n_t_1x & n_t_24x & n_t_15x);
+assign n_t_8x = ~(n_t_22x & n_t_1x & n_t_23x);
 // e2: sn74h40 
-assign n_t_11x = ~(n_t_1x & n_t_21x & n_t_1x & n_t_19x);
-assign n_t_10x = ~(n_t_25x & n_t_1x & n_t_20x & n_t_1x);
+assign n_t_11x = ~(n_t_1x & n_t_21x & n_t_19x);
+assign n_t_10x = ~(n_t_25x & n_t_1x & n_t_20x);
 // e3: sn74h40 
-assign n_t_2x = ~(n_t_1x & n_t_14x & n_t_1x & n_t_16x);
-assign n_t_12x = ~(n_t_18x & n_t_1x & n_t_17x & n_t_1x);
+assign n_t_2x = ~(n_t_1x & n_t_14x & n_t_16x);
+assign n_t_12x = ~(n_t_18x & n_t_1x & n_t_17x);
 // open collector 'wire-or's 
 endmodule

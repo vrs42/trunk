@@ -23,7 +23,7 @@
 // c16: c_us 
 // c17: c_us 
 // e1: sn7440 
-module m304b (n_t_17x, n_t_22x, n_t_29x, n_t_2x, n_t_34x, n_t_41x, n_t_46x, n_t_8x, n_t_10x, n_t_12x, n_t_13x, n_t_14x, n_t_19x, n_t_20x, n_t_23x, n_t_25x, n_t_26x, n_t_27x, n_t_31x, n_t_32x, n_t_35x, n_t_37x, n_t_38x, n_t_39x, n_t_43x, n_t_44x, n_t_47x, n_t_49x, n_t_4x, n_t_50x, n_t_51x, n_t_6x);
+module m304b (n_t_17x, n_t_22x, n_t_29x, n_t_2x, n_t_34x, n_t_41x, n_t_46x, n_t_8x, n_t_10x, n_t_13x, n_t_14x, n_t_19x, n_t_20x, n_t_23x, n_t_26x, n_t_27x, n_t_31x, n_t_32x, n_t_35x, n_t_38x, n_t_39x, n_t_43x, n_t_44x, n_t_47x, n_t_4x, n_t_50x, n_t_51x, n_t_6x);
 input n_t_17x;
 input n_t_22x;
 input n_t_29x;
@@ -33,25 +33,21 @@ input n_t_41x;
 input n_t_46x;
 input n_t_8x;
 output n_t_10x;
-output n_t_12x;
 inout n_t_13x;
 inout n_t_14x;
 input n_t_19x;
 input n_t_20x;
 output n_t_23x;
-output n_t_25x;
 inout n_t_26x;
 inout n_t_27x;
 input n_t_31x;
 input n_t_32x;
 output n_t_35x;
-output n_t_37x;
 inout n_t_38x;
 inout n_t_39x;
 input n_t_43x;
 input n_t_44x;
 output n_t_47x;
-output n_t_49x;
 input n_t_4x;
 inout n_t_50x;
 inout n_t_51x;
@@ -62,14 +58,14 @@ wire n_t_18x;
 wire n_t_30x;
 wire n_t_3x;
 wire n_t_42x;
-assign n_t_14x = ~(n_t_2x & n_t_13x & n_t_13x);
-assign n_t_13x = ~(n_t_14x & n_t_8x & n_t_8x);
+assign n_t_14x = ~(n_t_2x & n_t_13x);
+assign n_t_13x = ~(n_t_14x & n_t_8x);
 // e2: sn7400 
 assign n_t_18x = ~(n_t_19x & n_t_20x);
 assign n_t_3x = ~(n_t_6x & n_t_4x);
 // e3: sn7440 
-assign n_t_27x = ~(n_t_17x & n_t_26x & n_t_26x);
-assign n_t_26x = ~(n_t_27x & n_t_22x & n_t_22x);
+assign n_t_27x = ~(n_t_17x & n_t_26x);
+assign n_t_26x = ~(n_t_27x & n_t_22x);
 // e4: sn7402 
 assign n_t_35x = ~(n_t_30x
                     | n_t_38x);
@@ -80,11 +76,11 @@ assign n_t_23x = ~(n_t_26x
 assign n_t_10x = ~(n_t_13x
                     | n_t_3x);
 // e5: sn7440 
-assign n_t_39x = ~(n_t_29x & n_t_38x & n_t_38x);
-assign n_t_38x = ~(n_t_39x & n_t_34x & n_t_34x);
+assign n_t_39x = ~(n_t_29x & n_t_38x);
+assign n_t_38x = ~(n_t_39x & n_t_34x);
 // e6: sn7440 
-assign n_t_50x = ~(n_t_46x & n_t_51x & n_t_51x);
-assign n_t_51x = ~(n_t_50x & n_t_41x & n_t_41x);
+assign n_t_50x = ~(n_t_46x & n_t_51x);
+assign n_t_51x = ~(n_t_50x & n_t_41x);
 // e7: sn7400 
 assign n_t_30x = ~(n_t_31x & n_t_32x);
 assign n_t_42x = ~(n_t_43x & n_t_44x);

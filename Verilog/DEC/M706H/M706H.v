@@ -32,7 +32,7 @@
 // c25: c_us 
 // c27: c_us 
 // e1: sn7430 
-module m706h (n_t_53x, active_l, bit1, bit2, bit3, bit4, bit5, bit6, bit7, bit8, clock8_baud, clr_flg1, clr_flg2, enable, i_o_clear, i_o_skip, irq_l, n3v3, n_t_11x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_20x, n_t_21x, n_t_25x, n_t_31x, n_t_35x, n_t_36x, n_t_37x, n_t_39x, n_t_46x, n_t_47x, n_t_48x, n_t_4x, n_t_50x, n_t_52x, n_t_57x, n_t_59x, n_t_60x, n_t_62x, n_t_63x, preset, read_buffer, reader_enable, reader_run_l, serial, serial_in, serial_l, shift, skip_strobe);
+module m706h (n_t_53x, active_l, bit1, bit2, bit3, bit4, bit5, bit6, bit7, bit8, clock8_baud, clr_flg1, clr_flg2, enable, i_o_clear, i_o_skip, irq_l, n3v3, n_t_11x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_20x, n_t_21x, n_t_25x, n_t_31x, n_t_35x, n_t_36x, n_t_37x, n_t_39x, n_t_46x, n_t_47x, n_t_48x, n_t_4x, n_t_50x, n_t_52x, n_t_57x, n_t_59x, n_t_60x, n_t_62x, n_t_63x, preset, read_buffer, reader_run_l, serial, serial_in, serial_l, shift, skip_strobe);
 input n_t_53x;
 inout active_l;
 output bit1;
@@ -62,16 +62,16 @@ input n_t_20x;
 input n_t_21x;
 inout n_t_25x;
 input n_t_31x;
-inout reg n_t_35x;
+output reg n_t_35x;
 inout n_t_36x;
 input n_t_37x;
 inout n_t_39x;
 output n_t_46x;
 input n_t_47x;
 output n_t_48x;
-inout reg n_t_4x;
+output reg n_t_4x;
 input n_t_50x;
-inout reg n_t_52x;
+output reg n_t_52x;
 input n_t_57x;
 output n_t_59x;
 output reg n_t_60x;
@@ -79,7 +79,6 @@ input n_t_62x;
 input n_t_63x;
 inout preset;
 input read_buffer;
-output reader_enable;
 output reader_run_l;
 inout serial;
 input serial_in;
@@ -90,13 +89,12 @@ input skip_strobe;
 reg active_m;
 reg flag_m;
 reg in_last_m;
-reg n2^0_m;
+reg n2_0_m;
 reg n_t_2x_m;
 reg n_t_34x_m;
 reg n_t_35x_m;
 reg n_t_3x_m;
 reg n_t_4x_m;
-reg n_t_52x_m;
 reg n_t_5x_m;
 reg n_t_60x_m;
 reg n_t_61x_m;
@@ -106,7 +104,7 @@ reg n_t_8x_m;
 reg n_t_9x_m;
 reg spike_m;
 
-reg n2^0;
+reg n2_0;
 reg flag;
 reg n_t_8x;
 reg n_t_9x;
@@ -129,34 +127,32 @@ wire n_t_24x;
 wire n_t_27x;
 wire n_t_28x;
 wire n_t_29x;
-wire n_t_33x;
 wire n_t_42x;
 wire n_t_43x;
 wire n_t_45x;
 wire set_flag;
-assign n_t_10x = ~(n_t_15x & n_t_21x & n_t_20x & n_t_19x & n_t_18x & n_t_17x & n3v3 & n3v3);
+assign n_t_10x = ~(n_t_15x & n_t_21x & n_t_20x & n_t_19x & n_t_18x & n_t_17x & n3v3);
 // e2: sn7474 
-always @(clock8_baud, n3v3, n3v3, n_t_27x)
+always @(clock8_baud, n3v3, n_t_27x)
   if (~n3v3) begin
-    n2^0_m <= 1'b0;
+    n2_0_m <= 1'b0;
   end else
   if (~n3v3) begin
-    n2^0_m <= 1'b1;
+    n2_0_m <= 1'b1;
   end else
-  if (~(clock8_baud)) begin
-    n2^0_m <= n_t_27x;
+  if (~clock8_baud) begin
+    n2_0_m <= n_t_27x;
   end
-always @(clock8_baud, n3v3, n3v3, n20_m)
+always @(clock8_baud, n3v3, n2_0_m)
   if (~n3v3) begin
-    n2^0 <= 1'b0;
+    n2_0 <= 1'b0;
   end else
   if (~n3v3) begin
-    n2^0 <= 1'b1;
+    n2_0 <= 1'b1;
   end else
   if (clock8_baud) begin
-    n2^0 <= n2^0_m;
+    n2_0 <= n2_0_m;
   end
-assign n_t_33x = ~n2^0;
 always @(shift, n_t_11x, n3v3, set_flag)
   if (~n_t_11x) begin
     flag_m <= 1'b0;
@@ -164,7 +160,7 @@ always @(shift, n_t_11x, n3v3, set_flag)
   if (~n3v3) begin
     flag_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     flag_m <= set_flag;
   end
 always @(shift, n_t_11x, n3v3, flag_m)
@@ -181,7 +177,7 @@ assign irq_l = ~flag;
 // e3: sn7400 
 assign n_t_11x = ~n_t_12x;
 assign n_t_23x = ~(n_t_16x & n_t_10x);
-assign buffer_strobe = ~(~(n_t_23x & read_buffer));
+assign buffer_strobe = n_t_23x & read_buffer;
 // e4: sn7400 
 assign bit4 = ~(n_t_6x & buffer_strobe);
 assign bit2 = ~(n_t_9x & buffer_strobe);
@@ -195,7 +191,7 @@ always @(shift, n3v3, preset, n_t_9x)
   if (~preset) begin
     n_t_8x_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     n_t_8x_m <= n_t_9x;
   end
 always @(shift, n3v3, preset, n_t_8x_m)
@@ -216,7 +212,7 @@ always @(shift, n3v3, preset, n_t_5x)
   if (~preset) begin
     n_t_9x_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     n_t_9x_m <= n_t_5x;
   end
 always @(shift, n3v3, preset, n_t_9x_m)
@@ -237,7 +233,7 @@ always @(shift, n3v3, preset, n_t_6x)
   if (~preset) begin
     n_t_5x_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     n_t_5x_m <= n_t_6x;
   end
 always @(shift, n3v3, preset, n_t_5x_m)
@@ -257,7 +253,7 @@ always @(shift, n3v3, preset, n_t_7x)
   if (~preset) begin
     n_t_6x_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     n_t_6x_m <= n_t_7x;
   end
 always @(shift, n3v3, preset, n_t_6x_m)
@@ -283,7 +279,7 @@ always @(shift, n3v3, preset, n_t_31x)
   if (~preset) begin
     n_t_7x_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     n_t_7x_m <= n_t_31x;
   end
 always @(shift, n3v3, preset, n_t_7x_m)
@@ -303,7 +299,7 @@ always @(shift, n3v3, preset, n_t_2x)
   if (~preset) begin
     n_t_4x_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     n_t_4x_m <= n_t_2x;
   end
 always @(shift, n3v3, preset, n_t_4x_m)
@@ -327,7 +323,7 @@ always @(shift, n3v3, preset, n_t_3x)
   if (~preset) begin
     n_t_2x_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     n_t_2x_m <= n_t_3x;
   end
 always @(shift, n3v3, preset, n_t_2x_m)
@@ -347,7 +343,7 @@ always @(shift, n3v3, preset, n_t_14x)
   if (~preset) begin
     n_t_3x_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     n_t_3x_m <= n_t_14x;
   end
 always @(shift, n3v3, preset, n_t_3x_m)
@@ -369,35 +365,22 @@ assign n_t_42x = ~(in_last & n_t_43x);
 assign io_clear_l = ~(i_o_clear & n3v3);
 assign n_t_24x = ~(n3v3 & clr_flg1);
 // e13: sn7474 
-always @(preset, n_t_50x, 1'b0)
-  if (~preset) begin
-    n_t_52x_m <= 1'b0;
-  end else
-  if (~n_t_50x) begin
-    n_t_52x_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    n_t_52x_m <= 1'b0;
-  end
-always @(preset, n_t_50x, n_t_52x_m)
+always @(preset, n_t_50x)
   if (~preset) begin
     n_t_52x <= 1'b0;
   end else
   if (~n_t_50x) begin
     n_t_52x <= 1'b1;
-  end else
-  if (1'b0) begin
-    n_t_52x <= n_t_52x_m;
   end
 assign reader_run_l = ~n_t_52x;
-always @(n_t_43x, io_clear_l, preset, 1'b0)
+always @(n_t_43x, io_clear_l, preset)
   if (~io_clear_l) begin
     spike_m <= 1'b0;
   end else
   if (~preset) begin
     spike_m <= 1'b1;
   end else
-  if (~(n_t_43x)) begin
+  if (~n_t_43x) begin
     spike_m <= 1'b0;
   end
 always @(n_t_43x, io_clear_l, preset, spike_m)
@@ -411,14 +394,14 @@ always @(n_t_43x, io_clear_l, preset, spike_m)
     spike <= spike_m;
   end
 // e14: sn7474 
-always @(n_t_42x, n_t_29x, preset, 1'b0)
+always @(n_t_42x, n_t_29x, preset)
   if (n_t_29x) begin
     active_m <= 1'b0;
   end else
   if (~preset) begin
     active_m <= 1'b1;
   end else
-  if (~(~n_t_42x)) begin
+  if (n_t_42x) begin
     active_m <= 1'b0;
   end
 always @(n_t_42x, n_t_29x, preset, active_m)
@@ -439,7 +422,7 @@ always @(shift, n_t_57x, n3v3, set_flag)
   if (~n3v3) begin
     in_last_m <= 1'b1;
   end else
-  if (~(shift)) begin
+  if (~shift) begin
     in_last_m <= set_flag;
   end
 always @(shift, n_t_57x, n3v3, in_last_m)
@@ -455,7 +438,7 @@ always @(shift, n_t_57x, n3v3, in_last_m)
 // e15: sn7400 
 assign n_t_43x = ~(active & n_t_63x);
 assign n_t_48x = ~n_t_43x;
-assign shift = ~(~n_t_53x);
+assign shift = n_t_53x;
 assign n_t_45x = ~(~in_last & active_l);
 // e16: sn7474 
 always @(n_t_34x, n_t_45x, n3v3, n_t_36x)
@@ -465,7 +448,7 @@ always @(n_t_34x, n_t_45x, n3v3, n_t_36x)
   if (~n3v3) begin
     n_t_35x_m <= 1'b1;
   end else
-  if (~(n_t_34x)) begin
+  if (~n_t_34x) begin
     n_t_35x_m <= n_t_36x;
   end
 always @(n_t_34x, n_t_45x, n3v3, n_t_35x_m)
@@ -479,24 +462,24 @@ always @(n_t_34x, n_t_45x, n3v3, n_t_35x_m)
     n_t_35x <= n_t_35x_m;
   end
 assign n_t_36x = ~n_t_35x;
-always @(n_t_33x, n3v3, n_t_45x, n_t_34x)
+always @(n2_0, n3v3, n_t_45x, n_t_34x)
   if (~n3v3) begin
     n_t_34x_m <= 1'b0;
   end else
   if (~n_t_45x) begin
     n_t_34x_m <= 1'b1;
   end else
-  if (~(n_t_33x)) begin
+  if (n2_0) begin
     n_t_34x_m <= ~n_t_34x;
   end
-always @(n_t_33x, n3v3, n_t_45x, n_t_34x_m)
+always @(n2_0, n3v3, n_t_45x, n_t_34x_m)
   if (~n3v3) begin
     n_t_34x <= 1'b0;
   end else
   if (~n_t_45x) begin
     n_t_34x <= 1'b1;
   end else
-  if (n_t_33x) begin
+  if (~n2_0) begin
     n_t_34x <= n_t_34x_m;
   end
 // e17: sn7460 
@@ -512,7 +495,7 @@ always @(n_t_37x, preset, n_t_62x, active_l)
   if (~n_t_62x) begin
     n_t_61x_m <= 1'b1;
   end else
-  if (~(n_t_37x)) begin
+  if (~n_t_37x) begin
     n_t_61x_m <= active_l;
   end
 always @(n_t_37x, preset, n_t_62x, n_t_61x_m)
@@ -533,7 +516,7 @@ always @(n_t_37x, n_t_62x, preset, n_t_61x)
   if (~preset) begin
     n_t_60x_m <= 1'b1;
   end else
-  if (~(n_t_37x)) begin
+  if (~n_t_37x) begin
     n_t_60x_m <= ~n_t_61x;
   end
 always @(n_t_37x, n_t_62x, preset, n_t_60x_m)
@@ -549,11 +532,11 @@ always @(n_t_37x, n_t_62x, preset, n_t_60x_m)
 // e19: sn7440 
 assign preset = ~(enable & ~n_t_45x & serial_l & clock8_baud);
 // e20: sn7400 
-assign n_t_27x = ~(n2^0 & n_t_45x);
+assign n_t_27x = ~(n2_0 & n_t_45x);
 assign n_t_46x = ~(n_t_47x & buffer_strobe);
 assign serial = ~serial_l;
 // open collector 'wire-or's 
 assign n_t_39x = serial_in
-                  | (~(1'b0))? 1'b0: 1'bz;
+                  | ~(1'b0)? 1'b0: 1'bz;
 assign serial_l = n_t_39x? ~n_t_39x: 1'bz;
 endmodule

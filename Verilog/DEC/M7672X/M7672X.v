@@ -22,15 +22,7 @@
 // c15: cpol_use 
 // c16: cpol_use 
 // e1: sn74821 
-module m7672x (n3v, n_t_13x, n_t_14x, n_t_17x, n_t_18x, n_t_5x, n_t_6x, n_t_8x, ad2, ae2, af1, af2, ah1, ah2, aj1, aj2, ak1, ak2, al1, al2, am1, am2, an1, an2, ap1, ap2, ar1, ar2, as1, as2, at2, au1, au2, av1, av2, ba1, bb1, bd1, be1, bf1, bf2, bh1, bh2, bj1, bj2, bk1, bk2, bl1, bl2, bm1, bm2, bn1, bn2, bp1, bp2, br1, br2, bs1, bs2, bt2, bu1, bu2, bv1, n15v, n_t_12x, n_t_16x, n_t_1x, n_t_2x, n_t_3x, n_t_7x);
-input n3v;
-output n_t_13x;
-output n_t_14x;
-output n_t_17x;
-output n_t_18x;
-output n_t_5x;
-output n_t_6x;
-output n_t_8x;
+module m7672x (ad2, ae2, af1, af2, ah1, ah2, aj1, aj2, ak1, ak2, al1, al2, am1, am2, an2, ap2, ar1, ar2, as1, as2, at2, au1, au2, av1, av2, ba1, bb1, bd1, be1, bf1, bf2, bh1, bh2, bj1, bj2, bk1, bl2, bm2, bn2, bp1, bp2, br1, br2, bs1, bs2, bt2, bu1, bu2, n_t_12x, n_t_16x, n_t_1x, n_t_2x, n_t_3x, n_t_7x);
 output reg ad2;
 output reg ae2;
 input af1;
@@ -45,21 +37,19 @@ input al1;
 output reg al2;
 input am1;
 output reg am2;
-output an1;
-inout reg an2;
-output ap1;
+output reg an2;
 output reg ap2;
-inout reg ar1;
+output reg ar1;
 input ar2;
 output as1;
 input as2;
 input at2;
 output au1;
 input au2;
-inout reg av1;
+output reg av1;
 input av2;
-inout reg ba1;
-inout reg bb1;
+output reg ba1;
+output reg bb1;
 input bd1;
 input be1;
 input bf1;
@@ -69,14 +59,10 @@ input bh2;
 input bj1;
 input bj2;
 output bk1;
-output bk2;
-output bl1;
 output bl2;
-output bm1;
-inout reg bm2;
-output bn1;
-inout reg bn2;
-inout reg bp1;
+output reg bm2;
+output reg bn2;
+output reg bp1;
 inout bp2;
 inout br1;
 input br2;
@@ -85,8 +71,6 @@ input bs2;
 input bt2;
 input bu1;
 inout bu2;
-output bv1;
-output n15v;
 output n_t_12x;
 output n_t_16x;
 inout n_t_1x;
@@ -94,14 +78,6 @@ inout n_t_2x;
 inout n_t_3x;
 output n_t_7x;
 
-reg ar1_m;
-reg av1_m;
-reg ba1_m;
-reg bb1_m;
-reg bm2_m;
-reg bn2_m;
-reg bp1_m;
-reg gdollar_0_m;
 
 reg gdollar_0;
 wire n_t_10x;
@@ -153,85 +129,33 @@ always @(negedge aj1)
 // n_t_2x = !(n_t_1x & af1); 
 // n_t_1x = !(ak1 & af1); 
 // e4: sn7475 
-always @(bf1, bj1, bf1, bj1, 1'b0)
-  if (bf1 & ~bj1) begin
-    bb1_m <= 1'b0;
-  end else
-  if (bf1 & bj1) begin
-    bb1_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    bb1_m <= 1'b0;
-  end
-always @(bf1, bj1, bf1, bj1, bb1_m)
+always @(bf1, bj1)
   if (bf1 & ~bj1) begin
     bb1 <= 1'b0;
   end else
   if (bf1 & bj1) begin
     bb1 <= 1'b1;
-  end else
-  if (1'b0) begin
-    bb1 <= bb1_m;
   end
-always @(bf1, bh1, bf1, bh1, 1'b0)
-  if (bf1 & ~bh1) begin
-    ar1_m <= 1'b0;
-  end else
-  if (bf1 & bh1) begin
-    ar1_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    ar1_m <= 1'b0;
-  end
-always @(bf1, bh1, bf1, bh1, ar1_m)
+always @(bf1, bh1)
   if (bf1 & ~bh1) begin
     ar1 <= 1'b0;
   end else
   if (bf1 & bh1) begin
     ar1 <= 1'b1;
-  end else
-  if (1'b0) begin
-    ar1 <= ar1_m;
   end
-always @(bf1, be1, bf1, be1, 1'b0)
-  if (bf1 & ~be1) begin
-    av1_m <= 1'b0;
-  end else
-  if (bf1 & be1) begin
-    av1_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    av1_m <= 1'b0;
-  end
-always @(bf1, be1, bf1, be1, av1_m)
+always @(bf1, be1)
   if (bf1 & ~be1) begin
     av1 <= 1'b0;
   end else
   if (bf1 & be1) begin
     av1 <= 1'b1;
-  end else
-  if (1'b0) begin
-    av1 <= av1_m;
   end
-always @(bf1, bd1, bf1, bd1, 1'b0)
-  if (bf1 & ~bd1) begin
-    ba1_m <= 1'b0;
-  end else
-  if (bf1 & bd1) begin
-    ba1_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    ba1_m <= 1'b0;
-  end
-always @(bf1, bd1, bf1, bd1, ba1_m)
+always @(bf1, bd1)
   if (bf1 & ~bd1) begin
     ba1 <= 1'b0;
   end else
   if (bf1 & bd1) begin
     ba1 <= 1'b1;
-  end else
-  if (1'b0) begin
-    ba1 <= ba1_m;
   end
 assign bk1 = ~bb1;
 assign as1 = ~ar1;
@@ -239,104 +163,48 @@ assign au1 = ~av1;
 assign bf2 = ~ba1;
 // e5: sn7420 
 assign n_t_12x = ~(bu1 & bf2 & bh2 & bj2);
-assign n_t_16x = ~(n_t_10x & n_t_9x & n_t_4x & n3v);
+assign n_t_16x = ~(n_t_10x & n_t_9x & n_t_4x);
 // e6: sn7486 
 assign n_t_4x = bs2
                  ^ bp2;
-assign bl2 = n_t_3x
-              ^ n3v;
+assign bl2 = ~n_t_3x;
 assign n_t_10x = br2
                   ^ br1;
 assign n_t_9x = bu2
                  ^ bt2;
 // e8: sn7475 
-always @(bs1, bt2, bs1, bt2, 1'b0)
-  if (bs1 & ~bt2) begin
-    bm2_m <= 1'b0;
-  end else
-  if (bs1 & bt2) begin
-    bm2_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    bm2_m <= 1'b0;
-  end
-always @(bs1, bt2, bs1, bt2, bm2_m)
+always @(bs1, bt2)
   if (bs1 & ~bt2) begin
     bm2 <= 1'b0;
   end else
   if (bs1 & bt2) begin
     bm2 <= 1'b1;
-  end else
-  if (1'b0) begin
-    bm2 <= bm2_m;
   end
-always @(bs1, bs2, bs1, bs2, 1'b0)
-  if (bs1 & ~bs2) begin
-    bn2_m <= 1'b0;
-  end else
-  if (bs1 & bs2) begin
-    bn2_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    bn2_m <= 1'b0;
-  end
-always @(bs1, bs2, bs1, bs2, bn2_m)
+always @(bs1, bs2)
   if (bs1 & ~bs2) begin
     bn2 <= 1'b0;
   end else
   if (bs1 & bs2) begin
     bn2 <= 1'b1;
-  end else
-  if (1'b0) begin
-    bn2 <= bn2_m;
   end
-always @(bs1, br2, bs1, br2, 1'b0)
-  if (bs1 & ~br2) begin
-    bp1_m <= 1'b0;
-  end else
-  if (bs1 & br2) begin
-    bp1_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    bp1_m <= 1'b0;
-  end
-always @(bs1, br2, bs1, br2, bp1_m)
+always @(bs1, br2)
   if (bs1 & ~br2) begin
     bp1 <= 1'b0;
   end else
   if (bs1 & br2) begin
     bp1 <= 1'b1;
-  end else
-  if (1'b0) begin
-    bp1 <= bp1_m;
   end
-always @(bs1, n3v, bs1, n3v, 1'b0)
-  if (bs1 & ~n3v) begin
-    gdollar_0_m <= 1'b0;
-  end else
-  if (bs1 & n3v) begin
-    gdollar_0_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    gdollar_0_m <= 1'b0;
-  end
-always @(bs1, n3v, bs1, n3v, gdollar_0_m)
-  if (bs1 & ~n3v) begin
-    gdollar_0 <= 1'b0;
-  end else
-  if (bs1 & n3v) begin
+always @(bs1)
+  if (bs1) begin
     gdollar_0 <= 1'b1;
-  end else
-  if (1'b0) begin
-    gdollar_0 <= gdollar_0_m;
   end
 assign bu2 = ~bm2;
 assign bp2 = ~bn2;
 assign br1 = ~bp1;
 // ic1: sn7404 
 // open collector 'wire-or's 
-assign n_t_1x = (ak1 & af1)? 1'b0: 1'bz;
-assign n_t_2x = (n_t_1x & af1)? 1'b0: 1'bz;
-assign n_t_3x = (bf1 & an2)? 1'b0: 1'bz;
+assign n_t_1x = ak1 & af1? 1'b0: 1'bz;
+assign n_t_2x = n_t_1x & af1? 1'b0: 1'bz;
+assign n_t_3x = bf1 & an2? 1'b0: 1'bz;
 assign n_t_7x = ah1? ~ah1: 1'bz;
 endmodule

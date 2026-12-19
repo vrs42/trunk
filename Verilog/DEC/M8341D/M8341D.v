@@ -41,7 +41,7 @@
 // c34: cpol_use 
 // c35: cpol_use 
 // e1: sn74h74 
-module m8341d (ac0, ac0_ne_ac1, ac1, ac2_8_0, ac4_11_0, ac_0, ad0_l, carry_out_l, clock, dad_or_dst, dad_or_dst_l, div_12_l, eir2, eir3, gtf_or_ind, last_step_l, modeb, mq0_l, mq10_l, mq11_l, mq_0, n3vd, next_loc, rom_11_l, rom_12_l, rom_13_l, rom_14_l, rom_15_l, rom_17_l, rom_22_l, rom_24_l, rtf, sc_0_l, sgt_l, ac_load_l, ac_to_bus_l, ac_to_mq_ena_l, ad_lk_l, c0, carry_in, data1, data_f, data_t, e, en0, en1, en2, fetch, incr_sc, init, left_l, link, link_data, link_load, md_disable, mq_data_l, mq_load, mq_to_bus_l, msir_disable, n_t_22x, n_t_32x, n_t_36x, n_t_40x, n_t_43x, n_t_46x, n_t_47x, n_t_4x, not_last_xfer, restart, right_l, shl_ena_l, skip, tp, tp1, tp2, tp2_d, tp3, ts2, ts3, ts4);
+module m8341d (ac0, ac0_ne_ac1, ac1, ac2_8_0, ac4_11_0, ac_0, ad0_l, carry_out_l, clock, dad_or_dst, dad_or_dst_l, div_12_l, eir2, eir3, gtf_or_ind, last_step_l, modeb, mq0_l, mq10_l, mq11_l, mq_0, next_loc, rom_11_l, rom_12_l, rom_13_l, rom_14_l, rom_15_l, rom_17_l, rom_22_l, rom_24_l, rtf, sc_0_l, sgt_l, ac_load_l, ac_to_bus_l, ac_to_mq_ena_l, ad_lk_l, c0, carry_in, data1, data_f, data_t, e, en0, en1, en2, fetch, incr_sc, init, left_l, link, link_data, link_load, md_disable, mq_data_l, mq_load, mq_to_bus_l, msir_disable, n_t_22x, n_t_32x, n_t_36x, n_t_40x, n_t_43x, n_t_46x, n_t_47x, n_t_4x, not_last_xfer, restart, right_l, shl_ena_l, skip, tp, tp1, tp2, tp2_d, tp3, ts2, ts3, ts4);
 input ac0;
 input ac0_ne_ac1;
 input ac1;
@@ -63,7 +63,6 @@ input mq0_l;
 input mq10_l;
 input mq11_l;
 input mq_0;
-input n3vd;
 input next_loc;
 input rom_11_l;
 input rom_12_l;
@@ -101,7 +100,7 @@ output mq_data_l;
 output mq_load;
 output mq_to_bus_l;
 input msir_disable;
-inout reg n_t_22x;
+output reg n_t_22x;
 inout n_t_32x;
 inout n_t_36x;
 inout n_t_40x;
@@ -110,14 +109,14 @@ inout n_t_46x;
 inout n_t_47x;
 inout n_t_4x;
 output not_last_xfer;
-output restart;
+inout restart;
 output right_l;
 output shl_ena_l;
 output skip;
-inout reg tp;
+output reg tp;
 input tp1;
 input tp2;
-inout reg tp2_d;
+output reg tp2_d;
 input tp3;
 input ts2;
 input ts3;
@@ -130,7 +129,6 @@ reg n_t_60x_m;
 reg n_t_69x_m;
 reg n_t_84x_m;
 reg tp_m;
-reg tp2_d_m;
 
 reg n_t_23x;
 reg n_t_65x;
@@ -141,7 +139,6 @@ reg eae_on;
 reg n_t_60x;
 reg n_t_13x;
 wire ac2_mq11_0;
-wire bac0;
 wire dcm_or_dpic_l;
 wire dvi;
 wire dvi_and_ts3;
@@ -164,7 +161,6 @@ wire n_t_28x;
 wire n_t_33x;
 wire n_t_34x;
 wire n_t_38x;
-wire n_t_3x;
 wire n_t_44x;
 wire n_t_49x;
 wire n_t_52x;
@@ -197,7 +193,7 @@ always @(clock, eae_on, n_t_23x)
   if (~eae_on) begin
     tp_m <= 1'b1;
   end else
-  if (~(~clock)) begin
+  if (clock) begin
     tp_m <= ~n_t_23x;
   end
 always @(clock, eae_on, tp_m)
@@ -239,16 +235,15 @@ assign n_t_18x = ~(n_t_15x
 assign n_t_28x = ~(n_t_27x
                     | n_t_18x);
 // e8: sn74h53 
-// shift_ok = !(ac0_ne_ac1 & n_t_18x
-//          # modeb & !last_step_l & norms_or_shl_or_asr_or_lsr
-//          # ac2_mq11_0 & !n_t_28x); 
-// !shift_ok = !shift_ok; 
+assign shift_ok = ~(ac0_ne_ac1 & n_t_18x
+                     | modeb & ~last_step_l & norms_or_shl_or_asr_or_lsr
+                     | ac2_mq11_0 & ~n_t_28x);
 // e9: sn7402 
 assign etp_or_tp3 = ~(etp
                        | tp3);
 assign mq_ge_ac = ~(~n_t_77x
                      | ~ad0_l);
-assign mq0_gt_ac0 = ~(~bac0
+assign mq0_gt_ac0 = ~(~ac0
                        | ~mq0_l);
 assign etp = ~(~n_t_23x
                 | n_t_22x);
@@ -257,28 +252,21 @@ assign etp = ~(~n_t_23x
 assign n_t_85x = ~mq11_l
                   ^ mq10_l;
 assign n_t_77x = ~mq0_l
-                  ^ ~bac0;
+                  ^ ~ac0;
 assign n_t_34x = n_t_70x
                   ^ mq0_l;
 // e12: sn74h11 
 assign ac2_mq11_0 = mq_0 & ac2_8_0 & ~ac4_11_0;
 assign n_t_64x = etp & shift_ok;
-assign bac0 = ac0;
 // e13: sn74h74 
-always @(ac_load_l, n3vd, dvi, ad0_l)
-  if (~n3vd) begin
-    n_t_42x_m <= 1'b0;
-  end else
+always @(ac_load_l, dvi, ad0_l)
   if (~dvi) begin
     n_t_42x_m <= 1'b1;
   end else
-  if (~(~ac_load_l)) begin
+  if (ac_load_l) begin
     n_t_42x_m <= ~ad0_l;
   end
-always @(ac_load_l, n3vd, dvi, n_t_42x_m)
-  if (~n3vd) begin
-    n_t_42x <= 1'b0;
-  end else
+always @(ac_load_l, dvi, n_t_42x_m)
   if (~dvi) begin
     n_t_42x <= 1'b1;
   end else
@@ -292,7 +280,7 @@ always @(etp, n_t_73x, init, n_t_74x)
   if (init) begin
     n_t_84x_m <= 1'b1;
   end else
-  if (~(etp)) begin
+  if (~etp) begin
     n_t_84x_m <= n_t_74x;
   end
 always @(etp, n_t_73x, init, n_t_84x_m)
@@ -307,7 +295,7 @@ always @(etp, n_t_73x, init, n_t_84x_m)
   end
 // e14: sn7410 
 assign n_t_74x = ~(dcm_or_dpic_l & last_step_l & shift_ok);
-assign n_t_33x = ~(~ac_to_mq_ena_l & ~ts3 & ~ts3);
+assign n_t_33x = ~(~ac_to_mq_ena_l & ~ts3);
 assign n_t_15x = ~(eae_on & norms_or_shl_or_asr_or_lsr & ~fetch);
 // e15: sn7412 
 // n_t_4x = !(dvi & carry_out_l & n_t_84x); 
@@ -322,45 +310,23 @@ assign n_t_15x = ~(eae_on & norms_or_shl_or_asr_or_lsr & ~fetch);
 // en2 = !(!'b'1 & !rtf
 //    # 'b'1 & !sam_l); 
 // e17: sn74h74 
-always @(tp2_d, n_t_68x, n3vd, n_t_67x)
+always @(tp2_d, n_t_68x, n_t_67x)
   if (~n_t_68x) begin
     n_t_69x_m <= 1'b0;
   end else
-  if (~n3vd) begin
-    n_t_69x_m <= 1'b1;
-  end else
-  if (~(~tp2_d)) begin
+  if (tp2_d) begin
     n_t_69x_m <= n_t_67x;
   end
-always @(tp2_d, n_t_68x, n3vd, n_t_69x_m)
+always @(tp2_d, n_t_68x, n_t_69x_m)
   if (~n_t_68x) begin
     n_t_69x <= 1'b0;
-  end else
-  if (~n3vd) begin
-    n_t_69x <= 1'b1;
   end else
   if (~tp2_d) begin
     n_t_69x <= n_t_69x_m;
   end
-always @(clock, n3vd, n3vd, n_t_60x)
-  if (~n3vd) begin
-    tp2_d_m <= 1'b0;
-  end else
-  if (~n3vd) begin
-    tp2_d_m <= 1'b1;
-  end else
-  if (~(~clock)) begin
-    tp2_d_m <= n_t_60x;
-  end
-always @(clock, n3vd, n3vd, tp2_d_m)
-  if (~n3vd) begin
-    tp2_d <= 1'b0;
-  end else
-  if (~n3vd) begin
-    tp2_d <= 1'b1;
-  end else
+always @(negedge clock)
   if (~clock) begin
-    tp2_d <= tp2_d_m;
+    tp2_d <= n_t_60x;
   end
 // e18: sn97401 
 // c0 = !(!n_t_19x & modeb); 
@@ -377,48 +343,36 @@ assign n_t_47x = ~shift_ok;
 // md_disable = !(!eir3 & !n_t_5x); 
 // data_t = !(!eir3 & !n_t_5x); 
 // e21: sn74h74 
-always @(etp_or_tp3, init, n3vd, n_t_84x)
+always @(etp_or_tp3, init, n_t_84x)
   if (init) begin
     eae_on_m <= 1'b0;
   end else
-  if (~n3vd) begin
-    eae_on_m <= 1'b1;
-  end else
-  if (~(etp_or_tp3)) begin
+  if (~etp_or_tp3) begin
     eae_on_m <= ~n_t_84x;
   end
-always @(etp_or_tp3, init, n3vd, eae_on_m)
+always @(etp_or_tp3, init, eae_on_m)
   if (init) begin
     eae_on <= 1'b0;
-  end else
-  if (~n3vd) begin
-    eae_on <= 1'b1;
   end else
   if (etp_or_tp3) begin
     eae_on <= eae_on_m;
   end
-always @(tp2, tp2_d, n3vd, n3vd)
+always @(tp2, tp2_d)
   if (tp2_d) begin
     n_t_60x_m <= 1'b0;
   end else
-  if (~n3vd) begin
+  if (tp2) begin
     n_t_60x_m <= 1'b1;
-  end else
-  if (~(~tp2)) begin
-    n_t_60x_m <= n3vd;
   end
-always @(tp2, tp2_d, n3vd, n_t_60x_m)
+always @(tp2, tp2_d, n_t_60x_m)
   if (tp2_d) begin
     n_t_60x <= 1'b0;
-  end else
-  if (~n3vd) begin
-    n_t_60x <= 1'b1;
   end else
   if (~tp2) begin
     n_t_60x <= n_t_60x_m;
   end
 // e22: n8881n 
-// link_data = !(!rom_11_l & bac0); 
+// link_data = !(!rom_11_l & ac0); 
 // link_data = !(!eae_on & dvi); 
 // ac_load_l = !(!n_t_33x & tp3); 
 // carry_in = !(n_t_56x & next_loc); 
@@ -442,8 +396,6 @@ always @(tp2, tp2_d, n3vd, n_t_60x_m)
 // en0 = !(n_t_56x & next_loc); 
 // carry_in = !(lp_dcm_or_dpic_or_sam_rp_and_ts3 & !eae_on); 
 // e26: sn7486 
-assign n_t_3x = ~n_t_84x
-                 ^ eae_on;
 assign n_t_24x = eir3
                   ^ eir2;
 assign n_t_92x = n_t_42x
@@ -503,8 +455,8 @@ assign lp_shl_or_norms_rp_and_eae_on_l = ~(~rom_14_l & n_t_61x & rom_12_l);
 assign lp_asr_or_lsr_rp_and_eae_on_l = ~(rom_12_l & rom_14_l & n_t_61x);
 assign muy_and_eae_on_l = ~(~rom_12_l & n_t_61x & rom_14_l);
 // e36: n8881n 
-// restart = !n_t_3x; 
-// restart = !n_t_3x; 
+// restart = restart; 
+// restart = restart; 
 // ac_load_l = !(n_t_4x & tp3); 
 // e37: sn97401 
 // n_t_46x = !(last_dvi_l & eae_on); 
@@ -527,7 +479,7 @@ always @(n_t_43x, modeb, n_t_40x)
   if (~modeb) begin
     n_t_13x_m <= 1'b0;
   end else
-  if (~(~n_t_43x)) begin
+  if (n_t_43x) begin
     n_t_13x_m <= ~n_t_40x;
   end
 always @(n_t_43x, modeb, n_t_13x_m)
@@ -539,49 +491,45 @@ always @(n_t_43x, modeb, n_t_13x_m)
   end
 // e42: sn7404 
 // e43: dm8093 
-assign mq_load = ~n_t_52x? etp_or_tp3: 1'bz;
 // open collector 'wire-or's 
 assign ac_load_l = (~n_t_33x & tp3)
                     | etp
                     | (n_t_4x & tp3)? 1'b0: 1'bz;
-assign ac_to_bus_l = (~ts3 & ~rom_15_l)? 1'b0: 1'bz;
+assign ac_to_bus_l = ~ts3 & ~rom_15_l? 1'b0: 1'bz;
 assign ac_to_mq_ena_l = ~(dad_or_dst_l
                          | e)? dad_or_dst_l
                          | e: 1'bz;
-assign ad_lk_l = (~mq0_l & ~lp_shl_or_norms_rp_and_eae_on_l
-                   | n_t_34x & ~dvi_and_ts3)? 1'b0: 1'bz;
-assign c0 = (~n_t_19x & modeb)? 1'b0: 1'bz;
+assign ad_lk_l = ~mq0_l & ~lp_shl_or_norms_rp_and_eae_on_l
+                  | n_t_34x & ~dvi_and_ts3? 1'b0: 1'bz;
+assign c0 = ~n_t_19x & modeb? 1'b0: 1'bz;
 assign carry_in = (~ts3 & n_t_53x)
                    | (n_t_56x & next_loc)
                    | (lp_dcm_or_dpic_or_sam_rp_and_ts3 & ~eae_on)? 1'b0: 1'bz;
-assign data1 = (n_t_13x & gtf_or_ind)? 1'b0: 1'bz;
+assign data1 = n_t_13x & gtf_or_ind? 1'b0: 1'bz;
 assign data_f = (lp_dcm_or_dpic_or_sam_rp_and_ts3 & eir2)
                  | (~mq10_l & ~last_dvi_l
                     | n_t_82x & ~normal_dvi_l)? 1'b0: 1'bz;
-assign data_t = (~eir3 & ~n_t_5x)? 1'b0: 1'bz;
-assign en0 = (~en2)
+assign data_t = ~eir3 & ~n_t_5x? 1'b0: 1'bz;
+assign en0 = ~en2
               | (n_t_56x & next_loc)? 1'b0: 1'bz;
 assign en1 = (eir3 & ~n_t_33x)
               | (mq11_l & ~last_dvi_l
                  | ~normal_dvi_l)
               | (~mq11_l & ~muy_and_eae_on_l)? 1'b0: 1'bz;
-assign en2 = (~sam_l)? 1'b0: 1'bz;
-assign shift_ok = ~((ac0_ne_ac1 & n_t_18x
-                      | modeb & ~last_step_l & norms_or_shl_or_asr_or_lsr
-                      | ac2_mq11_0 & ~n_t_28x));
+assign en2 = ~sam_l? sam_l: 1'bz;
 assign left_l = (~n_t_47x & ~lp_shl_or_norms_rp_and_eae_on_l)
                  | (div_12_l & ~normal_dvi_l)? 1'b0: 1'bz;
-assign link_data = (~rom_11_l & bac0)
+assign link_data = (~rom_11_l & ac0)
                     | (~eae_on & dvi)
                     | n_t_49x? 1'b0: 1'bz;
 assign link_load = (tp3 & ~rom_17_l)
                     | (n_t_44x & n_t_64x)
                     | (n_t_64x & n_t_44x)
                     | (~rom_17_l & tp3)? 1'b0: 1'bz;
-assign md_disable = (~eir3 & ~n_t_5x)? 1'b0: 1'bz;
-assign mq_data_l = (n_t_66x & ~dvi_and_ts3)? 1'b0: 1'bz;
-assign mq_to_bus_l = (~n_t_5x
-                       | ~n_t_33x)? 1'b0: 1'bz;
+assign md_disable = ~eir3 & ~n_t_5x? 1'b0: 1'bz;
+assign mq_data_l = n_t_66x & ~dvi_and_ts3? 1'b0: 1'bz;
+assign mq_to_bus_l = ~n_t_5x
+                      | ~n_t_33x? 1'b0: 1'bz;
 assign n_t_40x = (~data1 & ~rtf
                    | mq0_gt_ac0 & ~sam_l)
                   | (mq_ge_ac & ~sam_l)
@@ -589,18 +537,22 @@ assign n_t_40x = (~data1 & ~rtf
 assign n_t_43x = (tp3 & ~rtf
                    | tp3 & ~sam_l)
                   | (n_t_64x & ~lp_asr_or_lsr_rp_and_eae_on_l)? 1'b0: 1'bz;
-assign n_t_46x = (~n_t_33x)
-                  | (~normal_dvi_l)
+assign n_t_46x = ~n_t_33x
+                  | ~normal_dvi_l
                   | (last_dvi_l & eae_on)? 1'b0: 1'bz;
 assign n_t_4x = (dvi & carry_out_l & n_t_84x)
                  | (dcm_or_dpic_l & rom_15_l)? 1'b0: 1'bz;
-assign not_last_xfer = (n_t_69x & n_t_4x)? 1'b0: 1'bz;
-assign restart = n_t_3x? ~n_t_3x: 1'bz;
-assign right_l = (~muy_and_eae_on_l
-                   | shift_ok & ~lp_asr_or_lsr_rp_and_eae_on_l)? 1'b0: 1'bz;
-assign shl_ena_l = (~n_t_47x & ~lp_shl_or_norms_rp_and_eae_on_l
-                     | ~dvi_and_ts3)? 1'b0: 1'bz;
+assign not_last_xfer = n_t_69x & n_t_4x? 1'b0: 1'bz;
+assign restart = ~(~(~n_t_84x
+                    ^ eae_on))? ~(~n_t_84x
+                    ^ eae_on): 1'bz;
+assign right_l = ~muy_and_eae_on_l
+                  | shift_ok & ~lp_asr_or_lsr_rp_and_eae_on_l? 1'b0: 1'bz;
+assign shl_ena_l = ~n_t_47x & ~lp_shl_or_norms_rp_and_eae_on_l
+                    | ~dvi_and_ts3? 1'b0: 1'bz;
 assign skip = (ac2_8_0 & ac_0 & ~rom_24_l)
                | next_loc
                | (n_t_13x & ~sgt_l)? 1'b0: 1'bz;
+// tri-state outputs 
+assign mq_load = ~n_t_52x? etp_or_tp3: 1'bz;
 endmodule

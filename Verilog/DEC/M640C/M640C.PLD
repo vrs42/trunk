@@ -111,129 +111,129 @@ $ENDIF
 /* c15: cpol_use */
 
 /* e1: ds75451n */
-/* cwrs_l = !wrs_l; */
-/* crws_l = !erws_l; */
+/* cwrs_l = wrs_l; */
+/* crws_l = erws_l; */
 
 /* e2: ds75451n */
-/* ccrcs_l = !crcs_l; */
-/* cbot_l = !ebot_l; */
+/* ccrcs_l = crcs_l; */
+/* cbot_l = ebot_l; */
 
 /* e3: ds75451n */
-/* ctur_l = !rtur_l; */
-/* crd1_l = !xrd1_l; */
+/* ctur_l = rtur_l; */
+/* crd1_l = xrd1_l; */
 
 /* e4: ds75451n */
-/* csdwn_l = !rsdwn_l; */
-/* crd0_l = !xrd0_l; */
+/* csdwn_l = rsdwn_l; */
+/* crd0_l = xrd0_l; */
 
 /* e5: ds75451n */
-/* c7ch_l = !r7ch_l; */
-/* cvpe_l = !vpe_l; */
+/* c7ch_l = r7ch_l; */
+/* cvpe_l = vpe_l; */
 
 /* e6: ds75451n */
-/* cselr_l = !selr_l; */
-/* cwrl_l = !ewrl_l; */
+/* cselr_l = selr_l; */
+/* cwrl_l = ewrl_l; */
 
 /* e7: ds75451n */
-/* crd3_l = !xrd3_l; */
-/* crd2_l = !xrd2_l; */
+/* crd3_l = xrd3_l; */
+/* crd2_l = xrd2_l; */
 
 /* e8: ds75451n */
-/* crd4_l = !xrd4_l; */
-/* crds_l = !rds_l; */
+/* crd4_l = xrd4_l; */
+/* crds_l = rds_l; */
 
 /* e9: ds75451n */
-/* clrce_l = !lrce_l; */
-/* ceot_l = !eeot_l; */
+/* clrce_l = lrce_l; */
+/* ceot_l = eeot_l; */
 
 /* e10: ds75451n */
-/* clrcs_l = !lrcs_l; */
-/* ccrce_l = !crce_l; */
+/* clrcs_l = lrcs_l; */
+/* ccrce_l = crce_l; */
 
 /* e11: ds75451n */
-/* crd6_l = !xrd6_l; */
-/* crd5_l = !xrd5_l; */
+/* crd6_l = xrd6_l; */
+/* crd5_l = xrd5_l; */
 
 /* e12: ds75451n */
-/* crd7_l = !xrd7_l; */
-/* crdp_l = !xrdp_l; */
+/* crd7_l = xrd7_l; */
+/* crdp_l = xrdp_l; */
 
 /* e13: ds75451n */
-/* cfmk_l = !fmk_l; */
+/* cfmk_l = fmk_l; */
 
 /* Open collector 'wire-or's */
 property atmel {open_collector= c7ch_l};
-!c7ch_l = r7ch_l;
-c7ch_l.oe = r7ch_l;
+!c7ch_l = !r7ch_l;
+c7ch_l.oe = !r7ch_l;
 property atmel {open_collector= cbot_l};
-!cbot_l = ebot_l;
-cbot_l.oe = ebot_l;
+!cbot_l = !ebot_l;
+cbot_l.oe = !ebot_l;
 property atmel {open_collector= ccrce_l};
-!ccrce_l = crce_l;
-ccrce_l.oe = crce_l;
+!ccrce_l = !crce_l;
+ccrce_l.oe = !crce_l;
 property atmel {open_collector= ccrcs_l};
-!ccrcs_l = crcs_l;
-ccrcs_l.oe = crcs_l;
+!ccrcs_l = !crcs_l;
+ccrcs_l.oe = !crcs_l;
 property atmel {open_collector= ceot_l};
-!ceot_l = eeot_l;
-ceot_l.oe = eeot_l;
+!ceot_l = !eeot_l;
+ceot_l.oe = !eeot_l;
 property atmel {open_collector= cfmk_l};
-!cfmk_l = fmk_l;
-cfmk_l.oe = fmk_l;
+!cfmk_l = !fmk_l;
+cfmk_l.oe = !fmk_l;
 property atmel {open_collector= clrce_l};
-!clrce_l = lrce_l;
-clrce_l.oe = lrce_l;
+!clrce_l = !lrce_l;
+clrce_l.oe = !lrce_l;
 property atmel {open_collector= clrcs_l};
-!clrcs_l = lrcs_l;
-clrcs_l.oe = lrcs_l;
+!clrcs_l = !lrcs_l;
+clrcs_l.oe = !lrcs_l;
 property atmel {open_collector= crd0_l};
-!crd0_l = xrd0_l;
-crd0_l.oe = xrd0_l;
+!crd0_l = !xrd0_l;
+crd0_l.oe = !xrd0_l;
 property atmel {open_collector= crd1_l};
-!crd1_l = xrd1_l;
-crd1_l.oe = xrd1_l;
+!crd1_l = !xrd1_l;
+crd1_l.oe = !xrd1_l;
 property atmel {open_collector= crd2_l};
-!crd2_l = xrd2_l;
-crd2_l.oe = xrd2_l;
+!crd2_l = !xrd2_l;
+crd2_l.oe = !xrd2_l;
 property atmel {open_collector= crd3_l};
-!crd3_l = xrd3_l;
-crd3_l.oe = xrd3_l;
+!crd3_l = !xrd3_l;
+crd3_l.oe = !xrd3_l;
 property atmel {open_collector= crd4_l};
-!crd4_l = xrd4_l;
-crd4_l.oe = xrd4_l;
+!crd4_l = !xrd4_l;
+crd4_l.oe = !xrd4_l;
 property atmel {open_collector= crd5_l};
-!crd5_l = xrd5_l;
-crd5_l.oe = xrd5_l;
+!crd5_l = !xrd5_l;
+crd5_l.oe = !xrd5_l;
 property atmel {open_collector= crd6_l};
-!crd6_l = xrd6_l;
-crd6_l.oe = xrd6_l;
+!crd6_l = !xrd6_l;
+crd6_l.oe = !xrd6_l;
 property atmel {open_collector= crd7_l};
-!crd7_l = xrd7_l;
-crd7_l.oe = xrd7_l;
+!crd7_l = !xrd7_l;
+crd7_l.oe = !xrd7_l;
 property atmel {open_collector= crdp_l};
-!crdp_l = xrdp_l;
-crdp_l.oe = xrdp_l;
+!crdp_l = !xrdp_l;
+crdp_l.oe = !xrdp_l;
 property atmel {open_collector= crds_l};
-!crds_l = rds_l;
-crds_l.oe = rds_l;
+!crds_l = !rds_l;
+crds_l.oe = !rds_l;
 property atmel {open_collector= crws_l};
-!crws_l = erws_l;
-crws_l.oe = erws_l;
+!crws_l = !erws_l;
+crws_l.oe = !erws_l;
 property atmel {open_collector= csdwn_l};
-!csdwn_l = rsdwn_l;
-csdwn_l.oe = rsdwn_l;
+!csdwn_l = !rsdwn_l;
+csdwn_l.oe = !rsdwn_l;
 property atmel {open_collector= cselr_l};
-!cselr_l = selr_l;
-cselr_l.oe = selr_l;
+!cselr_l = !selr_l;
+cselr_l.oe = !selr_l;
 property atmel {open_collector= ctur_l};
-!ctur_l = rtur_l;
-ctur_l.oe = rtur_l;
+!ctur_l = !rtur_l;
+ctur_l.oe = !rtur_l;
 property atmel {open_collector= cvpe_l};
-!cvpe_l = vpe_l;
-cvpe_l.oe = vpe_l;
+!cvpe_l = !vpe_l;
+cvpe_l.oe = !vpe_l;
 property atmel {open_collector= cwrl_l};
-!cwrl_l = ewrl_l;
-cwrl_l.oe = ewrl_l;
+!cwrl_l = !ewrl_l;
+cwrl_l.oe = !ewrl_l;
 property atmel {open_collector= cwrs_l};
-!cwrs_l = wrs_l;
-cwrs_l.oe = wrs_l;
+!cwrs_l = !wrs_l;
+cwrs_l.oe = !wrs_l;

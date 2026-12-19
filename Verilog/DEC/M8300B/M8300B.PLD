@@ -348,24 +348,20 @@ cpma1.d = regbus01 & n3a
 cpma1.ck = !cpma_load_l;
 
 /* e5: mc8266 */
-pg02_l = !(!ma02_l & !pagez
-         #  & pagez & !pagez);
-pg03_l = !(!ma03_l & !pagez
-         #  & pagez & !pagez);
-pg01_l = !(!ma01_l & !pagez
-         # pagez & !pagez);
-pg00_l = !(!ma00_l & !pagez
-         # pagez & !pagez);
+pg02_l = !(!ma02_l & !pagez);
+pg03_l = !(!ma03_l & !pagez);
+pg01_l = !(!ma01_l & !pagez);
+pg00_l = !(!ma00_l & !pagez);
 
 /* e6: sn74151 */
-regbus00_l = ad00_l & !'b'0 & !right & !left & !twice
-    # ad06_l  & !'b'0 & !right & !left &  twice
-    # ad01_l  & !'b'0 & !right &  left & !twice
-    # ad02_l  & !'b'0 & !right &  left &  twice
-    # adlk_l & !'b'0 &  right & !left & !twice
-    # ad11_l & !'b'0 &  right & !left &  twice
-    # and00_l & !'b'0 &  right &  left & !twice
-    # pg00_l & !'b'0 &  right &  left &  twice;
+regbus00_l = ad00_l & !right & !left & !twice
+           # ad06_l & !right & !left & twice
+           # ad01_l & !right & left & !twice
+           # ad02_l & !right & left & twice
+           # adlk_l & right & !left & !twice
+           # ad11_l & right & !left & twice
+           # and00_l & right & left & !twice
+           # pg00_l & right & left & twice;
 regbus00 = !regbus00_l;
 
 /* e7: dec8235 */
@@ -397,38 +393,38 @@ ac00.d = regbus00 & n3b
 ac00.ck = !ac_load_l;
 
 /* e9: sn74153 */
-n_t_9x = !'b'0 & ( !pad{1}&!en2&pc00_l
-                     # !pad{1}& en2&md00_l
-                     #  pad{1}&!en2&mq00_l
-                     #  pad{1}& en2&ma00_l);
-n_t_8x = !'b'0 & ( !pad{1}&!en2&pc01_l
-                      # !pad{1}& en2&md01_l
-                      #  pad{1}&!en2&mq01_l
-                      #  pad{1}& en2&ma01_l);
+n_t_9x = (!en1 & !en2 & pc00_l
+               # !en1 & en2 & md00_l
+               # en1 & !en2 & mq00_l
+               # en1 & en2 & ma00_l);
+n_t_8x = (!en1 & !en2 & pc01_l
+               # !en1 & en2 & md01_l
+               # en1 & !en2 & mq01_l
+               # en1 & en2 & ma01_l);
 
 /* e10: sn7487 */
 b02_l = data_t & !data_f
-      # data_f & data02
-      # !data_f & !data02;
+      # !data_t & data_f & data02
+      # !data_t & !data_f & !data02;
 b03_l = data_t & !data_f
-      # data_f & data03
-      # !data_f & !data03;
+      # !data_t & data_f & data03
+      # !data_t & !data_f & !data03;
 b01_l = data_t & !data_f
-      # data_f & data01
-      # !data_f & !data01;
+      # !data_t & data_f & data01
+      # !data_t & !data_f & !data01;
 b00_l = data_t & !data_f
-      # data_f & data00
-      # !data_f & !data00;
+      # !data_t & data_f & data00
+      # !data_t & !data_f & !data00;
 
 /* e11: sn74151 */
-regbus01_l = ad01_l & !'b'0 & !right & !left & !twice
-    # ad07_l  & !'b'0 & !right & !left &  twice
-    # ad02_l  & !'b'0 & !right &  left & !twice
-    # ad03_l  & !'b'0 & !right &  left &  twice
-    # ad00_l & !'b'0 &  right & !left & !twice
-    # adlk_l & !'b'0 &  right & !left &  twice
-    # and01_l & !'b'0 &  right &  left & !twice
-    # pg01_l & !'b'0 &  right &  left &  twice;
+regbus01_l = ad01_l & !right & !left & !twice
+           # ad07_l & !right & !left & twice
+           # ad02_l & !right & left & !twice
+           # ad03_l & !right & left & twice
+           # ad00_l & right & !left & !twice
+           # adlk_l & right & !left & twice
+           # and01_l & right & left & !twice
+           # pg01_l & right & left & twice;
 regbus01 = !regbus01_l;
 
 /* e12: mc8266 */
@@ -448,14 +444,10 @@ and03_l = !(mb03 & ac03);
 and02_l = !(mb02 & ac02);
 
 /* e14: mc8266 */
-a02_l = !(!n_t_21x & !en0
-        # n_t_21x & en0 & !en0);
-a03_l = !(!n_t_13x & !en0
-        # n_t_13x & en0 & !en0);
-a01_l = !(!n_t_8x & !en0
-        # n_t_8x & en0 & !en0);
-a00_l = !(!n_t_9x & !en0
-        # n_t_9x & en0 & !en0);
+a02_l = !(!n_t_21x & !en0);
+a03_l = !(!n_t_13x & !en0);
+a01_l = !(!n_t_8x & !en0);
+a00_l = !(!n_t_9x & !en0);
 
 /* e15: sn7483 */
 ad03_l = a03_l
@@ -463,35 +455,35 @@ ad03_l = a03_l
        $ carry04_l;
 gdollar_0 = a03_l & b03_l
           # a03_l & carry04_l
-          # pad{11} & carry04_l;
+          # b03_l & carry04_l;
 ad02_l = a02_l
        $ b02_l
        $ gdollar_0;
 gdollar_1 = a02_l & b02_l
           # a02_l & gdollar_0
-          # pad{7} & gdollar_0;
+          # b02_l & gdollar_0;
 ad01_l = b01_l
        $ a01_l
        $ gdollar_1;
 gdollar_2 = b01_l & a01_l
           # b01_l & gdollar_1
-          # pad{4} & gdollar_1;
+          # a01_l & gdollar_1;
 ad00_l = b00_l
        $ a00_l
        $ gdollar_2;
 carry_out_l = b00_l & a00_l
             # b00_l & gdollar_2
-            # pad{16} & gdollar_2;
+            # a00_l & gdollar_2;
 
 /* e16: sn74151 */
-regbus02_l = ad02_l & !'b'0 & !right & !left & !twice
-    # ad08_l  & !'b'0 & !right & !left &  twice
-    # ad03_l  & !'b'0 & !right &  left & !twice
-    # ad04_l  & !'b'0 & !right &  left &  twice
-    # ad01_l & !'b'0 &  right & !left & !twice
-    # ad00_l & !'b'0 &  right & !left &  twice
-    # and02_l & !'b'0 &  right &  left & !twice
-    # pg02_l & !'b'0 &  right &  left &  twice;
+regbus02_l = ad02_l & !right & !left & !twice
+           # ad08_l & !right & !left & twice
+           # ad03_l & !right & left & !twice
+           # ad04_l & !right & left & twice
+           # ad01_l & right & !left & !twice
+           # ad00_l & right & !left & twice
+           # and02_l & right & left & !twice
+           # pg02_l & right & left & twice;
 regbus02 = !regbus02_l;
 
 /* e17: dec8271 */
@@ -521,14 +513,14 @@ ac04_11eq0_l = !(n_t_31x & n_t_29x & n_t_28x & n_t_30x);
 mq00_03eq0_l = !(mq03_l & mq02_l & mq00_l & mq01_l);
 
 /* e19: sn74153 */
-n_t_21x = !'b'0 & ( !pad{1}&!en2&pc02_l
-                     # !pad{1}& en2&md02_l
-                     #  pad{1}&!en2&mq02_l
-                     #  pad{1}& en2&ma02_l);
-n_t_13x = !'b'0 & ( !pad{1}&!en2&pc03_l
-                      # !pad{1}& en2&md03_l
-                      #  pad{1}&!en2&mq03_l
-                      #  pad{1}& en2&ma03_l);
+n_t_21x = (!en1 & !en2 & pc02_l
+                # !en1 & en2 & md02_l
+                # en1 & !en2 & mq02_l
+                # en1 & en2 & ma02_l);
+n_t_13x = (!en1 & !en2 & pc03_l
+                # !en1 & en2 & md03_l
+                # en1 & !en2 & mq03_l
+                # en1 & en2 & ma03_l);
 
 /* e20: dec8271 */
 pc03_l.ar = !n3a;
@@ -549,14 +541,14 @@ pc01_l.d = regbus01_l & n3a
 pc01_l.ck = !pc_load_l;
 
 /* e21: sn74151 */
-regbus03_l = ad03_l & !'b'0 & !right & !left & !twice
-    # ad09_l  & !'b'0 & !right & !left &  twice
-    # ad04_l  & !'b'0 & !right &  left & !twice
-    # ad05_l  & !'b'0 & !right &  left &  twice
-    # ad02_l & !'b'0 &  right & !left & !twice
-    # ad01_l & !'b'0 &  right & !left &  twice
-    # and03_l & !'b'0 &  right &  left & !twice
-    # pg03_l & !'b'0 &  right &  left &  twice;
+regbus03_l = ad03_l & !right & !left & !twice
+           # ad09_l & !right & !left & twice
+           # ad04_l & !right & left & !twice
+           # ad05_l & !right & left & twice
+           # ad02_l & right & !left & !twice
+           # ad01_l & right & !left & twice
+           # and03_l & right & left & !twice
+           # pg03_l & right & left & twice;
 regbus03 = !regbus03_l;
 
 /* e22: n8881n */
@@ -566,14 +558,14 @@ regbus03 = !regbus03_l;
 /* ma05_l = !(n_t_1x & cpma5); */
 
 /* e23: sn74151 */
-regbus04_l = ad04_l & !'b'0 & !right & !left & !twice
-    # ad10_l  & !'b'0 & !right & !left &  twice
-    # ad05_l  & !'b'0 & !right &  left & !twice
-    # ad06_l  & !'b'0 & !right &  left &  twice
-    # ad03_l & !'b'0 &  right & !left & !twice
-    # ad02_l & !'b'0 &  right & !left &  twice
-    # and04_l & !'b'0 &  right &  left & !twice
-    # pg04_l & !'b'0 &  right &  left &  twice;
+regbus04_l = ad04_l & !right & !left & !twice
+           # ad10_l & !right & !left & twice
+           # ad05_l & !right & left & !twice
+           # ad06_l & !right & left & twice
+           # ad03_l & right & !left & !twice
+           # ad02_l & right & !left & twice
+           # and04_l & right & left & !twice
+           # pg04_l & right & left & twice;
 regbus04 = !regbus04_l;
 
 /* e24: dec8271 */
@@ -613,8 +605,7 @@ cpma5.d = regbus05 & n3a
 cpma5.ck = !cpma_load_l;
 
 /* e26: mc8266 */
-pg04_l = !(!ma04_l & !pagez
-         # pagez & !pagez);
+pg04_l = !(!ma04_l & !pagez);
 
 /* e27: n8881n */
 /* md07_l = !(mb07 & n_t_12x); */
@@ -623,14 +614,14 @@ pg04_l = !(!ma04_l & !pagez
 /* md05_l = !(n_t_12x & mb05); */
 
 /* e28: sn74151 */
-regbus05_l = ad05_l & !'b'0 & !right & !left & !twice
-    # ad11_l  & !'b'0 & !right & !left &  twice
-    # ad06_l  & !'b'0 & !right &  left & !twice
-    # ad07_l  & !'b'0 & !right &  left &  twice
-    # ad04_l & !'b'0 &  right & !left & !twice
-    # ad03_l & !'b'0 &  right & !left &  twice
-    # and05_l & !'b'0 &  right &  left & !twice
-    # md05_l & !'b'0 &  right &  left &  twice;
+regbus05_l = ad05_l & !right & !left & !twice
+           # ad11_l & !right & !left & twice
+           # ad06_l & !right & left & !twice
+           # ad07_l & !right & left & twice
+           # ad04_l & right & !left & !twice
+           # ad03_l & right & !left & twice
+           # and05_l & right & left & !twice
+           # md05_l & right & left & twice;
 regbus05 = !regbus05_l;
 
 /* e29: dec8271 */
@@ -652,28 +643,28 @@ ac04.d = regbus04 & n3b
 ac04.ck = !ac_load_l;
 
 /* e30: sn74153 */
-n_t_36x = !'b'0 & ( !pad{1}&!en2&pc04_l
-                     # !pad{1}& en2&md04_l
-                     #  pad{1}&!en2&mq04_l
-                     #  pad{1}& en2&ma04_l);
-n_t_37x = !'b'0 & ( !pad{1}&!en2&pc05_l
-                      # !pad{1}& en2&md05_l
-                      #  pad{1}&!en2&mq05_l
-                      #  pad{1}& en2&ma05_l);
+n_t_36x = (!en1 & !en2 & pc04_l
+                # !en1 & en2 & md04_l
+                # en1 & !en2 & mq04_l
+                # en1 & en2 & ma04_l);
+n_t_37x = (!en1 & !en2 & pc05_l
+                # !en1 & en2 & md05_l
+                # en1 & !en2 & mq05_l
+                # en1 & en2 & ma05_l);
 
 /* e31: sn7487 */
 b04_l = data_t & !data_f
-      # data_f & data04
-      # !data_f & !data04;
+      # !data_t & data_f & data04
+      # !data_t & !data_f & !data04;
 b07_l = data_t & !data_f
-      # data_f & data07
-      # !data_f & !data07;
+      # !data_t & data_f & data07
+      # !data_t & !data_f & !data07;
 b06_l = data_t & !data_f
-      # data_f & data06
-      # !data_f & !data06;
+      # !data_t & data_f & data06
+      # !data_t & !data_f & !data06;
 b05_l = data_t & !data_f
-      # data_f & data05
-      # !data_f & !data05;
+      # !data_t & data_f & data05
+      # !data_t & !data_f & !data05;
 
 /* e32: dec8235 */
 /* data07 = !(!mq07_l & !mq2bus_l
@@ -686,14 +677,14 @@ b05_l = data_t & !data_f
        # ac05 & !ac2bus_l); */
 
 /* e33: sn74151 */
-regbus06_l = ad06_l & !'b'0 & !right & !left & !twice
-    # ad00_l  & !'b'0 & !right & !left &  twice
-    # ad07_l  & !'b'0 & !right &  left & !twice
-    # ad08_l  & !'b'0 & !right &  left &  twice
-    # ad05_l & !'b'0 &  right & !left & !twice
-    # ad04_l & !'b'0 &  right & !left &  twice
-    # and06_l & !'b'0 &  right &  left & !twice
-    # md06_l & !'b'0 &  right &  left &  twice;
+regbus06_l = ad06_l & !right & !left & !twice
+           # ad00_l & !right & !left & twice
+           # ad07_l & !right & left & !twice
+           # ad08_l & !right & left & twice
+           # ad05_l & right & !left & !twice
+           # ad04_l & right & !left & twice
+           # and06_l & right & left & !twice
+           # md06_l & right & left & twice;
 regbus06 = !regbus06_l;
 
 /* e34: mc8266 */
@@ -713,14 +704,10 @@ and07_l = !(mb07 & ac07);
 and06_l = !(mb06 & ac06);
 
 /* e36: mc8266 */
-a06_l = !(!n_t_39x & !en0
-        # n_t_39x & en0 & !en0);
-a07_l = !(!n_t_38x & !en0
-        # n_t_38x & en0 & !en0);
-a05_l = !(!n_t_37x & !en0
-        # n_t_37x & en0 & !en0);
-a04_l = !(!n_t_36x & !en0
-        # n_t_36x & en0 & !en0);
+a06_l = !(!n_t_39x & !en0);
+a07_l = !(!n_t_38x & !en0);
+a05_l = !(!n_t_37x & !en0);
+a04_l = !(!n_t_36x & !en0);
 
 /* e37: sn7483 */
 ad07_l = a07_l
@@ -728,35 +715,35 @@ ad07_l = a07_l
        $ carry08_l;
 gdollar_3 = a07_l & b07_l
           # a07_l & carry08_l
-          # pad{11} & carry08_l;
+          # b07_l & carry08_l;
 ad06_l = a06_l
        $ b06_l
        $ gdollar_3;
 gdollar_4 = a06_l & b06_l
           # a06_l & gdollar_3
-          # pad{7} & gdollar_3;
+          # b06_l & gdollar_3;
 ad05_l = b05_l
        $ a05_l
        $ gdollar_4;
 gdollar_5 = b05_l & a05_l
           # b05_l & gdollar_4
-          # pad{4} & gdollar_4;
+          # a05_l & gdollar_4;
 ad04_l = b04_l
        $ a04_l
        $ gdollar_5;
 carry04_l = b04_l & a04_l
           # b04_l & gdollar_5
-          # pad{16} & gdollar_5;
+          # a04_l & gdollar_5;
 
 /* e38: sn74151 */
-regbus07_l = ad07_l & !'b'0 & !right & !left & !twice
-    # ad01_l  & !'b'0 & !right & !left &  twice
-    # ad08_l  & !'b'0 & !right &  left & !twice
-    # ad09_l  & !'b'0 & !right &  left &  twice
-    # ad06_l & !'b'0 &  right & !left & !twice
-    # ad05_l & !'b'0 &  right & !left &  twice
-    # and07_l & !'b'0 &  right &  left & !twice
-    # md07_l & !'b'0 &  right &  left &  twice;
+regbus07_l = ad07_l & !right & !left & !twice
+           # ad01_l & !right & !left & twice
+           # ad08_l & !right & left & !twice
+           # ad09_l & !right & left & twice
+           # ad06_l & right & !left & !twice
+           # ad05_l & right & !left & twice
+           # and07_l & right & left & !twice
+           # md07_l & right & left & twice;
 regbus07 = !regbus07_l;
 
 /* e39: dec8271 */
@@ -792,14 +779,14 @@ n_t_29x = !(ac07
           # ac06);
 
 /* e41: sn74153 */
-n_t_39x = !'b'0 & ( !pad{1}&!en2&pc06_l
-                     # !pad{1}& en2&md06_l
-                     #  pad{1}&!en2&mq06_l
-                     #  pad{1}& en2&ma06_l);
-n_t_38x = !'b'0 & ( !pad{1}&!en2&pc07_l
-                      # !pad{1}& en2&md07_l
-                      #  pad{1}&!en2&mq07_l
-                      #  pad{1}& en2&ma07_l);
+n_t_39x = (!en1 & !en2 & pc06_l
+                # !en1 & en2 & md06_l
+                # en1 & !en2 & mq06_l
+                # en1 & en2 & ma06_l);
+n_t_38x = (!en1 & !en2 & pc07_l
+                # !en1 & en2 & md07_l
+                # en1 & !en2 & mq07_l
+                # en1 & en2 & ma07_l);
 
 /* e42: dec8271 */
 pc07_l.ar = !n3a;
@@ -820,14 +807,14 @@ pc05_l.d = regbus05_l & n3a
 pc05_l.ck = !pc_load_l;
 
 /* e43: sn74151 */
-regbus08_l = ad08_l & !'b'0 & !right & !left & !twice
-    # ad02_l  & !'b'0 & !right & !left &  twice
-    # ad09_l  & !'b'0 & !right &  left & !twice
-    # ad10_l  & !'b'0 & !right &  left &  twice
-    # ad07_l & !'b'0 &  right & !left & !twice
-    # ad06_l & !'b'0 &  right & !left &  twice
-    # and08_l & !'b'0 &  right &  left & !twice
-    # md08_l & !'b'0 &  right &  left &  twice;
+regbus08_l = ad08_l & !right & !left & !twice
+           # ad02_l & !right & !left & twice
+           # ad09_l & !right & left & !twice
+           # ad10_l & !right & left & twice
+           # ad07_l & right & !left & !twice
+           # ad06_l & right & !left & twice
+           # and08_l & right & left & !twice
+           # md08_l & right & left & twice;
 regbus08 = !regbus08_l;
 
 /* e44: n8881n */
@@ -876,14 +863,14 @@ pc11_l.d = regbus11_l & n3a
 pc11_l.ck = !pc_load_l;
 
 /* e48: sn74151 */
-regbus09_l = ad09_l & !'b'0 & !right & !left & !twice
-    # ad03_l  & !'b'0 & !right & !left &  twice
-    # ad10_l  & !'b'0 & !right &  left & !twice
-    # ad11_l  & !'b'0 & !right &  left &  twice
-    # ad08_l & !'b'0 &  right & !left & !twice
-    # ad07_l & !'b'0 &  right & !left &  twice
-    # and09_l & !'b'0 &  right &  left & !twice
-    # md09_l & !'b'0 &  right &  left &  twice;
+regbus09_l = ad09_l & !right & !left & !twice
+           # ad03_l & !right & !left & twice
+           # ad10_l & !right & left & !twice
+           # ad11_l & !right & left & twice
+           # ad08_l & right & !left & !twice
+           # ad07_l & right & !left & twice
+           # and09_l & right & left & !twice
+           # md09_l & right & left & twice;
 regbus09 = !regbus09_l;
 
 /* e49: n8881n */
@@ -911,14 +898,14 @@ mb08.d = regbus08 & n3b
 mb08.ck = !mb_load_l;
 
 /* e51: sn74153 */
-n_t_10x = !'b'0 & ( !pad{1}&!en2&pc08_l
-                     # !pad{1}& en2&md08_l
-                     #  pad{1}&!en2&mq08_l
-                     #  pad{1}& en2&ma08_l);
-n_t_40x = !'b'0 & ( !pad{1}&!en2&pc09_l
-                      # !pad{1}& en2&md09_l
-                      #  pad{1}&!en2&mq09_l
-                      #  pad{1}& en2&ma09_l);
+n_t_10x = (!en1 & !en2 & pc08_l
+                # !en1 & en2 & md08_l
+                # en1 & !en2 & mq08_l
+                # en1 & en2 & ma08_l);
+n_t_40x = (!en1 & !en2 & pc09_l
+                # !en1 & en2 & md09_l
+                # en1 & !en2 & mq09_l
+                # en1 & en2 & ma09_l);
 
 /* e52: sn7483 */
 ad11_l = a11_l
@@ -926,35 +913,35 @@ ad11_l = a11_l
        $ carry_in_l;
 gdollar_6 = a11_l & b11_l
           # a11_l & carry_in_l
-          # pad{11} & carry_in_l;
+          # b11_l & carry_in_l;
 ad10_l = a10_l
        $ b10_l
        $ gdollar_6;
 gdollar_7 = a10_l & b10_l
           # a10_l & gdollar_6
-          # pad{7} & gdollar_6;
+          # b10_l & gdollar_6;
 ad09_l = b09_l
        $ a09_l
        $ gdollar_7;
 gdollar_8 = b09_l & a09_l
           # b09_l & gdollar_7
-          # pad{4} & gdollar_7;
+          # a09_l & gdollar_7;
 ad08_l = a08_l
        $ b08_l
        $ gdollar_8;
 carry08_l = a08_l & b08_l
           # a08_l & gdollar_8
-          # pad{16} & gdollar_8;
+          # b08_l & gdollar_8;
 
 /* e53: sn74151 */
-regbus10_l = ad10_l & !'b'0 & !right & !left & !twice
-    # ad04_l  & !'b'0 & !right & !left &  twice
-    # ad11_l  & !'b'0 & !right &  left & !twice
-    # adlk_l  & !'b'0 & !right &  left &  twice
-    # ad09_l & !'b'0 &  right & !left & !twice
-    # ad08_l & !'b'0 &  right & !left &  twice
-    # and10_l & !'b'0 &  right &  left & !twice
-    # md10_l & !'b'0 &  right &  left &  twice;
+regbus10_l = ad10_l & !right & !left & !twice
+           # ad04_l & !right & !left & twice
+           # ad11_l & !right & left & !twice
+           # adlk_l & !right & left & twice
+           # ad09_l & right & !left & !twice
+           # ad08_l & right & !left & twice
+           # and10_l & right & left & !twice
+           # md10_l & right & left & twice;
 regbus10 = !regbus10_l;
 
 /* e54: dec8271 */
@@ -998,38 +985,34 @@ ac08.d = regbus08 & n3b
 ac08.ck = !ac_load_l;
 
 /* e56: mc8266 */
-a11_l = !(!n_t_43x & !en0
-        # n_t_43x & en0 & !en0);
-a10_l = !(!n_t_42x & !en0
-        # n_t_42x & en0 & !en0);
-a08_l = !(!n_t_10x & !en0
-        # n_t_10x & en0 & !en0);
-a09_l = !(!n_t_40x & !en0
-        # n_t_40x & en0 & !en0);
+a11_l = !(!n_t_43x & !en0);
+a10_l = !(!n_t_42x & !en0);
+a08_l = !(!n_t_10x & !en0);
+a09_l = !(!n_t_40x & !en0);
 
 /* e57: sn7487 */
 b08_l = data_t & !data_f
-      # data_f & data08
-      # !data_f & !data08;
+      # !data_t & data_f & data08
+      # !data_t & !data_f & !data08;
 b11_l = data_t & !data_f
-      # data_f & data11
-      # !data_f & !data11;
+      # !data_t & data_f & data11
+      # !data_t & !data_f & !data11;
 b10_l = data_t & !data_f
-      # data_f & data10
-      # !data_f & !data10;
+      # !data_t & data_f & data10
+      # !data_t & !data_f & !data10;
 b09_l = data_t & !data_f
-      # data_f & data09
-      # !data_f & !data09;
+      # !data_t & data_f & data09
+      # !data_t & !data_f & !data09;
 
 /* e58: sn74151 */
-regbus11_l = ad11_l & !'b'0 & !right & !left & !twice
-    # ad05_l  & !'b'0 & !right & !left &  twice
-    # adlk_l  & !'b'0 & !right &  left & !twice
-    # ad00_l  & !'b'0 & !right &  left &  twice
-    # ad10_l & !'b'0 &  right & !left & !twice
-    # ad09_l & !'b'0 &  right & !left &  twice
-    # and11_l & !'b'0 &  right &  left & !twice
-    # md11_l & !'b'0 &  right &  left &  twice;
+regbus11_l = ad11_l & !right & !left & !twice
+           # ad05_l & !right & !left & twice
+           # adlk_l & !right & left & !twice
+           # ad00_l & !right & left & twice
+           # ad10_l & right & !left & !twice
+           # ad09_l & right & !left & twice
+           # and11_l & right & left & !twice
+           # md11_l & right & left & twice;
 regbus11 = !regbus11_l;
 
 /* e59: mc8266 */
@@ -1059,14 +1042,14 @@ and11_l = !(ac11 & mb11);
 and10_l = !(ac10 & mb10);
 
 /* e62: sn74153 */
-n_t_42x = !'b'0 & ( !pad{1}&!en2&pc10_l
-                     # !pad{1}& en2&md10_l
-                     #  pad{1}&!en2&mq10_l
-                     #  pad{1}& en2&ma10_l);
-n_t_43x = !'b'0 & ( !pad{1}&!en2&pc11_l
-                      # !pad{1}& en2&md11_l
-                      #  pad{1}&!en2&mq11_l
-                      #  pad{1}& en2&ma11_l);
+n_t_42x = (!en1 & !en2 & pc10_l
+                # !en1 & en2 & md10_l
+                # en1 & !en2 & mq10_l
+                # en1 & en2 & ma10_l);
+n_t_43x = (!en1 & !en2 & pc11_l
+                # !en1 & en2 & md11_l
+                # en1 & !en2 & mq11_l
+                # en1 & en2 & ma11_l);
 
 /* e63: sn74h04 */
 n_t_5x = !md_dir_l;
@@ -1086,64 +1069,64 @@ twice = !twice_l;
 /* Open collector 'wire-or's */
 property atmel {open_collector= data00};
 !data00 = (!mq00_l & !mq2bus_l
-       # ac00 & !ac2bus_l);
+         # ac00 & !ac2bus_l);
 data00.oe = (!mq00_l & !mq2bus_l
-       # ac00 & !ac2bus_l);
+           # ac00 & !ac2bus_l);
 property atmel {open_collector= data01};
 !data01 = (!mq01_l & !mq2bus_l
-       # ac01 & !ac2bus_l);
+         # ac01 & !ac2bus_l);
 data01.oe = (!mq01_l & !mq2bus_l
-       # ac01 & !ac2bus_l);
+           # ac01 & !ac2bus_l);
 property atmel {open_collector= data02};
 !data02 = (!mq02_l & !mq2bus_l
-       # ac02 & !ac2bus_l);
+         # ac02 & !ac2bus_l);
 data02.oe = (!mq02_l & !mq2bus_l
-       # ac02 & !ac2bus_l);
+           # ac02 & !ac2bus_l);
 property atmel {open_collector= data03};
 !data03 = (!mq03_l & !mq2bus_l
-       # ac03 & !ac2bus_l);
+         # ac03 & !ac2bus_l);
 data03.oe = (!mq03_l & !mq2bus_l
-       # ac03 & !ac2bus_l);
+           # ac03 & !ac2bus_l);
 property atmel {open_collector= data04};
 !data04 = (!mq04_l & !mq2bus_l
-       # ac04 & !ac2bus_l);
+         # ac04 & !ac2bus_l);
 data04.oe = (!mq04_l & !mq2bus_l
-       # ac04 & !ac2bus_l);
+           # ac04 & !ac2bus_l);
 property atmel {open_collector= data05};
 !data05 = (!mq05_l & !mq2bus_l
-       # ac05 & !ac2bus_l);
+         # ac05 & !ac2bus_l);
 data05.oe = (!mq05_l & !mq2bus_l
-       # ac05 & !ac2bus_l);
+           # ac05 & !ac2bus_l);
 property atmel {open_collector= data06};
 !data06 = (!mq06_l & !mq2bus_l
-       # ac06 & !ac2bus_l);
+         # ac06 & !ac2bus_l);
 data06.oe = (!mq06_l & !mq2bus_l
-       # ac06 & !ac2bus_l);
+           # ac06 & !ac2bus_l);
 property atmel {open_collector= data07};
 !data07 = (!mq07_l & !mq2bus_l
-       # ac07 & !ac2bus_l);
+         # ac07 & !ac2bus_l);
 data07.oe = (!mq07_l & !mq2bus_l
-       # ac07 & !ac2bus_l);
+           # ac07 & !ac2bus_l);
 property atmel {open_collector= data08};
 !data08 = (!mq08_l & !mq2bus_l
-       # ac08 & !ac2bus_l);
+         # ac08 & !ac2bus_l);
 data08.oe = (!mq08_l & !mq2bus_l
-       # ac08 & !ac2bus_l);
+           # ac08 & !ac2bus_l);
 property atmel {open_collector= data09};
 !data09 = (!mq09_l & !mq2bus_l
-       # ac09 & !ac2bus_l);
+         # ac09 & !ac2bus_l);
 data09.oe = (!mq09_l & !mq2bus_l
-       # ac09 & !ac2bus_l);
+           # ac09 & !ac2bus_l);
 property atmel {open_collector= data10};
 !data10 = (!mq10_l & !mq2bus_l
-       # ac10 & !ac2bus_l);
+         # ac10 & !ac2bus_l);
 data10.oe = (!mq10_l & !mq2bus_l
-       # ac10 & !ac2bus_l);
+           # ac10 & !ac2bus_l);
 property atmel {open_collector= data11};
 !data11 = (!mq11_l & !mq2bus_l
-       # ac11 & !ac2bus_l);
+         # ac11 & !ac2bus_l);
 data11.oe = (!mq11_l & !mq2bus_l
-       # ac11 & !ac2bus_l);
+           # ac11 & !ac2bus_l);
 property atmel {open_collector= ma00_l};
 !ma00_l = (n_t_1x & cpma0);
 ma00_l.oe = (n_t_1x & cpma0);

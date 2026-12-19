@@ -16,7 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v;
 
 /* Output Pins */
 pin = d1;
@@ -92,10 +91,10 @@ $ENDIF
 /* c12: c_us */
 
 /* e1: sn7400 */
-h2 = !(n3v & h1);
-f2 = !(n3v & f1);
-e2 = !(e1 & n3v);
-d2 = !(d1 & n3v);
+h2 = !h1;
+f2 = !f1;
+e2 = !e1;
+d2 = !d1;
 
 /* e2: sn7420 */
 e1 = !(n_t_25x & n_t_8x & n_t_9x & n_t_5x);
@@ -110,39 +109,40 @@ l1 = !(n_t_25x & n_t_11x & n_t_24x & n_t_5x);
 h1 = !(n_t_5x & n_t_24x & n_t_11x & n_t_10x);
 
 /* e5: sn7400 */
-n2 = !(n3v & n1);
-m2 = !(n3v & m1);
-l2 = !(l1 & n3v);
-j2 = !(j1 & n3v);
+n2 = !n1;
+m2 = !m1;
+l2 = !l1;
+j2 = !j1;
 
 /* e6: sn7420 */
 n1 = !(n_t_25x & n_t_8x & n_t_24x & n_t_5x);
 j1 = !(n_t_5x & n_t_24x & n_t_8x & n_t_10x);
 
 /* e7: sn7420 */
-p1 = !(n_t_10x & n3v & n_t_4x & n_t_12x);
-r1 = !(n_t_12x & n_t_4x & n_t_25x & n3v);
+p1 = !(n_t_10x & n_t_4x & n_t_12x);
+r1 = !(n_t_12x & n_t_4x & n_t_25x);
 
 /* e8: sn7420 */
 n_t_6x = !(n_t_7x & s2 & s1 & t2);
-n_t_2x = !(t2 & s1 & s2 & n3v);
+n_t_2x = !(t2 & s1 & s2);
 
 /* e9: sn7400 */
-n_t_7x = !(n3v & u1);
-n_t_10x = !(n3v & v1);
-n_t_8x = !(v2 & n3v);
-n_t_9x = !(u2 & n3v);
+n_t_7x = !u1;
+n_t_10x = !v1;
+n_t_8x = !v2;
+n_t_9x = !u2;
 
 /* e10: sn7400 */
-n_t_5x = !(n3v & n_t_6x);
-n_t_4x = !(n3v & n_t_2x);
-r2 = !(r1 & n3v);
-p2 = !(p1 & n3v);
+n_t_5x = !n_t_6x;
+n_t_4x = !n_t_2x;
+r2 = !r1;
+p2 = !p1;
 
 /* e11: sn7400 */
-n_t_24x = !(n3v & n_t_9x);
-n_t_25x = !(n3v & n_t_10x);
-n_t_11x = !(n_t_8x & n3v);
-n_t_12x = !(n_t_7x & n3v);
+n_t_24x = !n_t_9x;
+n_t_25x = !n_t_10x;
+n_t_11x = !n_t_8x;
+n_t_12x = !n_t_7x;
 
 /* Open collector 'wire-or's */
+

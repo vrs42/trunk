@@ -31,7 +31,7 @@
 // c24: cpol_use 
 // c25: c_us 
 // e1: sn7400 
-module m1502x (aa1, ab1, ac1, ad1, ad2, ae1, ae2, af1, af2, ah1, ah2, aj1, aj2, ak1, ak2, al2, am1, am2, an1, an2, ap1, ap2, ar1, as1, as2, at2, au2, av1, av2, b, ba1, bb, bb1, bc1, bd1, bd2, be1, be2, bf1, bf2, bh1, bh2, bj1, bj2, bk1, bk2, bl1, bl2, bm1, bm2, bn1, bn2, bp1, bp2, br1, br2, bs1, bs2, bt2, bu1, bu2, bv1, bv2, d, dd, f, ff, j, jj, l, ll, n, n3v3, nn, r, rr, t, tt, v, vv, x, z);
+module m1502x (aa1, ab1, ac1, ad1, ad2, ae1, ae2, af1, af2, ah1, ah2, aj1, aj2, ak1, ak2, al2, am1, am2, an1, an2, ap1, ap2, ar1, as1, as2, at2, au2, av1, av2, b, ba1, bb, bb1, bc1, bd1, bd2, be1, be2, bf1, bf2, bh1, bh2, bj1, bj2, bk1, bk2, bl1, bl2, bm1, bm2, bn1, bn2, bp1, bp2, br1, br2, bs1, bs2, bt2, bu1, bu2, bv1, bv2, d, dd, f, ff, j, jj, l, ll, n, n3v3, nn, r, rr, t, tt, v, vv);
 input aa1;
 input ab1;
 input ac1;
@@ -112,8 +112,6 @@ output t;
 output tt;
 output v;
 output vv;
-output x;
-output z;
 
 reg n_t_100x_m;
 reg n_t_102x_m;
@@ -197,7 +195,7 @@ always @(bj2, as1clr_l, aj1)
   if (~as1clr_l) begin
     n_t_56x_m <= 1'b1;
   end else
-  if (~(bj2)) begin
+  if (~bj2) begin
     n_t_56x_m <= aj1;
   end
 always @(bj2, as1clr_l, n_t_56x_m)
@@ -225,7 +223,7 @@ always @(ba1clk, ba1clr_l, n3v3, aj2)
   if (~n3v3) begin
     n_t_89x_m <= 1'b1;
   end else
-  if (~(ba1clk)) begin
+  if (~ba1clk) begin
     n_t_89x_m <= ~aj2;
   end
 always @(ba1clk, ba1clr_l, n3v3, n_t_89x_m)
@@ -246,7 +244,7 @@ always @(an1clk, an1clr_l, n3v3, ak1)
   if (~n3v3) begin
     n_t_90x_m <= 1'b1;
   end else
-  if (~(an1clk)) begin
+  if (~an1clk) begin
     n_t_90x_m <= ~ak1;
   end
 always @(an1clk, an1clr_l, n3v3, n_t_90x_m)
@@ -307,7 +305,7 @@ always @(lclk, dataclr_l, be1)
   if (~dataclr_l) begin
     n_t_109x_m <= 1'b0;
   end else
-  if (~(lclk)) begin
+  if (~lclk) begin
     n_t_109x_m <= ~be1;
   end
 always @(lclk, dataclr_l, n_t_109x_m)
@@ -322,7 +320,7 @@ always @(lclk, dataclr_l, bd1)
   if (~dataclr_l) begin
     n_t_111x_m <= 1'b0;
   end else
-  if (~(lclk)) begin
+  if (~lclk) begin
     n_t_111x_m <= ~bd1;
   end
 always @(lclk, dataclr_l, n_t_111x_m)
@@ -337,7 +335,7 @@ always @(lclk, dataclr_l, bf1)
   if (~dataclr_l) begin
     n_t_108x_m <= 1'b0;
   end else
-  if (~(lclk)) begin
+  if (~lclk) begin
     n_t_108x_m <= ~bf1;
   end
 always @(lclk, dataclr_l, n_t_108x_m)
@@ -352,7 +350,7 @@ always @(lclk, dataclr_l, bh1)
   if (~dataclr_l) begin
     n_t_112x_m <= 1'b0;
   end else
-  if (~(lclk)) begin
+  if (~lclk) begin
     n_t_112x_m <= ~bh1;
   end
 always @(lclk, dataclr_l, n_t_112x_m)
@@ -368,7 +366,7 @@ always @(hclk, dataclr_l, bc1)
   if (~dataclr_l) begin
     n_t_124x_m <= 1'b0;
   end else
-  if (~(hclk)) begin
+  if (~hclk) begin
     n_t_124x_m <= ~bc1;
   end
 always @(hclk, dataclr_l, n_t_124x_m)
@@ -383,7 +381,7 @@ always @(hclk, dataclr_l, bb1)
   if (~dataclr_l) begin
     n_t_120x_m <= 1'b0;
   end else
-  if (~(hclk)) begin
+  if (~hclk) begin
     n_t_120x_m <= ~bb1;
   end
 always @(hclk, dataclr_l, n_t_120x_m)
@@ -398,7 +396,7 @@ always @(hclk, dataclr_l, bk1)
   if (~dataclr_l) begin
     n_t_123x_m <= 1'b0;
   end else
-  if (~(hclk)) begin
+  if (~hclk) begin
     n_t_123x_m <= ~bk1;
   end
 always @(hclk, dataclr_l, n_t_123x_m)
@@ -413,7 +411,7 @@ always @(hclk, dataclr_l, bj1)
   if (~dataclr_l) begin
     n_t_121x_m <= 1'b0;
   end else
-  if (~(hclk)) begin
+  if (~hclk) begin
     n_t_121x_m <= ~bj1;
   end
 always @(hclk, dataclr_l, n_t_121x_m)
@@ -436,7 +434,7 @@ always @(lclk, dataclr_l, bh2)
   if (~dataclr_l) begin
     n_t_102x_m <= 1'b0;
   end else
-  if (~(lclk)) begin
+  if (~lclk) begin
     n_t_102x_m <= ~bh2;
   end
 always @(lclk, dataclr_l, n_t_102x_m)
@@ -451,7 +449,7 @@ always @(lclk, dataclr_l, bf2)
   if (~dataclr_l) begin
     n_t_98x_m <= 1'b0;
   end else
-  if (~(lclk)) begin
+  if (~lclk) begin
     n_t_98x_m <= ~bf2;
   end
 always @(lclk, dataclr_l, n_t_98x_m)
@@ -466,7 +464,7 @@ always @(lclk, dataclr_l, bd2)
   if (~dataclr_l) begin
     n_t_110x_m <= 1'b0;
   end else
-  if (~(lclk)) begin
+  if (~lclk) begin
     n_t_110x_m <= ~bd2;
   end
 always @(lclk, dataclr_l, n_t_110x_m)
@@ -481,7 +479,7 @@ always @(lclk, dataclr_l, be2)
   if (~dataclr_l) begin
     n_t_113x_m <= 1'b0;
   end else
-  if (~(lclk)) begin
+  if (~lclk) begin
     n_t_113x_m <= ~be2;
   end
 always @(lclk, dataclr_l, n_t_113x_m)
@@ -497,7 +495,7 @@ always @(hclk, dataclr_l, bt2)
   if (~dataclr_l) begin
     n_t_100x_m <= 1'b0;
   end else
-  if (~(hclk)) begin
+  if (~hclk) begin
     n_t_100x_m <= ~bt2;
   end
 always @(hclk, dataclr_l, n_t_100x_m)
@@ -512,7 +510,7 @@ always @(hclk, dataclr_l, bv1)
   if (~dataclr_l) begin
     n_t_99x_m <= 1'b0;
   end else
-  if (~(hclk)) begin
+  if (~hclk) begin
     n_t_99x_m <= ~bv1;
   end
 always @(hclk, dataclr_l, n_t_99x_m)
@@ -527,7 +525,7 @@ always @(hclk, dataclr_l, ad1)
   if (~dataclr_l) begin
     n_t_122x_m <= 1'b0;
   end else
-  if (~(hclk)) begin
+  if (~hclk) begin
     n_t_122x_m <= ~ad1;
   end
 always @(hclk, dataclr_l, n_t_122x_m)
@@ -542,7 +540,7 @@ always @(hclk, dataclr_l, ac1)
   if (~dataclr_l) begin
     n_t_125x_m <= 1'b0;
   end else
-  if (~(hclk)) begin
+  if (~hclk) begin
     n_t_125x_m <= ~ac1;
   end
 always @(hclk, dataclr_l, n_t_125x_m)
@@ -554,10 +552,10 @@ always @(hclk, dataclr_l, n_t_125x_m)
   end
 assign bn1_l = ~n_t_125x;
 // open collector 'wire-or's 
-assign al2 = (am2 & ak2)? 1'b0: 1'bz;
-assign ap2 = (ak2 & an2)? 1'b0: 1'bz;
-assign av1 = (at2 & as2)? 1'b0: 1'bz;
-assign av2 = (au2 & at2)? 1'b0: 1'bz;
+assign al2 = am2 & ak2? 1'b0: 1'bz;
+assign ap2 = ak2 & an2? 1'b0: 1'bz;
+assign av1 = at2 & as2? 1'b0: 1'bz;
+assign av2 = au2 & at2? 1'b0: 1'bz;
 assign b = n_t_100x? ~n_t_100x: 1'bz;
 assign bb = n_t_90x? ~n_t_90x: 1'bz;
 assign d = n_t_122x? ~n_t_122x: 1'bz;

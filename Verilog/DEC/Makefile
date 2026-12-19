@@ -28,3 +28,7 @@ all:	$(ALL)
 %.v: %X.PLD $(BIN)/cupl2v.pl
 	$(BIN)/cupl2v.pl $< >vv || (rm vv; exit 1)
 	mv vv $@
+
+noLogic.v:
+noModule.v:
+nonDEC.v:

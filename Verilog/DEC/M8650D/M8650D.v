@@ -73,8 +73,7 @@
 // c66: cpol_use 
 // c67: c_us 
 // e1: sp380n 
-module m8650d (n3v3, n_t_103x, n_t_128x, n_t_152x, n_t_165x, n_t_1x, n_t_32x, n_t_3x, n_t_50x, n_t_58x, n_t_74x, n_t_77x, n_t_84x, n_t_86x, n_t_90x, n_t_95x, n_t_96x, stp_mark, tx_rate, bd1200, bd150, bd2400, bd300, bd600, c0_l, c1_l, data04_l, data05_l, data06_l, data07_l, data08_l, data09_l, data10_l, data11_l, dotpc_l, eia_in, eia_out, initialize, int_enab, int_rqst_l, internal_io_l, io_pause_l, line, line_l, md03, md04, md05, md06, md07, md08, md09, md10, md11, n15v, n_t_119x, n_t_146x, n_t_161x, n_t_162x, n_t_27x, n_t_30x, n_t_45x, n_t_59x, n_t_83x, n_t_89x, n_t_92x, n_t_93x, power_ok, r_run_l, reader_run, reader_run_or, rtsdtr, rx20ma_data, rx_20ma, rx_20ma_or, rx_active, rx_data, rx_rate, serial_in, skip_l, testp4, tp3, tx_20ma, tx_20ma_or, tx_active, tx_div_l, tx_sel_l);
-input n3v3;
+module m8650d (n_t_103x, n_t_128x, n_t_152x, n_t_165x, n_t_1x, n_t_32x, n_t_3x, n_t_50x, n_t_58x, n_t_74x, n_t_84x, n_t_86x, n_t_90x, n_t_95x, n_t_96x, stp_mark, tx_rate, bd1200, bd150, bd2400, bd300, bd600, c0_l, c1_l, data04_l, data05_l, data06_l, data07_l, data08_l, data09_l, data10_l, data11_l, dotpc_l, initialize, int_enab, int_rqst_l, internal_io_l, io_pause_l, line, line_l, md03, md04, md05, md06, md07, md08, md09, md10, md11, n_t_119x, n_t_146x, n_t_161x, n_t_162x, n_t_27x, n_t_30x, n_t_45x, n_t_59x, n_t_83x, n_t_89x, n_t_92x, n_t_93x, power_ok, r_run_l, rx20ma_data, rx_active, rx_data, rx_rate, serial_in, skip_l, testp4, tp3, tx_active, tx_div_l, tx_sel_l);
 input n_t_103x;
 input n_t_128x;
 input n_t_152x;
@@ -85,7 +84,6 @@ input n_t_3x;
 input n_t_50x;
 input n_t_58x;
 input n_t_74x;
-output n_t_77x;
 input n_t_84x;
 input n_t_86x;
 input n_t_90x;
@@ -93,11 +91,11 @@ input n_t_95x;
 input n_t_96x;
 input stp_mark;
 input tx_rate;
-inout reg bd1200;
+output reg bd1200;
 output reg bd150;
-inout reg bd2400;
-inout reg bd300;
-inout reg bd600;
+output reg bd2400;
+output reg bd300;
+output reg bd600;
 output c0_l;
 output c1_l;
 inout data04_l;
@@ -109,14 +107,12 @@ inout data09_l;
 inout data10_l;
 inout data11_l;
 inout dotpc_l;
-output eia_in;
-output eia_out;
 input initialize;
 inout int_enab;
 output int_rqst_l;
 output internal_io_l;
 input io_pause_l;
-inout reg line;
+output reg line;
 output line_l;
 input md03;
 input md04;
@@ -127,13 +123,12 @@ input md08;
 input md09;
 input md10;
 input md11;
-output n15v;
-inout reg n_t_119x;
-inout reg n_t_146x;
+output reg n_t_119x;
+output reg n_t_146x;
 output n_t_161x;
 output reg n_t_162x;
 inout n_t_27x;
-inout reg n_t_30x;
+output reg n_t_30x;
 output n_t_45x;
 output n_t_59x;
 input n_t_83x;
@@ -142,30 +137,20 @@ output n_t_92x;
 output n_t_93x;
 input power_ok;
 output reg r_run_l;
-output reader_run;
-output reader_run_or;
-output rtsdtr;
 output rx20ma_data;
-output rx_20ma;
-output rx_20ma_or;
-inout reg rx_active;
+output reg rx_active;
 output rx_data;
-inout reg rx_rate;
+output reg rx_rate;
 input serial_in;
 inout skip_l;
 input testp4;
 input tp3;
-output tx_20ma;
-output tx_20ma_or;
 inout tx_active;
 inout tx_div_l;
 inout tx_sel_l;
 
 reg ck_pulse_m;
 reg enab_m;
-reg gdollar_4_m;
-reg gdollar_5_m;
-reg gdollar_6_m;
 reg gdollar_7_m;
 reg gdollar_8_m;
 reg int_enab_l_m;
@@ -173,15 +158,6 @@ reg last_unit_m;
 reg line_m;
 reg n_t_119x_m;
 reg n_t_146x_m;
-reg n_t_154x_m;
-reg n_t_30x_m;
-reg n_t_34x_m;
-reg n_t_35x_m;
-reg n_t_36x_m;
-reg n_t_37x_m;
-reg n_t_38x_m;
-reg n_t_39x_m;
-reg n_t_40x_m;
 reg n_t_43x_m;
 reg n_t_56x_m;
 reg n_t_60x_m;
@@ -196,7 +172,6 @@ reg p_pulse_l_m;
 reg r_run_l_m;
 reg rflg_l_m;
 reg rx_active_m;
-reg rx_div_m;
 reg spike_det_l_m;
 reg start_l_m;
 reg tflg_l_m;
@@ -316,81 +291,47 @@ assign n_t_45x = ~(io_pause_l
 // data05_l = !(n_t_34x & dokrs); 
 // data04_l = !(dokrs & n_t_30x); 
 // e3: sn7474 
-always @(rx_rate, n3v3, n3v3, n_t_76x)
-  if (~n3v3) begin
-    rx_div_m <= 1'b0;
-  end else
-  if (~n3v3) begin
-    rx_div_m <= 1'b1;
-  end else
-  if (~(rx_rate)) begin
-    rx_div_m <= n_t_76x;
-  end
-always @(rx_rate, n3v3, n3v3, rx_div_m)
-  if (~n3v3) begin
-    rx_div <= 1'b0;
-  end else
-  if (~n3v3) begin
-    rx_div <= 1'b1;
-  end else
+always @(posedge rx_rate)
   if (rx_rate) begin
-    rx_div <= rx_div_m;
+    rx_div <= n_t_76x;
   end
-always @(n_t_80x, rx_rate, n3v3, 1'b1)
+always @(n_t_80x, rx_rate)
   if (~rx_rate) begin
     ck_pulse_m <= 1'b0;
   end else
-  if (~n3v3) begin
-    ck_pulse_m <= 1'b1;
-  end else
-  if (~(~n_t_80x)) begin
+  if (n_t_80x) begin
     ck_pulse_m <= 1'b1;
   end
-always @(n_t_80x, rx_rate, n3v3, ck_pulse_m)
+always @(n_t_80x, rx_rate, ck_pulse_m)
   if (~rx_rate) begin
     ck_pulse <= 1'b0;
-  end else
-  if (~n3v3) begin
-    ck_pulse <= 1'b1;
   end else
   if (~n_t_80x) begin
     ck_pulse <= ck_pulse_m;
   end
 // e4: sn7474 
-always @(rx_div, n3v3, n_t_27x, n_t_43x)
-  if (~n3v3) begin
-    n_t_43x_m <= 1'b0;
-  end else
+always @(rx_div, n_t_27x, n_t_43x)
   if (~n_t_27x) begin
     n_t_43x_m <= 1'b1;
   end else
-  if (~(~rx_div)) begin
+  if (rx_div) begin
     n_t_43x_m <= ~n_t_43x;
   end
-always @(rx_div, n3v3, n_t_27x, n_t_43x_m)
-  if (~n3v3) begin
-    n_t_43x <= 1'b0;
-  end else
+always @(rx_div, n_t_27x, n_t_43x_m)
   if (~n_t_27x) begin
     n_t_43x <= 1'b1;
   end else
   if (~rx_div) begin
     n_t_43x <= n_t_43x_m;
   end
-always @(n_t_43x, n3v3, n_t_27x, n_t_75x)
-  if (~n3v3) begin
-    n_t_75x_m <= 1'b0;
-  end else
+always @(n_t_43x, n_t_27x, n_t_75x)
   if (~n_t_27x) begin
     n_t_75x_m <= 1'b1;
   end else
-  if (~(n_t_43x)) begin
+  if (~n_t_43x) begin
     n_t_75x_m <= ~n_t_75x;
   end
-always @(n_t_43x, n3v3, n_t_27x, n_t_75x_m)
-  if (~n3v3) begin
-    n_t_75x <= 1'b0;
-  end else
+always @(n_t_43x, n_t_27x, n_t_75x_m)
   if (~n_t_27x) begin
     n_t_75x <= 1'b1;
   end else
@@ -415,79 +356,35 @@ always @(negedge gdollar_1)
     bd2400 <= ~bd2400;
   end
 // e6: dec8271 
-always @(n_t_41x, n3v3, serial_in, p_pulse_l, n3v3, p_pulse_l, n_t_30x, n3v3, p_pulse_l)
-  if (~n3v3) begin
-    n_t_30x_m <= 1'b0;
-  end else
-  if (~(~n_t_41x)) begin
-    n_t_30x_m <= ~serial_in & p_pulse_l
-                    | n3v3 & ~p_pulse_l
-                    | n_t_30x & ~n3v3 & ~p_pulse_l;
-  end
-always @(n_t_41x, n3v3, n_t_30x_m)
-  if (~n3v3) begin
-    n_t_30x <= 1'b0;
-  end else
+always @(negedge n_t_41x)
   if (~n_t_41x) begin
-    n_t_30x <= n_t_30x_m;
+    n_t_30x <= ~serial_in & p_pulse_l
+                    | ~p_pulse_l;
   end
-always @(n_t_41x, n3v3, n_t_30x, p_pulse_l, n3v3, p_pulse_l, n_t_34x, n3v3, p_pulse_l)
-  if (~n3v3) begin
-    n_t_34x_m <= 1'b0;
-  end else
-  if (~(~n_t_41x)) begin
-    n_t_34x_m <= n_t_30x & p_pulse_l
-                    | n3v3 & ~p_pulse_l
-                    | n_t_34x & ~n3v3 & ~p_pulse_l;
-  end
-always @(n_t_41x, n3v3, n_t_34x_m)
-  if (~n3v3) begin
-    n_t_34x <= 1'b0;
-  end else
+always @(negedge n_t_41x)
   if (~n_t_41x) begin
-    n_t_34x <= n_t_34x_m;
+    n_t_34x <= n_t_30x & p_pulse_l
+                    | ~p_pulse_l;
   end
-always @(n_t_41x, n3v3, n_t_34x, p_pulse_l, n3v3, p_pulse_l, n_t_36x, n3v3, p_pulse_l)
-  if (~n3v3) begin
-    n_t_36x_m <= 1'b0;
-  end else
-  if (~(~n_t_41x)) begin
-    n_t_36x_m <= n_t_34x & p_pulse_l
-                    | n3v3 & ~p_pulse_l
-                    | n_t_36x & ~n3v3 & ~p_pulse_l;
-  end
-always @(n_t_41x, n3v3, n_t_36x_m)
-  if (~n3v3) begin
-    n_t_36x <= 1'b0;
-  end else
+always @(negedge n_t_41x)
   if (~n_t_41x) begin
-    n_t_36x <= n_t_36x_m;
+    n_t_36x <= n_t_34x & p_pulse_l
+                    | ~p_pulse_l;
   end
-always @(n_t_41x, n3v3, n_t_36x, p_pulse_l, n3v3, p_pulse_l, n_t_35x, n3v3, p_pulse_l)
-  if (~n3v3) begin
-    n_t_35x_m <= 1'b0;
-  end else
-  if (~(~n_t_41x)) begin
-    n_t_35x_m <= n_t_36x & p_pulse_l
-                    | n3v3 & ~p_pulse_l
-                    | n_t_35x & ~n3v3 & ~p_pulse_l;
-  end
-always @(n_t_41x, n3v3, n_t_35x_m)
-  if (~n3v3) begin
-    n_t_35x <= 1'b0;
-  end else
+always @(negedge n_t_41x)
   if (~n_t_41x) begin
-    n_t_35x <= n_t_35x_m;
+    n_t_35x <= n_t_36x & p_pulse_l
+                    | ~p_pulse_l;
   end
 // e7: sn7474 
-always @(n_t_70x, power_ok, n_t_71x, 1'b0)
+always @(n_t_70x, power_ok, n_t_71x)
   if (~power_ok) begin
     rx_active_m <= 1'b0;
   end else
   if (~n_t_71x) begin
     rx_active_m <= 1'b1;
   end else
-  if (~(~n_t_70x)) begin
+  if (n_t_70x) begin
     rx_active_m <= 1'b0;
   end
 always @(n_t_70x, power_ok, n_t_71x, rx_active_m)
@@ -500,20 +397,14 @@ always @(n_t_70x, power_ok, n_t_71x, rx_active_m)
   if (~n_t_70x) begin
     rx_active <= rx_active_m;
   end
-always @(rx_active, n3v3, n_t_75x, 1'b0)
-  if (~n3v3) begin
-    p_pulse_l_m <= 1'b0;
-  end else
+always @(rx_active, n_t_75x)
   if (~n_t_75x) begin
     p_pulse_l_m <= 1'b1;
   end else
-  if (~(rx_active)) begin
+  if (~rx_active) begin
     p_pulse_l_m <= 1'b0;
   end
-always @(rx_active, n3v3, n_t_75x, p_pulse_l_m)
-  if (~n3v3) begin
-    p_pulse_l <= 1'b0;
-  end else
+always @(rx_active, n_t_75x, p_pulse_l_m)
   if (~n_t_75x) begin
     p_pulse_l <= 1'b1;
   end else
@@ -521,42 +412,30 @@ always @(rx_active, n3v3, n_t_75x, p_pulse_l_m)
     p_pulse_l <= p_pulse_l_m;
   end
 // e8: sn7474 
-always @(ck_pulse, n_t_91x, n3v3, rx_bot)
+always @(ck_pulse, n_t_91x, rx_bot)
   if (~n_t_91x) begin
     last_unit_m <= 1'b0;
   end else
-  if (~n3v3) begin
-    last_unit_m <= 1'b1;
-  end else
-  if (~(ck_pulse)) begin
+  if (~ck_pulse) begin
     last_unit_m <= rx_bot;
   end
-always @(ck_pulse, n_t_91x, n3v3, last_unit_m)
+always @(ck_pulse, n_t_91x, last_unit_m)
   if (~n_t_91x) begin
     last_unit <= 1'b0;
-  end else
-  if (~n3v3) begin
-    last_unit <= 1'b1;
   end else
   if (ck_pulse) begin
     last_unit <= last_unit_m;
   end
-always @(n_t_75x, n_t_27x, n3v3, n_t_88x)
+always @(n_t_75x, n_t_27x, n_t_88x)
   if (~n_t_27x) begin
     n_t_88x_m <= 1'b0;
   end else
-  if (~n3v3) begin
-    n_t_88x_m <= 1'b1;
-  end else
-  if (~(n_t_75x)) begin
+  if (~n_t_75x) begin
     n_t_88x_m <= ~n_t_88x;
   end
-always @(n_t_75x, n_t_27x, n3v3, n_t_88x_m)
+always @(n_t_75x, n_t_27x, n_t_88x_m)
   if (~n_t_27x) begin
     n_t_88x <= 1'b0;
-  end else
-  if (~n3v3) begin
-    n_t_88x <= 1'b1;
   end else
   if (n_t_75x) begin
     n_t_88x <= n_t_88x_m;
@@ -570,69 +449,25 @@ assign rx_sel_l = n_t_165x
                    | n_t_50x
                    | n_t_90x;
 // e10: dec8271 
-always @(n_t_41x, n3v3, n_t_35x, p_pulse_l, n3v3, p_pulse_l, n_t_37x, n3v3, p_pulse_l)
-  if (~n3v3) begin
-    n_t_37x_m <= 1'b0;
-  end else
-  if (~(~n_t_41x)) begin
-    n_t_37x_m <= n_t_35x & p_pulse_l
-                    | n3v3 & ~p_pulse_l
-                    | n_t_37x & ~n3v3 & ~p_pulse_l;
-  end
-always @(n_t_41x, n3v3, n_t_37x_m)
-  if (~n3v3) begin
-    n_t_37x <= 1'b0;
-  end else
+always @(negedge n_t_41x)
   if (~n_t_41x) begin
-    n_t_37x <= n_t_37x_m;
+    n_t_37x <= n_t_35x & p_pulse_l
+                    | ~p_pulse_l;
   end
-always @(n_t_41x, n3v3, n_t_37x, p_pulse_l, n3v3, p_pulse_l, n_t_38x, n3v3, p_pulse_l)
-  if (~n3v3) begin
-    n_t_38x_m <= 1'b0;
-  end else
-  if (~(~n_t_41x)) begin
-    n_t_38x_m <= n_t_37x & p_pulse_l
-                    | n3v3 & ~p_pulse_l
-                    | n_t_38x & ~n3v3 & ~p_pulse_l;
-  end
-always @(n_t_41x, n3v3, n_t_38x_m)
-  if (~n3v3) begin
-    n_t_38x <= 1'b0;
-  end else
+always @(negedge n_t_41x)
   if (~n_t_41x) begin
-    n_t_38x <= n_t_38x_m;
+    n_t_38x <= n_t_37x & p_pulse_l
+                    | ~p_pulse_l;
   end
-always @(n_t_41x, n3v3, n_t_38x, p_pulse_l, n3v3, p_pulse_l, n_t_39x, n3v3, p_pulse_l)
-  if (~n3v3) begin
-    n_t_39x_m <= 1'b0;
-  end else
-  if (~(~n_t_41x)) begin
-    n_t_39x_m <= n_t_38x & p_pulse_l
-                    | n3v3 & ~p_pulse_l
-                    | n_t_39x & ~n3v3 & ~p_pulse_l;
-  end
-always @(n_t_41x, n3v3, n_t_39x_m)
-  if (~n3v3) begin
-    n_t_39x <= 1'b0;
-  end else
+always @(negedge n_t_41x)
   if (~n_t_41x) begin
-    n_t_39x <= n_t_39x_m;
+    n_t_39x <= n_t_38x & p_pulse_l
+                    | ~p_pulse_l;
   end
-always @(n_t_41x, n3v3, n_t_39x, p_pulse_l, n3v3, p_pulse_l, n_t_40x, n3v3, p_pulse_l)
-  if (~n3v3) begin
-    n_t_40x_m <= 1'b0;
-  end else
-  if (~(~n_t_41x)) begin
-    n_t_40x_m <= n_t_39x & p_pulse_l
-                    | n3v3 & ~p_pulse_l
-                    | n_t_40x & ~n3v3 & ~p_pulse_l;
-  end
-always @(n_t_41x, n3v3, n_t_40x_m)
-  if (~n3v3) begin
-    n_t_40x <= 1'b0;
-  end else
+always @(negedge n_t_41x)
   if (~n_t_41x) begin
-    n_t_40x <= n_t_40x_m;
+    n_t_40x <= n_t_39x & p_pulse_l
+                    | ~p_pulse_l;
   end
 assign rx_bot = ~n_t_40x;
 // e11: sn7402 
@@ -671,20 +506,14 @@ always @(negedge bd300)
 // data09_l = !(n_t_38x & dokrs); 
 // data08_l = !(dokrs & n_t_37x); 
 // e16: sn7474 
-always @(tx_rate, n3v3, initialize, n_t_94x)
-  if (~n3v3) begin
-    tx_div_m <= 1'b0;
-  end else
+always @(tx_rate, initialize, n_t_94x)
   if (initialize) begin
     tx_div_m <= 1'b1;
   end else
-  if (~(tx_rate)) begin
+  if (~tx_rate) begin
     tx_div_m <= n_t_94x;
   end
-always @(tx_rate, n3v3, initialize, tx_div_m)
-  if (~n3v3) begin
-    tx_div <= 1'b0;
-  end else
+always @(tx_rate, initialize, tx_div_m)
   if (initialize) begin
     tx_div <= 1'b1;
   end else
@@ -692,14 +521,14 @@ always @(tx_rate, n3v3, initialize, tx_div_m)
     tx_div <= tx_div_m;
   end
 assign tx_div_l = ~tx_div;
-always @(n_t_80x, n_t_71x, initialize, 1'b1)
+always @(n_t_80x, n_t_71x, initialize)
   if (~n_t_71x) begin
     spike_det_l_m <= 1'b0;
   end else
   if (initialize) begin
     spike_det_l_m <= 1'b1;
   end else
-  if (~(n_t_80x)) begin
+  if (~n_t_80x) begin
     spike_det_l_m <= 1'b1;
   end
 always @(n_t_80x, n_t_71x, initialize, spike_det_l_m)
@@ -734,20 +563,14 @@ assign n_t_71x = ~(serial_in & ~n_t_27x & rx_rate);
 assign n_t_18x = ~(n_t_68x & tx_div_l & n_t_69x);
 assign n_t_24x = ~(n_t_69x & n_t_68x);
 // e20: sn7474 
-always @(tx_rate, n3v3, initialize, n_t_108x)
-  if (~n3v3) begin
-    tx_active_l_m <= 1'b0;
-  end else
+always @(tx_rate, initialize, n_t_108x)
   if (initialize) begin
     tx_active_l_m <= 1'b1;
   end else
-  if (~(tx_rate)) begin
+  if (~tx_rate) begin
     tx_active_l_m <= n_t_108x;
   end
-always @(tx_rate, n3v3, initialize, tx_active_l_m)
-  if (~n3v3) begin
-    tx_active_l <= 1'b0;
-  end else
+always @(tx_rate, initialize, tx_active_l_m)
   if (initialize) begin
     tx_active_l <= 1'b1;
   end else
@@ -755,20 +578,14 @@ always @(tx_rate, n3v3, initialize, tx_active_l_m)
     tx_active_l <= tx_active_l_m;
   end
 assign tx_active = ~tx_active_l;
-always @(tx_active, n3v3, tx_rate, n3v3)
-  if (~n3v3) begin
-    start_l_m <= 1'b0;
-  end else
+always @(tx_active, tx_rate)
   if (~tx_rate) begin
     start_l_m <= 1'b1;
   end else
-  if (~(tx_active)) begin
-    start_l_m <= ~n3v3;
+  if (~tx_active) begin
+    start_l_m <= 1'b0;
   end
-always @(tx_active, n3v3, tx_rate, start_l_m)
-  if (~n3v3) begin
-    start_l <= 1'b0;
-  end else
+always @(tx_active, tx_rate, start_l_m)
   if (~tx_rate) begin
     start_l <= 1'b1;
   end else
@@ -778,69 +595,24 @@ always @(tx_active, n3v3, tx_rate, start_l_m)
 // e21: sn7404 
 assign rx_data = ~n_t_83x;
 // e22: sn74193 
-always @(n3v3, n_t_152x, n3v3, gdollar_4)
-  if (~n3v3) begin
-    gdollar_4_m <= 1'b0;
-  end else
-  if (~(~(~n3v3
-                         | ~n_t_152x))) begin
-    gdollar_4_m <= ~gdollar_4;
+always @(posedge n_t_152x)
+  if (n_t_152x) begin
+    gdollar_4 <= ~gdollar_4;
   end
-always @(n3v3, n_t_152x, n3v3, gdollar_4_m)
-  if (~n3v3) begin
-    gdollar_4 <= 1'b0;
-  end else
-  if (~(~n3v3
-                         | ~n_t_152x)) begin
-    gdollar_4 <= gdollar_4_m;
+wire gdollar_5_ck = ~(~n_t_152x & gdollar_4);
+always @(posedge gdollar_5_ck)
+  if (gdollar_5_ck) begin
+    gdollar_5 <= ~gdollar_5;
   end
-always @(n3v3, gdollar_4, n_t_152x, gdollar_4, n3v3, gdollar_5)
-  if (~n3v3) begin
-    gdollar_5_m <= 1'b0;
-  end else
-  if (~(~(~n3v3 & ~gdollar_4
-                         | ~n_t_152x & gdollar_4))) begin
-    gdollar_5_m <= ~gdollar_5;
+wire gdollar_6_ck = ~(~n_t_152x & gdollar_4 & gdollar_5);
+always @(posedge gdollar_6_ck)
+  if (gdollar_6_ck) begin
+    gdollar_6 <= ~gdollar_6;
   end
-always @(n3v3, gdollar_4, n_t_152x, gdollar_4, n3v3, gdollar_5_m)
-  if (~n3v3) begin
-    gdollar_5 <= 1'b0;
-  end else
-  if (~(~n3v3 & ~gdollar_4
-                         | ~n_t_152x & gdollar_4)) begin
-    gdollar_5 <= gdollar_5_m;
-  end
-always @(n3v3, gdollar_4, gdollar_5, n_t_152x, gdollar_4, gdollar_5, n3v3, gdollar_6)
-  if (~n3v3) begin
-    gdollar_6_m <= 1'b0;
-  end else
-  if (~(~(~n3v3 & ~gdollar_4 & ~gdollar_5
-                         | ~n_t_152x & gdollar_4 & gdollar_5))) begin
-    gdollar_6_m <= ~gdollar_6;
-  end
-always @(n3v3, gdollar_4, gdollar_5, n_t_152x, gdollar_4, gdollar_5, n3v3, gdollar_6_m)
-  if (~n3v3) begin
-    gdollar_6 <= 1'b0;
-  end else
-  if (~(~n3v3 & ~gdollar_4 & ~gdollar_5
-                         | ~n_t_152x & gdollar_4 & gdollar_5)) begin
-    gdollar_6 <= gdollar_6_m;
-  end
-always @(n3v3, gdollar_6, gdollar_4, gdollar_5, n_t_152x, gdollar_6, gdollar_4, gdollar_5, n3v3, n_t_154x)
-  if (~n3v3) begin
-    n_t_154x_m <= 1'b0;
-  end else
-  if (~(~(~n3v3 & ~gdollar_6 & ~gdollar_4 & ~gdollar_5
-                        | ~n_t_152x & gdollar_6 & gdollar_4 & gdollar_5))) begin
-    n_t_154x_m <= ~n_t_154x;
-  end
-always @(n3v3, gdollar_6, gdollar_4, gdollar_5, n_t_152x, gdollar_6, gdollar_4, gdollar_5, n3v3, n_t_154x_m)
-  if (~n3v3) begin
-    n_t_154x <= 1'b0;
-  end else
-  if (~(~n3v3 & ~gdollar_6 & ~gdollar_4 & ~gdollar_5
-                        | ~n_t_152x & gdollar_6 & gdollar_4 & gdollar_5)) begin
-    n_t_154x <= n_t_154x_m;
+wire n_t_154x_ck = ~(~n_t_152x & gdollar_6 & gdollar_4 & gdollar_5);
+always @(posedge n_t_154x_ck)
+  if (n_t_154x_ck) begin
+    n_t_154x <= ~n_t_154x;
   end
 // e23: sp380n 
 assign selected_l = ~(~rx_sel_l
@@ -866,14 +638,12 @@ assign n_t_108x = ~(stp_mark & enab
 assign n_t_57x = ~(tp3 & dotpc
                     | tx_div & n_t_103x);
 // e26: dec8271 
-always @(tx_rate, tx_div, tx_active_l, n3v3, n3v3, n3v3, n_t_146x, n3v3, n3v3)
+always @(tx_rate, tx_div, tx_active_l)
   if (~tx_div) begin
     n_t_146x_m <= 1'b0;
   end else
-  if (~(tx_rate)) begin
-    n_t_146x_m <= tx_active_l & n3v3
-                     |  & n3v3 & ~n3v3
-                     | n_t_146x & ~n3v3 & ~n3v3;
+  if (~tx_rate) begin
+    n_t_146x_m <= tx_active_l;
   end
 always @(tx_rate, tx_div, n_t_146x_m)
   if (~tx_div) begin
@@ -882,14 +652,12 @@ always @(tx_rate, tx_div, n_t_146x_m)
   if (tx_rate) begin
     n_t_146x <= n_t_146x_m;
   end
-always @(tx_rate, tx_div, n_t_146x, n3v3, n3v3, n3v3, gdollar_7, n3v3, n3v3)
+always @(tx_rate, tx_div, n_t_146x)
   if (~tx_div) begin
     gdollar_7_m <= 1'b0;
   end else
-  if (~(tx_rate)) begin
-    gdollar_7_m <= n_t_146x & n3v3
-                      |  & n3v3 & ~n3v3
-                      | gdollar_7 & ~n3v3 & ~n3v3;
+  if (~tx_rate) begin
+    gdollar_7_m <= n_t_146x;
   end
 always @(tx_rate, tx_div, gdollar_7_m)
   if (~tx_div) begin
@@ -898,14 +666,12 @@ always @(tx_rate, tx_div, gdollar_7_m)
   if (tx_rate) begin
     gdollar_7 <= gdollar_7_m;
   end
-always @(tx_rate, tx_div, gdollar_7, n3v3, n3v3, n3v3, n_t_119x, n3v3, n3v3)
+always @(tx_rate, tx_div, gdollar_7)
   if (~tx_div) begin
     n_t_119x_m <= 1'b0;
   end else
-  if (~(tx_rate)) begin
-    n_t_119x_m <= gdollar_7 & n3v3
-                     |  & n3v3 & ~n3v3
-                     | n_t_119x & ~n3v3 & ~n3v3;
+  if (~tx_rate) begin
+    n_t_119x_m <= gdollar_7;
   end
 always @(tx_rate, tx_div, n_t_119x_m)
   if (~tx_div) begin
@@ -914,14 +680,12 @@ always @(tx_rate, tx_div, n_t_119x_m)
   if (tx_rate) begin
     n_t_119x <= n_t_119x_m;
   end
-always @(tx_rate, tx_div, n_t_119x, n3v3, n3v3, n3v3, gdollar_8, n3v3, n3v3)
+always @(tx_rate, tx_div, n_t_119x)
   if (~tx_div) begin
     gdollar_8_m <= 1'b0;
   end else
-  if (~(tx_rate)) begin
-    gdollar_8_m <= n_t_119x & n3v3
-                      |  & n3v3 & ~n3v3
-                      | gdollar_8 & ~n3v3 & ~n3v3;
+  if (~tx_rate) begin
+    gdollar_8_m <= n_t_119x;
   end
 always @(tx_rate, tx_div, gdollar_8_m)
   if (~tx_div) begin
@@ -940,14 +704,13 @@ assign n_t_49x = ~(data07_l
 assign n_t_48x = ~(dotpc_l
                     | data06_l);
 // e28: dec8271 
-always @(n_t_57x, initialize, enab, dotpc_l, n_t_46x, n3v3, dotpc_l, n_t_60x, n3v3, dotpc_l)
+always @(n_t_57x, initialize, enab, dotpc_l, n_t_46x)
   if (initialize) begin
     n_t_60x_m <= 1'b0;
   end else
-  if (~(~n_t_57x)) begin
+  if (n_t_57x) begin
     n_t_60x_m <= enab & dotpc_l
-                    | n_t_46x & n3v3 & ~dotpc_l
-                    | n_t_60x & ~n3v3 & ~dotpc_l;
+                    | n_t_46x & ~dotpc_l;
   end
 always @(n_t_57x, initialize, n_t_60x_m)
   if (initialize) begin
@@ -956,14 +719,13 @@ always @(n_t_57x, initialize, n_t_60x_m)
   if (~n_t_57x) begin
     n_t_60x <= n_t_60x_m;
   end
-always @(n_t_57x, initialize, n_t_60x, dotpc_l, n_t_47x, n3v3, dotpc_l, n_t_62x, n3v3, dotpc_l)
+always @(n_t_57x, initialize, n_t_60x, dotpc_l, n_t_47x)
   if (initialize) begin
     n_t_62x_m <= 1'b0;
   end else
-  if (~(~n_t_57x)) begin
+  if (n_t_57x) begin
     n_t_62x_m <= n_t_60x & dotpc_l
-                    | n_t_47x & n3v3 & ~dotpc_l
-                    | n_t_62x & ~n3v3 & ~dotpc_l;
+                    | n_t_47x & ~dotpc_l;
   end
 always @(n_t_57x, initialize, n_t_62x_m)
   if (initialize) begin
@@ -972,14 +734,13 @@ always @(n_t_57x, initialize, n_t_62x_m)
   if (~n_t_57x) begin
     n_t_62x <= n_t_62x_m;
   end
-always @(n_t_57x, initialize, n_t_62x, dotpc_l, n_t_48x, n3v3, dotpc_l, n_t_56x, n3v3, dotpc_l)
+always @(n_t_57x, initialize, n_t_62x, dotpc_l, n_t_48x)
   if (initialize) begin
     n_t_56x_m <= 1'b0;
   end else
-  if (~(~n_t_57x)) begin
+  if (n_t_57x) begin
     n_t_56x_m <= n_t_62x & dotpc_l
-                    | n_t_48x & n3v3 & ~dotpc_l
-                    | n_t_56x & ~n3v3 & ~dotpc_l;
+                    | n_t_48x & ~dotpc_l;
   end
 always @(n_t_57x, initialize, n_t_56x_m)
   if (initialize) begin
@@ -988,14 +749,13 @@ always @(n_t_57x, initialize, n_t_56x_m)
   if (~n_t_57x) begin
     n_t_56x <= n_t_56x_m;
   end
-always @(n_t_57x, initialize, n_t_56x, dotpc_l, n_t_49x, n3v3, dotpc_l, n_t_61x, n3v3, dotpc_l)
+always @(n_t_57x, initialize, n_t_56x, dotpc_l, n_t_49x)
   if (initialize) begin
     n_t_61x_m <= 1'b0;
   end else
-  if (~(~n_t_57x)) begin
+  if (n_t_57x) begin
     n_t_61x_m <= n_t_56x & dotpc_l
-                    | n_t_49x & n3v3 & ~dotpc_l
-                    | n_t_61x & ~n3v3 & ~dotpc_l;
+                    | n_t_49x & ~dotpc_l;
   end
 always @(n_t_57x, initialize, n_t_61x_m)
   if (initialize) begin
@@ -1012,7 +772,7 @@ always @(tx_div, start_l, tx_active, tx_data)
   if (~tx_active) begin
     line_m <= 1'b1;
   end else
-  if (~(tx_div)) begin
+  if (~tx_div) begin
     line_m <= tx_data;
   end
 always @(tx_div, start_l, tx_active, line_m)
@@ -1026,22 +786,16 @@ always @(tx_div, start_l, tx_active, line_m)
     line <= line_m;
   end
 assign line_l = ~line;
-always @(n_t_57x, initialize, n3v3, dotpc)
+always @(n_t_57x, initialize, dotpc)
   if (initialize) begin
     enab_m <= 1'b0;
   end else
-  if (~n3v3) begin
-    enab_m <= 1'b1;
-  end else
-  if (~(~n_t_57x)) begin
+  if (n_t_57x) begin
     enab_m <= dotpc;
   end
-always @(n_t_57x, initialize, n3v3, enab_m)
+always @(n_t_57x, initialize, enab_m)
   if (initialize) begin
     enab <= 1'b0;
-  end else
-  if (~n3v3) begin
-    enab <= 1'b1;
   end else
   if (~n_t_57x) begin
     enab <= enab_m;
@@ -1056,14 +810,13 @@ assign n_t_55x = ~(data11_l
 assign n_t_54x = ~(dotpc_l
                     | data10_l);
 // e31: dec8271 
-always @(n_t_57x, initialize, n_t_61x, dotpc_l, n_t_52x, n3v3, dotpc_l, n_t_63x, n3v3, dotpc_l)
+always @(n_t_57x, initialize, n_t_61x, dotpc_l, n_t_52x)
   if (initialize) begin
     n_t_63x_m <= 1'b0;
   end else
-  if (~(~n_t_57x)) begin
+  if (n_t_57x) begin
     n_t_63x_m <= n_t_61x & dotpc_l
-                    | n_t_52x & n3v3 & ~dotpc_l
-                    | n_t_63x & ~n3v3 & ~dotpc_l;
+                    | n_t_52x & ~dotpc_l;
   end
 always @(n_t_57x, initialize, n_t_63x_m)
   if (initialize) begin
@@ -1072,14 +825,13 @@ always @(n_t_57x, initialize, n_t_63x_m)
   if (~n_t_57x) begin
     n_t_63x <= n_t_63x_m;
   end
-always @(n_t_57x, initialize, n_t_63x, dotpc_l, n_t_53x, n3v3, dotpc_l, n_t_65x, n3v3, dotpc_l)
+always @(n_t_57x, initialize, n_t_63x, dotpc_l, n_t_53x)
   if (initialize) begin
     n_t_65x_m <= 1'b0;
   end else
-  if (~(~n_t_57x)) begin
+  if (n_t_57x) begin
     n_t_65x_m <= n_t_63x & dotpc_l
-                    | n_t_53x & n3v3 & ~dotpc_l
-                    | n_t_65x & ~n3v3 & ~dotpc_l;
+                    | n_t_53x & ~dotpc_l;
   end
 always @(n_t_57x, initialize, n_t_65x_m)
   if (initialize) begin
@@ -1088,14 +840,13 @@ always @(n_t_57x, initialize, n_t_65x_m)
   if (~n_t_57x) begin
     n_t_65x <= n_t_65x_m;
   end
-always @(n_t_57x, initialize, n_t_65x, dotpc_l, n_t_54x, n3v3, dotpc_l, n_t_66x, n3v3, dotpc_l)
+always @(n_t_57x, initialize, n_t_65x, dotpc_l, n_t_54x)
   if (initialize) begin
     n_t_66x_m <= 1'b0;
   end else
-  if (~(~n_t_57x)) begin
+  if (n_t_57x) begin
     n_t_66x_m <= n_t_65x & dotpc_l
-                    | n_t_54x & n3v3 & ~dotpc_l
-                    | n_t_66x & ~n3v3 & ~dotpc_l;
+                    | n_t_54x & ~dotpc_l;
   end
 always @(n_t_57x, initialize, n_t_66x_m)
   if (initialize) begin
@@ -1104,14 +855,13 @@ always @(n_t_57x, initialize, n_t_66x_m)
   if (~n_t_57x) begin
     n_t_66x <= n_t_66x_m;
   end
-always @(n_t_57x, initialize, n_t_66x, dotpc_l, n_t_55x, n3v3, dotpc_l, tx_data, n3v3, dotpc_l)
+always @(n_t_57x, initialize, n_t_66x, dotpc_l, n_t_55x)
   if (initialize) begin
     tx_data_m <= 1'b0;
   end else
-  if (~(~n_t_57x)) begin
+  if (n_t_57x) begin
     tx_data_m <= n_t_66x & dotpc_l
-                    | n_t_55x & n3v3 & ~dotpc_l
-                    | tx_data & ~n3v3 & ~dotpc_l;
+                    | n_t_55x & ~dotpc_l;
   end
 always @(n_t_57x, initialize, tx_data_m)
   if (initialize) begin
@@ -1147,7 +897,7 @@ always @(tx_div, cktfl, n_t_16x, n_t_24x)
   if (n_t_16x) begin
     tflg_l_m <= 1'b1;
   end else
-  if (~(tx_div)) begin
+  if (~tx_div) begin
     tflg_l_m <= n_t_24x;
   end
 always @(tx_div, cktfl, n_t_16x, tflg_l_m)
@@ -1160,22 +910,16 @@ always @(tx_div, cktfl, n_t_16x, tflg_l_m)
   if (tx_div) begin
     tflg_l <= tflg_l_m;
   end
-always @(ckkie, initialize, n3v3, n_t_8x)
+always @(ckkie, initialize, n_t_8x)
   if (initialize) begin
     int_enab_l_m <= 1'b0;
   end else
-  if (~n3v3) begin
-    int_enab_l_m <= 1'b1;
-  end else
-  if (~(ckkie)) begin
+  if (~ckkie) begin
     int_enab_l_m <= n_t_8x;
   end
-always @(ckkie, initialize, n3v3, int_enab_l_m)
+always @(ckkie, initialize, int_enab_l_m)
   if (initialize) begin
     int_enab_l <= 1'b0;
-  end else
-  if (~n3v3) begin
-    int_enab_l <= 1'b1;
   end else
   if (ckkie) begin
     int_enab_l <= int_enab_l_m;
@@ -1212,8 +956,8 @@ assign ckkcc_l = ~(dokcc & tp3);
 // e45: sn7402 
 assign cktfl = ~(tfl_l
                   | ~tp3);
-assign tkskp = ~(~(kskp
-                    | tskp));
+assign tkskp = kskp
+                    | tskp;
 assign n_t_19x = ~(tsk_l
                     | int_enab_l);
 assign tskp = ~(tflg_l
@@ -1235,35 +979,29 @@ assign ckkie = ~(kie_l
 assign kskp = ~(ksf_l
                  | rflg_l);
 // e48: sn7474 
-always @(ck_pulse, n3v3, n_t_28x, rx_bot)
-  if (~n3v3) begin
-    rflg_l_m <= 1'b0;
-  end else
+always @(ck_pulse, n_t_28x, rx_bot)
   if (~n_t_28x) begin
     rflg_l_m <= 1'b1;
   end else
-  if (~(ck_pulse)) begin
+  if (~ck_pulse) begin
     rflg_l_m <= ~rx_bot;
   end
-always @(ck_pulse, n3v3, n_t_28x, rflg_l_m)
-  if (~n3v3) begin
-    rflg_l <= 1'b0;
-  end else
+always @(ck_pulse, n_t_28x, rflg_l_m)
   if (~n_t_28x) begin
     rflg_l <= 1'b1;
   end else
   if (ck_pulse) begin
     rflg_l <= rflg_l_m;
   end
-always @(n_t_30x, ckkcc_l, initialize, n3v3)
+always @(n_t_30x, ckkcc_l, initialize)
   if (~ckkcc_l) begin
     r_run_l_m <= 1'b0;
   end else
   if (initialize) begin
     r_run_l_m <= 1'b1;
   end else
-  if (~(~n_t_30x)) begin
-    r_run_l_m <= n3v3;
+  if (n_t_30x) begin
+    r_run_l_m <= 1'b1;
   end
 always @(n_t_30x, ckkcc_l, initialize, r_run_l_m)
   if (~ckkcc_l) begin
@@ -1279,17 +1017,17 @@ always @(n_t_30x, ckkcc_l, initialize, r_run_l_m)
 assign c0_l = dokcc? ~dokcc: 1'bz;
 assign c1_l = dokrs
                | dokcc? 1'b0: 1'bz;
-assign data04_l = (dokrs & n_t_30x)? 1'b0: 1'bz;
-assign data05_l = (n_t_34x & dokrs)? 1'b0: 1'bz;
-assign data06_l = (dokrs & n_t_36x)? 1'b0: 1'bz;
-assign data07_l = (n_t_35x & dokrs)? 1'b0: 1'bz;
-assign data08_l = (dokrs & n_t_37x)? 1'b0: 1'bz;
-assign data09_l = (n_t_38x & dokrs)? 1'b0: 1'bz;
-assign data10_l = (dokrs & n_t_39x)? 1'b0: 1'bz;
-assign data11_l = (n_t_40x & dokrs)? 1'b0: 1'bz;
-assign int_rqst_l = (flgs & int_enab)? 1'b0: 1'bz;
-assign internal_io_l = (~tx_sel_l)
-                        | (~rx_sel_l)? 1'b0: 1'bz;
+assign data04_l = dokrs & n_t_30x? 1'b0: 1'bz;
+assign data05_l = n_t_34x & dokrs? 1'b0: 1'bz;
+assign data06_l = dokrs & n_t_36x? 1'b0: 1'bz;
+assign data07_l = n_t_35x & dokrs? 1'b0: 1'bz;
+assign data08_l = dokrs & n_t_37x? 1'b0: 1'bz;
+assign data09_l = n_t_38x & dokrs? 1'b0: 1'bz;
+assign data10_l = dokrs & n_t_39x? 1'b0: 1'bz;
+assign data11_l = n_t_40x & dokrs? 1'b0: 1'bz;
+assign int_rqst_l = flgs & int_enab? 1'b0: 1'bz;
+assign internal_io_l = ~tx_sel_l
+                        | ~rx_sel_l? 1'b0: 1'bz;
 assign skip_l = ~(~(n_t_19x & flgs
                    | tkskp))? ~(n_t_19x & flgs
                    | tkskp): 1'bz;

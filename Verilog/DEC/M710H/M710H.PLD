@@ -226,7 +226,7 @@ pun_flag.ck = pun_active_l;
 pun_flag.ap = !n_t_26x;
 
 /* e11: sn7430 */
-n_t_5x = !(mb3_lp_0_rp & mb7_lp_1_rp & mb5_lp_0_rp & mb8_lp_0_rp & mb6_lp_0_rp & mb4_lp_0_rp & mb4_lp_0_rp);
+n_t_5x = !(mb3_lp_0_rp & mb7_lp_1_rp & mb5_lp_0_rp & mb8_lp_0_rp & mb6_lp_0_rp & mb4_lp_0_rp);
 
 /* e12: sn7401 */
 /* pun_done = !n_t_15x; */
@@ -235,7 +235,7 @@ n_t_5x = !(mb3_lp_0_rp & mb7_lp_1_rp & mb5_lp_0_rp & mb8_lp_0_rp & mb6_lp_0_rp &
 /* io_in_skip_l = !(pun_flag & iop_02); */
 
 /* e13: sn7440 */
-feed_l = !(n_t_53x & n_t_41x & n_t_41x & n_t_41x);
+feed_l = !(n_t_53x & n_t_41x);
 scr_active_l = !motor;
 
 /* e14: sn7400 */
@@ -263,7 +263,5 @@ property atmel {open_collector= io_in_skip_l};
 !io_in_skip_l = (pun_flag & iop_02);
 io_in_skip_l.oe = (pun_flag & iop_02);
 property atmel {open_collector= pun_done};
-!pun_done = (n_t_15x)
-            # (n_t_15x);
-pun_done.oe = (n_t_15x)
-            # (n_t_15x);
+!pun_done = n_t_15x;
+pun_done.oe = n_t_15x;

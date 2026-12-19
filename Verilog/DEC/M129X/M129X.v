@@ -61,12 +61,12 @@ input v1;
 input v2;
 
 
-assign c1 = ~((h2 & f2 & e2 & d2
-                | d1 & e1 & f1 & h2));
-assign b2 = ~((l2 & k2 & j2 & k1
-                | b1 & h1 & j1 & l2));
-assign l1 = ~((n1 & p2 & p1 & r2
-                | m2 & m1 & n2 & n1));
-assign r1 = ~((v2 & v1 & u2 & u1
-                | s2 & s1 & t2 & v2));
+assign c1 = ~(h2 & f2 & e2 & d2
+               | d1 & e1 & f1 & h2);
+assign b2 = ~(l2 & k2 & j2 & k1
+               | b1 & h1 & j1 & l2);
+assign l1 = ~(n1 & p2 & p1 & r2
+               | m2 & m1 & n2 & n1);
+assign r1 = ~(v2 & v1 & u2 & u1
+               | s2 & s1 & t2 & v2);
 endmodule

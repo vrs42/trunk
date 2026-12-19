@@ -23,7 +23,6 @@ pin = bd96_192;
 pin = clko_en;
 pin = evn;
 pin = fill;
-pin = n3v3;
 pin = n_t_10x;
 pin = n_t_112x;
 pin = n_t_11x;
@@ -43,7 +42,7 @@ pin = n_t_9x;
 pin = nb1;
 pin = nb2;
 pin = np;
-pin = r=150;
+pin = r_eq_150;
 pin = swd;
 pin = tclki;
 pin = test_sync;
@@ -83,6 +82,7 @@ pin = md09;
 pin = md10;
 pin = md11;
 pin = n15v;
+pin = n15v_net2;
 pin = n_t_100x;
 pin = n_t_101x;
 pin = n_t_102x;
@@ -404,24 +404,24 @@ $ENDIF
 /* c63: cpol_use */
 
 /* e1: dec8242 */
-/* n_t_20x = !(!n_t_17x & !n_t_12x
-        # n_t_17x & n_t_12x); */
-/* n_t_20x = !(!n_t_14x & !n_t_9x
-        # n_t_14x & n_t_9x); */
-/* n_t_20x = !(!n_t_10x & !n_t_15x
-        # n_t_10x & n_t_15x); */
-/* n_t_20x = !(!n_t_11x & !n_t_16x
-        # n_t_11x & n_t_16x); */
+/* n_t_20x = !(n_t_17x
+        $ n_t_12x); */
+/* n_t_20x = !(n_t_14x
+        $ n_t_9x); */
+/* n_t_20x = !(n_t_10x
+        $ n_t_15x); */
+/* n_t_20x = !(n_t_11x
+        $ n_t_16x); */
 
 /* e2: dec8242 */
-/* n_t_19x = !(!n_t_18x & !n_t_6x
-        # n_t_18x & n_t_6x); */
-/* n_t_19x = !(!n_t_7x & !n_t_1x
-        # n_t_7x & n_t_1x); */
-/* n_t_20x = !(!n_t_8x & !n_t_7x
-        # n_t_8x & n_t_7x); */
-/* n_t_20x = !(!n_t_13x & !n_t_18x
-        # n_t_13x & n_t_18x); */
+/* n_t_19x = !(n_t_18x
+        $ n_t_6x); */
+/* n_t_19x = !(n_t_7x
+        $ n_t_1x); */
+/* n_t_20x = !(n_t_8x
+        $ n_t_7x); */
+/* n_t_20x = !(n_t_13x
+        $ n_t_18x); */
 
 /* e3: sn7400 */
 n_t_49x = !(tclki & tclko);
@@ -429,14 +429,14 @@ n_t_44x = !n_t_49x;
 tclko = !(clko_en & n_t_50x);
 
 /* e5: dec8242 */
-/* n_t_19x = !(!n_t_17x & !n_t_5x
-        # n_t_17x & n_t_5x); */
-/* n_t_19x = !(!n_t_14x & !n_t_2x
-        # n_t_14x & n_t_2x); */
-/* n_t_19x = !(!n_t_3x & !n_t_15x
-        # n_t_3x & n_t_15x); */
-/* n_t_19x = !(!n_t_4x & !n_t_16x
-        # n_t_4x & n_t_16x); */
+/* n_t_19x = !(n_t_17x
+        $ n_t_5x); */
+/* n_t_19x = !(n_t_14x
+        $ n_t_2x); */
+/* n_t_19x = !(n_t_3x
+        $ n_t_15x); */
+/* n_t_19x = !(n_t_4x
+        $ n_t_16x); */
 
 /* e7: sn7486 */
 n_t_58x = n_t_60x
@@ -451,33 +451,30 @@ n_t_65x = n_t_67x
 /* e8: sn7493 */
 n_t_52x.ck = !n_t_54x;
 n_t_52x.t = 'b'1;
-n_t_52x.ar = n3v3 & sync_l;
+n_t_52x.ar = sync_l;
 n_t_53x.ck = !n_t_52x;
 n_t_53x.t = 'b'1;
-n_t_53x.ar = n3v3 & sync_l;
+n_t_53x.ar = sync_l;
 n_t_73x.ck = !n_t_53x;
 n_t_73x.t = 'b'1;
-n_t_73x.ar = n3v3 & sync_l;
+n_t_73x.ar = sync_l;
 p1_18us.ck = !n_t_73x;
 p1_18us.t = 'b'1;
-p1_18us.ar = n3v3 & sync_l;
+p1_18us.ar = sync_l;
 
 /* e9: sn7492 */
 n_t_56x.ck = !n_t_55x;
 n_t_56x.t = 'b'1;
-n_t_56x.ar = sync_l & n3v3;
+n_t_56x.ar = sync_l;
 gdollar_0.ck = !n_t_56x;
-gdollar_0.t = 'b'1;
-gdollar_0.ar = sync_l & n3v3
-             # n_t_57x & gdollar_1;
-gdollar_1.ck = !gdollar_1;
-gdollar_1.t = 'b'1;
-gdollar_1.ar = sync_l & n3v3
-             # n_t_57x & gdollar_1;
-n_t_57x.ck = !n_t_57x;
+gdollar_0.d  = !gdollar_0 & !gdollar_1;
+gdollar_0.ar = sync_l;
+gdollar_1.ck = !n_t_56x;
+gdollar_1.d  = gdollar_0;
+gdollar_1.ar = sync_l;
+n_t_57x.ck = !gdollar_1;
 n_t_57x.t = 'b'1;
-n_t_57x.ar = sync_l & n3v3
-           # n_t_57x & gdollar_1;
+n_t_57x.ar = sync_l;
 
 /* e10: sp384n */
 n_t_15x = md05
@@ -515,30 +512,30 @@ n_t_7x = b_pause_l
 /* e14: sn7493 */
 n_t_66x.ck = !n_t_65x;
 n_t_66x.t = 'b'1;
-n_t_66x.ar = n3v3 & sync_l;
+n_t_66x.ar = sync_l;
 gdollar_2.ck = !n_t_66x;
 gdollar_2.t = 'b'1;
-gdollar_2.ar = n3v3 & sync_l;
+gdollar_2.ar = sync_l;
 gdollar_3.ck = !gdollar_2;
 gdollar_3.t = 'b'1;
-gdollar_3.ar = n3v3 & sync_l;
+gdollar_3.ar = sync_l;
 n_t_67x.ck = !gdollar_3;
 n_t_67x.t = 'b'1;
-n_t_67x.ar = n3v3 & sync_l;
+n_t_67x.ar = sync_l;
 
 /* e15: sn7493 */
 n_t_59x.ck = !n_t_58x;
 n_t_59x.t = 'b'1;
-n_t_59x.ar = sync_l & n3v3;
+n_t_59x.ar = sync_l;
 n_t_60x.ck = !n_t_59x;
 n_t_60x.t = 'b'1;
-n_t_60x.ar = sync_l & n3v3;
+n_t_60x.ar = sync_l;
 bd4800.ck = !n_t_60x;
 bd4800.t = 'b'1;
-bd4800.ar = sync_l & n3v3;
+bd4800.ar = sync_l;
 bd2400.ck = !bd4800;
 bd2400.t = 'b'1;
-bd2400.ar = sync_l & n3v3;
+bd2400.ar = sync_l;
 
 /* e16: sn7404 */
 n_t_29x = !n_t_22x;
@@ -546,62 +543,62 @@ n_t_37x = !p1_18us;
 n_t_115x = !io_read_h;
 has_error = !n_t_111x;
 b_pause_h = !b_pause_l;
-n_t_61x = !r= 150;
+n_t_61x = !r_eq_150;
 
 /* e17: sn7493 */
 n_t_68x.ck = !n_t_67x;
 n_t_68x.t = 'b'1;
-n_t_68x.ar = n3v3 & sync_l;
+n_t_68x.ar = sync_l;
 gdollar_4.ck = !n_t_68x;
 gdollar_4.t = 'b'1;
-gdollar_4.ar = n3v3 & sync_l;
+gdollar_4.ar = sync_l;
 gdollar_5.ck = !gdollar_4;
 gdollar_5.t = 'b'1;
-gdollar_5.ar = n3v3 & sync_l;
+gdollar_5.ar = sync_l;
 bd110.ck = !gdollar_5;
 bd110.t = 'b'1;
-bd110.ar = n3v3 & sync_l;
+bd110.ar = sync_l;
 
 /* e18: sn7493 */
 bd1200.ck = !bd2400;
 bd1200.t = 'b'1;
-bd1200.ar = sync_l & n3v3;
+bd1200.ar = sync_l;
 bd600.ck = !bd1200;
 bd600.t = 'b'1;
-bd600.ar = sync_l & n3v3;
+bd600.ar = sync_l;
 bd300.ck = !bd600;
 bd300.t = 'b'1;
-bd300.ar = sync_l & n3v3;
+bd300.ar = sync_l;
 bd150.ck = !bd300;
 bd150.t = 'b'1;
-bd150.ar = sync_l & n3v3;
+bd150.ar = sync_l;
 
 /* e20: sn7474 */
 n_t_34x.ar = !n_t_35x;
-n_t_34x.d = n3v3;
+n_t_34x.d = 'b'1;
 n_t_34x.ck = io_kcf_l;
-n_t_34x.ap = !n3v3;
+n_t_34x.ap = 'b'0;
 n_t_38x.ar = !n_t_34x;
 n_t_38x.d = n_t_34x;
 n_t_38x.ck = n_t_37x;
-n_t_38x.ap = !n3v3;
+n_t_38x.ap = 'b'0;
 reset_dav_l = !n_t_38x;
 
 /* e21: sn7400 */
 rx_clk = !(n_t_63x & n_t_62x);
 n_t_35x = !(p1_18us & n_t_38x);
 n_t_62x = !(n_t_61x & bd150);
-n_t_63x = !(r= 150 & tx_clk;
+n_t_63x = !(r_eq_150 & tx_clk);
 
 /* e22: sn74151 */
-tx_clk = bd96_192 & !'b'0 & !b1 & !b2 & !b3
-    # bd4800  & !'b'0 & !b1 & !b2 &  b3
-    # bd2400  & !'b'0 & !b1 &  b2 & !b3
-    # bd1200  & !'b'0 & !b1 &  b2 &  b3
-    # bd600 & !'b'0 &  b1 & !b2 & !b3
-    # bd300 & !'b'0 &  b1 & !b2 &  b3
-    # bd150 & !'b'0 &  b1 &  b2 & !b3
-    # bd110 & !'b'0 &  b1 &  b2 &  b3;
+tx_clk = bd96_192 & !b1 & !b2 & !b3
+       # bd4800 & !b1 & !b2 & b3
+       # bd2400 & !b1 & b2 & !b3
+       # bd1200 & !b1 & b2 & b3
+       # bd600 & b1 & !b2 & !b3
+       # bd300 & b1 & !b2 & b3
+       # bd150 & b1 & b2 & !b3
+       # bd110 & b1 & b2 & b3;
 tx_clk_l = !tx_clk;
 
 /* e23: sn7401 */
@@ -641,7 +638,7 @@ n_t_108x = !n_t_102x;
 lf_decoded_l = !(n_t_98x & n_t_104x & n_t_105x & n_t_103x & n_t_106x & n_t_107x & n_t_108x & n_t_96x);
 
 /* e27: sn7474 */
-rflag_l.ar = !n3v3;
+rflag_l.ar = 'b'0;
 rflag_l.d = 'b'0;
 rflag_l.ck = n_t_36x;
 rflag_l.ap = !io_kcf_l;
@@ -649,7 +646,7 @@ rflag_h = !rflag_l;
 sync_l.ap = !test_sync;
 sync_l.d = !test_sync;
 sync_l.ck = n_t_44x;
-sync_l.ar = !n3v3;
+sync_l.ar = 'b'0;
 
 /* e29: sn7401 */
 /* data11_l = !(rd0 & io_read_h); */
@@ -701,7 +698,7 @@ n_t_105x = !fill;
 /* c1_l = !n_t_24x; */
 /* internal_io_l = !(selected_h & b_pause_h); */
 /* c0_l = !n_t_24x; */
-/* c1_l = !(n3v3 & io_read_h); */
+/* c1_l = !io_read_h; */
 
 /* e35: sn7402 */
 n_t_24x = !(n_t_27x
@@ -714,12 +711,10 @@ n_t_39x = !(recv_5
           # btp3_l);
 
 /* e36: dec8266 */
-/* io_rdrrun_l = !(!n3v3 & !init_l
-            # n_t_24x & init_l & !btp3_l); */
+/* io_rdrrun_l = !(n_t_24x & init_l & !btp3_l); */
 /* io_kcf_l = !(!init_l
          # n_t_33x & init_l & !btp3_l); */
-/* io_tpc_l = !(!n3v3 & !init_l
-         # n_t_32x & init_l & !btp3_l); */
+/* io_tpc_l = !(n_t_32x & init_l & !btp3_l); */
 /* io_tcf_l = !(!init_l
          # n_t_31x & init_l & !btp3_l); */
 
@@ -760,7 +755,7 @@ n_t_70x = !(btx_buf_empty & filch_l);
 !trans_5 = !n_t_28x & n_t_19x & n_t_25x & n_t_23x;
 
 /* e42: sn7474 */
-n_t_76x.ar = !n3v3;
+n_t_76x.ar = 'b'0;
 n_t_76x.d = 'b'0;
 n_t_76x.ck = n_t_74x;
 n_t_76x.ap = !n_t_72x;
@@ -768,18 +763,18 @@ n_t_75x = !n_t_76x;
 n_t_78x.ar = !n_t_75x;
 n_t_78x.d = n_t_75x;
 n_t_78x.ck = n_t_73x;
-n_t_78x.ap = !n3v3;
+n_t_78x.ap = 'b'0;
 n_t_79x = !n_t_78x;
 
 /* e43: sn7474 */
 n_t_77x.ap = !init_l;
 n_t_77x.d = !n_t_77x;
 n_t_77x.ck = n_t_80x;
-n_t_77x.ar = !n3v3;
+n_t_77x.ar = 'b'0;
 n_t_80x.ap = !init_l;
 n_t_80x.d = !n_t_80x;
 n_t_80x.ck = count_fillchar;
-n_t_80x.ar = !n3v3;
+n_t_80x.ar = 'b'0;
 
 /* e44: sn7493 */
 n_t_114x.ck = !rx_clk;
@@ -839,7 +834,6 @@ filch_l = !filch_h;
 
 /* e53: n8815 */
 !n_t_47x = int_enab_l
-         # trans_5
          # trans_5;
 !n_t_110x = swd
           # stat_enab_l
@@ -861,7 +855,7 @@ txd_strobe = !(n_t_78x & n_t_53x);
 !n_t_133x = serial_out;
 
 /* e56: sn7474 */
-int_enab_h.ar = !n3v3;
+int_enab_h.ar = 'b'0;
 int_enab_h.d = n_t_40x;
 int_enab_h.ck = n_t_39x;
 int_enab_h.ap = !init_l;
@@ -869,7 +863,7 @@ int_enab_l = !int_enab_h;
 stat_enab_l.ap = !init_l;
 stat_enab_l.d = !n_t_41x;
 stat_enab_l.ck = n_t_39x;
-stat_enab_l.ar = !n3v3;
+stat_enab_l.ar = 'b'0;
 
 /* e57: sn7474 */
 tflag_h.ar = !io_tcf_l;
@@ -877,7 +871,7 @@ tflag_h.d = filch_h;
 tflag_h.ck = btx_buf_empty;
 tflag_h.ap = !n_t_43x;
 tflag_l = !tflag_h;
-filch_h.ar = !n3v3;
+filch_h.ar = 'b'0;
 filch_h.d = lf_decoded_l;
 filch_h.ck = n_t_85x;
 filch_h.ap = !init_l;
@@ -887,10 +881,10 @@ property atmel {open_collector= c0_l};
 !c0_l = n_t_24x;
 c0_l.oe = n_t_24x;
 property atmel {open_collector= c1_l};
-!c1_l = (n_t_24x)
-        # (n3v3 & io_read_h);
-c1_l.oe = (n_t_24x)
-        # (n3v3 & io_read_h);
+!c1_l = n_t_24x
+      # io_read_h;
+c1_l.oe = n_t_24x
+        # io_read_h;
 property atmel {open_collector= data00_l};
 !data00_l = (has_error & n_t_110x);
 data00_l.oe = (has_error & n_t_110x);
@@ -934,67 +928,65 @@ property atmel {open_collector= internal_io_l};
 !internal_io_l = (selected_h & b_pause_h);
 internal_io_l.oe = (selected_h & b_pause_h);
 !io_kcf_l = (!init_l
-         # n_t_33x & init_l & !btp3_l);
-!io_rdrrun_l = (!n3v3 & !init_l
-            # n_t_24x & init_l & !btp3_l);
+           # n_t_33x & init_l & !btp3_l);
+!io_rdrrun_l = (n_t_24x & init_l & !btp3_l);
 !io_tcf_l = (!init_l
-         # n_t_31x & init_l & !btp3_l);
-!io_tpc_l = (!n3v3 & !init_l
-         # n_t_32x & init_l & !btp3_l);
+           # n_t_31x & init_l & !btp3_l);
+!io_tpc_l = (n_t_32x & init_l & !btp3_l);
 property atmel {open_collector= n_t_19x};
-!n_t_19x = (!n_t_18x & !n_t_6x
-        # n_t_18x & n_t_6x)
-        # (!n_t_7x & !n_t_1x
-        # n_t_7x & n_t_1x)
-        # (!n_t_17x & !n_t_5x
-        # n_t_17x & n_t_5x)
-        # (!n_t_14x & !n_t_2x
-        # n_t_14x & n_t_2x)
-        # (!n_t_3x & !n_t_15x
-        # n_t_3x & n_t_15x)
-        # (!n_t_4x & !n_t_16x
-        # n_t_4x & n_t_16x);
-n_t_19x.oe = (!n_t_18x & !n_t_6x
-        # n_t_18x & n_t_6x)
-        # (!n_t_7x & !n_t_1x
-        # n_t_7x & n_t_1x)
-        # (!n_t_17x & !n_t_5x
-        # n_t_17x & n_t_5x)
-        # (!n_t_14x & !n_t_2x
-        # n_t_14x & n_t_2x)
-        # (!n_t_3x & !n_t_15x
-        # n_t_3x & n_t_15x)
-        # (!n_t_4x & !n_t_16x
-        # n_t_4x & n_t_16x);
+!n_t_19x = (n_t_18x
+          $ n_t_6x)
+         # (n_t_7x
+            $ n_t_1x)
+         # (n_t_17x
+            $ n_t_5x)
+         # (n_t_14x
+            $ n_t_2x)
+         # (n_t_3x
+            $ n_t_15x)
+         # (n_t_4x
+            $ n_t_16x);
+n_t_19x.oe = (n_t_18x
+            $ n_t_6x)
+           # (n_t_7x
+              $ n_t_1x)
+           # (n_t_17x
+              $ n_t_5x)
+           # (n_t_14x
+              $ n_t_2x)
+           # (n_t_3x
+              $ n_t_15x)
+           # (n_t_4x
+              $ n_t_16x);
 property atmel {open_collector= n_t_20x};
-!n_t_20x = (!n_t_17x & !n_t_12x
-        # n_t_17x & n_t_12x)
-        # (!n_t_14x & !n_t_9x
-        # n_t_14x & n_t_9x)
-        # (!n_t_10x & !n_t_15x
-        # n_t_10x & n_t_15x)
-        # (!n_t_11x & !n_t_16x
-        # n_t_11x & n_t_16x)
-        # (!n_t_8x & !n_t_7x
-        # n_t_8x & n_t_7x)
-        # (!n_t_13x & !n_t_18x
-        # n_t_13x & n_t_18x);
-n_t_20x.oe = (!n_t_17x & !n_t_12x
-        # n_t_17x & n_t_12x)
-        # (!n_t_14x & !n_t_9x
-        # n_t_14x & n_t_9x)
-        # (!n_t_10x & !n_t_15x
-        # n_t_10x & n_t_15x)
-        # (!n_t_11x & !n_t_16x
-        # n_t_11x & n_t_16x)
-        # (!n_t_8x & !n_t_7x
-        # n_t_8x & n_t_7x)
-        # (!n_t_13x & !n_t_18x
-        # n_t_13x & n_t_18x);
+!n_t_20x = (n_t_17x
+          $ n_t_12x)
+         # (n_t_14x
+            $ n_t_9x)
+         # (n_t_10x
+            $ n_t_15x)
+         # (n_t_11x
+            $ n_t_16x)
+         # (n_t_8x
+            $ n_t_7x)
+         # (n_t_13x
+            $ n_t_18x);
+n_t_20x.oe = (n_t_17x
+            $ n_t_12x)
+           # (n_t_14x
+              $ n_t_9x)
+           # (n_t_10x
+              $ n_t_15x)
+           # (n_t_11x
+              $ n_t_16x)
+           # (n_t_8x
+              $ n_t_7x)
+           # (n_t_13x
+              $ n_t_18x);
 property atmel {open_collector= skip_l};
 !skip_l = (rflag_h & n_t_45x)
-          # (n_t_47x & n_t_48x)
-          # (n_t_46x & tflag_h);
+        # (n_t_47x & n_t_48x)
+        # (n_t_46x & tflag_h);
 skip_l.oe = (rflag_h & n_t_45x)
           # (n_t_47x & n_t_48x)
           # (n_t_46x & tflag_h);

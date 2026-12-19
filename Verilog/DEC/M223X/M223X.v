@@ -66,7 +66,7 @@ always @(n_t_23x, n_t_28x, n_t_24x, n_t_1x)
   if (~n_t_24x) begin
     n_t_20x_m <= 1'b1;
   end else
-  if (~(n_t_23x)) begin
+  if (~n_t_23x) begin
     n_t_20x_m <= ~n_t_1x;
   end
 always @(n_t_23x, n_t_28x, n_t_24x, n_t_20x_m)
@@ -86,7 +86,7 @@ always @(n_t_23x, n_t_25x, n_t_24x, n_t_2x)
   if (~n_t_24x) begin
     n_t_19x_m <= 1'b1;
   end else
-  if (~(n_t_23x)) begin
+  if (~n_t_23x) begin
     n_t_19x_m <= ~n_t_2x;
   end
 always @(n_t_23x, n_t_25x, n_t_24x, n_t_19x_m)
@@ -117,7 +117,7 @@ always @(n_t_23x, n_t_26x, n_t_24x, n_t_15x)
   if (~n_t_24x) begin
     n_t_22x_m <= 1'b1;
   end else
-  if (~(n_t_23x)) begin
+  if (~n_t_23x) begin
     n_t_22x_m <= ~n_t_15x;
   end
 always @(n_t_23x, n_t_26x, n_t_24x, n_t_22x_m)
@@ -137,7 +137,7 @@ always @(n_t_23x, n_t_27x, n_t_24x, n_t_14x)
   if (~n_t_24x) begin
     n_t_21x_m <= 1'b1;
   end else
-  if (~(n_t_23x)) begin
+  if (~n_t_23x) begin
     n_t_21x_m <= ~n_t_14x;
   end
 always @(n_t_23x, n_t_27x, n_t_24x, n_t_21x_m)
@@ -156,9 +156,9 @@ assign n_t_17x = ~(n_t_34x & n_t_29x
 assign n_t_18x = ~(n_t_36x & n_t_29x
                     | n_t_30x & n_t_2x);
 // e7: sn74h00 
-assign n_t_31x = ~(n_t_3x & );
-assign n_t_33x = ~(n_t_16x & );
-assign n_t_36x = ~(n_t_18x & );
-assign n_t_34x = ~(n_t_17x & );
+assign n_t_31x = ~n_t_3x;
+assign n_t_33x = ~n_t_16x;
+assign n_t_36x = ~n_t_18x;
+assign n_t_34x = ~n_t_17x;
 // open collector 'wire-or's 
 endmodule

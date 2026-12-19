@@ -14,7 +14,7 @@
 // c7: c_us 
 // c8: c_us 
 // e1: sn74h40 
-module m102a (n_t_10x, n_t_13x, n_t_15x, n_t_20x, n_t_23x, n_t_8x, a1, b1, c1, d1, e1, f1, h1, j1, k1, l1, m1, m2, n1, n15v, n3v3, n_t_2x, p1, p2, r1, r2, s1, s2, t2, u1, u2, v2);
+module m102a (n_t_10x, n_t_13x, n_t_15x, n_t_20x, n_t_23x, n_t_8x, a1, b1, c1, d1, e1, f1, j1, k1, m1, n1, n3v3, n_t_2x, u2, v2);
 input n_t_10x;
 input n_t_13x;
 input n_t_15x;
@@ -27,37 +27,25 @@ output c1;
 inout d1;
 output e1;
 inout f1;
-output h1;
 input j1;
 output k1;
-output l1;
 input m1;
-output m2;
 output n1;
-output n15v;
 input n3v3;
 output n_t_2x;
-output p1;
-output p2;
-output r1;
-output r2;
-output s1;
-output s2;
-output t2;
-output u1;
 input u2;
 input v2;
 
 
 wire n_t_9x;
-assign b1 = ~(n_t_13x & v2 & n3v3 & n3v3);
-assign a1 = ~(b1 & n3v3 & n3v3 & n3v3);
+assign b1 = ~(n_t_13x & v2 & n3v3);
+assign a1 = ~(b1 & n3v3);
 // e2: sn74h40 
-assign d1 = ~(n_t_20x & v2 & n3v3 & n3v3);
-assign c1 = ~(d1 & n3v3 & n3v3 & n3v3);
+assign d1 = ~(n_t_20x & v2 & n3v3);
+assign c1 = ~(d1 & n3v3);
 // e3: sn74h40 
-assign f1 = ~(v2 & n_t_23x & n3v3 & n3v3);
-assign e1 = ~(f1 & n3v3 & n3v3 & n3v3);
+assign f1 = ~(v2 & n_t_23x & n3v3);
+assign e1 = ~(f1 & n3v3);
 // e4: sn7400 
 assign n_t_9x = ~(n_t_8x & u2);
 assign n1 = ~(n_t_15x & m1);

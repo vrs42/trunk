@@ -28,16 +28,16 @@ input s1;
 input t2;
 input u2;
 input v1;
-inout reg b1;
-inout reg d1;
-inout reg f1;
-inout reg j1;
-inout reg k1;
-inout reg n1;
-inout reg n2;
-inout reg r1;
+output reg b1;
+output reg d1;
+output reg f1;
+output reg j1;
+output reg k1;
+output reg n1;
+output reg n2;
+output reg r1;
 output s2;
-inout reg u1;
+output reg u1;
 inout v2;
 
 reg b1_m;
@@ -100,7 +100,7 @@ always @(l2, m2, n_t_14x)
   if (~m2) begin
     k1_m <= 1'b0;
   end else
-  if (~(~l2)) begin
+  if (l2) begin
     k1_m <= n_t_14x;
   end
 always @(l2, m2, k1_m)
@@ -114,7 +114,7 @@ always @(l2, m2, n_t_13x)
   if (~m2) begin
     d1_m <= 1'b0;
   end else
-  if (~(~l2)) begin
+  if (l2) begin
     d1_m <= n_t_13x;
   end
 always @(l2, m2, d1_m)
@@ -128,7 +128,7 @@ always @(l2, m2, n_t_15x)
   if (~m2) begin
     f1_m <= 1'b0;
   end else
-  if (~(~l2)) begin
+  if (l2) begin
     f1_m <= n_t_15x;
   end
 always @(l2, m2, f1_m)
@@ -142,7 +142,7 @@ always @(l2, m2, n_t_6x)
   if (~m2) begin
     u1_m <= 1'b0;
   end else
-  if (~(~l2)) begin
+  if (l2) begin
     u1_m <= n_t_6x;
   end
 always @(l2, m2, u1_m)
@@ -157,7 +157,7 @@ always @(l2, m2, n_t_1x)
   if (~m2) begin
     r1_m <= 1'b0;
   end else
-  if (~(~l2)) begin
+  if (l2) begin
     r1_m <= n_t_1x;
   end
 always @(l2, m2, r1_m)
@@ -171,7 +171,7 @@ always @(l2, m2, n_t_10x)
   if (~m2) begin
     n2_m <= 1'b0;
   end else
-  if (~(~l2)) begin
+  if (l2) begin
     n2_m <= n_t_10x;
   end
 always @(l2, m2, n2_m)
@@ -185,7 +185,7 @@ always @(l2, m2, n_t_9x)
   if (~m2) begin
     n1_m <= 1'b0;
   end else
-  if (~(~l2)) begin
+  if (l2) begin
     n1_m <= n_t_9x;
   end
 always @(l2, m2, n1_m)
@@ -199,7 +199,7 @@ always @(l2, m2, n_t_7x)
   if (~m2) begin
     b1_m <= 1'b0;
   end else
-  if (~(~l2)) begin
+  if (l2) begin
     b1_m <= n_t_7x;
   end
 always @(l2, m2, b1_m)
@@ -213,7 +213,7 @@ always @(l2, m2, n_t_12x)
   if (~m2) begin
     j1_m <= 1'b0;
   end else
-  if (~(~l2)) begin
+  if (l2) begin
     j1_m <= n_t_12x;
   end
 always @(l2, m2, j1_m)

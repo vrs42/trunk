@@ -77,16 +77,16 @@ $ENDIF
 /* c8: c_us */
 
 /* e1: sn74h40 */
-b1 = !(n_t_13x & v2 & n3v3 & n3v3);
-a1 = !(b1 & n3v3 & n3v3 & n3v3);
+b1 = !(n_t_13x & v2 & n3v3);
+a1 = !(b1 & n3v3);
 
 /* e2: sn74h40 */
-d1 = !(n_t_20x & v2 & n3v3 & n3v3);
-c1 = !(d1 & n3v3 & n3v3 & n3v3);
+d1 = !(n_t_20x & v2 & n3v3);
+c1 = !(d1 & n3v3);
 
 /* e3: sn74h40 */
-f1 = !(v2 & n_t_23x & n3v3 & n3v3);
-e1 = !(f1 & n3v3 & n3v3 & n3v3);
+f1 = !(v2 & n_t_23x & n3v3);
+e1 = !(f1 & n3v3);
 
 /* e4: sn7400 */
 n_t_9x = !(n_t_8x & u2);
@@ -95,3 +95,4 @@ k1 = !(j1 & n_t_10x);
 n_t_2x = !n_t_9x;
 
 /* Open collector 'wire-or's */
+

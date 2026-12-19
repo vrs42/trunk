@@ -26,48 +26,35 @@
 // c19: c_us 
 // c20: c_us 
 // e1: sn7402 
-module m633x (n15v, n_t_10x, n_t_11x, n_t_12x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_20x, n_t_23x, n_t_24x, n_t_26x, n_t_27x, n_t_28x, n_t_29x, n_t_2x, n_t_30x, n_t_32x, n_t_33x, n_t_34x, n_t_38x, n_t_40x, n_t_41x, n_t_42x, n_t_43x, n_t_44x, n_t_46x, n_t_49x, n_t_51x, n_t_52x, n_t_53x, n_t_54x, n_t_55x, n_t_57x, n_t_60x, n_t_62x, n_t_63x, n_t_64x, n_t_65x, n_t_66x, n_t_6x, n_t_8x);
-output n15v;
+module m633x (n_t_10x, n_t_11x, n_t_12x, n_t_14x, n_t_15x, n_t_16x, n_t_20x, n_t_23x, n_t_24x, n_t_26x, n_t_27x, n_t_28x, n_t_2x, n_t_32x, n_t_38x, n_t_40x, n_t_41x, n_t_42x, n_t_46x, n_t_49x, n_t_51x, n_t_52x, n_t_53x, n_t_57x, n_t_60x, n_t_62x, n_t_63x, n_t_64x, n_t_6x, n_t_8x);
 input n_t_10x;
 input n_t_11x;
 output n_t_12x;
 input n_t_14x;
 input n_t_15x;
 input n_t_16x;
-output n_t_17x;
-output n_t_18x;
 output n_t_20x;
 input n_t_23x;
 output n_t_24x;
 input n_t_26x;
 input n_t_27x;
 input n_t_28x;
-output n_t_29x;
 output n_t_2x;
-output n_t_30x;
 output n_t_32x;
-output n_t_33x;
-output n_t_34x;
 output n_t_38x;
 input n_t_40x;
 input n_t_41x;
 input n_t_42x;
-output n_t_43x;
-output n_t_44x;
 output n_t_46x;
 output n_t_49x;
 input n_t_51x;
 input n_t_52x;
 input n_t_53x;
-output n_t_54x;
-output n_t_55x;
 output n_t_57x;
 output n_t_60x;
 input n_t_62x;
 input n_t_63x;
 input n_t_64x;
-output n_t_65x;
-output n_t_66x;
 output n_t_6x;
 output n_t_8x;
 

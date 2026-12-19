@@ -16,10 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v1;
-pin = n3v2;
-pin = n3v3;
-pin = n3v4;
 pin = n_t_103x;
 pin = n_t_165x;
 pin = n_t_171x;
@@ -340,10 +336,10 @@ $ENDIF
 /* c102: cpol_use */
 
 /* e1: sn7430 */
-biotl = !(n_t_29x & n_t_38x & n_t_24x & n_t_36x & io_pauseh & io_pauseh & n_t_33x & n_t_32x);
+biotl = !(n_t_29x & n_t_38x & n_t_24x & n_t_36x & io_pauseh & n_t_33x & n_t_32x);
 
 /* e2: sn7430 */
-aiotl = !(n_t_39x & n_t_40x & n_t_41x & n_t_42x & io_pauseh & io_pauseh & n_t_31x & n_t_45x);
+aiotl = !(n_t_39x & n_t_40x & n_t_41x & n_t_42x & io_pauseh & n_t_31x & n_t_45x);
 
 /* e3: sn7404 */
 n_t_56x = !n_t_57x;
@@ -355,13 +351,13 @@ biot2h = !biot2l;
 
 /* e5: ds8838 */
 data3 = !data3_l;
-/* data3_l = !(bd03 & biot5l & biot5l); */
+/* data3_l = !(bd03 & !biot5l); */
 data2 = !data2_l;
-/* data2_l = !(bd02 & biot5l & biot5l); */
+/* data2_l = !(bd02 & !biot5l); */
 data0 = !data0_l;
-/* data0_l = !(bd00 & biot5l & biot5l); */
+/* data0_l = !(bd00 & !biot5l); */
 data1 = !data1_l;
-/* data1_l = !(bd01 & biot5l & biot5l); */
+/* data1_l = !(bd01 & !biot5l); */
 
 /* e6: sn74175 */
 bd02.d = data2;
@@ -425,14 +421,14 @@ ad00h = !ad00l;
 
 /* e12: sn7474 */
 bdflag.ar = !n_t_136x;
-bdflag.d = n3v4;
+bdflag.d = 'b'1;
 bdflag.ck = bready;
-bdflag.ap = !n3v4;
+bdflag.ap = 'b'0;
 n_t_151x = !bdflag;
 adflag.ar = !n_t_146x;
-adflag.d = n3v4;
+adflag.d = 'b'1;
 adflag.ck = aready;
-adflag.ap = !n3v4;
+adflag.ap = 'b'0;
 n_t_147x = !adflag;
 
 /* e13: sn7408 */
@@ -465,13 +461,13 @@ n_t_79x = !(tp3l & biot3h);
 
 /* e19: ds8838 */
 data7 = !data7_l;
-/* data7_l = !(bd07 & biot5l & biot5l); */
+/* data7_l = !(bd07 & !biot5l); */
 data6 = !data6_l;
-/* data6_l = !(bd06 & biot5l & biot5l); */
+/* data6_l = !(bd06 & !biot5l); */
 data4 = !data4_l;
-/* data4_l = !(bd04 & biot5l & biot5l); */
+/* data4_l = !(bd04 & !biot5l); */
 data5 = !data5_l;
-/* data5_l = !(bd05 & biot5l & biot5l); */
+/* data5_l = !(bd05 & !biot5l); */
 
 /* e20: sn74175 */
 bd06.d = data6;
@@ -498,9 +494,9 @@ bd04h = !bd04l;
 bd05h = !bd05l;
 
 /* e23: sn7437 */
-adoneh = !(adonel & n3v3);
+adoneh = !adonel;
 bdonel = !(n_t_151x & n_t_136x);
-bdoneh = !(bdonel & n3v3);
+bdoneh = !bdonel;
 adonel = !(n_t_147x & n_t_146x);
 
 /* e24: n8881n */
@@ -558,11 +554,11 @@ ainith = !initl;
 /* e30: sn7474 */
 bintenh.ar = !n_t_362x;
 bintenh.d = 'b'1;
-bintenh.ck = n3v2;
+bintenh.ck = 'b'1;
 bintenh.ap = !biot1l;
 aintenh.ar = !n_t_332x;
 aintenh.d = 'b'1;
-aintenh.ck = n3v2;
+aintenh.ck = 'b'1;
 aintenh.ap = !aiot1l;
 
 /* e31: sn7486 */
@@ -602,22 +598,22 @@ n_t_362x = (biot0l & initializel);
 /* e35: sn7474 */
 bctlflgh.ar = !n_t_193x;
 bctlflgh.d = 'b'1;
-bctlflgh.ck = n3v2;
+bctlflgh.ck = 'b'1;
 bctlflgh.ap = !biot6l;
 actlflgh.ar = !n_t_194x;
 actlflgh.d = 'b'1;
-actlflgh.ck = n3v2;
+actlflgh.ck = 'b'1;
 actlflgh.ap = !aiot6l;
 
 /* e36: ds8838 */
 data11 = !data11_l;
-/* data11_l = !(bd11 & biot5l & biot5l); */
+/* data11_l = !(bd11 & !biot5l); */
 data10 = !data10_l;
-/* data10_l = !(bd10 & biot5l & biot5l); */
+/* data10_l = !(bd10 & !biot5l); */
 data8 = !data8_l;
-/* data8_l = !(bd08 & biot5l & biot5l); */
+/* data8_l = !(bd08 & !biot5l); */
 data9 = !data9_l;
-/* data9_l = !(bd09 & biot5l & biot5l); */
+/* data9_l = !(bd09 & !biot5l); */
 
 /* e37: sn74175 */
 bd10.d = data10;
@@ -697,64 +693,64 @@ property atmel {open_collector= c1_l};
 !c1_l = n_t_337x;
 c1_l.oe = n_t_337x;
 property atmel {open_collector= data0_l};
-!data0_l = (bd00 & biot5l & biot5l)
-           # (ad00 & n_t_1x);
-data0_l.oe = (bd00 & biot5l & biot5l)
+!data0_l = (bd00 & !biot5l)
+         # (ad00 & n_t_1x);
+data0_l.oe = (bd00 & !biot5l)
            # (ad00 & n_t_1x);
 property atmel {open_collector= data10_l};
-!data10_l = (bd10 & biot5l & biot5l)
-            # (n_t_1x & ad10);
-data10_l.oe = (bd10 & biot5l & biot5l)
+!data10_l = (bd10 & !biot5l)
+          # (n_t_1x & ad10);
+data10_l.oe = (bd10 & !biot5l)
             # (n_t_1x & ad10);
 property atmel {open_collector= data11_l};
-!data11_l = (bd11 & biot5l & biot5l)
-            # (ad11 & n_t_1x);
-data11_l.oe = (bd11 & biot5l & biot5l)
+!data11_l = (bd11 & !biot5l)
+          # (ad11 & n_t_1x);
+data11_l.oe = (bd11 & !biot5l)
             # (ad11 & n_t_1x);
 property atmel {open_collector= data1_l};
-!data1_l = (bd01 & biot5l & biot5l)
-           # (n_t_1x & ad01);
-data1_l.oe = (bd01 & biot5l & biot5l)
+!data1_l = (bd01 & !biot5l)
+         # (n_t_1x & ad01);
+data1_l.oe = (bd01 & !biot5l)
            # (n_t_1x & ad01);
 property atmel {open_collector= data2_l};
-!data2_l = (bd02 & biot5l & biot5l)
-           # (n_t_1x & ad02);
-data2_l.oe = (bd02 & biot5l & biot5l)
+!data2_l = (bd02 & !biot5l)
+         # (n_t_1x & ad02);
+data2_l.oe = (bd02 & !biot5l)
            # (n_t_1x & ad02);
 property atmel {open_collector= data3_l};
-!data3_l = (bd03 & biot5l & biot5l)
-           # (ad03 & n_t_1x);
-data3_l.oe = (bd03 & biot5l & biot5l)
+!data3_l = (bd03 & !biot5l)
+         # (ad03 & n_t_1x);
+data3_l.oe = (bd03 & !biot5l)
            # (ad03 & n_t_1x);
 property atmel {open_collector= data4_l};
-!data4_l = (bd04 & biot5l & biot5l)
-           # (ad04 & n_t_1x);
-data4_l.oe = (bd04 & biot5l & biot5l)
+!data4_l = (bd04 & !biot5l)
+         # (ad04 & n_t_1x);
+data4_l.oe = (bd04 & !biot5l)
            # (ad04 & n_t_1x);
 property atmel {open_collector= data5_l};
-!data5_l = (bd05 & biot5l & biot5l)
-           # (n_t_1x & ad05);
-data5_l.oe = (bd05 & biot5l & biot5l)
+!data5_l = (bd05 & !biot5l)
+         # (n_t_1x & ad05);
+data5_l.oe = (bd05 & !biot5l)
            # (n_t_1x & ad05);
 property atmel {open_collector= data6_l};
-!data6_l = (bd06 & biot5l & biot5l)
-           # (n_t_1x & ad06);
-data6_l.oe = (bd06 & biot5l & biot5l)
+!data6_l = (bd06 & !biot5l)
+         # (n_t_1x & ad06);
+data6_l.oe = (bd06 & !biot5l)
            # (n_t_1x & ad06);
 property atmel {open_collector= data7_l};
-!data7_l = (bd07 & biot5l & biot5l)
-           # (ad07 & n_t_1x);
-data7_l.oe = (bd07 & biot5l & biot5l)
+!data7_l = (bd07 & !biot5l)
+         # (ad07 & n_t_1x);
+data7_l.oe = (bd07 & !biot5l)
            # (ad07 & n_t_1x);
 property atmel {open_collector= data8_l};
-!data8_l = (bd08 & biot5l & biot5l)
-           # (ad08 & n_t_1x);
-data8_l.oe = (bd08 & biot5l & biot5l)
+!data8_l = (bd08 & !biot5l)
+         # (ad08 & n_t_1x);
+data8_l.oe = (bd08 & !biot5l)
            # (ad08 & n_t_1x);
 property atmel {open_collector= data9_l};
-!data9_l = (bd09 & biot5l & biot5l)
-           # (n_t_1x & ad09);
-data9_l.oe = (bd09 & biot5l & biot5l)
+!data9_l = (bd09 & !biot5l)
+         # (n_t_1x & ad09);
+data9_l.oe = (bd09 & !biot5l)
            # (n_t_1x & ad09);
 property atmel {open_collector= initializeh};
 !initializeh = initializel;

@@ -44,18 +44,8 @@
 // c39: c_us 
 // c40: c_us 
 // e3: sn7402 
-module m869d (n_t_15x, n_t_30x, n_t_31x, n_t_32x, n_t_33x, n_t_36x, n_t_37x, n_t_39x, n_t_40x, n_t_41x, n_t_42x, z_pulse, b_dixy_l, bit10, bit11, btp3, c0_l, c1_l, chan_l, clear, clear_l, col_red_l, color, color_l, data00_l, data06_l, data07_l, data08_l, data09_l, data10_l, data11_l, del_1_l, dile_l, dire_l, erase_l, grn_delay, initialize, intens, internal_io_l, interrupt_l, iot_l, ld_del_l, load_data_l, load_en_l, load_x, load_y, md10_l, md11_l, md3_l, md4_l, md5_l, md6_l, md7_l, md8_l, md9_l, n15v, n3v, n_t_14x, n_t_25x, n_t_27x, n_t_28x, n_t_29x, n_t_34x, n_t_35x, n_t_43x, n_t_45x, n_t_47x, n_t_48x, n_t_49x, n_t_6x, n_t_8x, n_t_9x, non_store_l, pause_l, red_delay, set_done, set_done_l, skip_l, tp3, write_thru_l);
+module m869d (n_t_15x, z_pulse, b_dixy_l, bit10, bit11, btp3, c0_l, c1_l, chan_l, clear, clear_l, col_red_l, color, color_l, data00_l, data06_l, data07_l, data08_l, data09_l, data10_l, data11_l, del_1_l, dile_l, dire_l, erase_l, grn_delay, initialize, internal_io_l, interrupt_l, iot_l, ld_del_l, load_data_l, load_en_l, load_x, load_y, md10_l, md11_l, md3_l, md4_l, md5_l, md6_l, md7_l, md8_l, md9_l, n3v, n_t_14x, n_t_25x, n_t_27x, n_t_34x, n_t_35x, n_t_43x, n_t_6x, n_t_8x, n_t_9x, non_store_l, pause_l, red_delay, set_done, set_done_l, skip_l, tp3, write_thru_l);
 input n_t_15x;
-output n_t_30x;
-output n_t_31x;
-output n_t_32x;
-output n_t_33x;
-output n_t_36x;
-output n_t_37x;
-output n_t_39x;
-output n_t_40x;
-output n_t_41x;
-output n_t_42x;
 input z_pulse;
 inout b_dixy_l;
 inout bit10;
@@ -67,7 +57,7 @@ output chan_l;
 inout clear;
 inout clear_l;
 output col_red_l;
-inout reg color;
+output reg color;
 inout color_l;
 output data00_l;
 inout data06_l;
@@ -82,7 +72,6 @@ inout dire_l;
 output erase_l;
 input grn_delay;
 input initialize;
-output intens;
 output internal_io_l;
 output interrupt_l;
 inout iot_l;
@@ -100,20 +89,13 @@ input md6_l;
 input md7_l;
 input md8_l;
 input md9_l;
-output n15v;
-inout n3v;
+output n3v;
 output n_t_14x;
 inout n_t_25x;
 output n_t_27x;
-output n_t_28x;
-output n_t_29x;
 output n_t_34x;
 input n_t_35x;
 output n_t_43x;
-output n_t_45x;
-output n_t_47x;
-output n_t_48x;
-output n_t_49x;
 inout n_t_6x;
 inout n_t_8x;
 output n_t_9x;
@@ -176,83 +158,59 @@ assign n_t_34x = ~(grn_delay
 assign clear_done_l = ~(n_t_35x
                          | erase);
 // e5: sn7474 
-always @(ld_en_reg, clear_l, n3v, n_t_13x)
+always @(ld_en_reg, clear_l, n_t_13x)
   if (~clear_l) begin
     write_thru_m <= 1'b0;
   end else
-  if (~n3v) begin
-    write_thru_m <= 1'b1;
-  end else
-  if (~(ld_en_reg)) begin
+  if (~ld_en_reg) begin
     write_thru_m <= n_t_13x;
   end
-always @(ld_en_reg, clear_l, n3v, write_thru_m)
+always @(ld_en_reg, clear_l, write_thru_m)
   if (~clear_l) begin
     write_thru <= 1'b0;
-  end else
-  if (~n3v) begin
-    write_thru <= 1'b1;
   end else
   if (ld_en_reg) begin
     write_thru <= write_thru_m;
   end
-always @(ld_en_reg, clear_l, n3v, n_t_22x)
+always @(ld_en_reg, clear_l, n_t_22x)
   if (~clear_l) begin
     store_m <= 1'b0;
   end else
-  if (~n3v) begin
-    store_m <= 1'b1;
-  end else
-  if (~(ld_en_reg)) begin
+  if (~ld_en_reg) begin
     store_m <= n_t_22x;
   end
-always @(ld_en_reg, clear_l, n3v, store_m)
+always @(ld_en_reg, clear_l, store_m)
   if (~clear_l) begin
     store <= 1'b0;
-  end else
-  if (~n3v) begin
-    store <= 1'b1;
   end else
   if (ld_en_reg) begin
     store <= store_m;
   end
 // e6: sn7474 
-always @(ld_en_reg, n_t_26x, n3v, n_t_24x)
+always @(ld_en_reg, n_t_26x, n_t_24x)
   if (~n_t_26x) begin
     erase_m <= 1'b0;
   end else
-  if (~n3v) begin
-    erase_m <= 1'b1;
-  end else
-  if (~(ld_en_reg)) begin
+  if (~ld_en_reg) begin
     erase_m <= n_t_24x;
   end
-always @(ld_en_reg, n_t_26x, n3v, erase_m)
+always @(ld_en_reg, n_t_26x, erase_m)
   if (~n_t_26x) begin
     erase <= 1'b0;
-  end else
-  if (~n3v) begin
-    erase <= 1'b1;
   end else
   if (ld_en_reg) begin
     erase <= erase_m;
   end
-always @(ld_en_reg, clear_l, n3v, n_t_11x)
+always @(ld_en_reg, clear_l, n_t_11x)
   if (~clear_l) begin
     color_m <= 1'b0;
   end else
-  if (~n3v) begin
-    color_m <= 1'b1;
-  end else
-  if (~(ld_en_reg)) begin
+  if (~ld_en_reg) begin
     color_m <= n_t_11x;
   end
-always @(ld_en_reg, clear_l, n3v, color_m)
+always @(ld_en_reg, clear_l, color_m)
   if (~clear_l) begin
     color <= 1'b0;
-  end else
-  if (~n3v) begin
-    color <= 1'b1;
   end else
   if (ld_en_reg) begin
     color <= color_m;
@@ -306,7 +264,6 @@ assign bit11 = ~(data11_l
 assign n3v = 1'b1;
 assign btp3 = tp3;
 assign n_t_6x = pause_l;
-assign n3v = 1'b1;
 // e16: n8881n 
 // data10_l = !(chan & !dire_l); 
 // data11_l = !(!dire_l & int_en); 
@@ -318,63 +275,45 @@ assign n3v = 1'b1;
 // internal_io_l = !iot; 
 // data00_l = !(n_t_1x & !dire_l); 
 // e18: sn7474 
-always @(ld_en_reg, clear_l, n3v, bit10)
+always @(ld_en_reg, clear_l, bit10)
   if (~clear_l) begin
     chan_m <= 1'b0;
   end else
-  if (~n3v) begin
-    chan_m <= 1'b1;
-  end else
-  if (~(ld_en_reg)) begin
+  if (~ld_en_reg) begin
     chan_m <= bit10;
   end
-always @(ld_en_reg, clear_l, n3v, chan_m)
+always @(ld_en_reg, clear_l, chan_m)
   if (~clear_l) begin
     chan <= 1'b0;
-  end else
-  if (~n3v) begin
-    chan <= 1'b1;
   end else
   if (ld_en_reg) begin
     chan <= chan_m;
   end
-always @(ld_en_reg, clear_l, n3v, bit11)
+always @(ld_en_reg, clear_l, bit11)
   if (~clear_l) begin
     int_en_m <= 1'b0;
   end else
-  if (~n3v) begin
-    int_en_m <= 1'b1;
-  end else
-  if (~(ld_en_reg)) begin
+  if (~ld_en_reg) begin
     int_en_m <= bit11;
   end
-always @(ld_en_reg, clear_l, n3v, int_en_m)
+always @(ld_en_reg, clear_l, int_en_m)
   if (~clear_l) begin
     int_en <= 1'b0;
-  end else
-  if (~n3v) begin
-    int_en <= 1'b1;
   end else
   if (ld_en_reg) begin
     int_en <= int_en_m;
   end
 // e19: sn7474 
-always @(n_t_3x, cl_done_l, n3v, n3v)
+always @(n_t_3x, cl_done_l)
   if (~cl_done_l) begin
     n_t_1x_m <= 1'b0;
   end else
-  if (~n3v) begin
+  if (~n_t_3x) begin
     n_t_1x_m <= 1'b1;
-  end else
-  if (~(n_t_3x)) begin
-    n_t_1x_m <= n3v;
   end
-always @(n_t_3x, cl_done_l, n3v, n_t_1x_m)
+always @(n_t_3x, cl_done_l, n_t_1x_m)
   if (~cl_done_l) begin
     n_t_1x <= 1'b0;
-  end else
-  if (~n3v) begin
-    n_t_1x <= 1'b1;
   end else
   if (n_t_3x) begin
     n_t_1x <= n_t_1x_m;
@@ -424,30 +363,30 @@ assign n_t_8x = ~(z_pulse & del_1_l);
 // iot_l = !iot; 
 // load_data_l = load_data_l; 
 // open collector 'wire-or's 
-assign c0_l = ~(~(~(dile_l & dire_l)))? ~(~(dile_l & dire_l)): 1'bz;
-assign c1_l = ~dire_l? 1'b0: 1'bz;
+assign c0_l = ~(dile_l & dire_l)? dile_l & dire_l: 1'bz;
+assign c1_l = ~dire_l? dire_l: 1'bz;
 assign chan_l = chan? ~chan: 1'bz;
 assign clear = ~(initialize
                 | n_t_23x)? initialize
                 | n_t_23x: 1'bz;
 assign clear_l = clear? ~clear: 1'bz;
 assign col_red_l = color? ~color: 1'bz;
-assign data00_l = (n_t_1x & ~dire_l)? 1'b0: 1'bz;
-assign data06_l = (~dire_l & write_thru)? 1'b0: 1'bz;
-assign data07_l = (~dire_l & store)? 1'b0: 1'bz;
-assign data09_l = (color & ~dire_l)? 1'b0: 1'bz;
-assign data10_l = (chan & ~dire_l)? 1'b0: 1'bz;
-assign data11_l = (~dire_l & int_en)? 1'b0: 1'bz;
+assign data00_l = n_t_1x & ~dire_l? 1'b0: 1'bz;
+assign data06_l = ~dire_l & write_thru? 1'b0: 1'bz;
+assign data07_l = ~dire_l & store? 1'b0: 1'bz;
+assign data09_l = color & ~dire_l? 1'b0: 1'bz;
+assign data10_l = chan & ~dire_l? 1'b0: 1'bz;
+assign data11_l = ~dire_l & int_en? 1'b0: 1'bz;
 assign erase_l = erase? ~erase: 1'bz;
 assign internal_io_l = iot? ~iot: 1'bz;
-assign interrupt_l = (n_t_1x & int_en)? 1'b0: 1'bz;
+assign interrupt_l = n_t_1x & int_en? 1'b0: 1'bz;
 assign iot_l = iot? ~iot: 1'bz;
-assign load_data_l = ~(~(~(dile_l & load_en_l)))? ~(~(dile_l & load_en_l)): 1'bz;
-assign n_t_25x = (~store & color_l)? 1'b0: 1'bz;
+assign load_data_l = ~(dile_l & load_en_l)? dile_l & load_en_l: 1'bz;
+assign n_t_25x = ~store & color_l? 1'b0: 1'bz;
 assign n_t_27x = n_t_25x? ~n_t_25x: 1'bz;
 assign n_t_43x = color_l? ~color_l: 1'bz;
 assign n_t_9x = n_t_8x? ~n_t_8x: 1'bz;
-assign non_store_l = ~store? 1'b0: 1'bz;
-assign skip_l = (~disd_l & n_t_1x)? 1'b0: 1'bz;
+assign non_store_l = ~store? store: 1'bz;
+assign skip_l = ~disd_l & n_t_1x? 1'b0: 1'bz;
 assign write_thru_l = write_thru? ~write_thru: 1'bz;
 endmodule

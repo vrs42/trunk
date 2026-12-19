@@ -152,7 +152,6 @@ bb2 = n_t_4x;
        # al1 & af2
        # tma3 & as2); */
 /* n_t_3x = !n_t_4x; */
-bb2 = n_t_4x;
 
 /* e3: sn7474 */
 tmasu3.ar = !n3v3;
@@ -190,7 +189,6 @@ an2 = n_t_5x;
        # tma2 & as2
        # am1 & al1); */
 /* n_t_6x = !n_t_5x; */
-an2 = n_t_5x;
 
 /* e7: sn7474 */
 tma2.ar = !n3v3;
@@ -264,6 +262,11 @@ tb3_l = !tb3_h;
 bb1 = n_t_13x;
 
 /* e14: sn7450 */
+/* n_t_13x = !(bu1 & bh2
+        # bj1 & bl2); */
+/* n_t_12x = !n_t_13x; */
+!rwb_out = n_t_15x & rwb2_h
+         # phase & rwb2_l;
 
 /* e15: sn7400 */
 n_t_15x = !phase;
@@ -283,40 +286,38 @@ bn1 = n_t_10x;
         # bn2 & bm2
         # bk2 & bl2); */
 /* n_t_9x = !n_t_10x; */
-bn1 = n_t_10x;
 
 /* Open collector 'wire-or's */
 !n_t_10x = (tb2_h & bk1
-        # bf1 & br1
-        # bs1 & bj2
-        # bm1 & bl1)
-        # (bp2 & bu1
-        # bn2 & bm2
-        # bk2 & bl2);
+          # bf1 & br1
+          # bs1 & bj2
+          # bm1 & bl1)
+         # (bp2 & bu1
+            # bn2 & bm2
+            # bk2 & bl2);
 !n_t_12x = n_t_13x;
 !n_t_13x = (bk1 & tb3_h
-        # be1 & bl1
-        # bh1 & bf1
-        # bc1 & bs1);
-!n_t_3x = (n_t_4x)
-          # (n_t_4x);
+          # be1 & bl1
+          # bh1 & bf1
+          # bc1 & bs1)
+         # (bu1 & bh2
+            # bj1 & bl2);
+!n_t_3x = n_t_4x;
 !n_t_4x = (ad2 & rwb3_h
-       # af1
-       # ae2 & ae1
-       # ac1 & ab2)
-       # (tmasu3 & ap1
-       # al2 & tac3_h
-       # al1 & af2
-       # tma3 & as2);
+         # af1
+         # ae2 & ae1
+         # ac1 & ab2)
+        # (tmasu3 & ap1
+           # al2 & tac3_h
+           # al1 & af2
+           # tma3 & as2);
 !n_t_5x = (rwb2_h & ad2
-       # ap2
-       # ar2 & as1
-       # am2 & ae2)
-       # (tac2_h & al2
-       # ap1 & tmasu2
-       # tma2 & as2
-       # am1 & al1);
-!n_t_6x = (n_t_5x)
-          # (n_t_5x);
-!n_t_9x = (n_t_10x)
-          # (n_t_10x);
+         # ap2
+         # ar2 & as1
+         # am2 & ae2)
+        # (tac2_h & al2
+           # ap1 & tmasu2
+           # tma2 & as2
+           # am1 & al1);
+!n_t_6x = n_t_5x;
+!n_t_9x = n_t_10x;

@@ -58,6 +58,8 @@ reg n2_m;
 reg r2_m;
 reg s2_m;
 
+wire gdollar_0;
+wire gdollar_1;
 assign f1 = u1
              ^ d1
              ^ e1;
@@ -75,7 +77,7 @@ always @(c1, u2, f1)
   if (~u2) begin
     f2_m <= 1'b0;
   end else
-  if (~(c1)) begin
+  if (~c1) begin
     f2_m <= f1;
   end
 always @(c1, u2, f2_m)
@@ -89,7 +91,7 @@ always @(b1, t2, f1)
   if (~t2) begin
     e2_m <= 1'b0;
   end else
-  if (~(b1)) begin
+  if (~b1) begin
     e2_m <= f1;
   end
 always @(b1, t2, e2_m)
@@ -117,7 +119,7 @@ always @(c1, u2, k1)
   if (~u2) begin
     k2_m <= 1'b0;
   end else
-  if (~(c1)) begin
+  if (~c1) begin
     k2_m <= k1;
   end
 always @(c1, u2, k2_m)
@@ -132,7 +134,7 @@ always @(b1, t2, n1)
   if (~t2) begin
     m2_m <= 1'b0;
   end else
-  if (~(b1)) begin
+  if (~b1) begin
     m2_m <= n1;
   end
 always @(b1, t2, m2_m)
@@ -146,7 +148,7 @@ always @(b1, t2, k1)
   if (~t2) begin
     j2_m <= 1'b0;
   end else
-  if (~(b1)) begin
+  if (~b1) begin
     j2_m <= k1;
   end
 always @(b1, t2, j2_m)
@@ -174,7 +176,7 @@ always @(b1, t2, s1)
   if (~t2) begin
     r2_m <= 1'b0;
   end else
-  if (~(b1)) begin
+  if (~b1) begin
     r2_m <= s1;
   end
 always @(b1, t2, r2_m)
@@ -193,7 +195,7 @@ always @(c1, u2, s1)
   if (~u2) begin
     s2_m <= 1'b0;
   end else
-  if (~(c1)) begin
+  if (~c1) begin
     s2_m <= s1;
   end
 always @(c1, u2, s2_m)
@@ -207,7 +209,7 @@ always @(c1, u2, n1)
   if (~u2) begin
     n2_m <= 1'b0;
   end else
-  if (~(c1)) begin
+  if (~c1) begin
     n2_m <= n1;
   end
 always @(c1, u2, n2_m)

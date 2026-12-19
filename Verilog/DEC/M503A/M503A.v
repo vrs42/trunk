@@ -21,33 +21,15 @@
 // c14: c_us 
 // c15: c_us 
 // e1: sn7400 
-module m503a (n_t_14x, n_t_19x, n_t_27x, n_t_28x, n_t_42x, n_t_43x, n_t_5x, n_t_6x, agnd, n15v, n_t_10x, n_t_11x, n_t_15x, n_t_1x, n_t_21x, n_t_23x, n_t_2x, n_t_33x, n_t_34x, n_t_36x, n_t_38x, n_t_3x, n_t_48x, n_t_49x, n_t_50x, n_t_51x);
+module m503a (n_t_14x, n_t_19x, n_t_5x, n_t_6x, n_t_10x, n_t_11x, n_t_1x, n_t_2x);
 input n_t_14x;
 input n_t_19x;
-output n_t_27x;
-output n_t_28x;
-output n_t_42x;
-output n_t_43x;
 input n_t_5x;
 input n_t_6x;
-output agnd;
-output n15v;
 inout n_t_10x;
 inout n_t_11x;
-output n_t_15x;
 inout n_t_1x;
-output n_t_21x;
-output n_t_23x;
 inout n_t_2x;
-output n_t_33x;
-output n_t_34x;
-output n_t_36x;
-output n_t_38x;
-output n_t_3x;
-output n_t_48x;
-output n_t_49x;
-output n_t_50x;
-output n_t_51x;
 
 
 assign n_t_1x = ~(n_t_5x & n_t_2x);

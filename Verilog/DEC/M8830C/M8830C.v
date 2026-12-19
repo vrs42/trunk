@@ -35,16 +35,15 @@
 // c28: c_us 
 // c29: c_us 
 // e1: sp380n 
-module m8830c (n3v3, n_t_13x, n_t_19x, oscin, biopause_l, hz1, hz50, hz500, hz5k, init, int_rqst_l, internal_io_l, io_pause_l, md03_l, md04_l, md05_l, md06_l, md07_l, md08_l, md09_l, md10_l, md11_l, myiot, skip_l, tp1, tp3);
-input n3v3;
+module m8830c (n_t_13x, n_t_19x, oscin, biopause_l, hz1, hz50, hz500, hz5k, init, int_rqst_l, internal_io_l, io_pause_l, md03_l, md04_l, md05_l, md06_l, md07_l, md08_l, md09_l, md10_l, md11_l, myiot, skip_l, tp1, tp3);
 input n_t_13x;
 input n_t_19x;
 input oscin;
 inout biopause_l;
-inout reg hz1;
-inout reg hz50;
-inout reg hz500;
-inout reg hz5k;
+output reg hz1;
+output reg hz50;
+output reg hz500;
+output reg hz5k;
 input init;
 output int_rqst_l;
 output internal_io_l;
@@ -63,29 +62,7 @@ output skip_l;
 input tp1;
 input tp3;
 
-reg ck_flag_m;
-reg gdollar_1_m;
-reg gdollar_10_m;
-reg gdollar_11_m;
-reg gdollar_12_m;
-reg gdollar_13_m;
-reg gdollar_14_m;
-reg gdollar_15_m;
-reg gdollar_16_m;
-reg gdollar_17_m;
-reg gdollar_2_m;
-reg gdollar_6_m;
-reg gdollar_7_m;
-reg gdollar_8_m;
-reg gdollar_9_m;
-reg hz1_m;
 reg irq_enable_m;
-reg n_t_10x_m;
-reg n_t_11x_m;
-reg n_t_12x_m;
-reg n_t_7x_m;
-reg n_t_8x_m;
-reg n_t_9x_m;
 reg ticked_m;
 
 reg gdollar_0;
@@ -154,51 +131,19 @@ assign maybecldi_l = ~(mymd10 & ~mymd11);
 assign maybe_clei_l = ~(~mymd10 & mymd11);
 assign maybe_clsk_l = ~(mymd10 & mymd11);
 // e4: sn7490 
-always @(negedge )
-  if (~) begin
-    gdollar_0 <= ~gdollar_0;
-  end
-always @(hz5, gdollar_1, hz1, gdollar_1)
-  if (gdollar_1 & hz1) begin
-    gdollar_1_m <= 1'b0;
-  end else
-  if (~(~hz5)) begin
-    gdollar_1_m <= ~gdollar_1;
-  end
-always @(hz5, gdollar_1, hz1, gdollar_1_m)
-  if (gdollar_1 & hz1) begin
-    gdollar_1 <= 1'b0;
-  end else
+// gdollar_0 never changes, since it has no clock.
+always @(negedge hz5)
   if (~hz5) begin
-    gdollar_1 <= gdollar_1_m;
+    gdollar_1 <= ~gdollar_1 & ~hz1;
   end
-always @(gdollar_1, gdollar_1, hz1, gdollar_2)
-  if (gdollar_1 & hz1) begin
-    gdollar_2_m <= 1'b0;
-  end else
-  if (~(~gdollar_1)) begin
-    gdollar_2_m <= ~gdollar_2;
+always @(negedge hz5)
+  if (~hz5) begin
+    gdollar_2 <= gdollar_2
+                      ^ gdollar_1;
   end
-always @(gdollar_1, gdollar_1, hz1, gdollar_2_m)
-  if (gdollar_1 & hz1) begin
-    gdollar_2 <= 1'b0;
-  end else
-  if (~gdollar_1) begin
-    gdollar_2 <= gdollar_2_m;
-  end
-always @(gdollar_2, gdollar_1, hz1, hz1)
-  if (gdollar_1 & hz1) begin
-    hz1_m <= 1'b0;
-  end else
-  if (~(~gdollar_2)) begin
-    hz1_m <= ~hz1;
-  end
-always @(gdollar_2, gdollar_1, hz1, hz1_m)
-  if (gdollar_1 & hz1) begin
-    hz1 <= 1'b0;
-  end else
-  if (~gdollar_2) begin
-    hz1 <= hz1_m;
+always @(negedge hz5)
+  if (~hz5) begin
+    hz1 <= gdollar_2 & gdollar_1;
   end
 // e5: sp314n 
 assign myiot = ~(iopmd03
@@ -213,74 +158,46 @@ assign io6132_l = ~(tp3 & myiot & cldi);
 assign do_clsk_l = ~(ck_flag & tp3 & ~io6133_l);
 assign io6131_l = ~(myiot & tp3 & clie);
 // e7: sn7475 
-always @(posedge 1'b0)
-  if (1'b0) begin
-    gdollar_3 <= 1'b0;
-  end
-always @(posedge 1'b0)
-  if (1'b0) begin
-    gdollar_4 <= 1'b0;
-  end
-always @(tp1, ticked, tp1, ticked, 1'b0)
-  if (tp1 & ~ticked) begin
-    ck_flag_m <= 1'b0;
-  end else
-  if (tp1 & ticked) begin
-    ck_flag_m <= 1'b1;
-  end else
-  if (~(1'b0)) begin
-    ck_flag_m <= 1'b0;
-  end
-always @(tp1, ticked, tp1, ticked, ck_flag_m)
+// gdollar_3 never changes, since it has no clock.
+// gdollar_4 never changes, since it has no clock.
+always @(tp1, ticked)
   if (tp1 & ~ticked) begin
     ck_flag <= 1'b0;
   end else
   if (tp1 & ticked) begin
     ck_flag <= 1'b1;
-  end else
-  if (1'b0) begin
-    ck_flag <= ck_flag_m;
   end
-always @(posedge 1'b0)
-  if (1'b0) begin
-    gdollar_5 <= 1'b0;
-  end
+// gdollar_5 never changes, since it has no clock.
 // e8: n8881n 
 // biopause_l = io_pause_l; 
-// internal_io_l = !(myiot & n3v3); 
+// internal_io_l = !myiot; 
 // int_rqst_l = !(ck_flag & irq_enable); 
 // skip_l = !(!io6133_l & ck_flag); 
 // e9: sn7400 
 assign io6133_l = ~(myiot & clsk);
 // e10: sn7474 
-always @(oscin, do_clsk_l, n3v3, n3v3)
+always @(oscin, do_clsk_l)
   if (~do_clsk_l) begin
     ticked_m <= 1'b0;
   end else
-  if (~n3v3) begin
+  if (~oscin) begin
     ticked_m <= 1'b1;
-  end else
-  if (~(oscin)) begin
-    ticked_m <= n3v3;
   end
-always @(oscin, do_clsk_l, n3v3, ticked_m)
+always @(oscin, do_clsk_l, ticked_m)
   if (~do_clsk_l) begin
     ticked <= 1'b0;
-  end else
-  if (~n3v3) begin
-    ticked <= 1'b1;
   end else
   if (oscin) begin
     ticked <= ticked_m;
   end
-always @(init, io6132_l, io6131_l, 1'b0)
+always @(init, io6132_l, io6131_l)
   if (~io6132_l) begin
     irq_enable_m <= 1'b0;
   end else
   if (~io6131_l) begin
     irq_enable_m <= 1'b1;
   end else
-  if (~(~init)) begin
+  if (init) begin
     irq_enable_m <= 1'b0;
   end
 always @(init, io6132_l, io6131_l, irq_enable_m)
@@ -298,47 +215,18 @@ always @(negedge n_t_7x)
   if (~n_t_7x) begin
     hz5 <= ~hz5;
   end
-always @(hz50, gdollar_6, n_t_7x, gdollar_6)
-  if (gdollar_6 & n_t_7x) begin
-    gdollar_6_m <= 1'b0;
-  end else
-  if (~(~hz50)) begin
-    gdollar_6_m <= ~gdollar_6;
-  end
-always @(hz50, gdollar_6, n_t_7x, gdollar_6_m)
-  if (gdollar_6 & n_t_7x) begin
-    gdollar_6 <= 1'b0;
-  end else
+always @(negedge hz50)
   if (~hz50) begin
-    gdollar_6 <= gdollar_6_m;
+    gdollar_6 <= ~gdollar_6 & ~n_t_7x;
   end
-always @(gdollar_6, gdollar_6, n_t_7x, gdollar_7)
-  if (gdollar_6 & n_t_7x) begin
-    gdollar_7_m <= 1'b0;
-  end else
-  if (~(~gdollar_6)) begin
-    gdollar_7_m <= ~gdollar_7;
+always @(negedge hz50)
+  if (~hz50) begin
+    gdollar_7 <= gdollar_7
+                      ^ gdollar_6;
   end
-always @(gdollar_6, gdollar_6, n_t_7x, gdollar_7_m)
-  if (gdollar_6 & n_t_7x) begin
-    gdollar_7 <= 1'b0;
-  end else
-  if (~gdollar_6) begin
-    gdollar_7 <= gdollar_7_m;
-  end
-always @(gdollar_7, gdollar_6, n_t_7x, n_t_7x)
-  if (gdollar_6 & n_t_7x) begin
-    n_t_7x_m <= 1'b0;
-  end else
-  if (~(~gdollar_7)) begin
-    n_t_7x_m <= ~n_t_7x;
-  end
-always @(gdollar_7, gdollar_6, n_t_7x, n_t_7x_m)
-  if (gdollar_6 & n_t_7x) begin
-    n_t_7x <= 1'b0;
-  end else
-  if (~gdollar_7) begin
-    n_t_7x <= n_t_7x_m;
+always @(negedge hz50)
+  if (~hz50) begin
+    n_t_7x <= gdollar_7 & gdollar_6;
   end
 // e12: sp380n 
 // e13: sp380n 
@@ -354,249 +242,104 @@ always @(negedge n_t_8x)
   if (~n_t_8x) begin
     hz50 <= ~hz50;
   end
-always @(hz500, gdollar_8, n_t_8x, gdollar_8)
-  if (gdollar_8 & n_t_8x) begin
-    gdollar_8_m <= 1'b0;
-  end else
-  if (~(~hz500)) begin
-    gdollar_8_m <= ~gdollar_8;
-  end
-always @(hz500, gdollar_8, n_t_8x, gdollar_8_m)
-  if (gdollar_8 & n_t_8x) begin
-    gdollar_8 <= 1'b0;
-  end else
+always @(negedge hz500)
   if (~hz500) begin
-    gdollar_8 <= gdollar_8_m;
+    gdollar_8 <= ~gdollar_8 & ~n_t_8x;
   end
-always @(gdollar_8, gdollar_8, n_t_8x, gdollar_9)
-  if (gdollar_8 & n_t_8x) begin
-    gdollar_9_m <= 1'b0;
-  end else
-  if (~(~gdollar_8)) begin
-    gdollar_9_m <= ~gdollar_9;
+always @(negedge hz500)
+  if (~hz500) begin
+    gdollar_9 <= gdollar_9
+                      ^ gdollar_8;
   end
-always @(gdollar_8, gdollar_8, n_t_8x, gdollar_9_m)
-  if (gdollar_8 & n_t_8x) begin
-    gdollar_9 <= 1'b0;
-  end else
-  if (~gdollar_8) begin
-    gdollar_9 <= gdollar_9_m;
-  end
-always @(gdollar_9, gdollar_8, n_t_8x, n_t_8x)
-  if (gdollar_8 & n_t_8x) begin
-    n_t_8x_m <= 1'b0;
-  end else
-  if (~(~gdollar_9)) begin
-    n_t_8x_m <= ~n_t_8x;
-  end
-always @(gdollar_9, gdollar_8, n_t_8x, n_t_8x_m)
-  if (gdollar_8 & n_t_8x) begin
-    n_t_8x <= 1'b0;
-  end else
-  if (~gdollar_9) begin
-    n_t_8x <= n_t_8x_m;
+always @(negedge hz500)
+  if (~hz500) begin
+    n_t_8x <= gdollar_9 & gdollar_8;
   end
 // e16: sn7470 
 always @(posedge n_t_19x)
   if (n_t_19x) begin
-    hz10m <= n_t_13x? n_t_13x? ~hz10m: 1'b1: n_t_13x? 1'b0: hz10m;
+    hz10m <= n_t_13x? ~hz10m: hz10m;
   end
 // e17: sn7470 
 always @(posedge hz10m)
   if (hz10m) begin
-    hz5m <= n_t_13x? n_t_13x? ~hz5m: 1'b1: n_t_13x? 1'b0: hz5m;
+    hz5m <= n_t_13x? ~hz5m: hz5m;
   end
 // e18: sn7490 
 always @(negedge n_t_9x)
   if (~n_t_9x) begin
     hz500 <= ~hz500;
   end
-always @(hz5k, gdollar_10, n_t_9x, gdollar_10)
-  if (gdollar_10 & n_t_9x) begin
-    gdollar_10_m <= 1'b0;
-  end else
-  if (~(~hz5k)) begin
-    gdollar_10_m <= ~gdollar_10;
-  end
-always @(hz5k, gdollar_10, n_t_9x, gdollar_10_m)
-  if (gdollar_10 & n_t_9x) begin
-    gdollar_10 <= 1'b0;
-  end else
+always @(negedge hz5k)
   if (~hz5k) begin
-    gdollar_10 <= gdollar_10_m;
+    gdollar_10 <= ~gdollar_10 & ~n_t_9x;
   end
-always @(gdollar_10, gdollar_10, n_t_9x, gdollar_11)
-  if (gdollar_10 & n_t_9x) begin
-    gdollar_11_m <= 1'b0;
-  end else
-  if (~(~gdollar_10)) begin
-    gdollar_11_m <= ~gdollar_11;
+always @(negedge hz5k)
+  if (~hz5k) begin
+    gdollar_11 <= gdollar_11
+                       ^ gdollar_10;
   end
-always @(gdollar_10, gdollar_10, n_t_9x, gdollar_11_m)
-  if (gdollar_10 & n_t_9x) begin
-    gdollar_11 <= 1'b0;
-  end else
-  if (~gdollar_10) begin
-    gdollar_11 <= gdollar_11_m;
-  end
-always @(gdollar_11, gdollar_10, n_t_9x, n_t_9x)
-  if (gdollar_10 & n_t_9x) begin
-    n_t_9x_m <= 1'b0;
-  end else
-  if (~(~gdollar_11)) begin
-    n_t_9x_m <= ~n_t_9x;
-  end
-always @(gdollar_11, gdollar_10, n_t_9x, n_t_9x_m)
-  if (gdollar_10 & n_t_9x) begin
-    n_t_9x <= 1'b0;
-  end else
-  if (~gdollar_11) begin
-    n_t_9x <= n_t_9x_m;
+always @(negedge hz5k)
+  if (~hz5k) begin
+    n_t_9x <= gdollar_11 & gdollar_10;
   end
 // e19: sn7490 
 always @(negedge n_t_10x)
   if (~n_t_10x) begin
     hz5k <= ~hz5k;
   end
-always @(hz50k, gdollar_12, n_t_10x, gdollar_12)
-  if (gdollar_12 & n_t_10x) begin
-    gdollar_12_m <= 1'b0;
-  end else
-  if (~(~hz50k)) begin
-    gdollar_12_m <= ~gdollar_12;
-  end
-always @(hz50k, gdollar_12, n_t_10x, gdollar_12_m)
-  if (gdollar_12 & n_t_10x) begin
-    gdollar_12 <= 1'b0;
-  end else
+always @(negedge hz50k)
   if (~hz50k) begin
-    gdollar_12 <= gdollar_12_m;
+    gdollar_12 <= ~gdollar_12 & ~n_t_10x;
   end
-always @(gdollar_12, gdollar_12, n_t_10x, gdollar_13)
-  if (gdollar_12 & n_t_10x) begin
-    gdollar_13_m <= 1'b0;
-  end else
-  if (~(~gdollar_12)) begin
-    gdollar_13_m <= ~gdollar_13;
+always @(negedge hz50k)
+  if (~hz50k) begin
+    gdollar_13 <= gdollar_13
+                       ^ gdollar_12;
   end
-always @(gdollar_12, gdollar_12, n_t_10x, gdollar_13_m)
-  if (gdollar_12 & n_t_10x) begin
-    gdollar_13 <= 1'b0;
-  end else
-  if (~gdollar_12) begin
-    gdollar_13 <= gdollar_13_m;
-  end
-always @(gdollar_13, gdollar_12, n_t_10x, n_t_10x)
-  if (gdollar_12 & n_t_10x) begin
-    n_t_10x_m <= 1'b0;
-  end else
-  if (~(~gdollar_13)) begin
-    n_t_10x_m <= ~n_t_10x;
-  end
-always @(gdollar_13, gdollar_12, n_t_10x, n_t_10x_m)
-  if (gdollar_12 & n_t_10x) begin
-    n_t_10x <= 1'b0;
-  end else
-  if (~gdollar_13) begin
-    n_t_10x <= n_t_10x_m;
+always @(negedge hz50k)
+  if (~hz50k) begin
+    n_t_10x <= gdollar_13 & gdollar_12;
   end
 // e20: sn7490 
 always @(negedge n_t_11x)
   if (~n_t_11x) begin
     hz50k <= ~hz50k;
   end
-always @(hz500k, gdollar_14, n_t_11x, gdollar_14)
-  if (gdollar_14 & n_t_11x) begin
-    gdollar_14_m <= 1'b0;
-  end else
-  if (~(~hz500k)) begin
-    gdollar_14_m <= ~gdollar_14;
-  end
-always @(hz500k, gdollar_14, n_t_11x, gdollar_14_m)
-  if (gdollar_14 & n_t_11x) begin
-    gdollar_14 <= 1'b0;
-  end else
+always @(negedge hz500k)
   if (~hz500k) begin
-    gdollar_14 <= gdollar_14_m;
+    gdollar_14 <= ~gdollar_14 & ~n_t_11x;
   end
-always @(gdollar_14, gdollar_14, n_t_11x, gdollar_15)
-  if (gdollar_14 & n_t_11x) begin
-    gdollar_15_m <= 1'b0;
-  end else
-  if (~(~gdollar_14)) begin
-    gdollar_15_m <= ~gdollar_15;
+always @(negedge hz500k)
+  if (~hz500k) begin
+    gdollar_15 <= gdollar_15
+                       ^ gdollar_14;
   end
-always @(gdollar_14, gdollar_14, n_t_11x, gdollar_15_m)
-  if (gdollar_14 & n_t_11x) begin
-    gdollar_15 <= 1'b0;
-  end else
-  if (~gdollar_14) begin
-    gdollar_15 <= gdollar_15_m;
-  end
-always @(gdollar_15, gdollar_14, n_t_11x, n_t_11x)
-  if (gdollar_14 & n_t_11x) begin
-    n_t_11x_m <= 1'b0;
-  end else
-  if (~(~gdollar_15)) begin
-    n_t_11x_m <= ~n_t_11x;
-  end
-always @(gdollar_15, gdollar_14, n_t_11x, n_t_11x_m)
-  if (gdollar_14 & n_t_11x) begin
-    n_t_11x <= 1'b0;
-  end else
-  if (~gdollar_15) begin
-    n_t_11x <= n_t_11x_m;
+always @(negedge hz500k)
+  if (~hz500k) begin
+    n_t_11x <= gdollar_15 & gdollar_14;
   end
 // e21: sn7490 
 always @(negedge n_t_12x)
   if (~n_t_12x) begin
     hz500k <= ~hz500k;
   end
-always @(hz5m, gdollar_16, n_t_12x, gdollar_16)
-  if (gdollar_16 & n_t_12x) begin
-    gdollar_16_m <= 1'b0;
-  end else
-  if (~(~hz5m)) begin
-    gdollar_16_m <= ~gdollar_16;
-  end
-always @(hz5m, gdollar_16, n_t_12x, gdollar_16_m)
-  if (gdollar_16 & n_t_12x) begin
-    gdollar_16 <= 1'b0;
-  end else
+always @(negedge hz5m)
   if (~hz5m) begin
-    gdollar_16 <= gdollar_16_m;
+    gdollar_16 <= ~gdollar_16 & ~n_t_12x;
   end
-always @(gdollar_16, gdollar_16, n_t_12x, gdollar_17)
-  if (gdollar_16 & n_t_12x) begin
-    gdollar_17_m <= 1'b0;
-  end else
-  if (~(~gdollar_16)) begin
-    gdollar_17_m <= ~gdollar_17;
+always @(negedge hz5m)
+  if (~hz5m) begin
+    gdollar_17 <= gdollar_17
+                       ^ gdollar_16;
   end
-always @(gdollar_16, gdollar_16, n_t_12x, gdollar_17_m)
-  if (gdollar_16 & n_t_12x) begin
-    gdollar_17 <= 1'b0;
-  end else
-  if (~gdollar_16) begin
-    gdollar_17 <= gdollar_17_m;
-  end
-always @(gdollar_17, gdollar_16, n_t_12x, n_t_12x)
-  if (gdollar_16 & n_t_12x) begin
-    n_t_12x_m <= 1'b0;
-  end else
-  if (~(~gdollar_17)) begin
-    n_t_12x_m <= ~n_t_12x;
-  end
-always @(gdollar_17, gdollar_16, n_t_12x, n_t_12x_m)
-  if (gdollar_16 & n_t_12x) begin
-    n_t_12x <= 1'b0;
-  end else
-  if (~gdollar_17) begin
-    n_t_12x <= n_t_12x_m;
+always @(negedge hz5m)
+  if (~hz5m) begin
+    n_t_12x <= gdollar_17 & gdollar_16;
   end
 // open collector 'wire-or's 
-assign biopause_l = ~io_pause_l? 1'b0: 1'bz;
-assign int_rqst_l = (ck_flag & irq_enable)? 1'b0: 1'bz;
-assign internal_io_l = (myiot & n3v3)? 1'b0: 1'bz;
-assign skip_l = (~io6133_l & ck_flag)? 1'b0: 1'bz;
+assign biopause_l = ~io_pause_l? io_pause_l: 1'bz;
+assign int_rqst_l = ck_flag & irq_enable? 1'b0: 1'bz;
+assign internal_io_l = myiot? ~myiot: 1'bz;
+assign skip_l = ~io6133_l & ck_flag? 1'b0: 1'bz;
 endmodule

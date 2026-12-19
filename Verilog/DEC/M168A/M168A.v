@@ -9,10 +9,8 @@
 // c2: c_us 
 // c3: c_us 
 // e1: sn7485 
-module m168a (a1, b1, c1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, p1, p2, r1, r2, s1, s2, t2, u2, v2);
-output a1;
+module m168a (b1, d1, d2, e1, e2, f1, f2, h1, h2, j1, j2, k1, k2, l1, l2, m1, m2, n1, n2, p1, p2, r1, r2, s1, s2, u2);
 input b1;
-output c1;
 input d1;
 input d2;
 input e1;
@@ -37,9 +35,7 @@ input r1;
 input r2;
 input s1;
 input s2;
-output t2;
 output u2;
-output v2;
 
 
 wire gdollar_0;

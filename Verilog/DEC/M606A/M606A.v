@@ -12,8 +12,7 @@
 // c5: c_us 
 // c6: c_us 
 // e1: sn7440 
-module m606a (n3v3, n_t_11x, n_t_12x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_20x, n_t_22x, n_t_23x, n_t_25x, n_t_26x, n_t_28x, n_t_2x, n_t_30x, n_t_31x, n_t_33x, n_t_34x, n_t_35x, n_t_36x, n_t_37x, n_t_38x, n_t_39x, n_t_40x, n_t_41x, n_t_42x, n_t_43x, n_t_6x, n_t_7x, n_t_8x, n_t_9x);
-output n3v3;
+module m606a (n_t_11x, n_t_12x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_20x, n_t_22x, n_t_23x, n_t_25x, n_t_26x, n_t_28x, n_t_2x, n_t_30x, n_t_31x, n_t_33x, n_t_34x, n_t_35x, n_t_36x, n_t_37x, n_t_38x, n_t_39x, n_t_40x, n_t_41x, n_t_42x, n_t_43x, n_t_6x, n_t_7x, n_t_8x, n_t_9x);
 input n_t_11x;
 output n_t_12x;
 inout n_t_15x;
@@ -47,7 +46,7 @@ output n_t_9x;
 
 
 assign n_t_35x = ~(n_t_15x & n_t_34x);
-assign n_t_7x = ~(n_t_6x & n_t_2x & n_t_2x & n_t_2x);
+assign n_t_7x = ~(n_t_6x & n_t_2x);
 // e2: sn7401 
 // n_t_12x = !(n_t_35x & n_t_11x); 
 // n_t_15x = !(n_t_11x & n_t_35x); 
@@ -55,7 +54,7 @@ assign n_t_7x = ~(n_t_6x & n_t_2x & n_t_2x & n_t_2x);
 // n_t_9x = !(n_t_8x & n_t_7x); 
 // e3: sn7440 
 assign n_t_38x = ~(n_t_25x & n_t_39x);
-assign n_t_36x = ~(n_t_37x & n_t_20x & n_t_20x & n_t_20x);
+assign n_t_36x = ~(n_t_37x & n_t_20x);
 // e4: sn7401 
 // n_t_23x = !(n_t_38x & n_t_22x); 
 // n_t_25x = !(n_t_22x & n_t_38x); 
@@ -63,23 +62,23 @@ assign n_t_36x = ~(n_t_37x & n_t_20x & n_t_20x & n_t_20x);
 // n_t_18x = !(n_t_17x & n_t_36x); 
 // e5: sn7440 
 assign n_t_42x = ~(n_t_33x & n_t_43x);
-assign n_t_40x = ~(n_t_41x & n_t_28x & n_t_28x & n_t_28x);
+assign n_t_40x = ~(n_t_41x & n_t_28x);
 // e6: sn7401 
 // n_t_31x = !(n_t_42x & n_t_30x); 
 // n_t_33x = !(n_t_30x & n_t_42x); 
 // n_t_28x = !(n_t_40x & n_t_16x); 
 // n_t_26x = !(n_t_16x & n_t_40x); 
 // open collector 'wire-or's 
-assign n_t_12x = (n_t_35x & n_t_11x)? 1'b0: 1'bz;
-assign n_t_15x = (n_t_11x & n_t_35x)? 1'b0: 1'bz;
-assign n_t_18x = (n_t_17x & n_t_36x)? 1'b0: 1'bz;
-assign n_t_20x = (n_t_36x & n_t_17x)? 1'b0: 1'bz;
-assign n_t_23x = (n_t_38x & n_t_22x)? 1'b0: 1'bz;
-assign n_t_25x = (n_t_22x & n_t_38x)? 1'b0: 1'bz;
-assign n_t_26x = (n_t_16x & n_t_40x)? 1'b0: 1'bz;
-assign n_t_28x = (n_t_40x & n_t_16x)? 1'b0: 1'bz;
-assign n_t_2x = (n_t_7x & n_t_8x)? 1'b0: 1'bz;
-assign n_t_31x = (n_t_42x & n_t_30x)? 1'b0: 1'bz;
-assign n_t_33x = (n_t_30x & n_t_42x)? 1'b0: 1'bz;
-assign n_t_9x = (n_t_8x & n_t_7x)? 1'b0: 1'bz;
+assign n_t_12x = n_t_35x & n_t_11x? 1'b0: 1'bz;
+assign n_t_15x = n_t_11x & n_t_35x? 1'b0: 1'bz;
+assign n_t_18x = n_t_17x & n_t_36x? 1'b0: 1'bz;
+assign n_t_20x = n_t_36x & n_t_17x? 1'b0: 1'bz;
+assign n_t_23x = n_t_38x & n_t_22x? 1'b0: 1'bz;
+assign n_t_25x = n_t_22x & n_t_38x? 1'b0: 1'bz;
+assign n_t_26x = n_t_16x & n_t_40x? 1'b0: 1'bz;
+assign n_t_28x = n_t_40x & n_t_16x? 1'b0: 1'bz;
+assign n_t_2x = n_t_7x & n_t_8x? 1'b0: 1'bz;
+assign n_t_31x = n_t_42x & n_t_30x? 1'b0: 1'bz;
+assign n_t_33x = n_t_30x & n_t_42x? 1'b0: 1'bz;
+assign n_t_9x = n_t_8x & n_t_7x? 1'b0: 1'bz;
 endmodule

@@ -49,24 +49,24 @@ input n_t_9x;
 
 
 assign n_t_4x = ~(n3v3 & n_t_3x);
-assign n_t_2x = ~(n_t_1x & n3v3 & n3v3 & n3v3);
+assign n_t_2x = ~(n_t_1x & n3v3);
 // e2: sn74h40 
 assign n_t_5x = ~(n3v3 & n_t_6x);
-assign n_t_10x = ~(n_t_9x & n3v3 & n3v3 & n3v3);
+assign n_t_10x = ~(n_t_9x & n3v3);
 // e3: sn74h40 
 assign n_t_8x = ~(n3v3 & n_t_7x);
-assign n_t_12x = ~(n_t_11x & n3v3 & n3v3 & n3v3);
+assign n_t_12x = ~(n_t_11x & n3v3);
 // e4: sn74h40 
 assign n_t_14x = ~(n3v3 & n_t_13x);
-assign n_t_16x = ~(n_t_15x & n3v3 & n3v3 & n3v3);
+assign n_t_16x = ~(n_t_15x & n3v3);
 // e5: sn74h40 
 assign n_t_20x = ~(n3v3 & n_t_19x);
-assign n_t_18x = ~(n_t_17x & n3v3 & n3v3 & n3v3);
+assign n_t_18x = ~(n_t_17x & n3v3);
 // e6: sn74h40 
 assign n_t_24x = ~(n3v3 & n_t_23x);
-assign n_t_22x = ~(n_t_21x & n3v3 & n3v3 & n3v3);
+assign n_t_22x = ~(n_t_21x & n3v3);
 // e7: sn74h40 
 assign n_t_28x = ~(n3v3 & n_t_27x);
-assign n_t_26x = ~(n_t_25x & n3v3 & n3v3 & n3v3);
+assign n_t_26x = ~(n_t_25x & n3v3);
 // open collector 'wire-or's 
 endmodule

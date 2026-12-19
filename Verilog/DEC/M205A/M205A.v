@@ -9,34 +9,32 @@
 // c2: c_us 
 // c3: c_us 
 // e1: sn7474 
-module m205a (n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_20x, n_t_21x, n_t_22x, n_t_23x, n_t_24x, n_t_25x, n_t_26x, n_t_27x, n_t_28x, n_t_29x, n_t_2x, n_t_30x, n_t_31x, n_t_32x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x);
+module m205a (n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_20x, n_t_21x, n_t_22x, n_t_23x, n_t_24x, n_t_25x, n_t_26x, n_t_27x, n_t_28x, n_t_29x, n_t_30x, n_t_31x, n_t_32x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x);
 input n_t_10x;
 input n_t_11x;
 input n_t_12x;
 output n_t_13x;
-inout reg n_t_14x;
+output reg n_t_14x;
 input n_t_15x;
 input n_t_16x;
 input n_t_17x;
 output n_t_18x;
-inout reg n_t_19x;
-output n_t_1x;
+output reg n_t_19x;
 input n_t_20x;
 input n_t_21x;
 input n_t_22x;
 input n_t_23x;
 output n_t_24x;
-inout reg n_t_25x;
+output reg n_t_25x;
 input n_t_26x;
 input n_t_27x;
 input n_t_28x;
 input n_t_29x;
-output n_t_2x;
 input n_t_30x;
-inout reg n_t_31x;
+output reg n_t_31x;
 output n_t_32x;
 output n_t_3x;
-inout reg n_t_4x;
+output reg n_t_4x;
 input n_t_5x;
 input n_t_6x;
 input n_t_7x;
@@ -56,7 +54,7 @@ always @(n_t_7x, n_t_8x, n_t_6x, n_t_5x)
   if (~n_t_6x) begin
     n_t_4x_m <= 1'b1;
   end else
-  if (~(n_t_7x)) begin
+  if (~n_t_7x) begin
     n_t_4x_m <= n_t_5x;
   end
 always @(n_t_7x, n_t_8x, n_t_6x, n_t_4x_m)
@@ -77,7 +75,7 @@ always @(n_t_22x, n_t_21x, n_t_23x, n_t_26x)
   if (~n_t_23x) begin
     n_t_25x_m <= 1'b1;
   end else
-  if (~(n_t_22x)) begin
+  if (~n_t_22x) begin
     n_t_25x_m <= n_t_26x;
   end
 always @(n_t_22x, n_t_21x, n_t_23x, n_t_25x_m)
@@ -99,7 +97,7 @@ always @(n_t_10x, n_t_9x, n_t_12x, n_t_11x)
   if (~n_t_12x) begin
     n_t_14x_m <= 1'b1;
   end else
-  if (~(n_t_10x)) begin
+  if (~n_t_10x) begin
     n_t_14x_m <= n_t_11x;
   end
 always @(n_t_10x, n_t_9x, n_t_12x, n_t_14x_m)
@@ -120,7 +118,7 @@ always @(n_t_28x, n_t_27x, n_t_30x, n_t_29x)
   if (~n_t_30x) begin
     n_t_31x_m <= 1'b1;
   end else
-  if (~(n_t_28x)) begin
+  if (~n_t_28x) begin
     n_t_31x_m <= n_t_29x;
   end
 always @(n_t_28x, n_t_27x, n_t_30x, n_t_31x_m)
@@ -142,7 +140,7 @@ always @(n_t_16x, n_t_15x, n_t_20x, n_t_17x)
   if (~n_t_20x) begin
     n_t_19x_m <= 1'b1;
   end else
-  if (~(n_t_16x)) begin
+  if (~n_t_16x) begin
     n_t_19x_m <= n_t_17x;
   end
 always @(n_t_16x, n_t_15x, n_t_20x, n_t_19x_m)

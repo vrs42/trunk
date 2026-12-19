@@ -42,7 +42,7 @@ input j1;
 input j2;
 input k1;
 input k2;
-inout l1;
+output l1;
 input l2;
 input n_t_17x;
 input n_t_18x;
@@ -58,15 +58,15 @@ input n_t_26x;
 input n_t_27x;
 input n_t_28x;
 input n_t_29x;
-inout r1;
+output r1;
 
 
-assign c1 = ~((h2 & f2 & e2 & d2
-                | d1 & e1 & f1 & h2));
-assign b2 = ~((l2 & k2 & j2 & k1
-                | b1 & h1 & j1 & l2));
-assign l1 = ~((n_t_17x & n_t_18x & n_t_19x & n_t_20x
-                | n_t_22x & n_t_21x & n_t_23x & n_t_17x));
-assign r1 = ~((n_t_24x & n_t_25x & n_t_26x & n_t_27x
-                | n_t_1x & n_t_28x & n_t_29x & n_t_24x));
+assign c1 = ~(h2 & f2 & e2 & d2
+               | d1 & e1 & f1 & h2);
+assign b2 = ~(l2 & k2 & j2 & k1
+               | b1 & h1 & j1 & l2);
+assign l1 = ~(n_t_17x & n_t_18x & n_t_19x & n_t_20x
+               | n_t_22x & n_t_21x & n_t_23x & n_t_17x);
+assign r1 = ~(n_t_24x & n_t_25x & n_t_26x & n_t_27x
+               | n_t_1x & n_t_28x & n_t_29x & n_t_24x);
 endmodule

@@ -202,9 +202,9 @@ node n_t_64x;
 node ac7;
 node data_rqst_late;
 node done_flag_l;
-node gdollar_4;
-node gdollar_5;
-node gdollar_6;
+node gdollar_0;
+node gdollar_1;
+node gdollar_2;
 node set_time_out_er;
 node time_out_er;
 node drive_status_er;
@@ -509,12 +509,10 @@ n_t_38x.d  = bmd7 & md_rd_buff
            # n_t_37x & !md_rd_buff;
 
 /* e6: sn74h53 */
-/* gdollar_0 = !(n1_db2
+n_t_22x = !(n1_db2
           # db4_ena & n1_db4
           # n0_db4
-          # n1_db3); */
-/* gdollar_1 = !gdollar_0; */
-n_t_22x = gdollar_0;
+          # n1_db3);
 
 /* e8: dec8235 */
 /* data0_l = !(!rk_data0_l & !enab_rk_data_l
@@ -573,12 +571,12 @@ hi_wrt_clk = (hi_rd_clk_l & wrt_cmd_l);
 db_cont1.ar = !n_t_17x;
 db_cont1.j = n_t_7x;
 db_cont1.k = 'b'0;
-db_cont1.ck = n_t_15x;
+db_cont1.ck = !n_t_15x;
 db_cont1_l = !db_cont1;
 db_cont2.ar = !clr_all_l;
 db_cont2.j = n1_db2;
 db_cont2.k = n1_db3;
-db_cont2.ck = db_clk;
+db_cont2.ck = !db_clk;
 db_cont2_l = !db_cont2;
 
 /* e13: sn7402 */
@@ -595,13 +593,13 @@ n1_db4 = !(db_cont3_l
 db_cont3.ar = !clr_all_l;
 db_cont3.j = n1_db3;
 db_cont3.k = n1_db4;
-db_cont3.ck = db_clk;
+db_cont3.ck = !db_clk;
 db_cont3.ap = !n3v;
 db_cont3_l = !db_cont3;
 db_cont4.ar = !db4_ena;
 db_cont4.j = n1_db4;
 db_cont4.k = n0_db4;
-db_cont4.ck = db_clk;
+db_cont4.ck = !db_clk;
 db_cont4.ap = !n_t_34x;
 n_t_1x = !db_cont4;
 
@@ -740,11 +738,9 @@ n_t_56x.ck = db_cont2;
 n_t_56x.d = n_t_64x;
 
 /* e26: sn74h53 */
-/* gdollar_2 = !(ld_db_ac & btp3_ok
+db4_ena = !(ld_db_ac & btp3_ok
           # data_state & write & n12th_bit_ok
-          # clr_all); */
-/* gdollar_3 = !gdollar_2; */
-db4_ena = gdollar_2;
+          # clr_all);
 
 /* e27: sn7404 */
 n_t_93x = !idle;
@@ -883,30 +879,26 @@ bmd11 = !(md_rk_l
         # md11_l);
 
 /* e43: sn74193 */
-gdollar_4.ap = !n3v & ;
-gdollar_4.ar = idle
-             # !n3v & !;
-gdollar_4.t = 'b'1;
-gdollar_4.ck = !(!n3v
+gdollar_0.ap = !n3v;
+gdollar_0.ar = idle;
+gdollar_0.t = 'b'1;
+gdollar_0.ck = !(!n3v
                # !drv_revo);
-gdollar_5.ap = !n3v & ;
-gdollar_5.ar = idle
-             # !n3v & !;
-gdollar_5.t = 'b'1;
-gdollar_5.ck = !(!n3v & !gdollar_4
-               # !drv_revo & gdollar_4);
-gdollar_6.ap = !n3v & ;
-gdollar_6.ar = idle
-             # !n3v & !;
-gdollar_6.t = 'b'1;
-gdollar_6.ck = !(!n3v & !gdollar_4 & !gdollar_5
-               # !drv_revo & gdollar_4 & gdollar_5);
-set_time_out_er.ap = !n3v & ;
-set_time_out_er.ar = idle
-                   # !n3v & !;
+gdollar_1.ap = !n3v;
+gdollar_1.ar = idle;
+gdollar_1.t = 'b'1;
+gdollar_1.ck = !(!n3v & !gdollar_0
+               # !drv_revo & gdollar_0);
+gdollar_2.ap = !n3v;
+gdollar_2.ar = idle;
+gdollar_2.t = 'b'1;
+gdollar_2.ck = !(!n3v & !gdollar_0 & !gdollar_1
+               # !drv_revo & gdollar_0 & gdollar_1);
+set_time_out_er.ap = !n3v;
+set_time_out_er.ar = idle;
 set_time_out_er.t = 'b'1;
-set_time_out_er.ck = !(!n3v & !gdollar_6 & !gdollar_4 & !gdollar_5
-                     # !drv_revo & gdollar_6 & gdollar_4 & gdollar_5);
+set_time_out_er.ck = !(!n3v & !gdollar_2 & !gdollar_0 & !gdollar_1
+                     # !drv_revo & gdollar_2 & gdollar_0 & gdollar_1);
 
 /* e44: sn7440 */
 clr_drive_cmd_l = !(bdata10 & bdata11_l & n6rk2 & btp3_ok);
@@ -1007,81 +999,72 @@ ld_db_ac_l = !(ac7 & n6rk7);
 /* Open collector 'wire-or's */
 property atmel {open_collector= c0_l};
 !c0_l = (!n_t_35x
-     # n_t_3x);
+       # n_t_3x);
 c0_l.oe = (!n_t_35x
-     # n_t_3x);
+         # n_t_3x);
 property atmel {open_collector= c1_l};
 !c1_l = (!n6rk5_l
-     # enab_rk_data);
+       # enab_rk_data);
 c1_l.oe = (!n6rk5_l
-     # enab_rk_data);
+         # enab_rk_data);
 property atmel {open_collector= data0_l};
 !data0_l = (!rk_data0_l & !enab_rk_data_l
-        # done_flag & !n6rk5_l);
+          # done_flag & !n6rk5_l);
 data0_l.oe = (!rk_data0_l & !enab_rk_data_l
-        # done_flag & !n6rk5_l);
+            # done_flag & !n6rk5_l);
 property atmel {open_collector= data10_l};
 !data10_l = (!rk_data10_l & !enab_rk_data_l
-         # drive_status_er & !n6rk5_l);
+           # drive_status_er & !n6rk5_l);
 data10_l.oe = (!rk_data10_l & !enab_rk_data_l
-         # drive_status_er & !n6rk5_l);
+             # drive_status_er & !n6rk5_l);
 property atmel {open_collector= data11_l};
 !data11_l = (!rk_data11_l & !enab_rk_data_l
-         # cyl_addrs_er & !n6rk5_l);
+           # cyl_addrs_er & !n6rk5_l);
 data11_l.oe = (!rk_data11_l & !enab_rk_data_l
-         # cyl_addrs_er & !n6rk5_l);
+             # cyl_addrs_er & !n6rk5_l);
 property atmel {open_collector= data1_l};
 !data1_l = (!rk_data1_l & !enab_rk_data_l
-        # rdy_s_r_w_l & !n6rk5_l);
+          # rdy_s_r_w_l & !n6rk5_l);
 data1_l.oe = (!rk_data1_l & !enab_rk_data_l
-        # rdy_s_r_w_l & !n6rk5_l);
+            # rdy_s_r_w_l & !n6rk5_l);
 property atmel {open_collector= data2_l};
 !data2_l = (!rk_data2_l & !enab_rk_data_l);
 data2_l.oe = (!rk_data2_l & !enab_rk_data_l);
 property atmel {open_collector= data3_l};
 !data3_l = (!rk_data3_l & !enab_rk_data_l
-        # seek_fail & !n6rk5_l);
+          # seek_fail & !n6rk5_l);
 data3_l.oe = (!rk_data3_l & !enab_rk_data_l
-        # seek_fail & !n6rk5_l);
+            # seek_fail & !n6rk5_l);
 property atmel {open_collector= data4_l};
 !data4_l = (!rk_data4_l & !enab_rk_data_l
-        # dsk_file_rdy_l & !n6rk5_l);
+          # dsk_file_rdy_l & !n6rk5_l);
 data4_l.oe = (!rk_data4_l & !enab_rk_data_l
-        # dsk_file_rdy_l & !n6rk5_l);
+            # dsk_file_rdy_l & !n6rk5_l);
 property atmel {open_collector= data5_l};
 !data5_l = (!rk_data5_l & !enab_rk_data_l
-        # busy_error & !n6rk5_l);
+          # busy_error & !n6rk5_l);
 data5_l.oe = (!rk_data5_l & !enab_rk_data_l
-        # busy_error & !n6rk5_l);
+            # busy_error & !n6rk5_l);
 property atmel {open_collector= data6_l};
 !data6_l = (!rk_data6_l & !enab_rk_data_l
-        # time_out_er & !n6rk5_l);
+          # time_out_er & !n6rk5_l);
 data6_l.oe = (!rk_data6_l & !enab_rk_data_l
-        # time_out_er & !n6rk5_l);
+            # time_out_er & !n6rk5_l);
 property atmel {open_collector= data7_l};
 !data7_l = (!rk_data7_l & !enab_rk_data_l
-        # wrt_lock_er & !n6rk5_l);
+          # wrt_lock_er & !n6rk5_l);
 data7_l.oe = (!rk_data7_l & !enab_rk_data_l
-        # wrt_lock_er & !n6rk5_l);
+            # wrt_lock_er & !n6rk5_l);
 property atmel {open_collector= data8_l};
 !data8_l = (!rk_data8_l & !enab_rk_data_l
-        # crc_error & !n6rk5_l);
+          # crc_error & !n6rk5_l);
 data8_l.oe = (!rk_data8_l & !enab_rk_data_l
-        # crc_error & !n6rk5_l);
+            # crc_error & !n6rk5_l);
 property atmel {open_collector= data9_l};
 !data9_l = (!rk_data9_l & !enab_rk_data_l
-        # data_rqst_late & !n6rk5_l);
+          # data_rqst_late & !n6rk5_l);
 data9_l.oe = (!rk_data9_l & !enab_rk_data_l
-        # data_rqst_late & !n6rk5_l);
-!gdollar_0 = (n1_db2
-          # db4_ena & n1_db4
-          # n0_db4
-          # n1_db3);
-!gdollar_1 = gdollar_0;
-!gdollar_2 = (ld_db_ac & btp3_ok
-          # data_state & write & n12th_bit_ok
-          # clr_all);
-!gdollar_3 = gdollar_2;
+            # data_rqst_late & !n6rk5_l);
 property atmel {open_collector= int_rqst_l};
 !int_rqst_l = (n_t_41x & enab_int);
 int_rqst_l.oe = (n_t_41x & enab_int);

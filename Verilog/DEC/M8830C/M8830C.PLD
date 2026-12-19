@@ -16,7 +16,6 @@ $DEFINE OPTIMIZE
 $UNDEF  OPTIMIZE
 
 /* Input Pins */
-pin = n3v3;
 pin = n_t_13x;
 pin = n_t_19x;
 pin = oscin;
@@ -194,18 +193,21 @@ maybe_clei_l = !(mymd10_l & mymd11);
 maybe_clsk_l = !(mymd10 & mymd11);
 
 /* e4: sn7490 */
-gdollar_0.ck = !;
+gdollar_0.ck = 'b'0;
 gdollar_0.t = 'b'1;
 gdollar_0.ar = 'b'0;
+gdollar_0.ap = 'b'0;
 gdollar_1.ck = !hz5;
-gdollar_1.t = 'b'1;
-gdollar_1.ar = gdollar_1 & hz1;
-gdollar_2.ck = !gdollar_1;
-gdollar_2.t = 'b'1;
-gdollar_2.ar = gdollar_1 & hz1;
-hz1.ck = !gdollar_2;
-hz1.t = 'b'1;
-hz1.ar = gdollar_1 & hz1;
+gdollar_1.d  = !gdollar_1 & !hz1;
+gdollar_1.ar = 'b'0;
+gdollar_2.ck = !hz5;
+gdollar_2.d  = gdollar_2
+             $ gdollar_1;
+gdollar_2.ar = 'b'0;
+hz1.ck = !hz5;
+hz1.d  = gdollar_2 & gdollar_1;
+hz1.ar = 'b'0;
+hz1.ap = 'b'0;
 
 /* e5: sp314n */
 !myiot = iopmd03
@@ -235,7 +237,7 @@ gdollar_5.d = 'b'0;
 
 /* e8: n8881n */
 /* biopause_l = !io_pause; */
-/* internal_io_l = !(myiot & n3v3); */
+/* internal_io_l = !myiot; */
 /* int_rqst_l = !(ck_flag & irq_enable); */
 /* skip_l = !(io6133 & ck_flag); */
 
@@ -245,9 +247,9 @@ io6133_l = !(myiot & clsk);
 
 /* e10: sn7474 */
 ticked.ar = !do_clsk_l;
-ticked.d = n3v3;
+ticked.d = 'b'1;
 ticked.ck = oscin;
-ticked.ap = !n3v3;
+ticked.ap = 'b'0;
 irq_enable.ar = !io6132_l;
 irq_enable.d = 'b'0;
 irq_enable.ck = init_l;
@@ -257,15 +259,18 @@ irq_enable.ap = !io6131_l;
 hz5.ck = !n_t_7x;
 hz5.t = 'b'1;
 hz5.ar = 'b'0;
+hz5.ap = 'b'0;
 gdollar_6.ck = !hz50;
-gdollar_6.t = 'b'1;
-gdollar_6.ar = gdollar_6 & n_t_7x;
-gdollar_7.ck = !gdollar_6;
-gdollar_7.t = 'b'1;
-gdollar_7.ar = gdollar_6 & n_t_7x;
-n_t_7x.ck = !gdollar_7;
-n_t_7x.t = 'b'1;
-n_t_7x.ar = gdollar_6 & n_t_7x;
+gdollar_6.d  = !gdollar_6 & !n_t_7x;
+gdollar_6.ar = 'b'0;
+gdollar_7.ck = !hz50;
+gdollar_7.d  = gdollar_7
+             $ gdollar_6;
+gdollar_7.ar = 'b'0;
+n_t_7x.ck = !hz50;
+n_t_7x.d  = gdollar_7 & gdollar_6;
+n_t_7x.ar = 'b'0;
+n_t_7x.ap = 'b'0;
 
 /* e12: sp380n */
 !tp3_l = tp3;
@@ -289,15 +294,18 @@ mymd10_l = !mymd10;
 hz50.ck = !n_t_8x;
 hz50.t = 'b'1;
 hz50.ar = 'b'0;
+hz50.ap = 'b'0;
 gdollar_8.ck = !hz500;
-gdollar_8.t = 'b'1;
-gdollar_8.ar = gdollar_8 & n_t_8x;
-gdollar_9.ck = !gdollar_8;
-gdollar_9.t = 'b'1;
-gdollar_9.ar = gdollar_8 & n_t_8x;
-n_t_8x.ck = !gdollar_9;
-n_t_8x.t = 'b'1;
-n_t_8x.ar = gdollar_8 & n_t_8x;
+gdollar_8.d  = !gdollar_8 & !n_t_8x;
+gdollar_8.ar = 'b'0;
+gdollar_9.ck = !hz500;
+gdollar_9.d  = gdollar_9
+             $ gdollar_8;
+gdollar_9.ar = 'b'0;
+n_t_8x.ck = !hz500;
+n_t_8x.d  = gdollar_9 & gdollar_8;
+n_t_8x.ar = 'b'0;
+n_t_8x.ap = 'b'0;
 
 /* e16: sn7470 */
 hz10m.ck = n_t_19x;
@@ -313,57 +321,69 @@ hz5m.k = n_t_13x;
 hz500.ck = !n_t_9x;
 hz500.t = 'b'1;
 hz500.ar = 'b'0;
+hz500.ap = 'b'0;
 gdollar_10.ck = !hz5k;
-gdollar_10.t = 'b'1;
-gdollar_10.ar = gdollar_10 & n_t_9x;
-gdollar_11.ck = !gdollar_10;
-gdollar_11.t = 'b'1;
-gdollar_11.ar = gdollar_10 & n_t_9x;
-n_t_9x.ck = !gdollar_11;
-n_t_9x.t = 'b'1;
-n_t_9x.ar = gdollar_10 & n_t_9x;
+gdollar_10.d  = !gdollar_10 & !n_t_9x;
+gdollar_10.ar = 'b'0;
+gdollar_11.ck = !hz5k;
+gdollar_11.d  = gdollar_11
+              $ gdollar_10;
+gdollar_11.ar = 'b'0;
+n_t_9x.ck = !hz5k;
+n_t_9x.d  = gdollar_11 & gdollar_10;
+n_t_9x.ar = 'b'0;
+n_t_9x.ap = 'b'0;
 
 /* e19: sn7490 */
 hz5k.ck = !n_t_10x;
 hz5k.t = 'b'1;
 hz5k.ar = 'b'0;
+hz5k.ap = 'b'0;
 gdollar_12.ck = !hz50k;
-gdollar_12.t = 'b'1;
-gdollar_12.ar = gdollar_12 & n_t_10x;
-gdollar_13.ck = !gdollar_12;
-gdollar_13.t = 'b'1;
-gdollar_13.ar = gdollar_12 & n_t_10x;
-n_t_10x.ck = !gdollar_13;
-n_t_10x.t = 'b'1;
-n_t_10x.ar = gdollar_12 & n_t_10x;
+gdollar_12.d  = !gdollar_12 & !n_t_10x;
+gdollar_12.ar = 'b'0;
+gdollar_13.ck = !hz50k;
+gdollar_13.d  = gdollar_13
+              $ gdollar_12;
+gdollar_13.ar = 'b'0;
+n_t_10x.ck = !hz50k;
+n_t_10x.d  = gdollar_13 & gdollar_12;
+n_t_10x.ar = 'b'0;
+n_t_10x.ap = 'b'0;
 
 /* e20: sn7490 */
 hz50k.ck = !n_t_11x;
 hz50k.t = 'b'1;
 hz50k.ar = 'b'0;
+hz50k.ap = 'b'0;
 gdollar_14.ck = !hz500k;
-gdollar_14.t = 'b'1;
-gdollar_14.ar = gdollar_14 & n_t_11x;
-gdollar_15.ck = !gdollar_14;
-gdollar_15.t = 'b'1;
-gdollar_15.ar = gdollar_14 & n_t_11x;
-n_t_11x.ck = !gdollar_15;
-n_t_11x.t = 'b'1;
-n_t_11x.ar = gdollar_14 & n_t_11x;
+gdollar_14.d  = !gdollar_14 & !n_t_11x;
+gdollar_14.ar = 'b'0;
+gdollar_15.ck = !hz500k;
+gdollar_15.d  = gdollar_15
+              $ gdollar_14;
+gdollar_15.ar = 'b'0;
+n_t_11x.ck = !hz500k;
+n_t_11x.d  = gdollar_15 & gdollar_14;
+n_t_11x.ar = 'b'0;
+n_t_11x.ap = 'b'0;
 
 /* e21: sn7490 */
 hz500k.ck = !n_t_12x;
 hz500k.t = 'b'1;
 hz500k.ar = 'b'0;
+hz500k.ap = 'b'0;
 gdollar_16.ck = !hz5m;
-gdollar_16.t = 'b'1;
-gdollar_16.ar = gdollar_16 & n_t_12x;
-gdollar_17.ck = !gdollar_16;
-gdollar_17.t = 'b'1;
-gdollar_17.ar = gdollar_16 & n_t_12x;
-n_t_12x.ck = !gdollar_17;
-n_t_12x.t = 'b'1;
-n_t_12x.ar = gdollar_16 & n_t_12x;
+gdollar_16.d  = !gdollar_16 & !n_t_12x;
+gdollar_16.ar = 'b'0;
+gdollar_17.ck = !hz5m;
+gdollar_17.d  = gdollar_17
+              $ gdollar_16;
+gdollar_17.ar = 'b'0;
+n_t_12x.ck = !hz5m;
+n_t_12x.d  = gdollar_17 & gdollar_16;
+n_t_12x.ar = 'b'0;
+n_t_12x.ap = 'b'0;
 
 /* Open collector 'wire-or's */
 property atmel {open_collector= biopause_l};
@@ -373,8 +393,8 @@ property atmel {open_collector= int_rqst_l};
 !int_rqst_l = (ck_flag & irq_enable);
 int_rqst_l.oe = (ck_flag & irq_enable);
 property atmel {open_collector= internal_io_l};
-!internal_io_l = (myiot & n3v3);
-internal_io_l.oe = (myiot & n3v3);
+!internal_io_l = myiot;
+internal_io_l.oe = myiot;
 property atmel {open_collector= skip_l};
 !skip_l = (io6133 & ck_flag);
 skip_l.oe = (io6133 & ck_flag);

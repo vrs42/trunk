@@ -62,7 +62,7 @@
 // carry_in_l = !(!d_l & !ts2_l); 
 // n_t_35x = !(ac00 & !md05_l); 
 // e6: sn7404 
-module m8310f (ac00, ac01, ac02, ac03, ac04_11eq0_l, ad00_l, ad01_l, ad10_l, ad11_l, ad_ld_d15_l, carry_out_l, fdset_l, link_data_l, mq00_03eq0_l, mq04_11eq0_l, n3b, n3va, n_t_26x, n_t_2x, ac0eqac1_l, ac2_ac3_l, ac2bus_l, ac_load_l, aceq0, bk_dc_l, bus_strobe_l, c0_l, c1_l, c2_l, carry_in_l, cpma_dis_l, cpma_load_l, data_f, data_t, en0, en1, en2, fe_fd_l, feset_l, fset_l, ind1, ind2, initialize, intinprog, ir0_l, ir1_l, ir2_l, keycontrol_l, la_enable_l, left_l, link_l, link_load_l, mac_l, malc_l, mb_load_l, md00_l, md01_l, md02_l, md03_l, md04_l, md05_l, md06_l, md07_l, md08_l, md09_l, md10_l, md11_l, md_dis, mq2bus_l, mq_load_l, mqeq0, ms_ir_dis_l, n15v, n3v, n_t_16x, n_t_17x, n_t_30x, n_t_34x, n_t_35x, n_t_37x, n_t_44x, n_t_6x, n_t_9x, ope, overflow_l, pagez, pause_l, pc_load_l, pulse_la, pwr_ok, right_l, rom_l, run, skip_l, tp1, tp2, tp3, tp4, ts1_l, ts2_l, ts3_l, ts4_l, twice_l);
+module m8310f (ac00, ac01, ac02, ac03, ac04_11eq0_l, ad00_l, ad01_l, ad10_l, ad11_l, ad_ld_d15_l, carry_out_l, fdset_l, link_data_l, mq00_03eq0_l, mq04_11eq0_l, n3b, n_t_26x, n_t_2x, ac0eqac1_l, ac2_ac3_l, ac2bus_l, ac_load_l, aceq0, bk_dc_l, bus_strobe_l, c0_l, c1_l, c2_l, carry_in_l, cpma_dis_l, cpma_load_l, data_f, data_t, en0, en1, en2, fe_fd_l, feset_l, fset_l, ind1, ind2, initialize, intinprog, ir0_l, ir1_l, ir2_l, keycontrol_l, la_enable_l, left_l, link_l, link_load_l, mac_l, malc_l, mb_load_l, md00_l, md01_l, md02_l, md04_l, md05_l, md06_l, md07_l, md08_l, md09_l, md10_l, md11_l, md_dis, mq2bus_l, mq_load_l, mqeq0, ms_ir_dis_l, n3v, n_t_16x, n_t_17x, n_t_30x, n_t_34x, n_t_35x, n_t_37x, n_t_44x, n_t_6x, n_t_9x, ope, overflow_l, pagez, pause_l, pc_load_l, pulse_la, pwr_ok, right_l, rom_l, run, skip_l, tp1, tp2, tp3, tp4, ts1_l, ts2_l, ts3_l, ts4_l, twice_l);
 input ac00;
 input ac01;
 input ac02;
@@ -79,7 +79,6 @@ input link_data_l;
 input mq00_03eq0_l;
 input mq04_11eq0_l;
 input n3b;
-input n3va;
 input n_t_26x;
 input n_t_2x;
 output ac0eqac1_l;
@@ -121,7 +120,6 @@ output mb_load_l;
 input md00_l;
 input md01_l;
 input md02_l;
-output md03_l;
 input md04_l;
 input md05_l;
 input md06_l;
@@ -135,7 +133,6 @@ output mq2bus_l;
 output mq_load_l;
 output mqeq0;
 input ms_ir_dis_l;
-output n15v;
 inout n3v;
 inout n_t_16x;
 output n_t_17x;
@@ -175,7 +172,6 @@ reg n_t_62x_m;
 reg n_t_73x_m;
 reg n_t_77x_m;
 reg n_t_78x_m;
-reg ov_m;
 reg skip1_m;
 
 reg skip1;
@@ -302,7 +298,7 @@ always @(tp4, n_t_26x, n3b, cpma_dis_l)
   if (~n3b) begin
     mac_l_m <= 1'b1;
   end else
-  if (~(tp4)) begin
+  if (~tp4) begin
     mac_l_m <= ~cpma_dis_l;
   end
 always @(tp4, n_t_26x, n3b, mac_l_m)
@@ -322,7 +318,7 @@ always @(tp3, n_t_34x, n3b, n_t_32x)
   if (~n3b) begin
     skip1_m <= 1'b1;
   end else
-  if (~(tp3)) begin
+  if (~tp3) begin
     skip1_m <= n_t_32x;
   end
 always @(tp3, n_t_34x, n3b, skip1_m)
@@ -337,8 +333,8 @@ always @(tp3, n_t_34x, n3b, skip1_m)
   end
 // e18: sn74h00 
 assign n_t_3x = ~(n_t_5x & n_t_4x);
-assign op2ts3 = ~(~(n_t_69x & ~ts3_l));
-assign opets3 = ~(~(~ts3_l & ope));
+assign op2ts3 = n_t_69x & ~ts3_l;
+assign opets3 = ~ts3_l & ope;
 assign n_t_80x = ~(n_t_85x & ac2_ac3_l);
 // e19: sn7402 
 assign mqeq0 = ~(mq04_11eq0_l
@@ -351,7 +347,7 @@ assign aceq0 = ~(n_t_80x
                   | ac04_11eq0_l);
 // e20: sn7404 
 // e21: sn74h00 
-assign tp4_not_malc = ~(~(malc_l & tp4));
+assign tp4_not_malc = malc_l & tp4;
 assign n_t_63x = ~(oprf & ~n_t_2x);
 assign op1_l = ~(n_t_2x & oprf);
 assign n_t_45x = ~(opets3 & ~md07_l);
@@ -408,63 +404,41 @@ assign ets2_l = ts2_l
 assign ets3_l = ts3_l
                  | e_l;
 // e30: sn7420 
-assign n_t_12x = ~(n_t_13x & ~n_t_23x & ~n_t_23x);
+assign n_t_12x = ~(n_t_13x & ~n_t_23x);
 assign n_t_72x = ~(~opr_iot & ~f_l & n_t_2x & jmp_l);
 // e31: sn7410 
-assign ts4fset_not_ms_dis = ~(~(~fset_l & ms_ir_dis_l & ~ts4_l));
+assign ts4fset_not_ms_dis = ~fset_l & ms_ir_dis_l & ~ts4_l;
 assign eset = ~(feset_l & n_t_72x & ~d_not_jmp);
 assign n_t_75x = ~(~f_l & ~opr_iot & ~n_t_2x);
 // e32: sn7400 
 assign n_t_8x = ~(link_data_l & n_t_12x);
-assign pagez = ~(~(n_t_3x & md04_l));
+assign pagez = n_t_3x & md04_l;
 assign n_t_23x = ~(iot_l & ad_ld_d15_l);
 // e33: sn7474 
-always @(n_t_6x, initialize, n3va, n_t_8x)
+always @(n_t_6x, initialize, n_t_8x)
   if (initialize) begin
     link_m <= 1'b0;
   end else
-  if (~n3va) begin
-    link_m <= 1'b1;
-  end else
-  if (~(n_t_6x)) begin
+  if (~n_t_6x) begin
     link_m <= n_t_8x;
   end
-always @(n_t_6x, initialize, n3va, link_m)
+always @(n_t_6x, initialize, link_m)
   if (initialize) begin
     link <= 1'b0;
-  end else
-  if (~n3va) begin
-    link <= 1'b1;
   end else
   if (n_t_6x) begin
     link <= link_m;
   end
-always @(tp2, n3va, n3va, carry_out_l)
-  if (~n3va) begin
-    ov_m <= 1'b0;
-  end else
-  if (~n3va) begin
-    ov_m <= 1'b1;
-  end else
-  if (~(tp2)) begin
-    ov_m <= carry_out_l;
-  end
-always @(tp2, n3va, n3va, ov_m)
-  if (~n3va) begin
-    ov <= 1'b0;
-  end else
-  if (~n3va) begin
-    ov <= 1'b1;
-  end else
+always @(posedge tp2)
   if (tp2) begin
-    ov <= ov_m;
+    ov <= carry_out_l;
   end
 // e34: sn7404 
 // e35: sn74h00 
 assign n_t_59x = ~(tp4_not_malc & intinprog);
 assign opr_iot = ~(opr_l & iot_l);
 assign n_t_64x = ~(tp2 & ~f_l);
-assign d_not_jmp = ~(~(jmp_l & ~d_l));
+assign d_not_jmp = jmp_l & ~d_l;
 // e36: sn74h04 
 // e37: sn7402 
 assign jmse = ~(e_l
@@ -486,7 +460,7 @@ assign n_t_18x = n_t_20x
                   ^ n_t_21x;
 // e39: sn7400 
 assign bf_kc = ~(f_l & keycontrol_l);
-assign dset_l = ~(~(n_t_75x & fdset_l));
+assign dset_l = n_t_75x & fdset_l;
 assign fe_fd = ~(fdset_l & feset_l);
 // e40: sn74h74 
 always @(n_t_64x, n_t_59x, n3v, md02_l)
@@ -496,7 +470,7 @@ always @(n_t_64x, n_t_59x, n3v, md02_l)
   if (~n3v) begin
     n_t_62x_m <= 1'b1;
   end else
-  if (~(~n_t_64x)) begin
+  if (n_t_64x) begin
     n_t_62x_m <= ~md02_l;
   end
 always @(n_t_64x, n_t_59x, n3v, n_t_62x_m)
@@ -516,7 +490,7 @@ always @(n_t_64x, n3v, n_t_59x, md00_l)
   if (~n_t_59x) begin
     n_t_60x_m <= 1'b1;
   end else
-  if (~(~n_t_64x)) begin
+  if (n_t_64x) begin
     n_t_60x_m <= ~md00_l;
   end
 always @(n_t_64x, n3v, n_t_59x, n_t_60x_m)
@@ -554,17 +528,17 @@ assign n_t_81x = ~(tade_l & op1_l);
 // ir0_l = !(n_t_60x & ms_ir_dis_l); 
 // ir1_l = !(n_t_61x & ms_ir_dis_l); 
 // e45: sn74h74 
-always @(cpma_load_l, n3v, n3v, eset)
+always @(cpma_load_l, n3v, eset)
   if (~n3v) begin
     n_t_73x_m <= 1'b0;
   end else
   if (~n3v) begin
     n_t_73x_m <= 1'b1;
   end else
-  if (~(~cpma_load_l)) begin
+  if (cpma_load_l) begin
     n_t_73x_m <= eset;
   end
-always @(cpma_load_l, n3v, n3v, n_t_73x_m)
+always @(cpma_load_l, n3v, n_t_73x_m)
   if (~n3v) begin
     n_t_73x <= 1'b0;
   end else
@@ -581,7 +555,7 @@ always @(n_t_64x, n_t_59x, n3v, md01_l)
   if (~n3v) begin
     n_t_61x_m <= 1'b1;
   end else
-  if (~(~n_t_64x)) begin
+  if (n_t_64x) begin
     n_t_61x_m <= ~md01_l;
   end
 always @(n_t_64x, n_t_59x, n3v, n_t_61x_m)
@@ -612,17 +586,17 @@ assign mb_load_l = ~tp2;
 // d_l = !(n_t_77x & ms_ir_dis_l); 
 // f_l = !(n_t_78x & ms_ir_dis_l); 
 // e50: sn7474 
-always @(cpma_load_l, n3v, n3v, fset_l)
+always @(cpma_load_l, n3v, fset_l)
   if (~n3v) begin
     n_t_78x_m <= 1'b0;
   end else
   if (~n3v) begin
     n_t_78x_m <= 1'b1;
   end else
-  if (~(~cpma_load_l)) begin
+  if (cpma_load_l) begin
     n_t_78x_m <= ~fset_l;
   end
-always @(cpma_load_l, n3v, n3v, n_t_78x_m)
+always @(cpma_load_l, n3v, n_t_78x_m)
   if (~n3v) begin
     n_t_78x <= 1'b0;
   end else
@@ -632,17 +606,17 @@ always @(cpma_load_l, n3v, n3v, n_t_78x_m)
   if (~cpma_load_l) begin
     n_t_78x <= n_t_78x_m;
   end
-always @(cpma_load_l, n3v, n3v, dset_l)
+always @(cpma_load_l, n3v, dset_l)
   if (~n3v) begin
     n_t_77x_m <= 1'b0;
   end else
   if (~n3v) begin
     n_t_77x_m <= 1'b1;
   end else
-  if (~(~cpma_load_l)) begin
+  if (cpma_load_l) begin
     n_t_77x_m <= ~dset_l;
   end
-always @(cpma_load_l, n3v, n3v, n_t_77x_m)
+always @(cpma_load_l, n3v, n_t_77x_m)
   if (~n3v) begin
     n_t_77x <= 1'b0;
   end else
@@ -689,42 +663,42 @@ assign carry_in_l = (skip1 & ts4fset_not_ms_dis)
                      | (rom_l & cpma_dis_l & jmsets3)? 1'b0: 1'bz;
 assign cpma_load_l = tp4_not_malc
                       | (pulse_la & keycontrol_l)? 1'b0: 1'bz;
-assign d_l = ~((n_t_77x & ms_ir_dis_l));
+assign d_l = ~(n_t_77x & ms_ir_dis_l);
 assign data_f = (~md06_l & op1ts3)
                  | data_t? 1'b0: 1'bz;
 assign data_t = (~ts2_l & ~ms_ir_dis_l)
                  | dcaets2
                  | tadets3
                  | (~ts3_l & opr_iot & n_t_39x)
-                 | (~la_enable_l)? 1'b0: 1'bz;
-assign e_l = ~((n_t_73x & ms_ir_dis_l));
+                 | ~la_enable_l? 1'b0: 1'bz;
+assign e_l = ~(n_t_73x & ms_ir_dis_l);
 assign en0 = (~ts1_l & bf_kc)
-              | (~en1)
-              | (~en2)
+              | ~en1
+              | ~en2
               | jmsets3? 1'b0: 1'bz;
 assign en1 = (~ts4_l & d_not_jmp)
-              | (~en2)
+              | ~en2
               | tadets3
               | (~d_l & ~ts3_l & ~jmp_l)? 1'b0: 1'bz;
-assign en2 = ~(~(~n_t_37x))? ~(~n_t_37x): 1'bz;
-assign f_l = ~((n_t_78x & ms_ir_dis_l));
+assign en2 = ~(n_t_37x)? n_t_37x: 1'bz;
+assign f_l = ~(n_t_78x & ms_ir_dis_l);
 assign fe_fd_l = fe_fd? ~fe_fd: 1'bz;
 assign feset_l = intinprog? ~intinprog: 1'bz;
-assign fset_l = (dset_l & ~eset)? 1'b0: 1'bz;
-assign ir0_l = (n_t_60x & ms_ir_dis_l)? 1'b0: 1'bz;
-assign ir1_l = (n_t_61x & ms_ir_dis_l)? 1'b0: 1'bz;
-assign ir2_l = (ms_ir_dis_l & n_t_62x)? 1'b0: 1'bz;
+assign fset_l = dset_l & ~eset? 1'b0: 1'bz;
+assign ir0_l = n_t_60x & ms_ir_dis_l? 1'b0: 1'bz;
+assign ir1_l = n_t_61x & ms_ir_dis_l? 1'b0: 1'bz;
+assign ir2_l = ms_ir_dis_l & n_t_62x? 1'b0: 1'bz;
 assign left_l = (~md09_l & op1ts3)
                  | andets3
                  | n_t_3x? 1'b0: 1'bz;
 assign link_l = link? ~link: 1'bz;
-assign md_dis = (~ms_ir_dis_l & bk_dc_l)? 1'b0: 1'bz;
+assign md_dis = ~ms_ir_dis_l & bk_dc_l? 1'b0: 1'bz;
 assign mq2bus_l = (ind1 & ~ts1_l & ~ind2)
                    | (opets3 & ~md05_l & pause_l)? 1'b0: 1'bz;
-assign mq_load_l = (ope & ~md07_l & tp3)? 1'b0: 1'bz;
-assign n3v = 1'b0? 1'b1: 1'bz;
-assign n_t_16x = (~n_t_23x & n_t_14x)? 1'b0: 1'bz;
-assign n_t_17x = (~pwr_ok & run)? 1'b0: 1'bz;
+assign mq_load_l = ope & ~md07_l & tp3? 1'b0: 1'bz;
+assign n3v = 1'b0 ? 1'b1: 1'bz;
+assign n_t_16x = ~n_t_23x & n_t_14x? 1'b0: 1'bz;
+assign n_t_17x = ~pwr_ok & run? 1'b0: 1'bz;
 assign n_t_30x = (op2ts3 & n_t_43x)
                   | n_t_29x
                   | (ov & iszets3)? 1'b0: 1'bz;
@@ -738,11 +712,11 @@ assign n_t_37x = (~ts4_l & ~keycontrol_l)
                   | (fe_fd_l & ts4fset_not_ms_dis)
                   | (n_t_36x & c1_l)
                   | jmsets2? 1'b0: 1'bz;
-assign n_t_44x = (~ts3_l & md04_l & oprf)? 1'b0: 1'bz;
+assign n_t_44x = ~ts3_l & md04_l & oprf? 1'b0: 1'bz;
 assign n_t_6x = n_t_9x? ~n_t_9x: 1'bz;
 assign n_t_9x = (n_t_81x & tp3)
-                 | (~link_load_l)? 1'b0: 1'bz;
-assign overflow_l = (ov & ~ts3_l)? 1'b0: 1'bz;
+                 | ~link_load_l? 1'b0: 1'bz;
+assign overflow_l = ov & ~ts3_l? 1'b0: 1'bz;
 assign pc_load_l = (~bus_strobe_l & ~c2_l)
                     | (~jmp_l & tp3)
                     | (bf_kc & tp1)

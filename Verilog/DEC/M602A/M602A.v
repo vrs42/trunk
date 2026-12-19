@@ -16,8 +16,7 @@
 // c9: c_us 
 // c10: c_us 
 // e1: sn74h40 
-module m602a (d, e, f, h, j, k, l, m, n, p, r, s);
-output d;
+module m602a (e, f, h, j, k, l, m, n, p, r);
 output e;
 input f;
 input h;
@@ -28,7 +27,6 @@ input m;
 input n;
 input p;
 output r;
-output s;
 
 
 assign e = ~(h & j & k & f);

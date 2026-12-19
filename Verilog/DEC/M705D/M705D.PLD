@@ -218,7 +218,7 @@ n_t_7x = !(iop1 & n_t_8x);
 /* skip = !(rdr_flag & iot_011); */
 
 /* e10: sn7430 */
-n_t_5x = !(mb3_lp_0_rp & mb4_lp_0_rp & mb7_lp_0_rp & mb8_lp_1_rp & mb8_lp_1_rp & mb6_lp_0_rp & mb5_lp_0_rp);
+n_t_5x = !(mb3_lp_0_rp & mb4_lp_0_rp & mb7_lp_0_rp & mb8_lp_1_rp & mb6_lp_0_rp & mb5_lp_0_rp);
 
 /* e11: sn7474 */
 n_t_23x.d = n_t_15x;
@@ -240,12 +240,12 @@ enable_l.ar = !n_t_28x;
 
 /* e13: sn7440 */
 aj2 = !n_t_26x;
-rfc_delayed = !(n_t_31x & n_t_30x & n_t_30x & n_t_31x);
+rfc_delayed = !(n_t_31x & n_t_30x);
 
 /* e14: sn7410 */
 n_t_33x = !(binit_l & rfc_delayed & n_t_6x);
 bn1 = !(rdr_run_l & feed_switch & n_t_34x);
-iot_014_l = !(iop4 & n_t_8x & n_t_8x);
+iot_014_l = !(iop4 & n_t_8x);
 
 /* e15: sn7400 */
 ba = !n_t_4x;
