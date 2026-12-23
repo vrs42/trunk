@@ -33,6 +33,7 @@ by slice (OpenSCAD itself isn't available where the conversion is done).
 | DataGeneral/Nova3Handle | .dae + STL | 2026-12-20 11:46 | (stopped 11:48) | ~2 min so far | not finished, see notes |
 | Calcomp/knurl.scad | .dae + STL | 2026-12-20 11:53 | 2026-12-20 11:56 | ~3 min | within 0.15%; thread profile within 0.004" of the drawing |
 | Calcomp/SpacePen.scad | .dae + STL | 2026-12-20 11:56 | 2026-12-20 11:57 | ~1 min | within 0.4% |
+| Calcomp/calcomp_parts.scad + PenHolder, PenHolder+, HPPenHolder | .dae + STLs | 2026-12-20 11:57 | 2026-12-20 12:21 | ~24 min for all 3 sets (21 parts, 15 different) | parts within 0.3% where the STL can be checked; see notes |
 
 ## Notes
 
@@ -215,4 +216,19 @@ File, Export, 3D Model, COLLADA (.dae). Under Options:
   turn. That reproduces the drawing's helix to within its faceting. The
   drawing's through bore is a 24-sided polygon; the .scad makes it round
   (r 0.369"), so it's a hair larger.
+- **Calcomp pen holders**: the three sets share most parts, so the parts
+  are modules in calcomp_parts.scad and each set file places them where
+  its .skp has them. knurl.scad (the knob) and SpacePen.scad are reused.
+  - The threaded ring is the knob's thread on its own (all thread, no
+    core); its phase was fitted to the drawing.
+  - Several of the drawings' parts aren't closed solids, so they could
+    only be checked against the .dae face values, not the STL: the
+    ring, the spool, the sleeve's cross hole, and the HP adapter.
+  - The sleeve has two loose discs at the ends of its cross hole (a pin
+    that was never finished); the .scad has the hole and no pin.
+  - The HP adapter's bore is only drawn part way and its top is open; the
+    .scad makes it a plain tube with the bore through, and keeps the
+    cross pin that is drawn.
+  - The two HP half tubes are drawn different lengths (4.71" and 4.67")
+    and the lower one has a full end flange; kept as drawn.
 

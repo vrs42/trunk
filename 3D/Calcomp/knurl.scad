@@ -40,21 +40,24 @@ function tp(u) =
 // The bore's cross-section at height z: going round by angle a, the
 // thread has risen a/360 of a pitch, so the radius there is the profile
 // that far back down the axis.
-function thread_section(z, n = 360) =
-    [for (i = [0 : n - 1]) let (a = 360 * i / n, r = tp(z - pitch * a / 360 - thread_ph))
+function thread_section(z, ph = thread_ph, n = 360) =
+    [for (i = [0 : n - 1]) let (a = 360 * i / n, r = tp(z - pitch * a / 360 - ph))
         r * [cos(a), sin(a)]];
 
-// the threaded hole: that section, twisted one turn per pitch (right hand)
-module thread_hole() {
-    h = thread_z[1] - thread_z[0];
-    translate([0, 0, thread_z[0]])
+// A threaded hole from z0 to z1, the profile phase set so that a crest
+// starts at height ph on the +X side: that section, twisted one turn per
+// pitch (right hand).
+module thread_hole(z0 = thread_z[0], z1 = thread_z[1], ph = thread_ph) {
+    h = z1 - z0;
+    translate([0, 0, z0])
         linear_extrude(h, twist = -360 * h / pitch, slices = ceil(h / pitch * 72))
-            polygon(thread_section(thread_z[0]));
+            polygon(thread_section(z0, ph));
 }
 
-module knurl_2d() {
-    polygon([for (i = [0 : 2 * teeth - 1]) let (a = 45 + 180 * i / teeth)
-        (i % 2 == 0 ? knurl_r[1] : knurl_r[0]) * [cos(a), sin(a)]]);
+// a knurled outline: n teeth between radii r[0] (root) and r[1] (tip)
+module knurl_2d(r = knurl_r, n = teeth) {
+    polygon([for (i = [0 : 2 * n - 1]) let (a = 45 + 180 * i / n)
+        (i % 2 == 0 ? r[1] : r[0]) * [cos(a), sin(a)]]);
 }
 
 module knob() {
