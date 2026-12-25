@@ -100,7 +100,8 @@ static int vc8_erase;
 #endif
 
 /* PIXELS gives the screen dimension in displayed pixels */
-#define PIXELS       1024/PIX_SCALE
+//#define PIXELS       1024/PIX_SCALE
+#define PIXELS       1024/PIX_SIZE
 
 
 int32 vc8 (int32 IR, int32 AC);
@@ -116,7 +117,7 @@ t_stat vc8_erase_screen(UNIT *uptr, int32 val, const char *cptr, void *desc);
    vc8_reg      VC8 register list
 */
 
-DIB vc8_dib = { DEV_VC8, 1, { &vc8 } };
+DIB vc8_dib = { DEV_VC8, 2, { &vc8, &vc8 } };
 
 UNIT vc8_unit =  { UDATA (&vc8_svc, UNIT_IDLE , 0), 15000 };
 
@@ -153,69 +154,109 @@ DEVICE vc8_dev =
     &vc8_dib, DEV_DISABLE | DEV_DIS
 };
 
+
 /* IOT routine */
 
 int32 vc8 (int32 IR, int32 AC)
 {
     UNIT *uptr=vc8_dev.units;
 
-    switch (IR & 07)                                    /* decode IR<9:11> */
-    {
+    if (IOPIOT) {
+        switch (IR & 071) {
+        case 051:                                         /* DCX */
+            vc8_xreg = 0;
+            break;
 
-    case 0:                                             /* DISD */
-        dev_done = dev_done & ~INT_VC8;                 /* clear flag */
-        //int_req = int_req & ~INT_VC8;                   /* clear int req */
-        vc8_ctrl = 0;
+        case 061:                                         /* DCY */
+            vc8_yreg = 0;
+            break;
+        }
+      
+        switch (IR & 072) {
+        case 052:                                         /* DXL */
+            vc8_xreg |= AC & 01777;
+            break;
+
+        case 062:                                         /* DYL */
+            vc8_yreg |= AC & 01777;
+            break;
+        }
+// BUGBUG: Something about level needs to get set here somewhere.
+        switch (IR & 004) {
+        case 004:                                         /* DIX, DIY */
+            add_point();
+            break;
+        }
         return AC;
+    } else {
+        switch (IR & 07) {                                /* decode IR<9:11> */
+        case 0:                                           /* DISD */
+            dev_done = dev_done & ~INT_VC8;               /* clear flag */
+            //int_req = int_req & ~INT_VC8;               /* clear int req */
+            vc8_ctrl = 0;
+            return AC;
 
-    case 1:                                             /* DICD */
-        dev_done = dev_done & ~INT_VC8;                 /* clear flag */
-        //int_req = int_req & ~INT_VC8;                 /* clear int req */
-        vc8_ctrl &= ~VC8_DONE;
-        return AC;
+        case 1:                                           /* DICD */
+            dev_done = dev_done & ~INT_VC8;               /* clear flag */
+            //int_req = int_req & ~INT_VC8;               /* clear int req */
+            vc8_ctrl &= ~VC8_DONE;
+            return AC;
 
-    case 2:                                             /* DISD */
-        return (dev_done & INT_VC8)? IOT_SKP + AC: AC;
+        case 2:                                           /* DISD */
+            return (dev_done & INT_VC8)? IOT_SKP + AC: AC;
 
-    case 3:                                             /* DILX */
-        vc8_xreg = (AC & 01777) ^ 01000;
-        dev_done |= INT_VC8;
-        vc8_ctrl |= VC8_DONE;
-        return AC;
+        case 3:                                           /* DILX */
+            vc8_xreg = (AC & 01777) ^ 01000;
+            dev_done |= INT_VC8;
+            vc8_ctrl |= VC8_DONE;
+            return AC;
 
-    case 4:                                             /* DILY */
-        vc8_yreg = (AC & 01777) ^ 01000;
-        dev_done |= INT_VC8;
-        vc8_ctrl |= VC8_DONE;
-        return AC;
+        case 4:                                           /* DILY */
+            vc8_yreg = (AC & 01777) ^ 01000;
+            dev_done |= INT_VC8;
+            vc8_ctrl |= VC8_DONE;
+            return AC;
 
-    case 6:                                             /* DILE*/
-        vc8_ctrl &= VC8_DONE;                               /* Keep DONE */
-        vc8_ctrl |= AC & ~VC8_DONE & 067;
-        vc8_ctrl |= (uptr->flags & VC8_MODE_STR)?020:0;     /* In store mode */
-        if ((AC & 010) && (uptr->flags & VC8_MODE_STR)) vc8_erase++;
-	if (vc8_ctrl & VC8_DONE)
-	    dev_done |= INT_VC8;
-                                                            /* Initiate erase */
-        return 0;                                           /* Clear AC */
-        //return AC & 01000; whatnow?
+        case 6:                                           /* DILE*/
+            vc8_ctrl &= VC8_DONE;                         /* Keep DONE */
+            vc8_ctrl |= AC & ~VC8_DONE & 067;
+            vc8_ctrl |= (uptr->flags & VC8_MODE_STR)?020:0; /* In store mode */
+            if ((AC & 010) && (uptr->flags & VC8_MODE_STR)) vc8_erase++;
+            if (vc8_ctrl & VC8_DONE)
+                dev_done |= INT_VC8;
+                                                          /* Initiate erase */
+            return 0;                                     /* Clear AC */
+            //return AC & 01000; whatnow?
 
-    case 5:                                             /* DIXY */
-        add_point();
-        dev_done |= INT_VC8;
-        vc8_ctrl |= VC8_DONE;
-        return AC;
+        case 5:                                           /* DIXY */
+            add_point();
+            dev_done |= INT_VC8;
+            vc8_ctrl |= VC8_DONE;
+            return AC;
 
-    case 7:                                             /* DIRE */
-        AC = vc8_ctrl;
-        return AC;
-    }                                                   /* end switch */
-    return 0;
+        case 7:                                           /* DIRE */
+            AC = vc8_ctrl;
+            return AC;
+        }                                                 /* end switch */
+    }
 }
 
 /* Unit service called at 33 Hz. */
 
+/* Switch register hack */
 extern int32 SR;
+
+void cpu_set_switches(unsigned long w1, unsigned long w2)
+{
+    /* just what we want; */
+    SR = w1;
+}
+
+void cpu_get_switches(unsigned long *p1, unsigned long *p2)
+{
+    *p1 = SR;
+}
+
 /*extern*/ int nostore;
 
 t_stat vc8_svc (UNIT *uptr)
@@ -288,7 +329,7 @@ static void init_x(DEVICE *dptr)
 {
     if (initOK)
         return;
-    display_init(DIS_VR17, RES_FULL, dptr);
+    display_init(DIS_VR17, PIX_SCALE, dptr);
 
     initOK=1;
 }
@@ -309,14 +350,14 @@ static void add_point()
     y = (vc8_yreg & 01777);
 
     /* scale x and y to the displayed number of pixels */
-    x = x / PIX_SCALE;
-    y = y / PIX_SCALE;
+//    x = x / PIX_SCALE;
+//    y = y / PIX_SCALE;
 
     /* x and y are now in the range 0..(PIXELS-1) */
 
     if (initOK)
     {
-        display_point(x, y, 7, 0);
+        display_point(x, y, DISPLAY_INT_MAX, 0);
     }
 }
 
