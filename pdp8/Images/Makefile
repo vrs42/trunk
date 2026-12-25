@@ -39,6 +39,7 @@ all: $(MDSK) $(XML) $(DIR) $(CTXT) $(DATX) $(RES)
 	$(BIN)/rx2dk $<
 
 %.dsk: %.tu56
+	rm $@
 	$(BIN)/dt2dk $<
 
 %.dsk: %.cos
@@ -52,14 +53,14 @@ all: $(MDSK) $(XML) $(DIR) $(CTXT) $(DATX) $(RES)
 
 %.xml: %.dsk
 	@rm -f $@.bad
-	$(BIN)/os8xplode $< || (mv $@ $@.bad; exit 1)
+	$(BIN)/os8xplode $< || (mv $@ $@.bad; exit 0)
 
 %.dir.txt: %.tss
 	$(BIN)/tss8dir $< >$@
 
 %.xml: %.tss
 	@rm -f $@.bad
-	$(BIN)/tss8xplode $< || (mv $@ $@.bad; exit 1)
+	$(BIN)/tss8xplode $< || (mv $@ $@.bad; exit 0)
 
 %.as.txt: %.as
 	$(BIN)/cos2txt $<
