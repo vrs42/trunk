@@ -1,0 +1,126 @@
+#!/usr/bin/perl
+#
+# xref - signal cross-reference for an Eagle schematic, as CSV.
+#
+# Usage: xref [-p] [-g] [-u] schematic.sch > schematic.csv
+#
+# One row per signal, sorted by name.  Each following column is one
+# place the signal appears, as SHEET:PART, sorted by sheet and part.
+# A trailing * marks a place where the signal is driven (a pin whose
+# direction is out, oc or hiz).
+#
+#   -p  add the pin(s) used:            12:E5-8*
+#   -g  add the gate name to the part:  12:E5B*
+#   -u  include unnamed nets (N$123), normally left out
+#
+# Sheets are numbered from 1 in schematic order, which should match
+# the page numbers of a PDF printed from Eagle.  Parts with no package
+# (supply symbols, frames) are not listed.
+
+use strict;
+use warnings;
+use Getopt::Std;
+
+my %opt;
+getopts('pgu', \%opt) or die "usage: $0 [-p] [-g] [-u] file.sch\n";
+@ARGV == 1 or die "usage: $0 [-p] [-g] [-u] file.sch\n";
+
+open(my $fh, '<', $ARGV[0]) or die "$ARGV[0]: $!\n";
+my $xml = do { local $/; <$fh> };
+close $fh;
+
+sub attrs {
+    my %a;
+    while ($_[0] =~ /([\w:-]+)\s*=\s*"([^"]*)"/g) {
+        my ($k, $v) = ($1, $2);
+        $v =~ s/&quot;/"/g; $v =~ s/&apos;/'/g; $v =~ s/&lt;/</g;
+        $v =~ s/&gt;/>/g;   $v =~ s/&amp;/&/g;
+        $a{$k} = $v;
+    }
+    return \%a;
+}
+
+my (%pindir, %gatesym, %pads, %part);
+my (%refs);             # signal => { "sheet\0part\0gate" => { pins => {}, out => 0|1 } }
+my @stack;
+my ($lib, $sym, $dset, $dev, $sheet, $net) = ('', '', '', '', 0, '');
+
+while ($xml =~ /<(\/?)([\w:-]+)((?:[^>"]|"[^"]*")*?)(\/?)>/g) {
+    my ($close, $tag, $body, $empty) = ($1, $2, $3, $4);
+    if ($close) { pop @stack; next; }
+    my $a = attrs($body);
+    my $in = join('/', @stack);
+
+    if    ($tag eq 'library' && $in =~ /libraries$/) { $lib = $a->{name} }
+    elsif ($tag eq 'symbol'  && $in =~ /symbols$/)   { $sym = $a->{name} }
+    elsif ($tag eq 'pin'     && $in =~ /symbols\/symbol$/) {
+        $pindir{$lib}{$sym}{$a->{name}} = $a->{direction} // 'io';
+    }
+    elsif ($tag eq 'deviceset' && $in =~ /devicesets$/) { $dset = $a->{name} }
+    elsif ($tag eq 'gate'   && $in =~ /deviceset\/gates$/) {
+        $gatesym{$lib}{$dset}{$a->{name}} = $a->{symbol};
+    }
+    elsif ($tag eq 'device' && $in =~ /deviceset\/devices$/) {
+        $dev = $a->{name} // '';
+        $pads{$lib}{$dset}{$dev} = {} if defined $a->{package};
+    }
+    elsif ($tag eq 'connect' && $in =~ /devices\/device\/connects$/) {
+        $pads{$lib}{$dset}{$dev}{"$a->{gate}\0$a->{pin}"} = $a->{pad};
+    }
+    elsif ($tag eq 'part' && $in =~ /schematic\/parts$/) {
+        $part{$a->{name}} = [ $a->{library}, $a->{deviceset}, $a->{device} // '' ];
+    }
+    elsif ($tag eq 'sheet' && $in =~ /schematic\/sheets$/) { $sheet++ }
+    elsif ($tag eq 'net'   && $in =~ /sheet\/nets$/)       { $net = $a->{name} }
+    elsif ($tag eq 'pinref' && $in =~ /nets\/net\/segment$/) {
+        my ($p, $g, $pin) = @$a{qw(part gate pin)};
+        my $pi = $part{$p} or next;
+        my ($l, $ds, $dv) = @$pi;
+        my $padmap = $pads{$l}{$ds}{$dv};
+        next unless $padmap;                    # supply symbol, frame, ...
+        my $s   = $gatesym{$l}{$ds}{$g} // '';
+        my $dir = $pindir{$l}{$s}{$pin} // 'io';
+        my $pad = $padmap->{"$g\0$pin"} // $pin;
+        my $r = $refs{$net}{"$sheet\0$p\0$g"} //= { pins => {}, out => 0 };
+        $r->{pins}{$_} = 1 for split ' ', $pad;
+        $r->{out} = 1 if $dir =~ /^(out|oc|hiz)$/;
+    }
+    push @stack, $tag unless $empty;
+}
+
+# natural sort: compare digit runs numerically, the rest case-blind
+sub natkey {
+    my $s = lc shift;
+    $s =~ s/(\d+)/sprintf("%09d", $1)/ge;
+    return $s;
+}
+
+sub csv {
+    my $f = shift;
+    return $f unless $f =~ /[",\n]/;
+    $f =~ s/"/""/g;
+    return qq("$f");
+}
+
+for my $sig (sort { natkey($a) cmp natkey($b) || $a cmp $b } keys %refs) {
+    next if !$opt{u} && $sig =~ /^N\$\d+$/;
+    my %cell;                                   # merge gates unless -g
+    for my $k (keys %{ $refs{$sig} }) {
+        my ($sh, $p, $g) = split /\0/, $k;
+        my $r = $refs{$sig}{$k};
+        my @pd = keys %{ $r->{pins} };
+        my $name = $opt{g} && $g !~ /^G\$\d+$/ && !(@pd == 1 && $pd[0] eq $g) ? "$p$g" : $p;
+        my $c = $cell{"$sh\0$name"} //= { sheet => $sh, name => $name, pins => {}, out => 0 };
+        $c->{pins}{$_} = 1 for keys %{ $r->{pins} };
+        $c->{out} ||= $r->{out};
+    }
+    my @cols;
+    for my $c (sort { $a->{sheet} <=> $b->{sheet} || natkey($a->{name}) cmp natkey($b->{name}) }
+               values %cell) {
+        my $t = "$c->{sheet}:$c->{name}";
+        $t .= '-' . join('/', sort { natkey($a) cmp natkey($b) } keys %{ $c->{pins} }) if $opt{p};
+        $t .= '*' if $c->{out};
+        push @cols, $t;
+    }
+    print join(',', map { csv($_) } $sig, @cols), "\n";
+}

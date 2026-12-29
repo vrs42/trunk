@@ -3259,6 +3259,263 @@ $hidden{'m650'} = 0;
 #
 # These were made from the schematics of the modules, by mktemplate.py.
 #
+sub m129 {
+  &chip('sn74h55', 1 => $pad{'h2'}, 2 => $pad{'f2'}, 3 => $pad{'e2'},
+    4 => $pad{'d2'}, 8 => $pad{'c1'}, 10 => $pad{'d1'}, 11 => $pad{'e1'},
+    12 => $pad{'f1'}, 13 => $pad{'h2'});
+  &chip('sn74h55', 1 => $pad{'l2'}, 2 => $pad{'k2'}, 3 => $pad{'j2'},
+    4 => $pad{'k1'}, 8 => $pad{'b2'}, 10 => $pad{'b1'}, 11 => $pad{'h1'},
+    12 => $pad{'j1'}, 13 => $pad{'l2'});
+  &chip('sn74h55', 1 => $pad{'n1'}, 2 => $pad{'p2'}, 3 => $pad{'p1'},
+    4 => $pad{'r2'}, 8 => $pad{'l1'}, 10 => $pad{'m2'}, 11 => $pad{'m1'},
+    12 => $pad{'n2'}, 13 => $pad{'n1'});
+  &chip('sn74h55', 1 => $pad{'v2'}, 2 => $pad{'v1'}, 3 => $pad{'u2'},
+    4 => $pad{'u1'}, 8 => $pad{'r1'}, 10 => $pad{'s2'}, 11 => $pad{'s1'},
+    12 => $pad{'t2'}, 13 => $pad{'v2'});
+}
+$hidden{'m129'} = 0;
+
+sub m191 {
+  &chip('sn74182', 1 => $pad{'k1'}, 2 => $pad{'l1'}, 3 => $pad{'l2'},
+    4 => $pad{'k2'}, 5 => $pad{'j2'}, 6 => $pad{'h2'}, 7 => $pad{'f2'},
+    9 => $pad{'d2'}, 10 => $pad{'e2'}, 11 => $pad{'d1'}, 12 => $pad{'e1'},
+    13 => $pad{'f1'}, 14 => $pad{'h1'}, 15 => $pad{'j1'});
+  &chip('sn74182', 1 => $pad{'u1'}, 2 => $pad{'v1'}, 3 => $pad{'v2'},
+    4 => $pad{'u2'}, 5 => $pad{'s2'}, 6 => $pad{'r2'}, 7 => $pad{'p2'},
+    9 => $pad{'m2'}, 10 => $pad{'n2'}, 11 => $pad{'m1'}, 12 => $pad{'n1'},
+    13 => $pad{'p1'}, 14 => $pad{'r1'}, 15 => $pad{'s1'});
+}
+$hidden{'m191'} = 0;
+
+sub m202 {
+  &chip('sn7472', 2 => $pad{'d2'}, 3 => $pad{'b1'}, 4 => $pad{'c1'},
+    5 => $pad{'d1'}, 6 => $pad{'j2'}, 8 => $pad{'a1'}, 9 => $pad{'e2'},
+    10 => $pad{'f2'}, 11 => $pad{'h2'}, 12 => $pad{'e1'}, 13 => $pad{'f1'});
+  &chip('sn7472', 2 => $pad{'k2'}, 3 => $pad{'j1'}, 4 => $pad{'k1'},
+    5 => $pad{'l1'}, 6 => $pad{'p2'}, 8 => $pad{'h1'}, 9 => $pad{'l2'},
+    10 => $pad{'m2'}, 11 => $pad{'n2'}, 12 => $pad{'m1'}, 13 => $pad{'n1'});
+  &chip('sn7472', 2 => $pad{'r2'}, 3 => $pad{'r1'}, 4 => $pad{'s1'},
+    5 => $pad{'u1'}, 6 => $pad{'u2'}, 8 => $pad{'p1'}, 9 => $pad{'s2'},
+    10 => $pad{'t2'}, 11 => "'b'1", 12 => $pad{'v1'}, 13 => $pad{'v2'});
+}
+$hidden{'m202'} = 0;
+
+sub m204 {
+  &chip('sn7472', 2 => $pad{'b1'}, 3 => $pad{'h2'}, 4 => $pad{'k2'},
+    5 => "'b'1", 6 => $pad{'j2'}, 8 => $pad{'t2'}, 9 => $pad{'k1'},
+    10 => "'b'1", 11 => "'b'1", 12 => $pad{'e2'}, 13 => $pad{'e1'});
+  &chip('sn7472', 2 => $pad{'b1'}, 3 => "'b'1", 4 => "'b'1", 5 => $pad{'h1'},
+    6 => $pad{'l2'}, 8 => $pad{'v2'}, 9 => $pad{'j1'}, 10 => "'b'1",
+    11 => "'b'1", 12 => $pad{'c1'}, 13 => $pad{'d1'});
+  &chip('sn7472', 2 => $pad{'b1'}, 3 => $pad{'l1'}, 4 => $pad{'m1'},
+    5 => "'b'1", 6 => $pad{'f2'}, 8 => $pad{'r2'}, 9 => $pad{'u1'},
+    10 => $pad{'s2'}, 11 => "'b'1", 12 => $pad{'n1'}, 13 => $pad{'f1'});
+  &chip('sn7472', 2 => $pad{'b1'}, 3 => $pad{'p1'}, 4 => $pad{'r1'},
+    5 => $pad{'a1'}, 6 => $pad{'d2'}, 8 => $pad{'n2'}, 9 => $pad{'u2'},
+    10 => $pad{'s1'}, 11 => $pad{'v1'}, 12 => $pad{'p2'}, 13 => $pad{'m2'});
+}
+$hidden{'m204'} = 0;
+
+sub m137 {
+  # Same logic as the M117, only faster.
+  &m117;
+}
+$hidden{'m137'} = 0;
+
+sub m126 {
+  # Six 2-2 AND-NOR gates (74H50); V1 is a logic-1 source.
+  &qcode("$pad{'d1'} = !($pad{'h1'} & $pad{'a1'} # $pad{'b1'} & $pad{'c1'});\n") if defined $pad{'d1'};
+  &qcode("$pad{'f1'} = !($pad{'f2'} & $pad{'e2'} # $pad{'d2'} & $pad{'e1'});\n") if defined $pad{'f1'};
+  &qcode("$pad{'j2'} = !($pad{'n1'} & $pad{'j1'} # $pad{'k1'} & $pad{'h2'});\n") if defined $pad{'j2'};
+  &qcode("$pad{'l2'} = !($pad{'n2'} & $pad{'m2'} # $pad{'m1'} & $pad{'k2'});\n") if defined $pad{'l2'};
+  &qcode("$pad{'s1'} = !($pad{'v2'} & $pad{'p2'} # $pad{'p1'} & $pad{'r1'});\n") if defined $pad{'s1'};
+  &qcode("$pad{'u1'} = !($pad{'u2'} & $pad{'t2'} # $pad{'r2'} & $pad{'s2'});\n") if defined $pad{'u1'};
+  &qcode("$pad{'v1'} = 'b'1;\n") if defined $pad{'v1'};
+}
+$hidden{'m126'} = 0;
+
+sub m172 {
+  # Nine 2-2 AND-NOR gates (74H50) sharing selects C1 (SA) and E1 (SB); V2 is +3V.
+  &qcode("$pad{'a1'} = !($pad{'c1'} & $pad{'b1'} # $pad{'e1'} & $pad{'d2'});\n") if defined $pad{'a1'};
+  &qcode("$pad{'f1'} = !($pad{'c1'} & $pad{'h1'} # $pad{'e1'} & $pad{'h2'});\n") if defined $pad{'f1'};
+  &qcode("$pad{'f2'} = !($pad{'c1'} & $pad{'d1'} # $pad{'e1'} & $pad{'e2'});\n") if defined $pad{'f2'};
+  &qcode("$pad{'j1'} = !($pad{'c1'} & $pad{'k1'} # $pad{'e1'} & $pad{'j2'});\n") if defined $pad{'j1'};
+  &qcode("$pad{'k2'} = !($pad{'c1'} & $pad{'l1'} # $pad{'e1'} & $pad{'l2'});\n") if defined $pad{'k2'};
+  &qcode("$pad{'m1'} = !($pad{'c1'} & $pad{'n1'} # $pad{'e1'} & $pad{'m2'});\n") if defined $pad{'m1'};
+  &qcode("$pad{'p2'} = !($pad{'c1'} & $pad{'p1'} # $pad{'e1'} & $pad{'r2'});\n") if defined $pad{'p2'};
+  &qcode("$pad{'s1'} = !($pad{'c1'} & $pad{'v1'} # $pad{'e1'} & $pad{'u1'});\n") if defined $pad{'s1'};
+  &qcode("$pad{'t2'} = !($pad{'c1'} & $pad{'r1'} # $pad{'e1'} & $pad{'s2'});\n") if defined $pad{'t2'};
+  &qcode("$pad{'v2'} = 'b'1;\n") if defined $pad{'v2'};
+}
+$hidden{'m172'} = 0;
+
+sub m178 {
+  # 8x6 data mixer: each bit is a 74H53 + 74H62 AND-OR-invert of SELk & Dk.
+  &qcode("$pad{'ad2'} = !($pad{'ad1'} & $pad{'ah1'} #" .
+         " $pad{'br1'} & $pad{'ae2'} #" .
+         " $pad{'bp2'} & $pad{'af2'} #" .
+         " $pad{'af1'} & $pad{'ae1'} #" .
+         " $pad{'ah2'} & $pad{'aj1'} #" .
+         " $pad{'bu2'} & $pad{'ak1'} #" .
+         " $pad{'ab1'} & $pad{'ac1'} #" .
+         " $pad{'bv1'} & $pad{'aa1'});\n") if defined $pad{'ad2'};
+  &qcode("$pad{'am1'} = !($pad{'ad1'} & $pad{'al2'} #" .
+         " $pad{'br1'} & $pad{'am2'} #" .
+         " $pad{'bp2'} & $pad{'an2'} #" .
+         " $pad{'af1'} & $pad{'ak2'} #" .
+         " $pad{'ah2'} & $pad{'ap1'} #" .
+         " $pad{'bu2'} & $pad{'ar1'} #" .
+         " $pad{'ab1'} & $pad{'aj2'} #" .
+         " $pad{'bv1'} & $pad{'al1'});\n") if defined $pad{'am1'};
+  &qcode("$pad{'as1'} = !($pad{'ad1'} & $pad{'at2'} #" .
+         " $pad{'br1'} & $pad{'au2'} #" .
+         " $pad{'bp2'} & $pad{'av2'} #" .
+         " $pad{'af1'} & $pad{'as2'} #" .
+         " $pad{'ah2'} & $pad{'au1'} #" .
+         " $pad{'bu2'} & $pad{'av1'} #" .
+         " $pad{'ab1'} & $pad{'ar2'} #" .
+         " $pad{'bv1'} & $pad{'ap2'});\n") if defined $pad{'as1'};
+  &qcode("$pad{'bd2'} = !($pad{'ad1'} & $pad{'bd1'} #" .
+         " $pad{'br1'} & $pad{'be1'} #" .
+         " $pad{'bp2'} & $pad{'bf1'} #" .
+         " $pad{'af1'} & $pad{'bc1'} #" .
+         " $pad{'ah2'} & $pad{'be2'} #" .
+         " $pad{'bu2'} & $pad{'bf2'} #" .
+         " $pad{'ab1'} & $pad{'bb1'} #" .
+         " $pad{'bv1'} & $pad{'ba1'});\n") if defined $pad{'bd2'};
+  &qcode("$pad{'bk1'} = !($pad{'ad1'} & $pad{'bj2'} #" .
+         " $pad{'br1'} & $pad{'bk2'} #" .
+         " $pad{'bp2'} & $pad{'bl2'} #" .
+         " $pad{'af1'} & $pad{'bj1'} #" .
+         " $pad{'ah2'} & $pad{'bm1'} #" .
+         " $pad{'bu2'} & $pad{'bn1'} #" .
+         " $pad{'ab1'} & $pad{'bh1'} #" .
+         " $pad{'bv1'} & $pad{'bh2'});\n") if defined $pad{'bk1'};
+  &qcode("$pad{'bs1'} = !($pad{'ad1'} & $pad{'bs2'} #" .
+         " $pad{'br1'} & $pad{'br2'} #" .
+         " $pad{'bp2'} & $pad{'bu1'} #" .
+         " $pad{'af1'} & $pad{'bp1'} #" .
+         " $pad{'ah2'} & $pad{'bt2'} #" .
+         " $pad{'bu2'} & $pad{'bv2'} #" .
+         " $pad{'ab1'} & $pad{'bn2'} #" .
+         " $pad{'bv1'} & $pad{'bm2'});\n") if defined $pad{'bs1'};
+}
+$hidden{'m178'} = 0;
+
+sub m107 {
+  # Device selector (handbook p. 299): the code AND drives AD1; each
+  # low-true IOT output is AD1 & IOPt & (BMB 09-11 == k), BMB 11 = 1.
+  # The two flags of the data sheet have no pins in dec-m.lbr, so they are left out.
+  local($en) = "$pad{'ad2'} & $pad{'ae2'} & $pad{'af2'} & $pad{'ah2'} & $pad{'aj2'} & $pad{'ak2'} & $pad{'bd2'} & $pad{'be2'}";
+  if (defined $pad{'ad1'}) {
+    &qcode("$pad{'ad1'} = $en;\n");
+    $en = $pad{'ad1'};
+  }
+  local(%iop) = (1 => $pad{'am2'}, 2 => $pad{'an2'}, 4 => $pad{'ap2'});
+  local(@bit) = ($pad{'aa1'}, $pad{'ab1'}, $pad{'ac1'});  # BMB 09, 10, 11
+  local(%out) = ('bh2' => '1 1', 'bm2' => '2 2', 'bj2' => '3 1', 'bn2' => '3 2',
+                 'bs2' => '4 4', 'bk2' => '5 1', 'bt2' => '5 4', 'bp2' => '6 2',
+                 'bu2' => '6 4', 'bl2' => '7 1', 'br2' => '7 2', 'bv2' => '7 4');
+  foreach $p (sort keys %out) {
+    next unless defined $pad{$p};
+    local($k, $t) = split(' ', $out{$p});
+    local($code) = join(' & ', map { ($k >> (2 - $_)) & 1 ? $bit[$_] : "!$bit[$_]" } 0..2);
+    &qcode("$pad{$p} = !($en & $iop{$t} & $code);\n");
+  }
+  # CLA bus driver: an open-collector NAND of BF2 and AV2.
+  &ocassign($pad{'bp1'}, "!$pad{'bf2'} # !$pad{'av2'}") if defined $pad{'bp1'};
+}
+$hidden{'m107'} = 0;
+
+sub m245half {
+  # One M245 register: pads (ds, da, db, dc, dd, clock, shift, load, rd, ao, bo, co, do, do_l).
+  local($ds, $da, $db, $dc, $dd, $ck, $sh, $ld, $rd, @q) = @_;
+  local($dol) = pop(@q);
+  foreach $i (0..3) { $q[$i] = &gnext unless defined $q[$i]; &pinnode($q[$i]); }
+  local(@in) = ($da, $db, $dc, $dd);
+  local(@from) = ($ds, @q[0..2]);  # shifts right, A toward D
+  foreach $i (0..3) {
+    &qcode("$q[$i].ar = !$rd;\n");
+    &qcode("$q[$i].ck = !$ck;\n");  # loads on the falling edge
+    &qcode("$q[$i].d = $ld & $in[$i] # !$ld & $sh & $from[$i] # !$ld & !$sh & $q[$i];\n");
+  }
+  &qcode("$dol = !$q[3];\n") if defined $dol;
+}
+$hidden{'m245half'} = 0;
+
+sub m245 {
+  # Two 4-bit shift registers (handbook p. 66).  LOAD wins if LOAD and SHIFT
+  # are both high; the data sheet leaves that case undefined.
+  &m245half(@pad{qw(k2 l2 l1 j1 h1 h2 f1 e2 k1 j2 f2 d2 d1 e1)});
+  &m245half(@pad{qw(u2 v2 v1 s1 r1 r2 p1 n2 u1 s2 p2 m2 m1 n1)});
+}
+$hidden{'m245'} = 0;
+
+sub m734 {
+  # I/O bus input multiplexer (handbook p. 319): the code AND gates IOP 1/2/4
+  # into strobes AA1/AB1/AC1; a high data bit pulls its bus line low.
+  local($sel) = "$pad{'ad2'} & $pad{'ae2'} & $pad{'af2'} & $pad{'ah2'} & $pad{'aj2'} & $pad{'ak2'}";
+  local(@s) = ("$sel & $pad{'am2'}", "$sel & $pad{'an2'}", "$sel & $pad{'ap2'}");
+  foreach $i (0..2) {
+    local($p) = ('aa1', 'ab1', 'ac1')[$i];
+    if (defined $pad{$p}) { &qcode("$pad{$p} = $s[$i];\n"); $s[$i] = $pad{$p}; }
+  }
+  local(@a) = qw(af1 ah1 aj1 ak1 al1 am1 an1 ap1 ar1 as1 au1 av1);
+  local(@b) = qw(ad1 ae1 ar2 as2 at2 au2 av2 bd2 be2 bf2 bu1 bv1);
+  local(@c) = qw(bh2 bj2 bk2 bl2 bm2 bn2 bp2 br2 bs2 bt2 bu2 bv2);
+  local(@o) = qw(ba1 bb1 bc1 bd1 be1 bf1 bh1 bj1 bk1 bl1 bm1 bn1);
+  foreach $i (0..11) {
+    next unless defined $pad{$o[$i]};
+    &ocassign($pad{$o[$i]}, "$s[0] & $pad{$a[$i]} # $s[1] & $pad{$b[$i]} # $s[2] & $pad{$c[$i]}");
+  }
+  &qcode("$pad{'al2'} = 'b'1;\n") if defined $pad{'al2'};
+}
+$hidden{'m734'} = 0;
+
+sub m190 {
+  # PROVISIONAL.  4-bit arithmetic element: a 74181 with A, B and O registers
+  # (FPP12A user's manual, 5.7 and 6.1.2).  No module print was found; pins are
+  # from how the FPP12A drawings use it, and data is active low as in Table 6-1.
+  #   A register: A3-A0 L in on J1 K1 J2 N1, loaded on the rising edge of the
+  #     strobe U1 L (assumed), complemented when P1 is high; S1 is its MSB, high true.
+  #   B register: B3-B0 L in on H2 H1 F2 E2, clock K2 (rising edge assumed),
+  #     D2 L shifts toward the LSB with L2 (high true) into the MSB; F1 is its LSB, high true.
+  #   O register: loads the 74181 F outputs on T2 (rising edge assumed); L1 L
+  #     shifts toward the MSB with V2 into the LSB; R2 M1 S2 U2 are O3-O0, low true.
+  #   S0-S3 on B1 C1 D1 E1, M (inhibit carry) on V1, carry in A1, carry out N2,
+  #   G L on M2, P L on P2, A=B on B2.  R1 is tied to +3V on the FPP12A; unused here.
+  local(@ain) = @pad{qw(n1 j2 k1 j1)};
+  local(@bin) = @pad{qw(e2 f2 h1 h2)};
+  local(@o) = @pad{qw(u2 s2 m1 r2)};
+  local(@a, @b, @f, %out);
+  foreach $i (0..3) {
+    ($a[$i], $b[$i], $f[$i]) = (&gnext, &gnext, &gnext);
+    $o[$i] = &gnext unless defined $o[$i];
+    &pinnode($a[$i]); &pinnode($b[$i]); &pinnode($o[$i]);
+  }
+  foreach $i (0..3) {
+    &qcode("$a[$i].ck = $pad{'u1'};\n");
+    &qcode("$a[$i].d = $ain[$i] \$ $pad{'p1'};\n");
+    local($bnext) = $i == 3 ? "!$pad{'l2'}" : $b[$i + 1];
+    &qcode("$b[$i].ck = $pad{'k2'};\n");
+    &qcode("$b[$i].d = $pad{'d2'} & $bin[$i] # !$pad{'d2'} & $bnext;\n");
+    local($onext) = $i == 0 ? $pad{'v2'} : $o[$i - 1];
+    &qcode("$o[$i].ck = $pad{'t2'};\n");
+    &qcode("$o[$i].d = $pad{'l1'} & $f[$i] # !$pad{'l1'} & $onext;\n");
+  }
+  # The 74181 model writes these outputs unconditionally.
+  foreach $p ('n2', 'm2', 'p2', 'b2') { $out{$p} = defined $pad{$p} ? $pad{$p} : &gnext; }
+  &qcode("$pad{'s1'} = !$a[3];\n") if defined $pad{'s1'};
+  &qcode("$pad{'f1'} = !$b[0];\n") if defined $pad{'f1'};
+  &chip('sn74181', 2 => $a[0], 23 => $a[1], 21 => $a[2], 19 => $a[3],
+    1 => $b[0], 22 => $b[1], 20 => $b[2], 18 => $b[3],
+    9 => $f[0], 10 => $f[1], 11 => $f[2], 13 => $f[3],
+    6 => $pad{'b1'}, 5 => $pad{'c1'}, 4 => $pad{'d1'}, 3 => $pad{'e1'},
+    8 => $pad{'v1'}, 7 => $pad{'a1'}, 16 => $out{'n2'},
+    17 => $out{'m2'}, 15 => $out{'p2'}, 14 => $out{'b2'});
+}
+$hidden{'m190'} = 0;
+
 sub m112 {
   &qcode("$pad{'c1'} = !($pad{'b1'} # $pad{'a1'});\n") if defined $pad{'c1'};
   &qcode("$pad{'f1'} = !($pad{'d1'} # $pad{'e1'});\n") if defined $pad{'f1'};
