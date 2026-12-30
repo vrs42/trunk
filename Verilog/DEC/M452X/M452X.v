@@ -12,7 +12,7 @@
 // c5: c_us 
 // c6: c_us 
 // e1: sn7440 
-module m452x (n_t_14x, x16_rate, bd109, bd115200, bd1200, bd150, bd19200, bd230400, bd2400, bd300, bd38400, bd4800, bd600, bd76800, bd9600, n_t_12x, n_t_16x, n_t_21x, x2_rate, x2_rate_l, x4_rate, x8_rate_l);
+module m452x (n_t_14x, x16_rate, bd109, bd115200, bd1200, bd150, bd19200, bd230400, bd2400, bd300, bd38400, bd4800, bd57600, bd600, bd9600, n_t_12x, n_t_16x, n_t_21x, x2_rate, x2_rate_l, x4_rate, x8_rate_l);
 input n_t_14x;
 input x16_rate;
 output reg bd109;
@@ -25,8 +25,8 @@ output reg bd2400;
 output reg bd300;
 output reg bd38400;
 output reg bd4800;
+output reg bd57600;
 output reg bd600;
-output reg bd76800;
 output reg bd9600;
 input n_t_12x;
 output n_t_16x;
@@ -36,53 +36,64 @@ output x2_rate_l;
 output reg x4_rate;
 output x8_rate_l;
 
-reg bd115200_m;
-reg bd1745_m;
+reg bd109_m;
 reg bd38400_m;
 reg bd76800_m;
-reg gdollar_0_m;
+reg gdollar_1_m;
+reg gdollar_2_m;
 reg n_t_24x_m;
 reg n_t_25x_m;
 
+reg gdollar_0;
+reg gdollar_1;
+reg bd76800;
 reg x8_rate;
 reg n_t_24x;
-reg gdollar_0;
+reg gdollar_2;
 reg n_t_25x;
-reg bd1745;
-reg bd873;
-reg bd218;
-reg bd436;
 wire div11;
 wire div3;
 assign x8_rate_l = ~x8_rate;
 assign x2_rate_l = ~x2_rate;
 // e2: sn74393 
-always @(bd230400, div3, bd115200)
+always @(negedge bd230400)
+  if (~bd230400) begin
+    bd115200 <= ~bd115200;
+  end
+always @(negedge bd115200)
+  if (~bd115200) begin
+    bd57600 <= ~bd57600;
+  end
+always @(negedge bd57600)
+  if (~bd57600) begin
+    gdollar_0 <= ~gdollar_0;
+  end
+always @(bd230400, div3, gdollar_1)
   if (div3) begin
-    bd115200_m <= 1'b0;
+    gdollar_1_m <= 1'b0;
   end else
   if (bd230400) begin
-    bd115200_m <= ~bd115200;
+    gdollar_1_m <= ~gdollar_1;
   end
-always @(bd230400, div3, bd115200_m)
+always @(bd230400, div3, gdollar_1_m)
   if (div3) begin
-    bd115200 <= 1'b0;
+    gdollar_1 <= 1'b0;
   end else
   if (~bd230400) begin
-    bd115200 <= bd115200_m;
+    gdollar_1 <= gdollar_1_m;
   end
-always @(bd115200, div3, bd76800)
+always @(gdollar_1, div3, bd76800)
   if (div3) begin
     bd76800_m <= 1'b0;
   end else
-  if (bd115200) begin
+  if (gdollar_1) begin
     bd76800_m <= ~bd76800;
   end
-always @(bd115200, div3, bd76800_m)
+always @(gdollar_1, div3, bd76800_m)
   if (div3) begin
     bd76800 <= 1'b0;
   end else
-  if (~bd115200) begin
+  if (~gdollar_1) begin
     bd76800 <= bd76800_m;
   end
 always @(bd76800, div3, bd38400)
@@ -98,18 +109,6 @@ always @(bd76800, div3, bd38400_m)
   end else
   if (~bd76800) begin
     bd38400 <= bd38400_m;
-  end
-always @(negedge x16_rate)
-  if (~x16_rate) begin
-    x8_rate <= ~x8_rate;
-  end
-always @(negedge x8_rate)
-  if (~x8_rate) begin
-    x4_rate <= ~x4_rate;
-  end
-always @(negedge x4_rate)
-  if (~x4_rate) begin
-    x2_rate <= ~x2_rate;
   end
 // e3: sn74393 
 always @(negedge bd38400)
@@ -145,18 +144,30 @@ always @(negedge bd300)
     bd150 <= ~bd150;
   end
 // e4: sn74393 
-always @(bd19200, div11, n_t_24x)
+always @(negedge x16_rate)
+  if (~x16_rate) begin
+    x8_rate <= ~x8_rate;
+  end
+always @(negedge x8_rate)
+  if (~x8_rate) begin
+    x4_rate <= ~x4_rate;
+  end
+always @(negedge x4_rate)
+  if (~x4_rate) begin
+    x2_rate <= ~x2_rate;
+  end
+always @(bd1200, div11, n_t_24x)
   if (div11) begin
     n_t_24x_m <= 1'b0;
   end else
-  if (bd19200) begin
+  if (bd1200) begin
     n_t_24x_m <= ~n_t_24x;
   end
-always @(bd19200, div11, n_t_24x_m)
+always @(bd1200, div11, n_t_24x_m)
   if (div11) begin
     n_t_24x <= 1'b0;
   end else
-  if (~bd19200) begin
+  if (~bd1200) begin
     n_t_24x <= n_t_24x_m;
   end
 always @(n_t_24x, div11, n_t_25x)
@@ -173,52 +184,36 @@ always @(n_t_24x, div11, n_t_25x_m)
   if (~n_t_24x) begin
     n_t_25x <= n_t_25x_m;
   end
-always @(n_t_25x, div11, gdollar_0)
+always @(n_t_25x, div11, gdollar_2)
   if (div11) begin
-    gdollar_0_m <= 1'b0;
+    gdollar_2_m <= 1'b0;
   end else
   if (n_t_25x) begin
-    gdollar_0_m <= ~gdollar_0;
+    gdollar_2_m <= ~gdollar_2;
   end
-always @(n_t_25x, div11, gdollar_0_m)
+always @(n_t_25x, div11, gdollar_2_m)
   if (div11) begin
-    gdollar_0 <= 1'b0;
+    gdollar_2 <= 1'b0;
   end else
   if (~n_t_25x) begin
-    gdollar_0 <= gdollar_0_m;
+    gdollar_2 <= gdollar_2_m;
   end
-always @(gdollar_0, div11, bd1745)
+always @(gdollar_2, div11, bd109)
   if (div11) begin
-    bd1745_m <= 1'b0;
+    bd109_m <= 1'b0;
   end else
-  if (gdollar_0) begin
-    bd1745_m <= ~bd1745;
+  if (gdollar_2) begin
+    bd109_m <= ~bd109;
   end
-always @(gdollar_0, div11, bd1745_m)
+always @(gdollar_2, div11, bd109_m)
   if (div11) begin
-    bd1745 <= 1'b0;
+    bd109 <= 1'b0;
   end else
-  if (~gdollar_0) begin
-    bd1745 <= bd1745_m;
-  end
-always @(negedge bd1745)
-  if (~bd1745) begin
-    bd873 <= ~bd873;
-  end
-always @(negedge bd873)
-  if (~bd873) begin
-    bd436 <= ~bd436;
-  end
-always @(negedge bd436)
-  if (~bd436) begin
-    bd218 <= ~bd218;
-  end
-always @(negedge bd218)
-  if (~bd218) begin
-    bd109 <= ~bd109;
+  if (~gdollar_2) begin
+    bd109 <= bd109_m;
   end
 // e5: sn7411 
-assign div11 = n_t_25x & n_t_24x & bd1745;
+assign div11 = n_t_24x & n_t_25x & bd109;
 assign div3 = bd76800 & bd38400;
 // e6: sn7400 
 assign n_t_21x = n_t_14x;

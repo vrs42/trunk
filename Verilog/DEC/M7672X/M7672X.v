@@ -21,33 +21,22 @@
 // c14: cpol_use 
 // c15: cpol_use 
 // c16: cpol_use 
-// e1: sn74821 
-module m7672x (ad2, ae2, af1, af2, ah1, ah2, aj1, aj2, ak1, ak2, al1, al2, am1, am2, an2, ap2, ar1, ar2, as1, as2, at2, au1, au2, av1, av2, ba1, bb1, bd1, be1, bf1, bf2, bh1, bh2, bj1, bj2, bk1, bl2, bm2, bn2, bp1, bp2, br1, br2, bs1, bs2, bt2, bu1, bu2, n_t_12x, n_t_16x, n_t_1x, n_t_2x, n_t_3x, n_t_7x);
-output reg ad2;
-output reg ae2;
+// e2: sn7401 
+// n_t_3x = !(bf1 & an2); 
+// n_t_7x = !ah1; 
+// n_t_2x = !(n_t_1x & af1); 
+// n_t_1x = !(ak1 & af1); 
+// e4: sn7475 
+module m7672x (af1, ah1, aj1, ak1, an2, ar1, as1, au1, av1, ba1, bb1, bd1, be1, bf1, bf2, bh1, bh2, bj1, bj2, bk1, bl2, bm2, bn2, bp1, bp2, br1, br2, bs1, bs2, bt2, bu1, bu2, n_t_11x, n_t_12x, n_t_16x, n_t_1x, n_t_2x, n_t_3x, n_t_7x);
 input af1;
-output reg af2;
 input ah1;
-output reg ah2;
 input aj1;
-output reg aj2;
 input ak1;
-output reg ak2;
-input al1;
-output reg al2;
-input am1;
-output reg am2;
-output reg an2;
-output reg ap2;
+input an2;
 output reg ar1;
-input ar2;
 output as1;
-input as2;
-input at2;
 output au1;
-input au2;
 output reg av1;
-input av2;
 output reg ba1;
 output reg bb1;
 input bd1;
@@ -71,10 +60,11 @@ input bs2;
 input bt2;
 input bu1;
 inout bu2;
+output n_t_11x;
 output n_t_12x;
 output n_t_16x;
 inout n_t_1x;
-inout n_t_2x;
+output n_t_2x;
 inout n_t_3x;
 output n_t_7x;
 
@@ -83,52 +73,6 @@ reg gdollar_0;
 wire n_t_10x;
 wire n_t_4x;
 wire n_t_9x;
-always @(negedge aj1)
-  if (~aj1) begin
-    ap2 <= ~n_t_1x;
-  end
-always @(negedge aj1)
-  if (~aj1) begin
-    an2 <= ~ak1;
-  end
-always @(negedge aj1)
-  if (~aj1) begin
-    am2 <= ~n_t_2x;
-  end
-always @(negedge aj1)
-  if (~aj1) begin
-    al2 <= ~al1;
-  end
-always @(negedge aj1)
-  if (~aj1) begin
-    ak2 <= ~am1;
-  end
-always @(negedge aj1)
-  if (~aj1) begin
-    ad2 <= ~av2;
-  end
-always @(negedge aj1)
-  if (~aj1) begin
-    ae2 <= ~au2;
-  end
-always @(negedge aj1)
-  if (~aj1) begin
-    af2 <= ~at2;
-  end
-always @(negedge aj1)
-  if (~aj1) begin
-    ah2 <= ~as2;
-  end
-always @(negedge aj1)
-  if (~aj1) begin
-    aj2 <= ~ar2;
-  end
-// e2: sn7401 
-// n_t_3x = !(bf1 & an2); 
-// n_t_7x = !ah1; 
-// n_t_2x = !(n_t_1x & af1); 
-// n_t_1x = !(ak1 & af1); 
-// e4: sn7475 
 always @(bf1, bj1)
   if (bf1 & ~bj1) begin
     bb1 <= 1'b0;
@@ -202,6 +146,7 @@ assign bu2 = ~bm2;
 assign bp2 = ~bn2;
 assign br1 = ~bp1;
 // ic1: sn7404 
+assign n_t_11x = ~aj1;
 // open collector 'wire-or's 
 assign n_t_1x = ak1 & af1? 1'b0: 1'bz;
 assign n_t_2x = n_t_1x & af1? 1'b0: 1'bz;

@@ -1,0 +1,8 @@
+~/Verilog/bin/topld.pl fig4-9
+~/Verilog/bin/smaller.pl fig4-9.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >fig4-9X.PLD || (rm fig4-9X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl fig4-9X.PLD >vv || (rm vv; exit 1)
+mv vv fig4-9.v
+rm fig4-9X.PLD

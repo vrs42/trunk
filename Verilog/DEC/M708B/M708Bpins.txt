@@ -35,31 +35,44 @@ E1       1        O          oc       !IO_IRQ
          4        O          oc       !IO_SKIP
          5        I0         in       FLAG_BUFFER
          6        I1         in       N$32
+         7        GND        pwr      GND
          8        I0         in       N$32
          9        I1         in       FLAG_BUFFER
          10       O          oc       !CLR_FLAG
          11       I0         in       N$14
          12       I1         in       N$14
          13       O          oc       !CLR_FLAG
+         14       VCC        pwr      VCC
 
 E2       1        CLR        in       N$29
          2        D          in       FLAG
          3        CLK        in       N$32
+         4        PRE        in       *** unconnected ***
          5        Q          out      FLAG_BUFFER
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      FLAG
+         10       PRE        in       *** unconnected ***
          11       CLK        in       CLOCK
          12       D          in       N$41
          13       CLR        in       !CLR_FLAG
+         14       VCC        pwr      VCC
 
-E3       2        D          in       GND
+E3       1        CLR        in       *** unconnected ***
+         2        D          in       GND
          3        CLK        in       N$14
          4        PRE        in       N$37
          5        Q          out      N$36
          6        !Q         out      CLOCK_ENABLE
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      IRQ_ENB
          10       PRE        in       N$38
          11       CLK        in       N$14
          12       D          in       GND
+         13       CLR        in       *** unconnected ***
+         14       VCC        pwr      VCC
 
 E4       1        I0         in       MB11
          2        I1         in       LOAD_COUNTER
@@ -67,16 +80,29 @@ E4       1        I0         in       MB11
          4        I0         in       N$40
          5        I1         in       N$40
          6        O          out      N$41
+         7        GND        pwr      GND
          8        O          out      N$40
          9        I0         in       N$36
          10       I1         in       OVERFLOW
+         11       O          out      ***   unused    ***
+         12       I0         in       ***   unused    ***
+         13       I1         in       ***   unused    ***
+         14       VCC        pwr      VCC
 
-E5       8        O          out      IOP1
+E5       1        I0         in       ***   unused    ***
+         2        I1         in       ***   unused    ***
+         3        O          out      ***   unused    ***
+         4        I0         in       ***   unused    ***
+         5        I1         in       ***   unused    ***
+         6        O          out      ***   unused    ***
+         7        GND        pwr      GND
+         8        O          out      IOP1
          9        I0         in       !IOP1
          10       I1         in       +3V1
          11       O          out      IOP4
          12       I0         in       !IOP4
          13       I1         in       +3V1
+         14       VCC        pwr      VCC
 
 E6       1        I0         in       !MB3
          2        I1         in       !MB4
@@ -84,9 +110,11 @@ E6       1        I0         in       !MB3
          4        I3         in       !MB6
          5        I4         in       MB7
          6        I5         in       MB8
+         7        GND        pwr      GND
          8        O          out      N$26
          11       I6         in       +3V1
          12       I7         in       +3V1
+         14       VCC        pwr      VCC
 
 E7       1        I0         in       CLOCK_IOT
          2        I1         in       IOP2
@@ -94,23 +122,27 @@ E7       1        I0         in       CLOCK_IOT
          4        I0         in       +3V1
          5        I1         in       !IOP2
          6        O          out      IOP2
+         7        GND        pwr      GND
          8        O          out      CLOCK_IOT
          9        I0         in       N$26
          10       I1         in       N$26
          11       O          out      N$34
          12       I0         in       !MB9
          13       I1         in       MB11
+         14       VCC        pwr      VCC
 
 E8       1        I0         in       CLOCK_IOT
          2        I1         in       IOP1
          4        I2         in       MB10
          5        I3         in       !MB9
          6        O          out      N$31
+         7        GND        pwr      GND
          8        O          out      N$35
          9        I0         in       N$34
          10       I1         in       N$34
          12       I2         in       CLOCK_IOT
          13       I3         in       IOP2
+         14       VCC        pwr      VCC
 
 E9       1        I0         in       N$31
          2        I1         in       N$31
@@ -118,12 +150,14 @@ E9       1        I0         in       N$31
          4        I0         in       LOAD_COUNTER
          5        I1         in       MB9
          6        O          out      N$37
+         7        GND        pwr      GND
          8        O          out      N$14
          9        I0         in       N$35
          10       I1         in       INITIALIZE
          11       O          out      LOAD_COUNTER
          12       I0         in       N$35
          13       I1         in       N$35
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      +3V1
          2        2          pas      VCC
@@ -145,18 +179,25 @@ R6       1        1          pas      GND
 
 U$1      A1       1          io       MB11
          A2       1          io       VCC
+         B1       1          io       ***   unused    ***
+         B2       1          io       ***   unused    ***
          C1       1          io       !IO_IRQ
          C2       1          io       GND
          D1       1          io       FLAG
          D2       1          io       CLOCK
          E1       1          io       IRQ_ENB
+         E2       1          io       ***   unused    ***
+         F1       1          io       ***   unused    ***
          F2       1          io       !IOP4
          H1       1          io       !IO_SKIP
+         H2       1          io       ***   unused    ***
+         J1       1          io       ***   unused    ***
          J2       1          io       CLOCK_ENABLE
          K1       1          io       FLAG_BUFFER
          K2       1          io       IOP4
          L1       1          io       MB10
          L2       1          io       !IOP1
+         M1       1          io       ***   unused    ***
          M2       1          io       MB8
          N1       1          io       !MB9
          N2       1          io       MB7
@@ -168,6 +209,8 @@ U$1      A1       1          io       MB11
          S2       1          io       !MB4
          T1       1          io       GND
          T2       1          io       !MB3
+         U1       1          io       ***   unused    ***
          U2       1          io       MB9
          V1       1          io       OVERFLOW
          V2       1          io       LOAD_COUNTER
+

@@ -1,0 +1,18 @@
+~/Verilog/bin/topld.pl pqfb100-breakout
+info: atf150x100pqfp ne pqfp_100
+warning: making e1/atf150x100pqfp/ a connector
+warning: making sv1/ma17_2/ a connector
+warning: making sv2/ma17_2/ a connector
+warning: making sv3/ma17_2/ a connector
+warning: making sv4/ma17_2/ a connector
+warning: non-bypass capacitor deleted: c1
+warning: non-bypass capacitor deleted: c2
+warning: non-bypass capacitor deleted: c3
+warning: non-bypass capacitor deleted: c4
+~/Verilog/bin/smaller.pl pqfb100-breakout.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >pqfb100-breakoutX.PLD || (rm pqfb100-breakoutX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl pqfb100-breakoutX.PLD >vv || (rm vv; exit 1)
+mv vv pqfb100-breakout.v
+rm pqfb100-breakoutX.PLD

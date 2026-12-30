@@ -1,0 +1,13 @@
+~/Verilog/bin/topld.pl M627
+info: 74h40n ne 7420n
+info: 74h40n ne 7420n
+info: 74h40n ne 7420n
+info: single ne edge_con2
+warning: making u$2/single/ a connector
+~/Verilog/bin/smaller.pl M627.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M627X.PLD || (rm M627X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M627X.PLD >vv || (rm vv; exit 1)
+mv vv M627.v
+rm M627X.PLD

@@ -50,13 +50,17 @@ D1       A        A          pas      FILTER_INPUT
 E1       1        CLR        in       N$38
          2        D          in       N$7
          3        CLK        in       MFTS0_H
+         4        PRE        in       *** unconnected ***
          5        Q          out      MFTS1_H
          6        !Q         out      MFTS1_L
+         7        GND        pwr      GND
          8        !Q         out      MFTS2_L
          9        Q          out      MFTS2_H
+         10       PRE        in       *** unconnected ***
          11       CLK        in       MFTP1
          12       D          in       N$7
          13       CLR        in       N$1
+         14       VCC        pwr      VCC
 
 E2       1        I0         in       N$5
          2        I1         in       N$5
@@ -64,12 +68,14 @@ E2       1        I0         in       N$5
          4        I0         in       N$2
          5        I1         in       POWER_CLEAR_L
          6        O          out      N$5
+         7        GND        pwr      GND
          8        O          out      N$35
          9        I0         in       POWER_CLEAR_L
          10       I1         in       MFTS2_L
          11       O          out      N$38
          12       I0         in       N$35
          13       I1         in       N$35
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       N$17
          2        I1         in       RESTART
@@ -77,12 +83,14 @@ E3       1        I0         in       N$17
          4        I0         in       N$18
          5        I1         in       RUN
          6        O          out      N$21
+         7        GND        pwr      GND
          8        O          out      MFTS0_H
          9        I0         in       MFTS0_L
          10       I1         in       MFTS0_L
          11       O          out      N$7
          12       I0         in       GND
          13       I1         in       GND
+         14       VCC        pwr      VCC
 
 E4       1        I0         in       MFTS0_L
          2        I1         in       N$24
@@ -90,12 +98,14 @@ E4       1        I0         in       MFTS0_L
          4        I0         in       N$24
          5        I1         in       N$27
          6        O          out      N$25
+         7        GND        pwr      GND
          8        O          out      N$29
          9        I0         in       N$27
          10       I1         in       N$27
          11       O          out      MFTP0
          12       I0         in       N$24
          13       I1         in       N$24
+         14       VCC        pwr      VCC
 
 E5       1        I0         in       N$29
          2        I1         in       N$31
@@ -103,12 +113,14 @@ E5       1        I0         in       N$29
          4        I0         in       N$30
          5        I1         in       N$30
          6        O          out      N$31
+         7        GND        pwr      GND
          8        O          out      N$27
          9        I0         in       N$26
          10       I1         in       N$26
          11       O          out      N$24
          12       I0         in       N$20
          13       I1         in       N$20
+         14       VCC        pwr      VCC
 
 E6       1        I0         in       N$31
          2        I1         in       N$34
@@ -116,29 +128,44 @@ E6       1        I0         in       N$31
          4        I0         in       N$36
          5        I1         in       N$2
          6        O          out      N$4
+         7        GND        pwr      GND
          8        O          out      N$36
          9        I0         in       N$34
          10       I1         in       N$34
          11       O          out      MFTP1
          12       I0         in       N$31
          13       I1         in       N$31
+         14       VCC        pwr      VCC
 
-E7       4        I0         in       N$2
+E7       1        I0         in       ***   unused    ***
+         2        I1         in       ***   unused    ***
+         3        O          out      ***   unused    ***
+         4        I0         in       N$2
          5        I1         in       N$2
          6        O          out      MFTP2
+         7        GND        pwr      GND
          8        O          out      N$2
          9        I0         in       N$3
          10       I1         in       N$3
          11       O          out      N$34
          12       I0         in       N$33
          13       I1         in       N$33
+         14       VCC        pwr      VCC
 
-E8       8        O          out      MFTS0_L
+E8       1        I0         in       ***   unused    ***
+         2        I1         in       ***   unused    ***
+         3        O          out      ***   unused    ***
+         4        I0         in       ***   unused    ***
+         5        I1         in       ***   unused    ***
+         6        O          out      ***   unused    ***
+         7        GND        pwr      GND
+         8        O          out      MFTS0_L
          9        I0         in       N$18
          10       I1         in       N$19
          11       O          out      N$19
          12       I0         in       MFTS0_L
          13       I1         in       N$21
+         14       VCC        pwr      VCC
 
 Q1       1        E          pas      N$10
          2        B          pas      N$6
@@ -225,22 +252,76 @@ R22      1        1          pas      RESTART
 R23      1        1          pas      GND
          2        2          pas      RESTART
 
-U$1      AA2      1          io       VCC
+U$1      AA1      1          io       ***   unused    ***
+         AA2      1          io       VCC
+         AB1      1          io       ***   unused    ***
+         AB2      1          io       ***   unused    ***
+         AC1      1          io       ***   unused    ***
          AC2      1          io       GND
+         AD1      1          io       ***   unused    ***
+         AD2      1          io       ***   unused    ***
+         AE1      1          io       ***   unused    ***
          AE2      1          io       MFTP1
+         AF1      1          io       ***   unused    ***
          AF2      1          io       MFTS2_H
+         AH1      1          io       ***   unused    ***
          AH2      1          io       MFTS2_L
+         AJ1      1          io       ***   unused    ***
          AJ2      1          io       MFTS1_H
+         AK1      1          io       ***   unused    ***
          AK2      1          io       MFTS1_L
+         AL1      1          io       ***   unused    ***
          AL2      1          io       POWER_CLEAR_L
+         AM1      1          io       ***   unused    ***
          AM2      1          io       MFTS0_H
+         AN1      1          io       ***   unused    ***
          AN2      1          io       MFTS0_L
+         AP1      1          io       ***   unused    ***
          AP2      1          io       RUN
+         AR1      1          io       ***   unused    ***
          AR2      1          io       RESTART
+         AS1      1          io       ***   unused    ***
          AS2      1          io       FILTER_INPUT
+         AT1      1          io       ***   unused    ***
          AT2      1          io       MFTP0
+         AU1      1          io       ***   unused    ***
+         AU2      1          io       ***   unused    ***
+         AV1      1          io       ***   unused    ***
+         AV2      1          io       ***   unused    ***
+         BA1      1          io       ***   unused    ***
          BA2      1          io       VCC
+         BB1      1          io       ***   unused    ***
+         BB2      1          io       ***   unused    ***
+         BC1      1          io       ***   unused    ***
          BC2      1          io       GND
+         BD1      1          io       ***   unused    ***
          BD2      1          io       MFTP2
+         BE1      1          io       ***   unused    ***
          BE2      1          io       N$12
+         BF1      1          io       ***   unused    ***
          BF2      1          io       N$11
+         BH1      1          io       ***   unused    ***
+         BH2      1          io       ***   unused    ***
+         BJ1      1          io       ***   unused    ***
+         BJ2      1          io       ***   unused    ***
+         BK1      1          io       ***   unused    ***
+         BK2      1          io       ***   unused    ***
+         BL1      1          io       ***   unused    ***
+         BL2      1          io       ***   unused    ***
+         BM1      1          io       ***   unused    ***
+         BM2      1          io       ***   unused    ***
+         BN1      1          io       ***   unused    ***
+         BN2      1          io       ***   unused    ***
+         BP1      1          io       ***   unused    ***
+         BP2      1          io       ***   unused    ***
+         BR1      1          io       ***   unused    ***
+         BR2      1          io       ***   unused    ***
+         BS1      1          io       ***   unused    ***
+         BS2      1          io       ***   unused    ***
+         BT1      1          io       ***   unused    ***
+         BT2      1          io       ***   unused    ***
+         BU1      1          io       ***   unused    ***
+         BU2      1          io       ***   unused    ***
+         BV1      1          io       ***   unused    ***
+         BV2      1          io       ***   unused    ***
+

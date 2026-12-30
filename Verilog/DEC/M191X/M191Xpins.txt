@@ -21,6 +21,7 @@ E1       1        G1         in       N$6
          5        G3         in       N$3
          6        P3         in       N$1
          7        P          out      N$10
+         8        GND        pwr      GND
          9        CN+Z       out      N$12
          10       G          out      N$11
          11       CN+Y       out      N$13
@@ -28,6 +29,7 @@ E1       1        G1         in       N$6
          13       CN         in       N$9
          14       G2         in       N$5
          15       P2         in       N$4
+         16       VCC        pwr      VCC
 
 E2       1        G1         in       N$18
          2        P1         in       N$19
@@ -36,6 +38,7 @@ E2       1        G1         in       N$18
          5        G3         in       N$23
          6        P3         in       N$22
          7        P          out      N$24
+         8        GND        pwr      GND
          9        CN+Z       out      N$26
          10       G          out      N$25
          11       CN+Y       out      N$27
@@ -43,8 +46,13 @@ E2       1        G1         in       N$18
          13       CN         in       N$15
          14       G2         in       N$21
          15       P2         in       N$20
+         16       VCC        pwr      VCC
 
-U$2      A2       1          io       VCC
+U$2      A1       1          io       ***   unused    ***
+         A2       1          io       VCC
+         B1       1          io       ***   unused    ***
+         B2       1          io       ***   unused    ***
+         C1       1          io       ***   unused    ***
          C2       1          io       GND
          D1       1          io       N$13
          D2       1          io       N$12
@@ -71,7 +79,9 @@ U$2      A2       1          io       VCC
          S1       1          io       N$20
          S2       1          io       N$23
          T1       1          io       GND
+         T2       1          io       ***   unused    ***
          U1       1          io       N$18
          U2       1          io       N$17
          V1       1          io       N$19
          V2       1          io       N$16
+

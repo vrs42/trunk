@@ -19,48 +19,56 @@ E1       2        CLR        in       N$2
          4        J2         in       N$10
          5        J3         in       +3V3
          6        !Q         out      N$11
+         7        GND        pwr      GND
          8        Q          out      N$15
          9        K1         in       N$13
          10       K2         in       +3V3
          11       K3         in       +3V3
          12       CLK        in       N$12
          13       PRE        in       N$9
+         14       VCC        pwr      VCC
 
 E2       2        CLR        in       N$2
          3        J1         in       +3V3
          4        J2         in       +3V3
          5        J3         in       N$3
          6        !Q         out      N$6
+         7        GND        pwr      GND
          8        Q          out      N$7
          9        K1         in       N$5
          10       K2         in       +3V3
          11       K3         in       +3V3
          12       CLK        in       N$4
          13       PRE        in       N$1
+         14       VCC        pwr      VCC
 
 E3       2        CLR        in       N$2
          3        J1         in       N$28
          4        J2         in       N$29
          5        J3         in       +3V3
          6        !Q         out      N$31
+         7        GND        pwr      GND
          8        Q          out      N$30
          9        K1         in       N$17
          10       K2         in       N$32
          11       K3         in       +3V3
          12       CLK        in       N$35
          13       PRE        in       N$34
+         14       VCC        pwr      VCC
 
 E4       2        CLR        in       N$2
          3        J1         in       N$21
          4        J2         in       N$22
          5        J3         in       N$16
          6        !Q         out      N$8
+         7        GND        pwr      GND
          8        Q          out      N$27
          9        K1         in       N$24
          10       K2         in       N$26
          11       K3         in       N$25
          12       CLK        in       N$23
          13       PRE        in       N$20
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      +3V3
          2        2          pas      VCC
@@ -71,6 +79,7 @@ R2       1        1          pas      GND
 U$2      A1       1          io       N$16
          A2       1          io       VCC
          B1       1          io       N$2
+         B2       1          io       ***   unused    ***
          C1       1          io       N$4
          C2       1          io       GND
          D1       1          io       N$1
@@ -103,3 +112,4 @@ U$2      A1       1          io       N$16
          U2       1          io       N$24
          V1       1          io       N$25
          V2       1          io       N$7
+

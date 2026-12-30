@@ -10,11 +10,14 @@
 // c3: c_us 
 // c4: c_us 
 // c5: c_us 
+// c6: c_us 
+// c7: c_us 
 // c8: c_us 
 // c9: c_us 
 // c10: c_us 
 // c11: c_us 
 // c12: c_us 
+// c13: c_us 
 // c14: c_us 
 // e2: sn7440 
 module m453a (n_t_18x, h2, j2, k2, l2, m2, n2, n3v3, n_t_1x, n_t_61x, p2, r2);

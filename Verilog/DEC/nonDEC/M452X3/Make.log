@@ -1,0 +1,23 @@
+~/Verilog/bin/topld.pl M452X3
+info: baud ne ma13_2
+warning: making baud/baud/ a connector
+info: 7440n ne 7420n
+info: 74393n ne dil14
+info: 74393n ne dil14
+info: 74393n ne dil14
+info: 74ls11n ne 7411n
+info: 3.6864 ne mhz
+warning: making osc/3.6864/ a connector
+info: 3.6864 ne mhz
+warning: making osc1/3.6864/ a connector
+info: edge_1 ne edge_con1
+warning: making u$2/edge_1/ a connector
+warning: non-bypass capacitor deleted: c6
+~/Verilog/bin/smaller.pl M452X3.PLD >vv || (rm vv; exit 1)
+1 signals were removed:
+  n_t_17x: !n_t_14x
+~/Verilog/bin/smaller.pl vv >M452X3X.PLD || (rm M452X3X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M452X3X.PLD >vv || (rm vv; exit 1)
+mv vv M452X3.v
+rm M452X3X.PLD

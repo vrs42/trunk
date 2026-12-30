@@ -1,0 +1,17 @@
+~/Verilog/bin/topld.pl M785dec
+info: sp380n ne dil14
+info: dec8881 ne n8881n
+warning: making e2/dec8881/ a connector
+info: sp380n ne dil14
+info: dec8881 ne n8881n
+warning: making e4/dec8881/ a connector
+info: 7400n ne dil14
+info: single ne edge_con2
+warning: making u$1/single/ a connector
+~/Verilog/bin/smaller.pl M785dec.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M785decX.PLD || (rm M785decX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M785decX.PLD >vv || (rm vv; exit 1)
+mv vv M785dec.v
+rm M785decX.PLD

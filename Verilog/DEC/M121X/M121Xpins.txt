@@ -23,10 +23,14 @@ E1       1        I4         in       A1
          4        I3         in       E2
          5        I4         in       D2
          6        O          out      J2
+         7        GND        pwr      GND
          8        O          out      E1
          9        I2         in       D1
          10       I1         in       C1
+         11       I6         pas      *** unconnected ***
+         12       I5         pas      *** unconnected ***
          13       I3         in       B1
+         14       VCC        pwr      VCC
 
 E2       1        I4         in       F1
          2        I1         in       N2
@@ -34,10 +38,14 @@ E2       1        I4         in       F1
          4        I3         in       L2
          5        I4         in       K2
          6        O          out      P2
+         7        GND        pwr      GND
          8        O          out      L1
          9        I2         in       K1
          10       I1         in       J1
+         11       I6         pas      *** unconnected ***
+         12       I5         pas      *** unconnected ***
          13       I3         in       H1
+         14       VCC        pwr      VCC
 
 E3       1        I4         in       M1
          2        I1         in       U2
@@ -45,10 +53,14 @@ E3       1        I4         in       M1
          4        I3         in       S2
          5        I4         in       R2
          6        O          out      V2
+         7        GND        pwr      GND
          8        O          out      S1
          9        I2         in       R1
          10       I1         in       P1
+         11       I6         pas      *** unconnected ***
+         12       I5         pas      *** unconnected ***
          13       I3         in       N1
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      GND
          2        2          pas      U1
@@ -65,6 +77,7 @@ R4       1        1          pas      V1
 U$4      A1       1          io       A1
          A2       1          io       VCC
          B1       1          io       B1
+         B2       1          io       ***   unused    ***
          C1       1          io       C1
          C2       1          io       GND
          D1       1          io       D1
@@ -97,3 +110,4 @@ U$4      A1       1          io       A1
          U2       1          io       U2
          V1       1          io       V1
          V2       1          io       V2
+

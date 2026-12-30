@@ -1,0 +1,16 @@
+~/Verilog/bin/topld.pl M961
+info: c_us050_025x075 ne c050_025x075
+warning: making c1/c_us050_025x075/ a connector
+info: double ne edge_con4
+warning: making edge$1/double/ a connector
+info: 74h04n ne 7404n
+warning: making sv1/dec40pinv/ a connector
+warning: making sv3/ma10_2/ a connector
+warning: making sv4/ma07_2/ a connector
+~/Verilog/bin/smaller.pl M961.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M961X.PLD || (rm M961X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M961X.PLD >vv || (rm vv; exit 1)
+mv vv M961.v
+rm M961X.PLD

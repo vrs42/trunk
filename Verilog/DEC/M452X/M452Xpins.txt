@@ -6,7 +6,7 @@ BAUD     1        1          pas      BD230400
          2        2          pas      X16_RATE
          3        3          pas      BD115200
          4        4          pas      X16_RATE
-         5        5          pas      BD76800
+         5        5          pas      BD57600
          6        6          pas      X16_RATE
          7        7          pas      BD38400
          8        8          pas      X16_RATE
@@ -52,22 +52,28 @@ E1       1        I0         in       X8_RATE
          4        I2         in       X8_RATE
          5        I3         in       X8_RATE
          6        O          out      !X8_RATE
+         7        GND        pwr      GND
          8        O          out      !X2_RATE
          9        I0         in       X2_RATE
          10       I1         in       X2_RATE
          12       I2         in       X2_RATE
          13       I3         in       X2_RATE
+         14       VCC        pwr      VCC
 
 E2       1        A          in       BD230400
-         2        CLR        in       DIV3
+         2        CLR        in       GND
          3        QA         out      BD115200
-         4        QB         out      BD76800
-         5        QC         out      BD38400
-         9        QC         out      X2_RATE
-         10       QB         out      X4_RATE
-         11       QA         out      X8_RATE
-         12       CLR        in       GND
-         13       A          in       X16_RATE
+         4        QB         out      BD57600
+         5        QC         out      *** unconnected ***
+         6        QD         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        QD         out      *** unconnected ***
+         9        QC         out      BD38400
+         10       QB         out      BD76800
+         11       QA         out      *** unconnected ***
+         12       CLR        in       DIV3
+         13       A          in       BD230400
+         14       VCC        pwr      VCC
 
 E3       1        A          in       BD38400
          2        CLR        in       GND
@@ -75,33 +81,44 @@ E3       1        A          in       BD38400
          4        QB         out      BD9600
          5        QC         out      BD4800
          6        QD         out      BD2400
+         7        GND        pwr      GND
          8        QD         out      BD150
          9        QC         out      BD300
          10       QB         out      BD600
          11       QA         out      BD1200
          12       CLR        in       GND
          13       A          in       BD2400
+         14       VCC        pwr      VCC
 
-E4       1        A          in       BD19200
-         2        CLR        in       DIV11
-         3        QA         out      N$24
-         4        QB         out      N$25
-         6        QD         out      BD1745
+E4       1        A          in       X16_RATE
+         2        CLR        in       GND
+         3        QA         out      X8_RATE
+         4        QB         out      X4_RATE
+         5        QC         out      X2_RATE
+         6        QD         out      *** unconnected ***
+         7        GND        pwr      GND
          8        QD         out      BD109
-         9        QC         out      BD218
-         10       QB         out      BD436
-         11       QA         out      BD873
-         12       CLR        in       GND
-         13       A          in       BD1745
+         9        QC         out      *** unconnected ***
+         10       QB         out      N$25
+         11       QA         out      N$24
+         12       CLR        in       DIV11
+         13       A          in       BD1200
+         14       VCC        pwr      VCC
 
-E5       1        I0         in       N$25
-         2        I1         in       N$24
+E5       1        I0         in       N$24
+         2        I1         in       N$25
          3        I0         in       BD76800
          4        I1         in       BD76800
          5        I2         in       BD38400
          6        O          out      DIV3
+         7        GND        pwr      GND
+         8        O          out      ***   unused    ***
+         9        I0         in       ***   unused    ***
+         10       I1         in       ***   unused    ***
+         11       I2         in       ***   unused    ***
          12       O          out      DIV11
-         13       I2         in       BD1745
+         13       I2         in       BD109
+         14       VCC        pwr      VCC
 
 E6       1        I0         in       N$17
          2        I1         in       N$17
@@ -109,17 +126,22 @@ E6       1        I0         in       N$17
          4        I0         in       N$14
          5        I1         in       N$14
          6        O          out      N$17
+         7        GND        pwr      GND
+         8        O          out      ***   unused    ***
+         9        I0         in       ***   unused    ***
+         10       I1         in       ***   unused    ***
          11       O          out      N$16
          12       I0         in       N$17
          13       I1         in       N$12
-
-OSC1     7        GND        pwr      GND
-         8        OUT        out      BD230400
          14       VCC        pwr      VCC
 
 OSC      4        GND        pwr      GND
          5        OUT        out      BD230400
          8        VCC        pwr      VCC
+
+OSC1     7        GND        pwr      GND
+         8        OUT        out      BD230400
+         14       VCC        pwr      VCC
 
 R14      1        1          pas      N$14
          2        2          pas      GND
@@ -128,10 +150,21 @@ R15      1        1          pas      VCC
          2        2          pas      N$16
 
 U$2      A2       1          io       VCC
+         B2       1          io       ***   unused    ***
          C2       1          io       GND
+         D2       1          io       ***   unused    ***
+         E2       1          io       ***   unused    ***
+         F2       1          io       ***   unused    ***
+         H2       1          io       ***   unused    ***
          J2       1          io       !X8_RATE
          K2       1          io       !X2_RATE
          L2       1          io       X2_RATE
+         M2       1          io       ***   unused    ***
          N2       1          io       X4_RATE
          P2       1          io       N$12
          R2       1          io       N$21
+         S2       1          io       ***   unused    ***
+         T2       1          io       ***   unused    ***
+         U2       1          io       ***   unused    ***
+         V2       1          io       ***   unused    ***
+

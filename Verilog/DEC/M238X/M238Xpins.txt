@@ -21,6 +21,7 @@ E1       1        B          in       K1
          5        UP         in       J2
          6        QC         out      H2
          7        QD         out      F2
+         8        GND        pwr      GND
          9        D          in       D2
          10       C          in       E2
          11       LD         in       D1
@@ -28,6 +29,7 @@ E1       1        B          in       K1
          13       BO         out      F1
          14       CLR        in       H1
          15       A          in       J1
+         16       VCC        pwr      VCC
 
 E2       1        B          in       U1
          2        QB         out      V1
@@ -36,6 +38,7 @@ E2       1        B          in       U1
          5        UP         in       S2
          6        QC         out      R2
          7        QD         out      P2
+         8        GND        pwr      GND
          9        D          in       M2
          10       C          in       N2
          11       LD         in       M1
@@ -43,8 +46,13 @@ E2       1        B          in       U1
          13       BO         out      P1
          14       CLR        in       R1
          15       A          in       S1
+         16       VCC        pwr      VCC
 
-U$2      A2       1          io       VCC
+U$2      A1       1          io       ***   unused    ***
+         A2       1          io       VCC
+         B1       1          io       ***   unused    ***
+         B2       1          io       ***   unused    ***
+         C1       1          io       ***   unused    ***
          C2       1          io       GND
          D1       1          io       D1
          D2       1          io       D2
@@ -71,7 +79,9 @@ U$2      A2       1          io       VCC
          S1       1          io       S1
          S2       1          io       S2
          T1       1          io       GND
+         T2       1          io       ***   unused    ***
          U1       1          io       U1
          U2       1          io       U2
          V1       1          io       V1
          V2       1          io       V2
+

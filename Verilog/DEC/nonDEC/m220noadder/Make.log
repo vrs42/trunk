@@ -1,0 +1,8 @@
+~/Verilog/bin/topld.pl m220noadder
+~/Verilog/bin/smaller.pl m220noadder.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >m220noadderX.PLD || (rm m220noadderX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl m220noadderX.PLD >vv || (rm vv; exit 1)
+mv vv m220noadder.v
+rm m220noadderX.PLD

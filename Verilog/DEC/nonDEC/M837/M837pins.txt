@@ -1,0 +1,944 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M837/M837.sch
+
+Part     Pad      Pin        Dir      Net
+
+C1       1        1          pas      VCC
+         2        2          pas      GND
+
+C2       1        1          pas      VCC
+         2        2          pas      GND
+
+C3       1        1          pas      VCC
+         2        2          pas      GND
+
+C4       1        1          pas      VCC
+         2        2          pas      GND
+
+C5       1        1          pas      VCC
+         2        2          pas      GND
+
+C6       1        1          pas      VCC
+         2        2          pas      GND
+
+C7       1        1          pas      VCC
+         2        2          pas      GND
+
+C8       1        1          pas      VCC
+         2        2          pas      GND
+
+C9       1        1          pas      VCC
+         2        2          pas      GND
+
+C10      1        1          pas      VCC
+         2        2          pas      GND
+
+C11      1        1          pas      VCC
+         2        2          pas      GND
+
+C12      1        1          pas      VCC
+         2        2          pas      GND
+
+C13      1        1          pas      VCC
+         2        2          pas      GND
+
+C14      1        1          pas      VCC
+         2        2          pas      GND
+
+C15      1        1          pas      VCC
+         2        2          pas      GND
+
+C16      1        1          pas      VCC
+         2        2          pas      GND
+
+C17      1        1          pas      VCC
+         2        2          pas      GND
+
+C18      1        1          pas      VCC
+         2        2          pas      GND
+
+C19      1        1          pas      VCC
+         2        2          pas      GND
+
+C20      1        1          pas      VCC
+         2        2          pas      GND
+
+C21      1        1          pas      VCC
+         2        2          pas      GND
+
+C22      1        1          pas      VCC
+         2        2          pas      GND
+
+C23      1        1          pas      VCC
+         2        2          pas      GND
+
+C24      1        1          pas      VCC
+         2        2          pas      GND
+
+C25      1        1          pas      VCC
+         2        2          pas      GND
+
+C26      1        1          pas      VCC
+         2        2          pas      GND
+
+C27      1        1          pas      VCC
+         2        2          pas      GND
+
+C28      1        1          pas      VCC
+         2        2          pas      GND
+
+C29      1        1          pas      VCC
+         2        2          pas      GND
+
+C30      1        1          pas      VCC
+         2        2          pas      GND
+
+C31      1        1          pas      VCC
+         2        2          pas      GND
+
+C32      1        1          pas      VCC
+         2        2          pas      GND
+
+C33      1        1          pas      VCC
+         2        2          pas      GND
+
+C34      1        1          pas      VCC
+         2        2          pas      GND
+
+C35      1        1          pas      VCC
+         2        2          pas      GND
+
+C36      1        1          pas      VCC
+         2        2          pas      GND
+
+C37      1        1          pas      VCC
+         2        2          pas      GND
+
+C38      1        1          pas      VCC
+         2        2          pas      GND
+
+C39      1        1          pas      VCC
+         2        2          pas      GND
+
+C40      1        1          pas      VCC
+         2        2          pas      GND
+
+C41      1        1          pas      VCC
+         2        2          pas      GND
+
+C42      1        1          pas      VCC
+         2        2          pas      GND
+
+C43      1        1          pas      VCC
+         2        2          pas      GND
+
+C44      1        1          pas      VCC
+         2        2          pas      GND
+
+C45      1        1          pas      VCC
+         2        2          pas      GND
+
+C46      1        1          pas      VCC
+         2        2          pas      GND
+
+C47      1        1          pas      VCC
+         2        2          pas      GND
+
+C48      1        1          pas      VCC
+         2        2          pas      GND
+
+C49      1        1          pas      VCC
+         2        2          pas      GND
+
+C50      1        1          pas      VCC
+         2        2          pas      GND
+
+C51      1        1          pas      VCC
+         2        2          pas      GND
+
+C52      1        1          pas      VCC
+         2        2          pas      GND
+
+C53      1        1          pas      VCC
+         2        2          pas      GND
+
+C54      1        1          pas      VCC
+         2        2          pas      GND
+
+C55      +        +          pas      VCC
+         -        -          pas      GND
+
+C56      +        +          pas      VCC
+         -        -          pas      GND
+
+C57      +        +          pas      VCC
+         -        -          pas      GND
+
+C58      1        1          pas      VCC
+         2        2          pas      GND
+
+E1       1        A0         in       N$102
+         2        B0         in       N$107
+         3        F0         oc       !EMA0
+         4        F1         oc       !EMA1
+         5        B1         in       N$106
+         6        A1         in       N$103
+         7        S1         in       !!(DF_ENAB*EMA_DISAB)
+         9        S0         in       !!!(DF_ENAB*EMA_DISAB)
+         10       A2         in       N$104
+         11       B2         in       N$105
+         12       F2         oc       !EMA2
+         14       B3         in       VCC
+         15       A3         in       VCC
+
+E2       1        R          in       !IBIFDF_CLR
+         2        I1         in       TP_BB1
+         3        I0         in       TP_BA1
+         4        D          in       GND
+         5        Q0         out      UF
+         6        C          in       !(LA+TP4*LD_CTL)
+         7        Q1         out      N$102
+         9        Q2         out      N$103
+         10       L          in       ![D_IN+D(JMP+JMS)+(F*MD3)(JMP+JMS)]
+         11       Q3         out      N$104
+         13       S          in       GND
+         14       I3         in       TP_AB1
+         15       I2         in       TP_AA1
+
+E3       1        R          in       N$137
+         2        I1         in       N$93
+         3        I0         in       N$94
+         4        D          in       GND
+         5        Q0         out      N$10
+         6        C          in       !(LA+TP4*LD_CTL)
+         7        Q1         out      N$20
+         9        Q2         out      N$45
+         10       L          in       INT_IN_PROG_MAMS_LD_CTL
+         11       Q3         out      N$60
+         13       S          in       GND
+         14       I3         in       N$86
+         15       I2         in       N$87
+
+E4       1        I0         in       N$87
+         2        I1         in       N$80
+         3        O          out      TP_AA1
+         4        I0         in       N$86
+         5        I1         in       N$81
+         6        O          out      TP_AB1
+         8        O          out      TP_BA1
+         9        I0         in       N$94
+         10       I1         in       N$94
+         11       O          out      RDF
+         12       I0         in       !RDF
+         13       I1         in       !RDF
+
+E5       1        I0         in       !D_IN
+         2        I1         in       N$90
+         3        O          out      N$86
+         4        I0         in       !D_IN
+         5        I1         in       N$89
+         6        O          out      N$87
+         8        O          out      N$93
+         9        I0         in       N$88
+         10       I1         in       !D_IN
+         11       O          out      TP_BB1
+         12       I0         in       N$93
+         13       I1         in       N$79
+
+E6       1        A0         in       GND
+         2        B0         in       N$10
+         3        F0         oc       !DATA05
+         4        F1         oc       !DATA06
+         5        B1         in       N$20
+         6        A1         in       N$102
+         7        S1         in       !(IND+RIF)
+         9        S0         in       !(GTF+RIB)
+         10       A2         in       N$103
+         11       B2         in       N$45
+         12       F2         oc       !DATA07
+         13       F3         oc       !DATA08
+         14       B3         in       N$60
+         15       A3         in       N$104
+
+E7       1        O          oc       !DATA06
+         2        I0         in       RDF
+         3        I1         in       N$121
+         4        O          oc       !DATA05
+         5        I0         in       UF
+         6        I1         in       INDH
+         8        I0         in       N$119
+         9        I1         in       RDF
+         10       O          oc       !DATA08
+         11       I0         in       N$118
+         12       I1         in       RDF
+         13       O          oc       !DATA07
+
+E8       2        O          out      N$78
+         3        O          out      N$79
+         4        I0         in       !DATA06
+         5        I1         in       !BUF_D_IN
+         6        I0         in       !DATA05
+         7        I1         in       !BUF_D_IN
+         9        I0         in       !DATA08
+         10       I1         in       !BUF_D_IN
+         11       I0         in       !BUF_D_IN
+         12       I1         in       !DATA07
+         13       O          out      N$80
+         14       O          out      N$81
+
+E9       1        I0         in       N$75
+         2        I1         in       N$79
+         3        O          out      N$83
+         4        I0         in       N$74
+         5        I1         in       N$78
+         6        O          out      DB_LOAD
+         8        O          out      N$84
+         9        I0         in       N$81
+         10       I1         in       N$77
+         11       O          out      N$82
+         12       I0         in       N$80
+         13       I1         in       N$76
+
+E10      1        R          in       !IBIFDF_CLR
+         2        I1         in       N$83
+         3        I0         in       GND
+         4        D          in       GND
+         6        C          in       !(LA+TP3)
+         7        Q1         out      N$88
+         9        Q2         out      N$89
+         10       L          in       (D_IN+CIF+RMF)
+         11       Q3         out      N$90
+         13       S          in       GND
+         14       I3         in       N$84
+         15       I2         in       N$82
+
+E11      2        O          out      !POWER_OK
+         3        O          out      !LOAD_CNTL
+         4        I0         in       LOAD_CNTL
+         5        I1         in       GND
+         6        I0         in       !TS1
+         7        I1         in       POWER_OK
+         9        I0         in       GND
+         10       I1         in       !MD03
+         11       I0         in       !CPMA_DISABLE
+         12       I1         in       GND
+         13       O          out      CPMA_DISABLE
+         14       O          out      MD03
+
+E12      1        I0         in       N$44
+         2        I1         in       !D_IN
+         3        I0         in       !TS_DISABLE
+         4        I1         in       !D_IN
+         5        I2         in       DB
+         6        O          out      N$94
+         8        O          out      N$71
+         9        I0         in       N$44
+         10       I1         in       N$40
+         11       I2         in       N$40
+         12       O          out      ![D_IN+D(JMP+JMS)+(F*MD3)(JMP+JMS)]
+         13       I2         in       N$40
+
+E13      1        CLR        in       !IBIFDF_CLR
+         2        D          in       CPMA_DISABLE
+         3        CLK        in       TP4
+         4        PRE        in       N$42
+         6        !Q         out      N$51
+
+E14      1        I0         in       N$28
+         2        I1         in       N$11
+         3        O          out      N$49
+         4        I0         in       N$43
+         5        I1         in       DF_ENABLE
+         6        O          out      N$11
+         8        O          out      N$28
+         9        I0         in       D
+         10       I1         in       N$36
+         11       O          out      N$137
+         12       I0         in       GND
+         13       I1         in       GND
+
+E15      1        A0         in       GND
+         2        B0         in       N$10
+         3        F0         out      N$74
+         4        F1         out      N$75
+         5        B1         in       N$20
+         6        A1         in       MD06
+         7        S1         in       !CIF
+         9        S0         in       !RMF
+         10       A2         in       MD07
+         11       B2         in       N$45
+         12       F2         out      N$76
+         13       F3         out      N$77
+         14       B3         in       N$60
+         15       A3         in       MD08
+
+E16      1        O          oc       !(LA+TP4*LD_CTL)
+         2        I0         in       LA
+         3        I1         in       LA
+         4        O          oc       !(LA+TP4*LD_CTL)
+         5        I0         in       LOAD_CNTLH
+         6        I1         in       TP4
+         8        I0         in       !RUN
+         9        I1         in       !POWER_OK
+         10       O          oc       !IBIFDF_CLR
+         11       I0         in       INT_IN_PROG_MAMS_LD_CTL
+         12       I1         in       TP4
+         13       O          oc       !IBIFDF_CLR
+
+E17      1        CLR        in       N$65
+         2        D          in       DB_LOAD
+         3        CLK        in       N$32
+         4        PRE        in       N$69
+         5        Q          out      DB
+         8        !Q         out      !DF_ENABLE
+         9        Q          out      DF_ENABLE
+         10       PRE        in       N$42
+         11       CLK        in       TP4
+         12       D          in       N$49
+         13       CLR        in       !INITIALIZE
+
+E18      1        I0         in       !IND
+         2        I1         in       !RIF
+         3        O          out      N$37
+         4        I0         in       !GTF
+         5        I1         in       !RIB
+         6        O          out      N$47
+         8        O          out      !(DF_ENAB*EMA_DISAB_L)
+         9        I0         in       DF_ENABLE
+         10       I1         in       N$51
+         11       O          out      !(DF_ENAB_L*EMA_DISAB_L)
+         12       I0         in       !DF_ENABLE
+         13       I1         in       N$51
+
+E19      1        I0         in       !IND
+         2        I1         in       !IND
+         3        O          out      INDH
+         4        I0         in       LA
+         5        I1         in       LA
+         6        O          out      N$52
+         8        O          out      N$53
+         9        I0         in       N$64
+         10       I1         in       TP3H
+         11       O          out      N$69
+         12       I0         in       TP3H
+         13       I1         in       N$63
+
+E20      2        O          out      N$33
+         3        O          out      MD07
+         4        I0         in       N$22
+         5        I1         in       !MD07
+         6        I0         in       N$22
+         7        I1         in       !MD04
+         9        I0         in       !MD06
+         10       I1         in       N$22
+         11       I0         in       N$22
+         12       I1         in       !MD05
+         13       O          out      N$34
+         14       O          out      MD06
+
+E21      3        I0         in       IND1L
+         4        I1         in       TS1
+         5        I2         in       IND2L
+         6        O          out      !IND
+         8        O          out      MYC1
+         9        I0         in       !RDF
+         10       I1         in       !RIF
+         11       I2         in       !RIB
+
+E22      1        C          in       MD06
+         2        D          in       N$4
+         3        5          out      !SINT
+         4        6          out      !CUF
+         5        7          out      !SUF
+         9        4          out      !RMF
+         10       3          out      !RIB
+         11       2          out      !RIF
+         12       1          out      !RDF
+         13       0          out      !CINT
+         14       B          in       MD07
+         15       A          in       MD08
+
+E23      1        I          in       N$47
+         2        O          out      !(GTF+RIB)
+         3        I          in       !SUF
+         4        O          out      N$63
+         5        I          in       !CUF
+         6        O          out      N$64
+         8        O          out      !(IND+RIF)
+         9        I          in       N$37
+         10       O          out      N$65
+         11       I          in       N$66
+         12       O          out      N$32
+         13       I          in       N$24
+
+E24      1        I0         in       !SINT
+         2        I1         in       !SINT
+         3        O          out      N$1
+         4        I0         in       !RTF
+         5        I1         in       !RMF
+         6        O          out      N$62
+         8        O          out      N$24
+         9        I0         in       N$62
+         10       I1         in       TP3H
+         11       O          out      CINT
+         12       I0         in       !CINT
+         13       I1         in       !CINT
+
+E25      2        O          out      TP2H
+         3        O          out      N$22
+         4        I0         in       !IO_PAUSE
+         5        I1         in       !LOAD_CNTL
+         6        I0         in       GND
+         7        I1         in       TP2
+         9        I0         in       LOAD_ADDR
+         10       I1         in       GND
+         11       I0         in       !MD02
+         12       I1         in       GND
+         13       O          out      N$26
+         14       O          out      LA
+
+E26      1        O          oc       N$2
+         2        I0         in       TP_CB1
+         3        I1         in       TP_CB1
+         4        O          oc       C1L
+         5        I0         in       MYC1
+         6        I1         in       MYC1
+         8        I0         in       INT_INH
+         9        I1         in       INT_INH
+         10       O          oc       !INT_IN_PROGRESS
+
+E27      1        I          in       MD03
+         2        O          out      MD03L
+         3        I          in       MD10
+         4        O          out      N$59
+         5        I          in       N$57
+         6        O          out      N$58
+         8        O          out      LOAD_CNTLH
+         9        I          in       !LOAD_CNTL
+         10       O          out      N$3
+         11       I          in       N$19
+         12       O          out      N$67
+         13       I          in       N$57
+
+E28      1        I0         in       N$58
+         2        I1         in       N$50
+         3        O          out      N$55
+         4        I0         in       N$50
+         5        I1         in       N$59
+         6        O          out      N$56
+         8        O          out      !CIF
+         9        I0         in       N$56
+         10       I1         in       N$54
+         11       O          out      !CDF
+         12       I0         in       N$55
+         13       I1         in       N$54
+
+E29      1        I0         in       N$27
+         2        I1         in       N$67
+         3        I0         in       N$52
+         4        I1         in       N$53
+         5        I2         in       !IBIFDF_CLR
+         6        O          out      N$66
+         8        O          out      !RTF
+         9        I0         in       N$57
+         10       I1         in       N$27
+         11       I2         in       N$3
+         12       O          out      !GTF
+         13       I2         in       N$3
+
+E30      2        O          out      TP3H
+         3        O          out      N$43
+         4        I0         in       !LOAD_CNTL
+         5        I1         in       !F_SET
+         6        I0         in       GND
+         7        I1         in       TP3
+         9        I0         in       !IND1
+         10       I1         in       GND
+         11       I0         in       !IND2
+         12       I1         in       GND
+         13       O          out      IND2L
+         14       O          out      IND1L
+
+E31      1        O          oc       N$4
+         2        I0         in       N$5
+         3        I1         in       N$5
+         4        O          oc       !INTERNAL_IO
+         5        I0         in       N$5
+         6        I1         in       N$5
+         8        I0         in       N$27
+         9        I1         in       N$27
+         10       O          oc       !INTERNAL_IO
+         11       I0         in       N$54
+         12       I1         in       N$54
+         13       O          oc       !INTERNAL_IO
+
+E32      3        O          out      N$5
+         4        I0         in       MD03
+         5        I1         in       N$34
+         6        I2         in       N$22
+         9        I3         in       !MD04
+         10       I4         in       !MD09
+         11       I5         in       MD10
+         12       I6         in       N$57
+
+E33      3        O          out      N$54
+         4        I0         in       N$22
+         5        I1         in       N$34
+         6        I2         in       MD03
+         9        I3         in       MD09
+         10       I4         in       !MD04
+         11       I5         in       N$22
+         12       I6         in       N$22
+
+E34      3        O          out      N$27
+         4        I0         in       MD03
+         5        I1         in       N$34
+         6        I2         in       N$22
+         9        I3         in       N$33
+         10       I4         in       MD08
+         11       I5         in       MD06
+         12       I6         in       MD07
+
+E35      4        O          oc       !USER_MODE
+         5        I0         in       UF
+         6        I1         in       UF
+         8        I0         in       UINT
+         9        I1         in       UINT
+         10       O          oc       !INT_RQST
+         11       I0         in       UINT
+         12       I1         in       N$1
+         13       O          oc       !SKIP
+
+E36      2        O          out      N$8
+         3        O          out      N$6
+         4        I0         in       MD03
+         5        I1         in       N$26
+         6        I0         in       N$26
+         7        I1         in       N$29
+         9        I0         in       !MD11
+         10       I1         in       N$26
+         11       I0         in       N$68
+         12       I1         in       RTF
+         13       O          out      !D_IN
+         14       O          out      N$9
+
+E37      3        O          out      ERROR
+         4        I0         in       !USER_MODE
+         5        I1         in       N$6
+         6        I2         in       N$8
+         9        I3         in       N$9
+         10       I4         in       !F
+         11       I5         in       !MD01
+         12       I6         in       !MD00
+
+E38      1        I0         in       !TS_DISABLE
+         2        I1         in       !INITIALIZE
+         4        I2         in       N$13
+         5        I3         in       UINT
+         6        O          out      N$23
+         8        O          out      UINT
+         9        I0         in       N$23
+         10       I1         in       N$23
+         12       I2         in       N$21
+         13       I3         in       N$21
+
+E39      2        O          out      TS1
+         3        O          out      !(LA+TP3)
+         4        I0         in       TP3H
+         5        I1         in       LA
+         6        I0         in       !TS1
+         7        I1         in       GND
+         9        I0         in       !LOAD_CNTL
+         10       I1         in       INT_IN_PROGRESS
+         11       I0         in       GND
+         12       I1         in       !INT_IN_PROGRESS
+         13       O          out      INT_IN_PROGRESS
+         14       O          out      INT_IN_PROG_MAMS_LD_CTL
+
+E40      2        O          out      N$14
+         3        O          out      !EXT_LD
+         4        I0         in       TS1
+         5        I1         in       N$14
+         6        I0         in       !EXT_LD
+         7        I1         in       TP2H
+         9        I0         in       !D
+         10       I1         in       !LOAD_CNTL
+         11       I0         in       LOAD_ADDR
+         12       I1         in       INITIALIZE
+         13       O          out      !INITIALIZE
+         14       O          out      D
+
+E41      2        O          out      N$19
+         3        O          out      N$29
+         4        I0         in       MD09
+         5        I1         in       MD10
+         6        I0         in       MD10
+         7        I1         in       !MD09
+         9        I0         in       !MD11
+         10       I1         in       !MD10
+         14       O          out      N$50
+
+E42      1        I0         in       JMP+JMS
+         2        I1         in       JMP+JMS
+         8        O          out      N$40
+         9        I0         in       F
+         10       I1         in       MD03L
+         11       I2         in       JMP+JMS
+         12       O          out      N$44
+         13       I2         in       D
+
+E43      1        I0         in       N$72
+         2        I1         in       N$53
+         4        I2         in       !IBIFDF_CLR
+         5        I3         in       INT_INH
+         6        O          out      N$25
+         8        O          out      INT_INH
+         9        I0         in       N$69
+         10       I1         in       N$25
+         12       I2         in       N$73
+         13       I3         in       N$25
+
+E44      1        I0         in       CINT
+         2        I1         in       TP3H
+         3        O          out      N$13
+         4        I0         in       N$71
+         5        I1         in       TP3H
+         6        O          out      N$72
+         8        O          out      N$73
+         9        I0         in       (D_IN+CIF+RMF)
+         10       I1         in       TP3H
+         11       O          out      N$21
+         12       I0         in       TP2H
+         13       I1         in       ERROR
+
+E45      2        O          out      MD10
+         3        O          out      N$57
+         4        I0         in       N$22
+         5        I1         in       !MD11
+         6        I0         in       GND
+         7        I1         in       !MD10
+         9        I0         in       !MD09
+         10       I1         in       GND
+         11       I0         in       N$22
+         12       I1         in       !MD08
+         13       O          out      MD08
+         14       O          out      MD09
+
+E46      2        O          out      F
+         3        O          out      N$68
+         4        I0         in       !KEY_CTL
+         5        I1         in       !EXT_LD
+         6        I0         in       GND
+         7        I1         in       !F
+         9        I0         in       !IR01
+         10       I1         in       GND
+         11       I0         in       !IR00
+         12       I1         in       IR01
+         13       O          out      JMP+JMS
+         14       O          out      IR01
+
+E47      1        R          in       N$145
+         2        I1         in       N$107
+         3        I0         in       GND
+         4        D          in       GND
+         6        C          in       !(LA+TP4*LD_CTL)
+         7        Q1         out      N$130
+         9        Q2         out      N$129
+         10       L          in       INT_IN_PROG_MAMS_LD_CTL
+         11       Q3         out      N$128
+         13       S          in       GND
+         14       I3         in       N$105
+         15       I2         in       N$106
+
+E48      5        I          in       N$118
+         6        O          out      N$106
+         8        O          out      N$105
+         9        I          in       N$119
+         10       O          out      N$36
+         11       I          in       JMP+JMS
+         12       O          out      RTF
+         13       I          in       !RTF
+
+E49      1        R          in       !IBIFDF_CLR
+         2        I1         in       N$143
+         3        I0         in       GND
+         4        D          in       GND
+         6        C          in       !(LA+TP3)
+         7        Q1         out      N$121
+         9        Q2         out      N$118
+         10       L          in       N$110
+         11       Q3         out      N$119
+         13       S          in       GND
+         14       I3         in       N$141
+         15       I2         in       N$142
+
+E50      1        A0         in       INT_INH
+         2        B0         in       N$145
+         3        F0         oc       !DATA03
+         4        F1         oc       !DATA09
+         5        B1         in       N$130
+         6        A1         in       N$121
+         7        S1         in       !IND
+         9        S0         in       !(GTF+RIB)
+         10       A2         in       N$118
+         11       B2         in       N$129
+         12       F2         oc       !DATA10
+         13       F3         oc       !DATA11
+         14       B3         in       N$128
+         15       A3         in       N$119
+
+E51      2        O          out      N$120
+         3        O          out      !BUF_D_IN
+         4        I0         in       !D_IN
+         5        I1         in       !D_IN
+         6        I0         in       !BUF_D_IN
+         7        I1         in       !DATA09
+         9        I0         in       !DATA11
+         10       I1         in       !BUF_D_IN
+         11       I0         in       !BUF_D_IN
+         12       I1         in       !DATA10
+         13       O          out      N$122
+         14       O          out      N$124
+
+E52      1        I0         in       N$126
+         2        I1         in       N$122
+         3        O          out      N$142
+         4        I0         in       N$140
+         5        I1         in       N$120
+         6        O          out      N$143
+         8        O          out      N$141
+         9        I0         in       N$124
+         10       I1         in       N$135
+         11       O          out      N$107
+         12       I0         in       N$121
+         13       I1         in       N$121
+
+E53      1        A0         in       MD06
+         2        B0         in       N$130
+         3        F0         out      N$140
+         4        F1         out      N$126
+         5        B1         in       N$129
+         6        A1         in       MD07
+         7        S1         in       !CDF
+         9        S0         in       !RMF
+         10       A2         in       MD08
+         11       B2         in       N$128
+         12       F2         out      N$135
+         14       B3         in       VCC
+         15       A3         in       VCC
+
+E54      1        I0         in       !RMF
+         2        I1         in       !D_IN
+         3        I0         in       !D_IN
+         4        I1         in       !RMF
+         5        I2         in       !CDF
+         6        O          out      N$110
+         12       O          out      (D_IN+CIF+RMF)
+         13       I2         in       !CIF
+
+EDGE     AA1      1          io       TP_AA1
+         AA2      1          io       VCC
+         AB1      1          io       TP_AB1
+         AC2      1          io       GND
+         AD2      1          io       !EMA0
+         AE2      1          io       !EMA1
+         AF1      1          io       GND
+         AF2      1          io       GND
+         AH2      1          io       !EMA2
+         AK1      1          io       !MD00
+         AL1      1          io       !MD01
+         AM1      1          io       !MD02
+         AP1      1          io       !MD03
+         AT1      1          io       GND
+         AT2      1          io       GND
+         AV1      1          io       !DATA03
+         BA1      1          io       TP_BA1
+         BA2      1          io       VCC
+         BB1      1          io       TP_BB1
+         BC1      1          io       GND
+         BC2      1          io       GND
+         BF1      1          io       GND
+         BF2      1          io       GND
+         BH2      1          io       LOAD_CNTL
+         BK1      1          io       !MD04
+         BL1      1          io       !MD05
+         BM1      1          io       !MD06
+         BP1      1          io       !MD07
+         BP2      1          io       !INT_IN_PROGRESS
+         BS1      1          io       !DATA05
+         BT1      1          io       GND
+         BT2      1          io       GND
+         BU1      1          io       !DATA06
+         BU2      1          io       !RUN
+         BV1      1          io       !DATA07
+         BV2      1          io       POWER_OK
+         CA1      1          io       DF_ENABLE
+         CA2      1          io       VCC
+         CB1      1          io       TP_CB1
+         CC1      1          io       GND
+         CC2      1          io       GND
+         CD1      1          io       !IO_PAUSE
+         CE2      1          io       TP2
+         CF1      1          io       GND
+         CF2      1          io       GND
+         CH1      1          io       C1L
+         CH2      1          io       TP3
+         CJ2      1          io       TP4
+         CK2      1          io       !TS1
+         CL1      1          io       !INTERNAL_IO
+         CP1      1          io       !INT_RQST
+         CR1      1          io       INITIALIZE
+         CS1      1          io       !SKIP
+         CT1      1          io       GND
+         CT2      1          io       GND
+         CU1      1          io       !CPMA_DISABLE
+         CU2      1          io       !IND1
+         CV2      1          io       !IND2
+         DC1      1          io       GND
+         DC2      1          io       GND
+         DD2      1          io       !IR00
+         DE2      1          io       !IR01
+         DF1      1          io       GND
+         DF2      1          io       GND
+         DJ2      1          io       !F
+         DK1      1          io       !MD08
+         DK2      1          io       !D
+         DL1      1          io       !MD09
+         DM1      1          io       !MD10
+         DM2      1          io       !USER_MODE
+         DP1      1          io       !MD11
+         DP2      1          io       !F_SET
+         DR1      1          io       !DATA08
+         DR2      1          io       LOAD_ADDR
+         DS1      1          io       !DATA09
+         DT1      1          io       GND
+         DT2      1          io       GND
+         DU1      1          io       !DATA10
+         DU2      1          io       !KEY_CTL
+         DV1      1          io       !DATA11
+
+J1       1        1          pas      N$2
+         2        2          pas      !TS_DISABLE
+
+R1       1        1          pas      !IBIFDF_CLR
+         2        2          pas      VCC
+
+R2       1        1          pas      N$42
+         2        2          pas      VCC
+
+R3       1        1          pas      !(LA+TP4*LD_CTL)
+         2        2          pas      VCC
+
+R4       1        1          pas      N$4
+         2        2          pas      VCC
+
+R5       1        1          pas      !TS_DISABLE
+         2        2          pas      VCC
+
+R6       1        1          pas      TP_CB1
+         2        2          pas      VCC
+
+R7       1        1          pas      RTF
+         2        2          pas      VCC
+
+R8       1        1          pas      N$145
+         2        2          pas      VCC

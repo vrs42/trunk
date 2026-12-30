@@ -1,0 +1,21 @@
+~/Verilog/bin/topld.pl M993
+info: 1n748a ne zener_diodezd_10
+warning: making d1/1n748a/ a connector
+info: 7408n ne dil14
+warning: making j1/dec40pinh/ a connector
+warning: making j2/dec40pinh/ a connector
+info: mps6534 ne _pnp_to92
+warning: making q1/mps6534/ a connector
+info: double ne edge_con4
+warning: making u$2/double/ a connector
+info: jp1q ne jp1
+warning: making w1/jp1q/ a connector
+info: jp1q ne jp1
+warning: making w2/jp1q/ a connector
+~/Verilog/bin/smaller.pl M993.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M993X.PLD || (rm M993X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M993X.PLD >vv || (rm vv; exit 1)
+mv vv M993.v
+rm M993X.PLD

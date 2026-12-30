@@ -255,7 +255,6 @@ wire data_clk;
 wire data_out_pl_l;
 wire disk_ok;
 wire go;
-wire in;
 wire inc_brk_cntr_l;
 wire inc_cntrs;
 wire last_word_pl_l;
@@ -1023,7 +1022,7 @@ assign n_t_63x = ~(n_t_58x & set_idle_pl_l);
 assign set_sector_seek_l = ~(header_c & ~n16th_bit_l);
 assign set_header_e_l = ~(b_wrt_clk & wrt_sync_bit);
 assign wrt_clk_data = ~(wrt_clk_l & data_out_pl_l);
-// e28: sn7452 
+// e28: sn74h52 
 assign crc_data = data_in & data_state
                    | data_state & rk_data11 & write
                    | header_c & data_in

@@ -1,0 +1,37 @@
+~/Verilog/bin/topld.pl M220xc
+info: m220b ne xc9536_44
+warning: making e1/m220b/ a connector
+info: m220c ne xc9536_44
+warning: making e2/m220c/ a connector
+info: m220a ne xc9536_44
+warning: making e3/m220a/ a connector
+info: 7440n ne 7420n
+info: 7440n ne 7420n
+info: 74act244n ne 74244n
+info: 74act244n ne 74244n
+info: 74act244n ne 74244n
+info: 78l33 ne 78lx
+warning: making ic1/78l33/ a connector
+warning: making sv1/ma04_1/ a connector
+warning: making sv2/ma04_1/ a connector
+warning: making sv3/ma04_1/ a connector
+info: double ne edge_con4
+warning: making u$1/double/ a connector
+warning: non-bypass capacitor deleted: c1p
+warning: non-bypass capacitor deleted: c3p
+warning: non-bypass capacitor deleted: c7
+warning: non-bypass capacitor deleted: c8
+warning: non-bypass capacitor deleted: c9
+warning: non-bypass capacitor deleted: c10
+warning: non-bypass capacitor deleted: c11
+~/Verilog/bin/smaller.pl M220xc.PLD >vv || (rm vv; exit 1)
+4 signals were removed:
+  as1u: as1w
+  as2u: as2w
+  at2u: at2w
+  au2u: au2w
+~/Verilog/bin/smaller.pl vv >M220xcX.PLD || (rm M220xcX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M220xcX.PLD >vv || (rm vv; exit 1)
+mv vv M220xc.v
+rm M220xcX.PLD

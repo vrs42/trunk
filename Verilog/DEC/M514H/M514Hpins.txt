@@ -94,11 +94,13 @@ E1       1        I0         in       MATCH4_H
          4        I2         in       MATCH1_H
          5        I3         in       LOCAL_L
          6        O          out      SELECT_REMOTE_L
+         7        GND        pwr      GND
          8        O          out      SELECT_REMOTE_H
          9        I0         in       SELECT_REMOTE_L
          10       I1         in       SELECT_REMOTE_L
          12       I2         in       SELECT_REMOTE_L
          13       I3         in       SELECT_REMOTE_L
+         14       VCC        pwr      VCC
 
 E2       1        I0         in       N$25
          2        I1         in       N$25
@@ -106,21 +108,25 @@ E2       1        I0         in       N$25
          4        I0         in       N$4
          5        I1         in       SELECT_REMOTE_H
          6        O          out      SET_FUNCTION_L
+         7        GND        pwr      GND
          8        O          out      N$10
          9        I0         in       7CH_H
          10       I1         in       7CH_H
          11       O          out      MUX_OUT_L
          12       I0         in       SET_FUNCTION_L
          13       I1         in       SELECT_REMOTE_H
+         14       VCC        pwr      VCC
 
 E3       1        P$1        in       SELECT_REMOTE_H
          2        P$2        in       N$4
          3        P$3        in       N$5
          4        P$4        in       N$5
          6        !Q         out      SET_PULSE_L
+         7        GND        pwr      GND
          8        Q          out      SET_PULSE_H
          11       P$5        io       N$6
          13       P$6        io       N$1
+         14       VCC        pwr      VCC
 
 E4       1        I0         in       N$18
          2        I1         in       SW2
@@ -128,19 +134,23 @@ E4       1        I0         in       N$18
          4        I0         in       N$22
          5        I1         in       SW1
          6        O          out      MATCH1_H
+         7        GND        pwr      GND
          8        O          out      MATCH4_H
          9        I0         in       SW4
          10       I1         in       N$13
          11       O          out      CLEAR_FUNCTION_H
          12       I0         in       CLEAR_FUNCTION_L
          13       I1         in       N$41
+         14       VCC        pwr      VCC
 
-E5       2        O          out      N$33
+E5       1        GND        pwr      GND
+         2        O          out      N$33
          3        O          out      N$35
          4        I0         in       N$31
          5        I1         in       MUX_OUT_L
          6        I0         in       N$24
          7        I1         in       MUX_OUT_L
+         8        VCC        pwr      VCC
          9        I0         in       SELECT_REMOTE_L
          10       I1         in       N$10
          11       I0         in       N$27
@@ -464,29 +474,49 @@ R72      1        1          pas      -15V
 R73      1        1          pas      N$5
          2        2          pas      VCC
 
-U$1      AA2      1          io       VCC
+U$1      AA1      1          io       ***   unused    ***
+         AA2      1          io       VCC
+         AB1      1          io       ***   unused    ***
          AB2      1          io       -15V
+         AC1      1          io       ***   unused    ***
          AC2      1          io       GND
          AD1      1          io       SET_FUNCTION_L
+         AD2      1          io       ***   unused    ***
          AE1      1          io       MUX_OUT_L
+         AE2      1          io       ***   unused    ***
          AF1      1          io       SELECT_REMOTE_L
+         AF2      1          io       ***   unused    ***
          AH1      1          io       LOCAL_L
          AH2      1          io       CLEAR_FUNCTION_L
          AJ1      1          io       7CH_H
          AJ2      1          io       CLEAR_FUNCTION_H
          AK1      1          io       SELECT_REMOTE_H
+         AK2      1          io       ***   unused    ***
          AL1      1          io       MATCH4_H
+         AL2      1          io       ***   unused    ***
          AM1      1          io       SW4
+         AM2      1          io       ***   unused    ***
          AN1      1          io       MATCH1_H
+         AN2      1          io       ***   unused    ***
          AP1      1          io       SW1
+         AP2      1          io       ***   unused    ***
          AR1      1          io       MATCH2_H
+         AR2      1          io       ***   unused    ***
          AS1      1          io       SW2
+         AS2      1          io       ***   unused    ***
          AT1      1          io       GND
+         AT2      1          io       ***   unused    ***
          AU1      1          io       B_BOT
+         AU2      1          io       ***   unused    ***
          AV1      1          io       B_7CH
+         AV2      1          io       ***   unused    ***
+         BA1      1          io       ***   unused    ***
          BA2      1          io       VCC
+         BB1      1          io       ***   unused    ***
          BB2      1          io       -15V
+         BC1      1          io       ***   unused    ***
          BC2      1          io       GND
+         BD1      1          io       ***   unused    ***
          BD2      1          io       -2.4V
          BE1      1          io       B_SET
          BE2      1          io       B_SEL0
@@ -508,6 +538,7 @@ U$1      AA2      1          io       VCC
          BP2      1          io       BLR_CC
          BR1      1          io       -3.3V
          BR2      1          io       LRCC_STROBE_H
+         BS1      1          io       ***   unused    ***
          BS2      1          io       C_STROBE
          BT1      1          io       GND
          BT2      1          io       WRITE_STROBE_H
@@ -515,3 +546,4 @@ U$1      AA2      1          io       VCC
          BU2      1          io       SET_PULSE_L
          BV1      1          io       B_STOP
          BV2      1          io       SET_PULSE_H
+

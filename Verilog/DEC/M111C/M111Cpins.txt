@@ -5,6 +5,7 @@ Part     Pad      Pin        Dir      Net
 A        A1       1          io       A1
          A2       1          io       VCC
          B1       1          io       B1
+         B2       1          io       ***   unused    ***
          C1       1          io       C1
          C2       1          io       GND
          D1       1          io       D1
@@ -56,12 +57,14 @@ E1       1        I0         in       K2
          4        I0         in       +3V3
          5        I1         in       H2
          6        O          out      J2
+         7        GND        pwr      GND
          8        O          out      K1
          9        I0         in       J1
          10       I1         in       +3V3
          11       O          out      H1
          12       I0         in       F1
          13       I1         in       +3V3
+         14       VCC        pwr      VCC
 
 E2       1        I0         in       E2
          2        I1         in       +3V3
@@ -69,12 +72,14 @@ E2       1        I0         in       E2
          4        I0         in       +3V3
          5        I1         in       C1
          6        O          out      D2
+         7        GND        pwr      GND
          8        O          out      E1
          9        I0         in       D1
          10       I1         in       +3V3
          11       O          out      B1
          12       I0         in       A1
          13       I1         in       +3V3
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       P2
          2        I1         in       +3V3
@@ -82,12 +87,14 @@ E3       1        I0         in       P2
          4        I0         in       +3V3
          5        I1         in       M2
          6        O          out      N2
+         7        GND        pwr      GND
          8        O          out      P1
          9        I0         in       N1
          10       I1         in       +3V3
          11       O          out      M1
          12       I0         in       L1
          13       I1         in       +3V3
+         14       VCC        pwr      VCC
 
 E4       1        I0         in       U2
          2        I1         in       +3V3
@@ -95,12 +102,14 @@ E4       1        I0         in       U2
          4        I0         in       +3V3
          5        I1         in       S2
          6        O          out      T2
+         7        GND        pwr      GND
          8        O          out      U1
          9        I0         in       V1
          10       I1         in       +3V3
          11       O          out      S1
          12       I0         in       R1
          13       I1         in       +3V3
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      GND
          2        2          pas      +3V3
@@ -110,3 +119,4 @@ R2       1        1          pas      +3V3
 
 R3       1        1          pas      +3V3
          2        2          pas      VCC
+

@@ -79,11 +79,13 @@ E1       1        I0         in       H
          4        I2         in       K
          5        I3         in       F
          6        O          out      E
+         7        GND        pwr      GND
          8        O          out      R
          9        I0         in       P
          10       I1         in       N
          12       I2         in       M
          13       I3         in       L
+         14       VCC        pwr      VCC
 
 Q1       1        E          pas      N$5
          2        B          pas      N$4
@@ -158,6 +160,7 @@ R16      1        1          pas      VCC
          2        2          pas      N$11
 
 U$1      A2       1          io       VCC
+         B2       1          io       ***   unused    ***
          C2       1          io       GND
          D2       1          io       D
          E2       1          io       E
@@ -171,3 +174,7 @@ U$1      A2       1          io       VCC
          P2       1          io       P
          R2       1          io       R
          S2       1          io       S
+         T2       1          io       ***   unused    ***
+         U2       1          io       ***   unused    ***
+         V2       1          io       ***   unused    ***
+

@@ -1,0 +1,18 @@
+~/Verilog/bin/topld.pl mike_z
+warning: making clk/ma01_1/ a connector
+info: 74ls163n ne 74168n
+warning: making e1/sn74163/ a connector
+info: 74ls163n ne 74168n
+warning: making e2/sn74163/ a connector
+info: 74ls163n ne 74168n
+warning: making e3/sn74163/ a connector
+warning: making gnd/ma01_1/ a connector
+warning: making out/ma01_1/ a connector
+warning: making vcc/ma01_1/ a connector
+~/Verilog/bin/smaller.pl mike_z.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >mike_zX.PLD || (rm mike_zX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl mike_zX.PLD >vv || (rm vv; exit 1)
+mv vv mike_z.v
+rm mike_zX.PLD

@@ -73,35 +73,45 @@ E1       1        I4         in       AD2
          3        I6         in       AF1
          4        I1         in       AE2
          5        I2         in       AE1
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      BB2
          9        I8         in       AC1
          10       I7         in       AB2
          11       I10        pas      N$4
          12       I9         pas      N$3
          13       I3         in       RWB3_H
+         14       VCC        pwr      VCC
 
 E2       1        I4         in       TMASU3
          2        I5         in       AL2
          3        I6         in       TAC3_H
          4        I1         in       AL1
          5        I2         in       AF2
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      BB2
          9        I8         in       TMA3
          10       I7         in       AS2
          11       I10        pas      N$4
          12       I9         pas      N$3
          13       I3         in       AP1
+         14       VCC        pwr      VCC
 
 E3       1        CLR        in       +3V3
          2        D          in       TAPE_BUS3
          3        CLK        in       LOAD_TMASU
          4        PRE        in       +3V3
          5        Q          out      TMASU3
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      TMA3
          10       PRE        in       +3V3
          11       CLK        in       LOAD_TMA
          12       D          in       TAPE_BUS3
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E4       1        CLR        in       +3V3
          2        D          in       TAPE_BUS2
@@ -109,64 +119,86 @@ E4       1        CLR        in       +3V3
          4        PRE        in       +3V3
          5        Q          out      TAC2_H
          6        !Q         out      TAC2_L
+         7        GND        pwr      GND
          8        !Q         out      TAC3_L
          9        Q          out      TAC3_H
          10       PRE        in       +3V3
          11       CLK        in       LOAD_TAC
          12       D          in       TAPE_BUS3
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E5       1        I4         in       RWB2_H
          2        I5         in       AP2
          3        I6         in       AP2
          4        I1         in       AR2
          5        I2         in       AS1
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      AN2
          9        I8         in       AM2
          10       I7         in       AE2
          11       I10        pas      N$5
          12       I9         pas      N$6
          13       I3         in       AD2
+         14       VCC        pwr      VCC
 
 E6       1        I4         in       TAC2_H
          2        I5         in       AP1
          3        I6         in       TMASU2
          4        I1         in       TMA2
          5        I2         in       AS2
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      AN2
          9        I8         in       AM1
          10       I7         in       AL1
          11       I10        pas      N$5
          12       I9         pas      N$6
          13       I3         in       AL2
+         14       VCC        pwr      VCC
 
 E7       1        CLR        in       +3V3
          2        D          in       TAPE_BUS2
          3        CLK        in       LOAD_TMA
          4        PRE        in       +3V3
          5        Q          out      TMA2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      TMASU2
          10       PRE        in       +3V3
          11       CLK        in       LOAD_TMASU
          12       D          in       TAPE_BUS2
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E8       1        CLR        in       +3V3
          2        D          in       TAPE_BUS2
          3        CLK        in       LOAD_TBN
          4        PRE        in       +3V3
          5        Q          out      TBN2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      TBN3
          10       PRE        in       +3V3
          11       CLK        in       LOAD_TBN
          12       D          in       TAPE_BUS3
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E9       1        S1         out      N$1
          2        A1         in       BB2
          3        B1         in       BB1
+         4        VCC        pwr      VCC
          5        C0         in       CARRY_IN_L
+         6        P$2        pas      ***   unused    ***
+         7        P$2        pas      ***   unused    ***
+         8        P$2        pas      ***   unused    ***
+         9        P$2        pas      ***   unused    ***
          10       C2         out      CARRY_OUT_L
+         11       GND        pwr      GND
          12       S2         out      N$2
          13       B2         in       AN2
          14       A2         in       BN1
@@ -177,11 +209,14 @@ E10      1        CLR        in       N$17
          4        PRE        in       N$16
          5        Q          out      RWB2_H
          6        !Q         out      RWB2_L
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      RWB3_H
          10       PRE        in       N$8
          11       CLK        in       SHIFT_RWB
          12       D          in       AV1
          13       CLR        in       N$7
+         14       VCC        pwr      VCC
 
 E11      1        I0         in       TB2_H
          2        I1         in       LOAD_RWB
@@ -189,12 +224,14 @@ E11      1        I0         in       TB2_H
          4        I0         in       TB2_L
          5        I1         in       LOAD_RWB
          6        O          out      N$17
+         7        GND        pwr      GND
          8        O          out      N$8
          9        I0         in       TB3_H
          10       I1         in       LOAD_RWB
          11       O          out      N$7
          12       I0         in       TB3_L
          13       I1         in       LOAD_RWB
+         14       VCC        pwr      VCC
 
 E12      1        CLR        in       +3V3
          2        D          in       TAPE_BUS2
@@ -202,24 +239,29 @@ E12      1        CLR        in       +3V3
          4        PRE        in       +3V3
          5        Q          out      TB2_H
          6        !Q         out      TB2_L
+         7        GND        pwr      GND
          8        !Q         out      TB3_L
          9        Q          out      TB3_H
          10       PRE        in       +3V3
          11       CLK        in       LOAD_TB
          12       D          in       TAPE_BUS3
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E13      1        I4         in       BK1
          2        I5         in       BE1
          3        I6         in       BL1
          4        I1         in       BH1
          5        I2         in       BF1
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      BB1
          9        I8         in       BC1
          10       I7         in       BS1
          11       I10        pas      N$13
          12       I9         pas      N$12
          13       I3         in       TB3_H
+         14       VCC        pwr      VCC
 
 E14      1        I4         in       BU1
          2        I1         in       N$15
@@ -227,48 +269,59 @@ E14      1        I4         in       BU1
          4        I3         in       PHASE
          5        I4         in       RWB2_L
          6        O          out      RWB_OUT
+         7        GND        pwr      GND
          8        O          out      BB1
          9        I2         in       BJ1
          10       I1         in       BL2
          11       I6         pas      N$13
          12       I5         pas      N$12
          13       I3         in       BH2
+         14       VCC        pwr      VCC
 
 E15      1        I0         in       +3V3
          2        I1         in       +3V3
+         3        O          out      *** unconnected ***
          4        I0         in       PHASE
          5        I1         in       PHASE
          6        O          out      N$15
+         7        GND        pwr      GND
          8        O          out      TAPE_BUS3
          9        I0         in       N$1
          10       I1         in       N$1
          11       O          out      TAPE_BUS2
          12       I0         in       N$2
          13       I1         in       N$2
+         14       VCC        pwr      VCC
 
 E16      1        I4         in       TB2_H
          2        I5         in       BF1
          3        I6         in       BR1
          4        I1         in       BS1
          5        I2         in       BJ2
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      BN1
          9        I8         in       BM1
          10       I7         in       BL1
          11       I10        pas      N$10
          12       I9         pas      N$9
          13       I3         in       BK1
+         14       VCC        pwr      VCC
 
 E17      1        I4         in       BP2
          2        I5         in       BN2
          3        I6         in       BM2
          4        I1         in       GND
          5        I2         in       GND
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      BN1
          9        I8         in       BK2
          10       I7         in       BL2
          11       I10        pas      N$10
          12       I9         pas      N$9
          13       I3         in       BU1
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      +3V3
          2        2          pas      VCC
@@ -345,3 +398,4 @@ U$1      AA1      1          io       LOAD_TAC
          BU2      1          io       +3V3
          BV1      1          io       RWB_OUT
          BV2      1          io       TAPE_BUS2
+

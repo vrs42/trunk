@@ -1,0 +1,8 @@
+~/Verilog/bin/topld.pl M602a
+~/Verilog/bin/smaller.pl M602a.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M602aX.PLD || (rm M602aX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M602aX.PLD >vv || (rm vv; exit 1)
+mv vv M602a.v
+rm M602aX.PLD

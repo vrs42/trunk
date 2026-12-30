@@ -1,0 +1,8 @@
+~/Verilog/bin/topld.pl M307foo
+~/Verilog/bin/smaller.pl M307foo.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M307fooX.PLD || (rm M307fooX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M307fooX.PLD >vv || (rm vv; exit 1)
+mv vv M307foo.v
+rm M307fooX.PLD

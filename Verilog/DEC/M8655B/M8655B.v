@@ -61,11 +61,15 @@
 // c54: c_us 
 // c55: c_us 
 // c56: c_us 
+// c57: c_us 
+// c58: cpol_use 
 // c59: cpol_use 
 // c60: cpol_use 
 // c61: cpol_use 
 // c62: cpol_use 
 // c63: cpol_use 
+// c64: c_us 
+// c67: c_us 
 // e1: dec8242 
 // n_t_20x = !(n_t_17x
 //        $ n_t_12x); 

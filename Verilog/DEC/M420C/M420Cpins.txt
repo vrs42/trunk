@@ -128,12 +128,14 @@ E1       1        I0         in       N$33
          4        I0         in       N$30
          5        I1         in       N$30
          6        O          out      N$29
+         7        GND        pwr      GND
          8        O          out      N$30
          9        I0         in       N$34
          10       I1         in       N$31
          11       O          out      N$31
          12       I0         in       N$30
          13       I1         in       N$32
+         14       VCC        pwr      VCC
 
 E2       1        CLR        in       N$1
          2        D          in       +3V3
@@ -141,12 +143,14 @@ E2       1        CLR        in       N$1
          4        PRE        in       +3V3
          5        Q          out      N$9
          6        !Q         out      N$4
+         7        GND        pwr      GND
          8        !Q         out      N$3
          9        Q          out      N$8
          10       PRE        in       +3V3
          11       CLK        in       N$10
          12       D          in       +3V3
          13       CLR        in       N$1
+         14       VCC        pwr      VCC
 
 E3       1        I4         in       N$2
          2        I1         in       N$3
@@ -154,27 +158,37 @@ E3       1        I4         in       N$2
          4        I3         in       N$1
          5        I4         in       N$4
          6        O          out      N$2
+         7        GND        pwr      GND
          8        O          out      N$1
          9        I2         in       N$9
          10       I1         in       N$2
+         11       I6         pas      *** unconnected ***
+         12       I5         pas      *** unconnected ***
          13       I3         in       N$8
+         14       VCC        pwr      VCC
 
 E4       1        ON/CMP     pas      N$16
          2        -IN        in       N$15
          3        +IN        in       N$6
+         4        -15V       pwr      -15V
          6        OUT        out      N$17
+         7        +10V       pwr      +10V
          8        CMP        pas      N$13
 
 E5       1        ON/CMP     pas      N$23
          2        -IN        in       N$18
          3        +IN        in       GND
+         4        -15V       pwr      -15V
          6        OUT        out      N$20
+         7        +10V       pwr      +10V
          8        CMP        pas      N$22
 
 E6       1        ON/CMP     pas      N$26
          2        -IN        in       N$24
          3        +IN        in       GND
+         4        -15V       pwr      -15V
          6        OUT        out      N$27
+         7        +10V       pwr      +10V
          8        CMP        pas      N$25
 
 Q1       1        E          pas      N$36
@@ -284,16 +298,76 @@ R25      1        A          pas      N$42
 R26      1        1          pas      N$31
          2        2          pas      N$42
 
-U$1      AC2      1          io       GND
+U$1      AA1      1          io       ***   unused    ***
+         AA2      1          io       ***   unused    ***
+         AB1      1          io       ***   unused    ***
+         AB2      1          io       ***   unused    ***
+         AC1      1          io       ***   unused    ***
+         AC2      1          io       GND
+         AD1      1          io       ***   unused    ***
+         AD2      1          io       ***   unused    ***
+         AE1      1          io       ***   unused    ***
          AE2      1          io       +10V
+         AF1      1          io       ***   unused    ***
+         AF2      1          io       ***   unused    ***
+         AH1      1          io       ***   unused    ***
          AH2      1          io       -15V
+         AJ1      1          io       ***   unused    ***
+         AJ2      1          io       ***   unused    ***
+         AK1      1          io       ***   unused    ***
          AK2      1          io       +21V
+         AL1      1          io       ***   unused    ***
+         AL2      1          io       ***   unused    ***
+         AM1      1          io       ***   unused    ***
+         AM2      1          io       ***   unused    ***
+         AN1      1          io       ***   unused    ***
+         AN2      1          io       ***   unused    ***
+         AP1      1          io       ***   unused    ***
+         AP2      1          io       ***   unused    ***
+         AR1      1          io       ***   unused    ***
+         AR2      1          io       ***   unused    ***
+         AS1      1          io       ***   unused    ***
+         AS2      1          io       ***   unused    ***
+         AT1      1          io       ***   unused    ***
+         AT2      1          io       ***   unused    ***
+         AU1      1          io       ***   unused    ***
          AU2      1          io       N$35
+         AV1      1          io       ***   unused    ***
          AV2      1          io       N$28
+         BA1      1          io       ***   unused    ***
          BA2      1          io       VCC
+         BB1      1          io       ***   unused    ***
+         BB2      1          io       ***   unused    ***
+         BC1      1          io       ***   unused    ***
          BC2      1          io       GND
+         BD1      1          io       ***   unused    ***
          BD2      1          io       N$3
+         BE1      1          io       ***   unused    ***
          BE2      1          io       N$10
+         BF1      1          io       ***   unused    ***
+         BF2      1          io       ***   unused    ***
+         BH1      1          io       ***   unused    ***
          BH2      1          io       N$5
+         BJ1      1          io       ***   unused    ***
+         BJ2      1          io       ***   unused    ***
+         BK1      1          io       ***   unused    ***
          BK2      1          io       N$29
+         BL1      1          io       ***   unused    ***
+         BL2      1          io       ***   unused    ***
+         BM1      1          io       ***   unused    ***
+         BM2      1          io       ***   unused    ***
+         BN1      1          io       ***   unused    ***
          BN2      1          io       N$4
+         BP1      1          io       ***   unused    ***
+         BP2      1          io       ***   unused    ***
+         BR1      1          io       ***   unused    ***
+         BR2      1          io       ***   unused    ***
+         BS1      1          io       ***   unused    ***
+         BS2      1          io       ***   unused    ***
+         BT1      1          io       ***   unused    ***
+         BT2      1          io       ***   unused    ***
+         BU1      1          io       ***   unused    ***
+         BU2      1          io       ***   unused    ***
+         BV1      1          io       ***   unused    ***
+         BV2      1          io       ***   unused    ***
+

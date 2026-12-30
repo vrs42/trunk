@@ -1,0 +1,12 @@
+~/Verilog/bin/topld.pl 74122hack
+info: 74121n ne dil14
+warning: making ic1/sn74121/ a connector
+info: 74122n ne dil14
+warning: making ic2/sn74122/ a connector
+~/Verilog/bin/smaller.pl 74122hack.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >74122hackX.PLD || (rm 74122hackX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl 74122hackX.PLD >vv || (rm vv; exit 1)
+mv vv 74122hack.v
+rm 74122hackX.PLD

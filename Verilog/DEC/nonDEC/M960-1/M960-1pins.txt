@@ -1,0 +1,229 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M961/M960-1.sch
+
+Part     Pad      Pin        Dir      Net
+
+C1       1        1          pas      VCC
+         2        2          pas      GND
+
+C2       1        1          pas      VCC
+         2        2          pas      GND
+
+EDGE$1   AA1      1          io       WTT
+         AA2      1          io       VCC
+         AB1      1          io       !WTT
+         AC1      1          io       WD0
+         AC2      1          io       GND
+         AD1      1          io       !WD0
+         AF1      1          io       !TT
+         AF2      1          io       !TT
+         AH1      1          io       TT
+         AH2      1          io       TT
+         AJ2      1          io       GND
+         AK1      1          io       RTT
+         AM1      1          io       RMT
+         AM2      1          io       GND
+         AN1      1          io       !MT
+         AN2      1          io       !MT
+         AP1      1          io       MT
+         AP2      1          io       MT
+         AR1      1          io       WD2
+         AR2      1          io       GND
+         AS1      1          io       !WD2
+         AT1      1          io       WD1
+         AU1      1          io       !WD1
+         AU2      1          io       GND
+         AV1      1          io       !D2
+         AV2      1          io       D2
+         BA1      1          io       !WD_ENAB
+         BB1      1          io       RD1
+         BD1      1          io       D2
+         BD2      1          io       !D2
+         BE1      1          io       RD0
+         BE2      1          io       GND
+         BF2      1          io       GND
+         BH1      1          io       !D1
+         BH2      1          io       D1
+         BJ1      1          io       D1
+         BJ2      1          io       !D1
+         BK1      1          io       RD2
+         BM2      1          io       GND
+         BN1      1          io       !D0
+         BN2      1          io       D0
+         BP1      1          io       D0
+         BP2      1          io       !D0
+
+IC1      1        I          in       WD_ENAB
+         2        O          out      !WD_ENAB
+         3        I          in       WD1
+         4        O          out      !WD1
+         5        I          in       WD2
+         6        O          out      !WD2
+         8        O          out      !WD0
+         9        I          in       WD0
+         10       O          out      !WTT
+         11       I          in       WTT
+
+IC2      1        I          in       !TM_ENAB
+         2        O          out      TM_ENAB
+         3        I          in       !ALL_HLT
+         4        O          out      ALL_HLT
+         5        I          in       UNIT
+         6        O          out      !UNIT
+         8        O          out      REV
+         9        I          in       FWD
+         10       O          out      GO
+         11       I          in       STOP
+
+R1       1        1          pas      WD_ENAB
+         2        2          pas      VCC
+
+R2       1        1          pas      WD2
+         2        2          pas      VCC
+
+R3       1        1          pas      WD1
+         2        2          pas      VCC
+
+R4       1        1          pas      WD0
+         2        2          pas      VCC
+
+R5       1        1          pas      WTT
+         2        2          pas      VCC
+
+R6       1        1          pas      STOP
+         2        2          pas      VCC
+
+R7       1        1          pas      FWD
+         2        2          pas      VCC
+
+R8       1        1          pas      !ALL_HLT
+         2        2          pas      VCC
+
+R9       1        1          pas      !TM_ENAB
+         2        2          pas      VCC
+
+R10      1        1          pas      UNIT0
+         2        2          pas      VCC
+
+R11      1        1          pas      UNIT2
+         2        2          pas      VCC
+
+R12      1        1          pas      UNIT4
+         2        2          pas      VCC
+
+R13      1        1          pas      UNIT6
+         2        2          pas      VCC
+
+R14      1        1          pas      UNIT1
+         2        2          pas      VCC
+
+R15      1        1          pas      UNIT3
+         2        2          pas      VCC
+
+R16      1        1          pas      UNIT5
+         2        2          pas      VCC
+
+R17      1        1          pas      UNIT7
+         2        2          pas      VCC
+
+SV1      AA       23         io       GND
+         BB       24         io       WTT
+         C        3          io       GND
+         CC       25         io       GND
+         DD       26         io       WD1
+         D        4          io       RD0
+         EE       27         io       GND
+         E        5          io       GND
+         F        6          io       RMT
+         FF       28         io       WD0
+         HH       29         io       GND
+         H        7          io       GND
+         JJ       30         io       STOP
+         J        8          io       RTT
+         KK       31         io       GND
+         K        9          io       GND
+         L        10         io       RD1
+         LL       32         io       UNIT
+         MM       33         io       GND
+         M        11         io       GND
+         N        12         io       SEL_ECHO
+         NN       34         io       !TM_ENAB
+         P        13         io       GND
+         PP       35         io       GND
+         RR       36         io       !ALL_HLT
+         S        15         io       GND
+         SS       37         io       GND
+         T        16         io       WRT_ECHO
+         TT       38         io       FWD
+         U        17         io       GND
+         V        18         io       RD2
+         W        19         io       GND
+         X        20         io       WD2
+         Y        21         io       GND
+         Z        22         io       WD_ENAB
+
+SV2      1        1          pas      UNIT
+         2        2          pas      UNIT0
+         3        3          pas      UNIT
+         4        4          pas      UNIT2
+         5        5          pas      UNIT
+         6        6          pas      UNIT4
+         7        7          pas      UNIT
+         8        8          pas      UNIT6
+
+SV4      1        1          pas      GND
+         2        2          pas      !TM_ENAB
+         3        3          pas      GND
+         4        4          pas      !ALL_HLT
+         5        5          pas      GND
+         6        6          pas      UNIT
+         7        7          pas      GND
+         8        8          pas      FWD
+         9        9          pas      GND
+         10       10         pas      STOP
+         11       11         pas      GND
+         12       12         pas      SEL_ECHO
+         13       13         pas      GND
+         14       14         pas      WRT_ECHO
+
+SV5      1        1          pas      !UNIT
+         2        2          pas      UNIT1
+         3        3          pas      !UNIT
+         4        4          pas      UNIT3
+         5        5          pas      !UNIT
+         6        6          pas      UNIT5
+         7        7          pas      !UNIT
+         8        8          pas      UNIT7
+
+SV7      1        1          pas      GND
+         2        2          pas      !TM_ENAB
+         3        3          pas      GND
+         4        4          pas      !ALL_HLT
+         5        5          pas      GND
+         6        6          pas      UNIT
+         7        7          pas      GND
+         8        8          pas      FWD
+         9        9          pas      GND
+         10       10         pas      STOP
+         11       11         pas      GND
+         12       12         pas      SEL_ECHO
+         13       13         pas      GND
+         14       14         pas      WRT_ECHO
+
+U$3      A2       1          io       VCC
+         B1       1          io       STOP
+         C2       1          io       GND
+         D1       1          io       GO
+         E1       1          io       REV
+         E2       1          io       UNIT1
+         H1       1          io       FWD
+         H2       1          io       UNIT2
+         J1       1          io       ALL_HLT
+         K2       1          io       UNIT3
+         M1       1          io       TM_ENAB
+         M2       1          io       UNIT4
+         P1       1          io       SEL_ECHO
+         P2       1          io       UNIT5
+         S1       1          io       WRT_ECHO
+         S2       1          io       UNIT6
+         T2       1          io       UNIT7
+         V2       1          io       UNIT0

@@ -44,45 +44,53 @@ E1       1        I0         in       +3V
          4        I0         in       +3V
          5        I1         in       F1
          6        O          out      F2
+         7        GND        pwr      GND
          8        O          out      E2
          9        I0         in       E1
          10       I1         in       +3V
          11       O          out      D2
          12       I0         in       D1
          13       I1         in       +3V
+         14       VCC        pwr      VCC
 
 E2       1        I0         in       N$25
          2        I1         in       N$8
          4        I2         in       N$9
          5        I3         in       N$5
          6        O          out      E1
+         7        GND        pwr      GND
          8        O          out      D1
          9        I0         in       N$5
          10       I1         in       N$9
          12       I2         in       N$8
          13       I3         in       N$10
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       N$25
          2        I1         in       N$11
          4        I2         in       N$9
          5        I3         in       N$5
          6        O          out      M1
+         7        GND        pwr      GND
          8        O          out      F1
          9        I0         in       N$5
          10       I1         in       N$9
          12       I2         in       N$11
          13       I3         in       N$10
+         14       VCC        pwr      VCC
 
 E4       1        I0         in       N$25
          2        I1         in       N$11
          4        I2         in       N$24
          5        I3         in       N$5
          6        O          out      L1
+         7        GND        pwr      GND
          8        O          out      H1
          9        I0         in       N$5
          10       I1         in       N$24
          12       I2         in       N$11
          13       I3         in       N$10
+         14       VCC        pwr      VCC
 
 E5       1        I0         in       +3V
          2        I1         in       N1
@@ -90,45 +98,53 @@ E5       1        I0         in       +3V
          4        I0         in       +3V
          5        I1         in       M1
          6        O          out      M2
+         7        GND        pwr      GND
          8        O          out      L2
          9        I0         in       L1
          10       I1         in       +3V
          11       O          out      J2
          12       I0         in       J1
          13       I1         in       +3V
+         14       VCC        pwr      VCC
 
 E6       1        I0         in       N$25
          2        I1         in       N$8
          4        I2         in       N$24
          5        I3         in       N$5
          6        O          out      N1
+         7        GND        pwr      GND
          8        O          out      J1
          9        I0         in       N$5
          10       I1         in       N$24
          12       I2         in       N$8
          13       I3         in       N$10
+         14       VCC        pwr      VCC
 
 E7       1        I0         in       N$10
          2        I1         in       +3V
          4        I2         in       N$4
          5        I3         in       N$12
          6        O          out      P1
+         7        GND        pwr      GND
          8        O          out      R1
          9        I0         in       N$12
          10       I1         in       N$4
          12       I2         in       N$25
          13       I3         in       +3V
+         14       VCC        pwr      VCC
 
 E8       1        I0         in       N$7
          2        I1         in       S2
          4        I2         in       S1
          5        I3         in       T2
          6        O          out      N$6
+         7        GND        pwr      GND
          8        O          out      N$2
          9        I0         in       T2
          10       I1         in       S1
          12       I2         in       S2
          13       I3         in       +3V
+         14       VCC        pwr      VCC
 
 E9       1        I0         in       +3V
          2        I1         in       U1
@@ -136,12 +152,14 @@ E9       1        I0         in       +3V
          4        I0         in       +3V
          5        I1         in       V1
          6        O          out      N$10
+         7        GND        pwr      GND
          8        O          out      N$8
          9        I0         in       V2
          10       I1         in       +3V
          11       O          out      N$9
          12       I0         in       U2
          13       I1         in       +3V
+         14       VCC        pwr      VCC
 
 E10      1        I0         in       +3V
          2        I1         in       N$6
@@ -149,12 +167,14 @@ E10      1        I0         in       +3V
          4        I0         in       +3V
          5        I1         in       N$2
          6        O          out      N$4
+         7        GND        pwr      GND
          8        O          out      R2
          9        I0         in       R1
          10       I1         in       +3V
          11       O          out      P2
          12       I0         in       P1
          13       I1         in       +3V
+         14       VCC        pwr      VCC
 
 E11      1        I0         in       +3V
          2        I1         in       N$9
@@ -162,12 +182,14 @@ E11      1        I0         in       +3V
          4        I0         in       +3V
          5        I1         in       N$10
          6        O          out      N$25
+         7        GND        pwr      GND
          8        O          out      N$11
          9        I0         in       N$8
          10       I1         in       +3V
          11       O          out      N$12
          12       I0         in       N$7
          13       I1         in       +3V
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      GND
          2        2          pas      +3V
@@ -175,7 +197,11 @@ R1       1        1          pas      GND
 R2       1        1          pas      +3V
          2        2          pas      VCC
 
-U$4      A2       1          io       VCC
+U$4      A1       1          io       ***   unused    ***
+         A2       1          io       VCC
+         B1       1          io       ***   unused    ***
+         B2       1          io       ***   unused    ***
+         C1       1          io       ***   unused    ***
          C2       1          io       GND
          D1       1          io       D1
          D2       1          io       D2
@@ -187,6 +213,8 @@ U$4      A2       1          io       VCC
          H2       1          io       H2
          J1       1          io       J1
          J2       1          io       J2
+         K1       1          io       ***   unused    ***
+         K2       1          io       ***   unused    ***
          L1       1          io       L1
          L2       1          io       L2
          M1       1          io       M1
@@ -205,3 +233,4 @@ U$4      A2       1          io       VCC
          U2       1          io       U2
          V1       1          io       V1
          V2       1          io       V2
+

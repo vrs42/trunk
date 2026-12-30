@@ -1,0 +1,10 @@
+~/Verilog/bin/topld.pl M117
+info: single ne edge_con2
+warning: making u$1/single/ a connector
+~/Verilog/bin/smaller.pl M117.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M117X.PLD || (rm M117X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M117X.PLD >vv || (rm vv; exit 1)
+mv vv M117.v
+rm M117X.PLD

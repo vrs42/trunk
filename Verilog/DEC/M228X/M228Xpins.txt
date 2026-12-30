@@ -83,12 +83,14 @@ E1       1        I0         in       !MK_DATA_SYNC
          4        I0         in       !MK_BLK_START
          5        I1         in       !MK_BLK_START
          6        O          out      MK_BLK_START
+         7        GND        pwr      GND
          8        O          out      MK_END
          9        I0         in       !MK_END
          10       I1         in       !MK_END
          11       O          out      MK_BLK_MK
          12       I0         in       !MK_BLK_MK
          13       I1         in       !MK_BLK_MK
+         14       VCC        pwr      VCC
 
 E2       1        I0         in       W1*W5
          2        I1         in       W3
@@ -96,9 +98,11 @@ E2       1        I0         in       W1*W5
          4        I3         in       !W2
          5        I4         in       !W9
          6        I5         in       W8
+         7        GND        pwr      GND
          8        O          out      !MK_BLK_MK
          11       I6         in       !W6
          12       I7         in       !W4
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       !W3
          2        I1         in       !W6
@@ -106,9 +110,11 @@ E3       1        I0         in       !W3
          4        I3         in       !W7
          5        I4         in       W8
          6        I5         in       !W9
+         7        GND        pwr      GND
          8        O          out      !MK_END
          11       I6         in       W1*W5
          12       I7         in       W2
+         14       VCC        pwr      VCC
 
 E4       1        O          out      AU1
          2        I0         in       W8
@@ -116,9 +122,14 @@ E4       1        O          out      AU1
          4        O          out      SH_ST_OUT
          5        I0         in       N$3
          6        I1         in       !TP0
+         7        GND        pwr      GND
          8        I0         in       !W5
          9        I1         in       !W1
          10       O          out      W1*W5
+         11       I0         in       ***   unused    ***
+         12       I1         in       ***   unused    ***
+         13       O          out      ***   unused    ***
+         14       VCC        pwr      VCC
 
 E5       1        CLR        in       !0_TO_STATE
          2        D          in       W7
@@ -126,12 +137,14 @@ E5       1        CLR        in       !0_TO_STATE
          4        PRE        in       +3V@R1
          5        Q          out      W6
          6        !Q         out      !W6
+         7        GND        pwr      GND
          8        !Q         out      !W7
          9        Q          out      W7
          10       PRE        in       +3V@R1
          11       CLK        in       TP1
          12       D          in       W8
          13       CLR        in       !0_TO_STATE
+         14       VCC        pwr      VCC
 
 E6       1        I0         in       !W3
          2        I1         in       !W4
@@ -139,17 +152,26 @@ E6       1        I0         in       !W3
          4        I3         in       !W7
          5        I4         in       W8
          6        I5         in       !W9
+         7        GND        pwr      GND
          8        O          out      !MK_DATA_SYNC
          11       I6         in       W1*W5
          12       I7         in       W2
+         14       VCC        pwr      VCC
 
 E7       1        I4         in       MK_BLK_START
+         2        I1         in       ***   unused    ***
+         3        I2         in       ***   unused    ***
+         4        I3         in       ***   unused    ***
+         5        I4         in       ***   unused    ***
+         6        O          out      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      N$3
          9        I2         in       SHIFT_I
          10       I1         in       ST_IDLE
          11       I6         pas      N$2
          12       I5         pas      N$1
          13       I3         in       ST_BLK_MK
+         14       VCC        pwr      VCC
 
 E8       1        CLR        in       !0_TO_W
          2        D          in       AS2
@@ -157,12 +179,14 @@ E8       1        CLR        in       !0_TO_W
          4        PRE        in       +3V@R1
          5        Q          out      W9
          6        !Q         out      !W9
+         7        GND        pwr      GND
          8        !Q         out      !W4
          9        Q          out      W4
          10       PRE        in       +3V@R1
          11       CLK        in       TP1
          12       D          in       W5
          13       CLR        in       !0_TO_STATE
+         14       VCC        pwr      VCC
 
 E9       1        I0         in       !W3
          2        I1         in       !W8
@@ -170,20 +194,26 @@ E9       1        I0         in       !W3
          4        I3         in       !W7
          5        I4         in       !W5
          6        I5         in       !W9
+         7        GND        pwr      GND
          8        O          out      !MK_BLK_START
          11       I6         in       !W4
          12       I7         in       W1
+         14       VCC        pwr      VCC
 
 E10      1        CLR        in       !0_TO_STATE
          2        D          in       ST_IDLE_IN
          3        CLK        in       SH_ST
          4        PRE        in       +3V@R3
          5        Q          out      ST_BLK_MK
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      ST_IDLE
          10       PRE        in       !0_TO_STATE
          11       CLK        in       SH_ST
          12       D          in       ST_CK
          13       CLR        in       +3V@R3
+         14       VCC        pwr      VCC
 
 E11      1        CLR        in       !0_TO_W
          2        D          in       W9
@@ -191,6 +221,14 @@ E11      1        CLR        in       !0_TO_W
          4        PRE        in       +3V@R1
          5        Q          out      W8
          6        !Q         out      !W8
+         7        GND        pwr      GND
+         8        !Q         out      ***   unused    ***
+         9        Q          out      ***   unused    ***
+         10       PRE        in       ***   unused    ***
+         11       CLK        in       ***   unused    ***
+         12       D          in       ***   unused    ***
+         13       CLR        in       ***   unused    ***
+         14       VCC        pwr      VCC
 
 E12      1        I0         in       !W3
          2        I1         in       !W8
@@ -198,20 +236,26 @@ E12      1        I0         in       !W3
          4        I3         in       !W7
          5        I4         in       !W9
          6        I5         in       W1*W5
+         7        GND        pwr      GND
          8        O          out      !MK_DATA
          11       I6         in       W4
          12       I7         in       W6
+         14       VCC        pwr      VCC
 
 E13      1        CLR        in       !0_TO_STATE
          2        D          in       ST_REV_CK
          3        CLK        in       SH_ST
          4        PRE        in       +3V@R3
          5        Q          out      DATA
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      ST_REV_CK
          10       PRE        in       +3V@R3
          11       CLK        in       SH_ST
          12       D          in       ST_BLK_MK
          13       CLR        in       !0_TO_STATE
+         14       VCC        pwr      VCC
 
 E14      1        CLR        in       !0_TO_W
          2        D          in       W3
@@ -219,12 +263,14 @@ E14      1        CLR        in       !0_TO_W
          4        PRE        in       +3V@R1
          5        Q          out      W2
          6        !Q         out      !W2
+         7        GND        pwr      GND
          8        !Q         out      !W3
          9        Q          out      W3
          10       PRE        in       +3V@R1
          11       CLK        in       TP1
          12       D          in       W4
          13       CLR        in       !0_TO_W
+         14       VCC        pwr      VCC
 
 E15      1        I0         in       BH1
          2        I1         in       W3
@@ -232,20 +278,26 @@ E15      1        I0         in       BH1
          4        I3         in       W9
          5        I4         in       W7
          6        I5         in       W1*W5
+         7        GND        pwr      GND
          8        O          out      !SYNC
          11       I6         in       !W8
          12       I7         in       !W4
+         14       VCC        pwr      VCC
 
 E16      1        CLR        in       !0_TO_STATE
          2        D          in       ST_FINAL
          3        CLK        in       SH_ST
          4        PRE        in       +3V@R3
          5        Q          out      ST_CK
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      ST_FINAL
          10       PRE        in       +3V@R3
          11       CLK        in       SH_ST
          12       D          in       DATA
          13       CLR        in       !0_TO_STATE
+         14       VCC        pwr      VCC
 
 E17      1        CLR        in       !0_TO_W
          2        D          in       W6
@@ -253,12 +305,14 @@ E17      1        CLR        in       !0_TO_W
          4        PRE        in       +3V@R1
          5        Q          out      W5
          6        !Q         out      !W5
+         7        GND        pwr      GND
          8        !Q         out      !W1
          9        Q          out      W1
          10       PRE        in       +3V@R1
          11       CLK        in       W2
          12       D          in       +3V@R1
          13       CLR        in       !0_TO_W
+         14       VCC        pwr      VCC
 
 E18      1        I0         in       W1
          2        I1         in       W4
@@ -266,21 +320,26 @@ E18      1        I0         in       W1
          4        I3         in       !W7
          5        I4         in       W8
          6        I5         in       W5
+         7        GND        pwr      GND
          8        O          out      !MK_BLK_END
          11       I6         in       W9
          12       I7         in       W9
+         14       VCC        pwr      VCC
 
 E19      1        I4         in       MK_BLK_END
          2        I5         in       MK_BLK_END
          3        I6         in       ST_FINAL
          4        I1         in       MK_BLK_START
          5        I2         in       ST_REV_CK
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      N$3
          9        I8         in       SHIFT_CK
          10       I7         in       ST_CK
          11       I10        pas      N$2
          12       I9         pas      N$1
          13       I3         in       DATA
+         14       VCC        pwr      VCC
 
 E20      1        I0         in       !MK_BLK_END
          2        I1         in       !MK_BLK_END
@@ -288,12 +347,14 @@ E20      1        I0         in       !MK_BLK_END
          4        I0         in       !MK_BLK_SYNC
          5        I1         in       !MK_BLK_SYNC
          6        O          out      MK_BLK_SYNC
+         7        GND        pwr      GND
          8        O          out      MK_DATA
          9        I0         in       !MK_DATA
          10       I1         in       !MK_DATA
          11       O          out      SYNC
          12       I0         in       !SYNC
          13       I1         in       !SYNC
+         14       VCC        pwr      VCC
 
 E21      1        I0         in       W1
          2        I1         in       W4
@@ -301,9 +362,11 @@ E21      1        I0         in       W1
          4        I3         in       !W5
          5        I4         in       W3
          6        I5         in       AU1
+         7        GND        pwr      GND
          8        O          out      !MK_BLK_SYNC
          11       I6         in       !W7
          12       I7         in       W6
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      +3V@R1
          2        2          pas      VCC
@@ -317,9 +380,15 @@ R3       1        1          pas      +3V@R3
 R4       1        1          pas      GND
          2        2          pas      +3V@R3
 
-U$5      AA2      1          io       VCC
+U$5      AA1      1          io       ***   unused    ***
+         AA2      1          io       VCC
+         AB1      1          io       ***   unused    ***
+         AB2      1          io       ***   unused    ***
+         AC1      1          io       ***   unused    ***
          AC2      1          io       GND
+         AD1      1          io       ***   unused    ***
          AD2      1          io       !MK_BLK_MK
+         AE1      1          io       ***   unused    ***
          AE2      1          io       MK_BLK_MK
          AF1      1          io       !MK_BLK_START
          AF2      1          io       MK_END
@@ -330,32 +399,48 @@ U$5      AA2      1          io       VCC
          AK1      1          io       W1*W5
          AK2      1          io       W7
          AL1      1          io       W8
+         AL2      1          io       ***   unused    ***
          AM1      1          io       SH_ST_OUT
          AM2      1          io       W6
          AN1      1          io       !TP0
          AN2      1          io       ST_IDLE
+         AP1      1          io       ***   unused    ***
          AP2      1          io       SHIFT_I
+         AR1      1          io       ***   unused    ***
          AR2      1          io       ST_BLK_MK
+         AS1      1          io       ***   unused    ***
          AS2      1          io       AS2
          AT1      1          io       GND
          AT2      1          io       W4
          AU1      1          io       AU1
          AU2      1          io       !MK_DATA
+         AV1      1          io       ***   unused    ***
          AV2      1          io       !0_TO_STATE
+         BA1      1          io       ***   unused    ***
          BA2      1          io       VCC
+         BB1      1          io       ***   unused    ***
+         BB2      1          io       ***   unused    ***
          BC1      1          io       SH_ST
          BC2      1          io       GND
+         BD1      1          io       ***   unused    ***
          BD2      1          io       ST_IDLE_IN
+         BE1      1          io       ***   unused    ***
          BE2      1          io       W3
          BF1      1          io       TP1
          BF2      1          io       W9
          BH1      1          io       BH1
          BH2      1          io       !0_TO_W
+         BJ1      1          io       ***   unused    ***
          BJ2      1          io       W1
+         BK1      1          io       ***   unused    ***
          BK2      1          io       DATA
+         BL1      1          io       ***   unused    ***
          BL2      1          io       ST_FINAL
+         BM1      1          io       ***   unused    ***
          BM2      1          io       !SYNC
+         BN1      1          io       ***   unused    ***
          BN2      1          io       SYNC
+         BP1      1          io       ***   unused    ***
          BP2      1          io       MK_DATA
          BR1      1          io       ST_CK
          BR2      1          io       SHIFT_CK
@@ -367,3 +452,4 @@ U$5      AA2      1          io       VCC
          BU2      1          io       W5
          BV1      1          io       !MK_BLK_END
          BV2      1          io       W2
+

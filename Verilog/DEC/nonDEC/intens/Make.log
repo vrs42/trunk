@@ -1,0 +1,23 @@
+~/Verilog/bin/topld.pl intens
+info: quad ne edge_con8
+warning: making omnibus/quad/ a connector
+info: pn3569 ne _npn_to5
+warning: making q13/pn3569/ a connector
+info: mps6534 ne _pnp_to5
+warning: making q14/mps6534/ a connector
+info: 2n4355 ne _pnp_to5
+warning: making q31/2n4355/ a connector
+info: intens ne m251
+warning: making s1/intens/ a connector
+warning: making w5/r_eu_/ a connector
+warning: making w8/r_eu_/ a connector
+warning: non-bypass capacitor deleted: c63
+warning: non-bypass capacitor deleted: c64
+warning: non-bypass capacitor deleted: c65
+~/Verilog/bin/smaller.pl intens.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >intensX.PLD || (rm intensX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl intensX.PLD >vv || (rm vv; exit 1)
+mv vv intens.v
+rm intensX.PLD

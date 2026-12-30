@@ -17,12 +17,14 @@ E1       1        CLR        in       A1
          4        PRE        in       D1
          5        Q          out      E1
          6        !Q         out      F1
+         7        GND        pwr      GND
          8        !Q         out      J2
          9        Q          out      H2
          10       PRE        in       F2
          11       CLK        in       D2
          12       D          in       E2
          13       CLR        in       A1
+         14       VCC        pwr      VCC
 
 E2       1        CLR        in       A1
          2        D          in       J1
@@ -30,12 +32,14 @@ E2       1        CLR        in       A1
          4        PRE        in       K1
          5        Q          out      L1
          6        !Q         out      M1
+         7        GND        pwr      GND
          8        !Q         out      R2
          9        Q          out      P2
          10       PRE        in       N2
          11       CLK        in       L2
          12       D          in       M2
          13       CLR        in       K2
+         14       VCC        pwr      VCC
 
 E3       1        CLR        in       K2
          2        D          in       P1
@@ -43,16 +47,19 @@ E3       1        CLR        in       K2
          4        PRE        in       R1
          5        Q          out      S1
          6        !Q         out      U1
+         7        GND        pwr      GND
          8        !Q         out      V1
          9        Q          out      V2
          10       PRE        in       U2
          11       CLK        in       S2
          12       D          in       T2
          13       CLR        in       K2
+         14       VCC        pwr      VCC
 
 U$4      A1       1          io       A1
          A2       1          io       VCC
          B1       1          io       B1
+         B2       1          io       ***   unused    ***
          C1       1          io       C1
          C2       1          io       GND
          D1       1          io       D1
@@ -85,3 +92,4 @@ U$4      A1       1          io       A1
          U2       1          io       U2
          V1       1          io       V1
          V2       1          io       V2
+

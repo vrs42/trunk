@@ -1,0 +1,101 @@
+~/Verilog/bin/topld.pl M8317E
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: 7412n ne dil14
+info: 74173n ne dil16
+info: ds8837n ne dil16
+info: 7411n ne dil14
+info: 74s74n ne 7474n
+info: dec8234 ne dec8235
+info: 74173n ne dil16
+info: 74s287 ne dil16
+warning: making e16/sn74287/ a connector
+info: ds8837n ne dil16
+info: 74257n ne dil16
+info: 7412n ne dil14
+info: 74257n ne dil16
+info: ds8837n ne dil16
+info: sp314n ne dil14
+info: 7400n ne dil14
+info: 74173n ne dil16
+info: 7411n ne dil14
+info: 7410n ne dil14
+info: 74s00n ne 7400n
+info: 7412n ne dil14
+info: 7404n ne dil14
+info: 7411n ne dil14
+info: 7411n ne dil14
+info: 74s288 ne dil16
+warning: making e35/sn74288/ a connector
+info: ds8837n ne dil16
+info: 7400n ne dil14
+info: 7402n ne dil14
+info: 7420n ne dil14
+info: 7412n ne dil14
+info: ds8837n ne dil16
+info: 74s04n ne 7404n
+info: 7404n ne dil14
+info: 74173n ne dil16
+info: 7400n ne dil14
+info: n8881n ne dil14
+info: n8881n ne dil14
+info: 7417n ne dil14
+info: 74173n ne dil16
+info: 74173n ne dil16
+info: 7420n ne dil14
+info: n8881n ne dil14
+info: 7417n ne dil14
+info: 7411n ne dil14
+info: 7404n ne dil14
+info: n8881n ne dil14
+info: n8881n ne dil14
+info: n8881n ne dil14
+info: 7404n ne dil14
+info: ds8837n ne dil16
+info: 7402n ne dil14
+info: 74175n ne dil16
+info: 7402n ne dil14
+info: 7437n ne dil14
+info: 7404n ne dil14
+info: 7437n ne dil14
+info: 7404n ne dil14
+info: 7400n ne dil14
+info: 7430n ne dil14
+info: 7400n ne dil14
+info: 74175n ne dil16
+info: 7437n ne dil14
+info: 74s287 ne dil16
+warning: making e76/sn74287/ a connector
+info: 7411n ne dil14
+info: 74164n ne dil14
+info: dec8234 ne dec8235
+info: 74s287 ne dil16
+warning: making e81/sn74287/ a connector
+info: spare ne dil16s
+info: 74197 ne 74ls197
+info: 8266 ne dil16
+info: spare ne dil16s
+info: 74197 ne 74ls197
+info: dm8093 ne 74125n
+info: 8266 ne dil16
+info: 7400n ne dil14
+info: spare ne dil16s
+info: spare ne dil16s
+info: 2n3009b ne _npn_to5
+warning: making q1/2n3009b/ a connector
+info: 2n3009b ne _npn_to5
+warning: making q2/2n3009b/ a connector
+info: 2n3009b ne _npn_to5
+warning: making q3/2n3009b/ a connector
+warning: making sw1/dip08s/ a connector
+warning: making sw2/dip08s/ a connector
+info: hex ne edge_con12
+warning: making u$1/hex/ a connector
+~/Verilog/bin/smaller.pl M8317E.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M8317EX.PLD || (rm M8317EX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M8317EX.PLD >vv || (rm vv; exit 1)
+mv vv M8317E.v
+rm M8317EX.PLD

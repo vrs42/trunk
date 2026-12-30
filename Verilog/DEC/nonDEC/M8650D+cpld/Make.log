@@ -1,0 +1,103 @@
+~/Verilog/bin/topld.pl M8650D+cpld
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: 30ns ne rcl_l_00_05
+warning: making dl1/30ns/ a connector
+info: sp380n ne dil14
+info: dec8271 ne dil16
+info: 7402n ne dil14
+info: 7400n ne dil14
+info: 97401 ne 7401n
+info: 7410n ne dil14
+info: 97401 ne 7401n
+info: 7404n ne dil14
+info: sp380n ne dil14
+info: n8815 ne dil14
+info: 7450n ne dil14
+info: dec8271 ne dil16
+info: sp380n ne dil14
+info: dec8271 ne dil16
+info: sp380n ne dil14
+info: dec8271 ne dil16
+info: 97401 ne 7401n
+info: sp384n ne dil14
+info: 74h00n ne 7400n
+info: sp384n ne dil14
+info: 97401 ne 7401n
+info: 7474n ne dil14
+info: 7450n ne dil14
+info: dec8251 ne dil16
+info: 7400n ne dil14
+info: 7404n ne dil14
+info: dec8251 ne dil16
+info: 7400n ne dil14
+info: 7402n ne dil14
+info: sp380n ne dil14
+info: 7402n ne dil14
+info: dec8271 ne dil16
+info: 74138n ne dil16
+info: 7427n ne dil14
+info: 74138n ne dil16
+info: 74138n ne dil16
+info: 74138n ne dil16
+info: 74138n ne dil16
+info: 7411n ne dil14
+info: 19.6608 ne mhz
+warning: making osc/19.6608/ a connector
+info: 19.6608 ne mhz
+warning: making osc1/19.6608/ a connector
+info: 10k ne g09r
+warning: making rn1/10k/ a connector
+info: conf ne sw_dip_6
+warning: making sw1/conf/ a connector
+info: omnibus ne quad
+warning: making u$2/omnibus/ a connector
+info: db9 ne amp_db_9ra
+warning: making usb/db9/ a connector
+warning: non-bypass capacitor deleted: c49
+warning: non-bypass capacitor deleted: c50
+~/Verilog/bin/smaller.pl M8650D+cpld.PLD >vv || (rm vv; exit 1)
+26 signals were removed:
+  b_pause_l: io_pause_l
+  btp3: tp3
+  cktfl_l: !cktfl
+  last_unit_l: !last_unit
+  n_t_102x: !tx_shift_l
+  n_t_10x: !tkskp
+  n_t_145x: !tx_rate
+  n_t_14x: !init_l
+  n_t_17x: !n_t_16x
+  n_t_1x: !rx_rate
+  n_t_22x: !skip_l
+  n_t_26x: !rx7
+  n_t_44x: !serial_in
+  n_t_67x: !n_t_70x
+  n_t_72x: power_ok
+  n_t_78x: !rx_last_l
+  n_t_82x: !rx_active8_l
+  n_t_87x: !rx_div8
+  not110: !is110
+  pause: !b_pause_l
+  rx_active_l: !rx_active
+  rx_div_l: !rx_div
+  rx_last: rx_last_l
+  rx_sel_l: !rx_sel
+  tp3_l: !btp3
+  tx_active: !tx_active_l
+~/Verilog/bin/smaller.pl vv >M8650D+cpldX.PLD || (rm M8650D+cpldX.PLD; exit 1)
+5 signals were removed:
+  b_pause_l: io_pause_l
+  btp3: tp3
+  init_l: !initialize
+  n_t_20x: skip_l
+  tx_rate: rx_rate
+~/Verilog/bin/cupl2v.pl M8650D+cpldX.PLD >vv || (rm vv; exit 1)
+assign{rx7.ar} = ~n3v3
+assign{rx7.d} = ~serial_in & p_pulse_l
+                | n3v3 & ~p_pulse_l
+                | rx7 & ~n3v3 & ~p_pulse_l
+assign{rx7.ck} = ~n_t_41x
+mv vv M8650D+cpld.v
+rm M8650D+cpldX.PLD

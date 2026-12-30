@@ -1,0 +1,23 @@
+~/Verilog/bin/topld.pl M960-1
+info: c_us050_025x075 ne c050_025x075
+warning: making c1/c_us050_025x075/ a connector
+info: c_us050_025x075 ne c050_025x075
+warning: making c2/c_us050_025x075/ a connector
+info: double ne edge_con4
+warning: making edge$1/double/ a connector
+info: 74h04n ne 7404n
+info: 74h04n ne 7404n
+warning: making sv1/dec40pinv/ a connector
+warning: making sv2/ma04_2/ a connector
+warning: making sv4/ma07_2/ a connector
+warning: making sv5/ma04_2/ a connector
+warning: making sv7/ma07_2/ a connector
+info: single ne edge_con2
+warning: making u$3/single/ a connector
+~/Verilog/bin/smaller.pl M960-1.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M960-1X.PLD || (rm M960-1X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M960-1X.PLD >vv || (rm vv; exit 1)
+mv vv M960-1.v
+rm M960-1X.PLD

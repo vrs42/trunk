@@ -93,23 +93,31 @@ E1       1        CLR        in       !FEED
          2        D          in       AC11
          3        CLK        in       CLOCKB
          4        PRE        in       N$26
+         5        Q          out      *** unconnected ***
          6        !Q         out      N$12
+         7        GND        pwr      GND
          8        !Q         out      N$11
+         9        Q          out      *** unconnected ***
          10       PRE        in       N$26
          11       CLK        in       CLOCKB
          12       D          in       AC10
          13       CLR        in       !FEED
+         14       VCC        pwr      VCC
 
 E2       1        CLR        in       !FEED
          2        D          in       AC8
          3        CLK        in       CLOCKB
          4        PRE        in       N$26
+         5        Q          out      *** unconnected ***
          6        !Q         out      N$9
+         7        GND        pwr      GND
          8        !Q         out      N$10
+         9        Q          out      *** unconnected ***
          10       PRE        in       N$26
          11       CLK        in       CLOCKB
          12       D          in       AC9
          13       CLR        in       !FEED
+         14       VCC        pwr      VCC
 
 E3       1        I          in       N$3
          2        O          out      PB1
@@ -117,31 +125,40 @@ E3       1        I          in       N$3
          4        O          out      PB0
          5        I          in       N$12
          6        O          out      PB7
+         7        GND        pwr      GND
          8        O          out      PB4
          9        I          in       N$9
          10       O          out      PB5
          11       I          in       N$10
          12       O          out      PB6
          13       I          in       N$11
+         14       VCC        pwr      VCC
 
 E4       1        CLR        in       !FEED
          2        D          in       AC5
          3        CLK        in       CLOCKA
          4        PRE        in       N$26
+         5        Q          out      *** unconnected ***
          6        !Q         out      N$3
+         7        GND        pwr      GND
          8        !Q         out      N$2
+         9        Q          out      *** unconnected ***
          10       PRE        in       N$26
          11       CLK        in       CLOCKA
          12       D          in       AC4
          13       CLR        in       !FEED
+         14       VCC        pwr      VCC
 
 E5       1        P$1        in       GND
          2        P$2        in       GND
          3        P$3        in       N$1
          4        P$4        in       N$1
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
          8        Q          out      MOTOR
          11       P$5        io       N$56
          13       P$6        io       N$57
+         14       VCC        pwr      VCC
 
 E6       1        I          in       !CLOCKB
          2        O          out      CLOCKA
@@ -149,23 +166,29 @@ E6       1        I          in       !CLOCKB
          4        O          out      !CLEAR
          5        I          in       N$16
          6        O          out      IOP_02
+         7        GND        pwr      GND
          8        O          out      PB3
          9        I          in       N$14
          10       O          out      PB2
          11       I          in       N$13
          12       O          out      CLOCKB
          13       I          in       !CLOCKB
+         14       VCC        pwr      VCC
 
 E7       1        CLR        in       !FEED
          2        D          in       AC7
          3        CLK        in       CLOCKA
          4        PRE        in       N$26
+         5        Q          out      *** unconnected ***
          6        !Q         out      N$14
+         7        GND        pwr      GND
          8        !Q         out      N$13
+         9        Q          out      *** unconnected ***
          10       PRE        in       N$26
          11       CLK        in       CLOCKA
          12       D          in       AC6
          13       CLR        in       !FEED
+         14       VCC        pwr      VCC
 
 E8       1        I0         in       N$7
          2        I1         in       !INITIALIZE
@@ -173,31 +196,40 @@ E8       1        I0         in       N$7
          4        I0         in       N$8
          5        I1         in       IOP1
          6        O          out      N$16
+         7        GND        pwr      GND
          8        O          out      N$7
          9        I0         in       IOP2
          10       I1         in       N$8
          11       O          out      !CLOCKB
          12       I0         in       IOP4
          13       I1         in       N$8
+         14       VCC        pwr      VCC
 
 E9       1        CLR        in       !CLEAR
          2        D          in       GND
          3        CLK        in       N$15
          4        PRE        in       !CLOCKB
+         5        Q          out      *** unconnected ***
          6        !Q         out      !PUN_ACTIVE
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      PUN_FLAG
          10       PRE        in       N$26
          11       CLK        in       !PUN_ACTIVE
          12       D          in       N$26
          13       CLR        in       !CLEAR
+         14       VCC        pwr      VCC
 
 E10      1        P$1        in       GND
          2        P$2        in       GND
          3        P$3        in       N$4
          4        P$4        in       N$4
          6        !Q         out      N$15
+         7        GND        pwr      GND
+         8        Q          out      *** unconnected ***
          11       P$5        io       N$49
          13       P$6        io       N$63
+         14       VCC        pwr      VCC
 
 E11      1        I0         in       MB3(0)
          2        I1         in       MB3(0)
@@ -205,9 +237,11 @@ E11      1        I0         in       MB3(0)
          4        I3         in       MB5(0)
          5        I4         in       MB8(0)
          6        I5         in       MB6(0)
+         7        GND        pwr      GND
          8        O          out      N$5
          11       I6         in       MB4(0)
          12       I7         in       MB4(0)
+         14       VCC        pwr      VCC
 
 E12      1        O          oc       PUN_DONE
          2        I0         in       N$15
@@ -215,23 +249,27 @@ E12      1        O          oc       PUN_DONE
          4        O          oc       PUN_DONE
          5        I0         in       N$15
          6        I1         in       N$15
+         7        GND        pwr      GND
          8        I0         in       PUN_FLAG
          9        I1         in       PUN_FLAG
          10       O          oc       !IO_IN_INT
          11       I0         in       PUN_FLAG
          12       I1         in       IOP_02
          13       O          oc       !IO_IN_SKIP
+         14       VCC        pwr      VCC
 
 E13      1        I0         in       N$53
          2        I1         in       N$41
          4        I2         in       N$41
          5        I3         in       N$41
          6        O          out      !FEED
+         7        GND        pwr      GND
          8        O          out      !SCR_ACTIVE
          9        I0         in       MOTOR
          10       I1         in       MOTOR
          12       I2         in       MOTOR
          13       I3         in       MOTOR
+         14       VCC        pwr      VCC
 
 E14      1        I0         in       DEL_PUN1
          2        I1         in       N$1
@@ -239,32 +277,40 @@ E14      1        I0         in       DEL_PUN1
          4        I0         in       !FEED
          5        I1         in       !PUN_ACTIVE
          6        O          out      N$1
+         7        GND        pwr      GND
          8        O          out      N$41
          9        I0         in       !FEED_SW
          10       I1         in       !FEED_SW
          11       O          out      N$8
          12       I0         in       N$5
          13       I1         in       N$5
+         14       VCC        pwr      VCC
 
 E15      1        P$1        in       GND
          2        P$2        in       GND
          3        P$3        in       MOTOR
          4        P$4        in       MOTOR
          6        !Q         out      N$61
+         7        GND        pwr      GND
+         8        Q          out      *** unconnected ***
          11       P$5        io       N$40
          13       P$6        io       N$59
+         14       VCC        pwr      VCC
 
 E16      1        CLR        in       MOTOR
          2        D          in       N$26
          3        CLK        in       N$61
          4        PRE        in       N$26
          5        Q          out      DEL_PUN2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
          8        !Q         out      N$4
          9        Q          out      N$53
          10       PRE        in       N$15
          11       CLK        in       SYNC_PUN0
          12       D          in       N$54
          13       CLR        in       N$26
+         14       VCC        pwr      VCC
 
 Q1       1        E          pas      N$36
          2        B          pas      N$19
@@ -320,7 +366,11 @@ R14      1        1          pas      SYNC_BIAS
 R15      1        1          pas      !FEED_SW
          2        2          pas      VCC
 
-U$2      AA2      1          io       VCC
+U$2      AA1      1          io       ***   unused    ***
+         AA2      1          io       VCC
+         AB1      1          io       ***   unused    ***
+         AB2      1          io       ***   unused    ***
+         AC1      1          io       ***   unused    ***
          AC2      1          io       GND
          AD1      1          io       AC10
          AD2      1          io       AC11
@@ -350,8 +400,13 @@ U$2      AA2      1          io       VCC
          AT2      1          io       !FEED_SW
          AU1      1          io       DEL_PUN1
          AU2      1          io       !PUN_ACTIVE
+         AV1      1          io       ***   unused    ***
          AV2      1          io       SYNC_PUN
+         BA1      1          io       ***   unused    ***
          BA2      1          io       VCC
+         BB1      1          io       ***   unused    ***
+         BB2      1          io       ***   unused    ***
+         BC1      1          io       ***   unused    ***
          BC2      1          io       GND
          BD1      1          io       MB4(0)
          BD2      1          io       MB5(0)
@@ -359,14 +414,28 @@ U$2      AA2      1          io       VCC
          BE2      1          io       MB7(1)
          BF1      1          io       MB8(0)
          BF2      1          io       MB3(0)
+         BH1      1          io       ***   unused    ***
          BH2      1          io       PUN_DONE
+         BJ1      1          io       ***   unused    ***
          BJ2      1          io       4.5MS
          BK1      1          io       !SCR_ACTIVE
+         BK2      1          io       ***   unused    ***
          BL1      1          io       DEL_PUN2
+         BL2      1          io       ***   unused    ***
          BM1      1          io       4_SEC
+         BM2      1          io       ***   unused    ***
+         BN1      1          io       ***   unused    ***
          BN2      1          io       !IO_IN_SKIP
+         BP1      1          io       ***   unused    ***
+         BP2      1          io       ***   unused    ***
+         BR1      1          io       ***   unused    ***
+         BR2      1          io       ***   unused    ***
+         BS1      1          io       ***   unused    ***
          BS2      1          io       !IO_IN_INT
          BT1      1          io       GND
+         BT2      1          io       ***   unused    ***
          BU1      1          io       !FEED
          BU2      1          io       SYNC_BIAS
          BV1      1          io       SYNC_PUN0
+         BV2      1          io       ***   unused    ***
+

@@ -1,0 +1,274 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M220/M220pal.sch
+
+Part     Pad      Pin        Dir      Net
+
+C1       1        1          pas      VCC
+         2        2          pas      GND
+
+C1P      +        +          pas      VCC
+         -        -          pas      GND
+
+C2       1        1          pas      VCC
+         2        2          pas      GND
+
+C2P      +        +          pas      VCC
+         -        -          pas      GND
+
+C3       1        1          pas      VCC
+         2        2          pas      GND
+
+C3P      +        +          pas      VCC
+         -        -          pas      GND
+
+C4       1        1          pas      VCC
+         2        2          pas      GND
+
+C4P      +        +          pas      VCC
+         -        -          pas      GND
+
+C5       1        1          pas      VCC
+         2        2          pas      GND
+
+C6       1        1          pas      VCC
+         2        2          pas      GND
+
+C7       1        1          pas      VCC
+         2        2          pas      GND
+
+C8       1        1          pas      VCC
+         2        2          pas      GND
+
+E1       1        CLK/I0     in       N$3
+         2        I0         in       MB2_L
+         3        I1         in       AND
+         4        I2         in       SHIFT_R2
+         5        I3         in       ADDER0
+         6        I4         in       ADDER2
+         7        I5         in       NO_SHIFT
+         8        I6         in       SHIFT_R1
+         9        I7         in       ADDER1
+         10       I8         in       SHIFT_L1
+         11       I9         in       ADDER3
+         13       I10        in       ADDER4
+         14       O0         io       SHIFT_L2
+         15       O1         io       BB2
+         16       O2         io       TT_SHIFT
+         17       O3         io       AJ1
+         18       O4         io       AJ1
+         19       O5         io       MB2_L
+         20       O6         io       MB2_H
+         21       O7         io       AK2
+         22       O8         io       MB3_L
+         23       O9         io       MB3_H
+
+E2       1        CLK/I0     in       N$4
+         2        I0         in       MB3_L
+         3        I1         in       AND
+         4        I2         in       SHIFT_R2
+         5        I3         in       ADDER1
+         6        I4         in       NO_SHIFT
+         7        I5         in       ADDER3
+         8        I6         in       ADDER4
+         9        I7         in       SHIFT_L1
+         10       I8         in       SHIFT_R1
+         11       I9         in       ADDER2
+         13       I10        in       ADDER5
+         14       O0         io       SHIFT_L2
+         15       O1         io       ADDER3
+         16       O2         io       TT_SHIFT
+         17       O3         io       AK2
+         18       O4         io       AJ1
+         19       O5         io       AC2_L
+         20       O6         io       AC2_H
+         21       O7         io       AK2
+         22       O8         io       AC3_L
+         23       O9         io       AC3_H
+
+E3       1        I0         in       MB3_H
+         2        I1         in       MB3_H
+         4        I2         in       MB3_H
+         5        I3         in       MB3_H
+         6        O          out      AS1
+         8        O          out      AS2
+         9        I0         in       MB3_L
+         10       I1         in       MB3_L
+         12       I2         in       MB3_L
+         13       I3         in       MB3_L
+
+E4       1        I0         in       MB2_H
+         2        I1         in       MB2_H
+         4        I2         in       MB2_H
+         5        I3         in       MB2_H
+         6        O          out      AU2
+         8        O          out      AT2
+         9        I0         in       MB2_L
+         10       I1         in       MB2_L
+         12       I2         in       MB2_L
+         13       I3         in       MB2_L
+
+E5       1        CLK/I0     in       N$2
+         2        I0         in       MQ3_H
+         3        I1         in       MQ_ENABL
+         4        I2         in       AC_ENABL
+         5        I3         in       AC3_H
+         6        I4         in       !AC_ENABL
+         7        I5         in       AC3_L
+         8        I6         in       DATA3
+         9        I7         in       DATA_ENABL
+         10       I8         in       SR3
+         11       I9         in       SR_ENABL
+         13       I10        in       SC3
+         14       O0         io       SC_ENABL
+         15       O1         io       IO_ENABL
+         16       O2         io       IO3
+         17       O3         io       A1P
+         18       O4         io       AJ1
+         19       O5         io       PC2_L
+         20       O6         io       PC2_H
+         21       O7         io       AK2
+         22       O8         io       PC3_L
+         23       O9         io       PC3_H
+
+E6       1        CLK/I0     in       N$1
+         2        I0         in       MQ2_H
+         3        I1         in       MQ_ENABL
+         4        I2         in       AC_ENABL
+         5        I3         in       AC2_H
+         6        I4         in       !AC_ENABL
+         7        I5         in       AC2_L
+         8        I6         in       DATA2
+         9        I7         in       DATA_ENABL
+         10       I8         in       SR2
+         11       I9         in       SR_ENABL
+         13       I10        in       SC2
+         14       O0         io       SC_ENABL
+         15       O1         io       IO_ENABL
+         16       O2         io       IO2
+         17       O3         io       A2
+         18       O4         io       AJ1
+         19       O5         io       MA2_L
+         20       O6         io       MA2_H
+         21       O7         io       AK2
+         22       O8         io       MA3_L
+         23       O9         io       MA3_H
+
+E7       1        CLK/I0     in       MEM2
+         2        I0         in       MEM_ENABL
+         3        I1         in       MA2_H
+         4        I2         in       MA_ENABL
+         5        I3         in       PC2_H
+         6        I4         in       PC_ENABL
+         7        I5         in       DA_ENABL
+         8        I6         in       DA2
+         9        I7         in       GND
+         10       I8         in       GND
+         11       I9         in       GND
+         13       I10        in       GND
+         14       O0         io       B2
+         15       O1         io       GND
+         20       O6         io       A1P
+         21       O7         io       BE2
+         22       O8         io       A1
+
+E8       1        CLK/I0     in       BV2
+         2        I0         in       BV1
+         3        I1         in       MA3_H
+         4        I2         in       BR2
+         5        I3         in       PC3_H
+         6        I4         in       PC_ENABL
+         7        I5         in       DA_ENABL
+         8        I6         in       BU1
+         9        I7         in       A1
+         10       I8         in       A2
+         11       I9         in       B1
+         13       I10        in       B2
+         14       O0         io       B1
+         15       O1         io       C0
+         16       O2         io       ADDER3
+         17       O3         io       ADDER2
+         19       O5         io       C2
+         20       O6         io       +3V
+         21       O7         io       AB2
+         22       O8         io       TT_SHIFT
+
+R1       1        1          pas      MEM2
+         2        2          pas      VCC
+
+R2       1        1          pas      +3V
+         2        2          pas      VCC
+
+R3       1        1          pas      BV2
+         2        2          pas      VCC
+
+U$1      AA1      1          io       AND
+         AA2      1          io       VCC
+         AB1      1          io       ADDER0
+         AB2      1          io       AB2
+         AC1      1          io       ADDER1
+         AC2      1          io       GND
+         AD1      1          io       SHIFT_R2
+         AD2      1          io       SHIFT_R1
+         AE1      1          io       NO_SHIFT
+         AE2      1          io       ADDER2
+         AF1      1          io       ADDER3
+         AF2      1          io       SHIFT_L1
+         AH1      1          io       SHIFT_L2
+         AH2      1          io       ADDER4
+         AJ1      1          io       AJ1
+         AJ2      1          io       ADDER5
+         AK1      1          io       N$1
+         AK2      1          io       AK2
+         AL1      1          io       MA3_L
+         AL2      1          io       MA3_H
+         AM1      1          io       MA2_L
+         AM2      1          io       MA2_H
+         AN1      1          io       PC3_H
+         AN2      1          io       N$2
+         AP1      1          io       PC2_H
+         AP2      1          io       PC3_L
+         AR1      1          io       N$3
+         AR2      1          io       PC2_L
+         AS1      1          io       AS1
+         AS2      1          io       AS2
+         AT1      1          io       GND
+         AT2      1          io       AT2
+         AU1      1          io       N$4
+         AU2      1          io       AU2
+         AV1      1          io       AC3_H
+         AV2      1          io       AC3_L
+         BA1      1          io       AC2_H
+         BA2      1          io       VCC
+         BB1      1          io       AC2_L
+         BB2      1          io       BB2
+         BC1      1          io       SR_ENABL
+         BC2      1          io       GND
+         BD1      1          io       SC2
+         BD2      1          io       SR3
+         BE1      1          io       SR2
+         BE2      1          io       BE2
+         BF1      1          io       MQ_ENABL
+         BF2      1          io       SC_ENABL
+         BH1      1          io       MQ2_H
+         BH2      1          io       AC_ENABL
+         BJ1      1          io       C0
+         BJ2      1          io       !AC_ENABL
+         BK1      1          io       IO2
+         BK2      1          io       C2
+         BL1      1          io       DATA_ENABL
+         BL2      1          io       IO_ENABL
+         BM1      1          io       IO3
+         BM2      1          io       DATA2
+         BN1      1          io       SC3
+         BN2      1          io       MQ3_H
+         BP1      1          io       MA_ENABL
+         BP2      1          io       DATA3
+         BR1      1          io       MEM2
+         BR2      1          io       BR2
+         BS1      1          io       DA2
+         BS2      1          io       PC_ENABL
+         BT1      1          io       GND
+         BT2      1          io       DA_ENABL
+         BU1      1          io       BU1
+         BU2      1          io       MEM_ENABL
+         BV1      1          io       BV1
+         BV2      1          io       BV2

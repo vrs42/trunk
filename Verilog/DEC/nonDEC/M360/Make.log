@@ -1,0 +1,35 @@
+~/Verilog/bin/topld.pl M360
+info: d664 ne 1n4148do35_10
+warning: making d1/d664/ a connector
+info: d664 ne 1n4148do35_10
+warning: making d2/d664/ a connector
+info: d664 ne 1n4148do35_10
+warning: making d3/d664/ a connector
+info: d664 ne 1n4148do35_10
+warning: making d4/d664/ a connector
+info: d664 ne 1n4148do35_10
+warning: making d5/d664/ a connector
+info: d664 ne 1n4148do35_10
+warning: making d6/d664/ a connector
+info: 74121n ne dil14
+warning: making e2/sn74121/ a connector
+info: 74121n ne dil14
+warning: making e3/sn74121/ a connector
+info: 2n3009 ne 2n2405
+warning: making q1/2n3009/ a connector
+info: 2n3009 ne 2n2405
+warning: making q2/2n3009/ a connector
+info: 10k ne trim_us_ptspin
+warning: making r3/10k/ a connector
+info: edge_1 ne edge_con1
+warning: making u$3/edge_1/ a connector
+warning: non-bypass capacitor deleted: c5
+warning: non-bypass capacitor deleted: c6
+warning: non-bypass capacitor deleted: c7
+~/Verilog/bin/smaller.pl M360.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M360X.PLD || (rm M360X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M360X.PLD >vv || (rm vv; exit 1)
+mv vv M360.v
+rm M360X.PLD

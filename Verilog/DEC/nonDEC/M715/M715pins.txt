@@ -1,0 +1,274 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M715/M715.sch
+
+Part     Pad      Pin        Dir      Net
+
+C1       +        +          pas      N$37
+         -        -          pas      N$36
+
+C2       +        +          pas      N$40
+         -        -          pas      N$39
+
+C3       1        1          pas      N$43
+         2        2          pas      GND
+
+C4       1        1          pas      N$16
+         2        2          pas      GND
+
+C5       1        1          pas      N$19
+         2        2          pas      GND
+
+C6       1        1          pas      N$18
+         2        2          pas      GND
+
+C7       1        1          pas      N$13
+         2        2          pas      GND
+
+C8       +        +          pas      N$28
+         -        -          pas      TP-AV
+
+C9       +        +          pas      N$32
+         -        -          pas      N$31
+
+C10      +        +          pas      N$24
+         -        -          pas      GND
+
+C11      +        +          pas      2.8V
+         -        -          pas      GND
+
+C12      1        1          pas      VCC
+         2        2          pas      GND
+
+C13      1        1          pas      VCC
+         2        2          pas      GND
+
+C14      1        1          pas      VCC
+         2        2          pas      GND
+
+C15      1        1          pas      VCC
+         2        2          pas      GND
+
+C16      1        1          pas      VCC
+         2        2          pas      GND
+
+C17      1        1          pas      VCC
+         2        2          pas      GND
+
+C18      1        1          pas      N$17
+         2        2          pas      GND
+
+C19      1        1          pas      VCC
+         2        2          pas      GND
+
+C20      +        +          pas      GND
+         -        -          pas      -15V
+
+D1       A        A          pas      N$37
+         C        C          pas      N$35
+
+D2       A        A          pas      N$40
+         C        C          pas      N$38
+
+D3       A        A          pas      GND
+         C        C          pas      N$33
+
+D4       A        A          pas      N$33
+         C        C          pas      TP-AV
+
+D5       A        A          pas      GND
+         C        C          pas      N$31
+
+D6       A        A          pas      2.8V
+         C        C          pas      N$20
+
+D7       A        A          pas      N$20
+         C        C          pas      N$21
+
+D8       A        A          pas      N$21
+         C        C          pas      N$22
+
+D9       A        A          pas      N$22
+         C        C          pas      GND
+
+E1       1        I0         in       N$2
+         2        I1         in       STOP_DELAY
+         3        O          out      N$6
+         11       O          out      SHIFT
+         12       I0         in       !SHIFT
+         13       I1         in       N$3
+
+E2       1        P$1        in       GND
+         2        P$2        in       GND
+         3        P$3        in       !ENABLE
+         4        P$4        in       !ENABLE
+         6        !Q         out      STOP_DELAY
+         11       P$5        io       N$36
+         13       P$6        io       N$35
+
+E3       1        I0         in       N$4
+         2        I1         in       N$9
+         3        O          out      !SHIFT
+         4        I0         in       N$19
+         5        I1         in       N$10
+         6        O          out      !CLK
+         8        O          out      N$12
+         9        I0         in       N$10
+         10       I1         in       N$18
+         11       O          out      N$11
+         12       I0         in       N$13
+         13       I1         in       N$12
+
+E4       1        I          in       N$11
+         2        O          out      N$4
+         3        I          in       N$12
+         4        O          out      N$14
+         5        I          in       N$16
+         6        O          out      CLOCK_1
+         8        O          out      N$10
+         9        I          in       TP-AV
+         10       O          out      N$29
+         11       I          in       N$9
+         12       O          out      N$9
+         13       I          in       !ENABLE
+
+E5       1        P$1        in       N$9
+         2        P$2        in       N$9
+         3        P$3        in       2.8V
+         4        P$4        in       2.8V
+         6        !Q         out      N$41
+         8        Q          out      N$42
+         11       P$5        io       N$39
+         13       P$6        io       N$38
+
+E6       1        I0         in       N$3
+         2        I1         in       N$2
+         3        O          out      N$1
+         4        I0         in       N$1
+         5        I1         in       !RUN
+         6        O          out      N$2
+         8        O          out      STOP_COMPLETE
+         9        I0         in       !FEED_SW
+         10       I1         in       N$6
+         11       O          out      N$3
+         12       I0         in       N$41
+         13       I1         in       N$43
+
+E7       4        O          out      TP-BM
+         5        I0         in       N$8
+         6        I1         in       N$5
+         8        I0         in       !CLK
+         9        I1         in       MOTOR_ON_CH
+         10       O          out      N$8
+         11       I0         in       TP-BM
+         12       I1         in       STROBE
+         13       O          out      N$5
+
+Q1       1        E          pas      2.8V
+         2        B          pas      N$32
+         3        C          pas      N$33
+
+Q2       1        E          pas      2.8V
+         2        B          pas      N$28
+         3        C          pas      N$27
+
+Q3       1        E          pas      N$27
+         2        B          pas      N$30
+         3        C          pas      N$31
+
+Q4       1        E          pas      TP-AV
+         2        B          pas      N$33
+         3        C          pas      -15V
+
+Q5       1        E          pas      N$26
+         2        B          pas      N$24
+         3        C          pas      -15V
+
+Q6       1        E          pas      2.8V
+         2        B          pas      N$7
+         3        C          pas      N$23
+
+Q7       1        E          pas      GND
+         2        B          pas      N$17
+         3        C          pas      !INH_STROBE
+
+R1       1        1          pas      VCC
+         2        2          pas      N$37
+
+R2       1        1          pas      VCC
+         2        2          pas      N$40
+
+R3       1        1          pas      N$42
+         2        2          pas      N$43
+
+R4       1        1          pas      TP-AV
+         2        2          pas      N$19
+
+R5       1        1          pas      TP-AV
+         2        2          pas      N$18
+
+R6       1        1          pas      !CLK
+         2        2          pas      N$16
+
+R7       1        1          pas      N$14
+         2        2          pas      N$13
+
+R8       1        1          pas      -15V
+         2        2          pas      N$33
+
+R10      1        1          pas      N$26
+         2        2          pas      N$32
+
+R11      1        1          pas      N$26
+         2        2          pas      N$28
+
+R12      1        1          pas      -15V
+         2        2          pas      N$31
+
+R13      1        1          pas      N$29
+         2        2          pas      N$30
+
+R14      1        1          pas      N$24
+         2        2          pas      2.8V
+
+R15      1        1          pas      N$24
+         2        2          pas      N$23
+
+R16      1        1          pas      N$9
+         2        2          pas      N$7
+
+R17      1        1          pas      2.8V
+         2        2          pas      VCC
+
+R19      A        A          pas      -15V
+         E        E          pas      GND
+         S        S          pas      N$15
+
+R20      1        1          pas      TP-BM
+         2        2          pas      N$17
+
+R21      1        1          pas      GND
+         2        2          pas      N$17
+
+R22      1        1          pas      !INH_STROBE
+         2        2          pas      VCC
+
+R23      1        1          pas      N$15
+         2        2          pas      N$24
+
+U$1      AA2      1          io       VCC
+         AC2      1          io       GND
+         AK2      1          io       !ENABLE
+         AM2      1          io       STOP_DELAY
+         AP2      1          io       !CLK
+         AS2      1          io       SHIFT
+         AT2      1          io       !SHIFT
+         AU2      1          io       CLOCK_1
+         AV2      1          io       TP-AV
+         BB2      1          io       -15V
+         BC2      1          io       GND
+         BM1      1          io       TP-BM
+         BN2      1          io       MOTOR_ON_CH
+         BP2      1          io       !FEED_SW
+         BR2      1          io       STOP_COMPLETE
+         BS2      1          io       !RUN
+         BU2      1          io       STROBE
+         BV2      1          io       !INH_STROBE

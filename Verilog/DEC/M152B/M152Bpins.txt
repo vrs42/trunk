@@ -37,99 +37,119 @@ E1       1        I0         in       N$21
          4        I2         in       N$25
          5        I3         in       N$26
          6        O          out      N$11
+         7        GND        pwr      GND
          8        O          out      N$12
          9        I0         in       N$21
          10       I1         in       N$23
          12       I2         in       N$25
          13       I3         in       N$27
+         14       VCC        pwr      VCC
 
 E2       1        I0         in       N$21
          2        I1         in       N$24
          4        I2         in       N$26
          5        I3         in       N$23
          6        O          out      N$9
+         7        GND        pwr      GND
          8        O          out      N$10
          9        I0         in       N$21
          10       I1         in       N$23
          12       I2         in       N$24
          13       I3         in       N$27
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       N$22
          2        I1         in       N$21
          4        I2         in       N$25
          5        I3         in       N$26
          6        O          out      N$7
+         7        GND        pwr      GND
          8        O          out      N$8
          9        I0         in       N$21
          10       I1         in       N$22
          12       I2         in       N$25
          13       I3         in       N$27
+         14       VCC        pwr      VCC
 
 E4       1        I0         in       N$24
          2        I1         in       N$26
          4        I2         in       N$22
          5        I3         in       N$21
          6        O          out      N$5
+         7        GND        pwr      GND
          8        O          out      N$6
          9        I0         in       N$21
          10       I1         in       N$22
          12       I2         in       N$24
          13       I3         in       N$27
+         14       VCC        pwr      VCC
 
 E5       1        I0         in       N$28
          2        I1         in       N$30
          4        I2         in       N$31
          5        I3         in       N$33
          6        O          out      N$17
+         7        GND        pwr      GND
          8        O          out      N$18
          9        I0         in       N$28
          10       I1         in       N$30
          12       I2         in       N$31
          13       I3         in       N$34
+         14       VCC        pwr      VCC
 
 E6       1        I0         in       N$35
          2        I1         in       N$30
          4        I2         in       N$28
          5        I3         in       N$33
          6        O          out      N$16
+         7        GND        pwr      GND
          8        O          out      N$19
          9        I0         in       N$28
          10       I1         in       N$30
          12       I2         in       N$35
          13       I3         in       N$34
+         14       VCC        pwr      VCC
 
 E7       1        I0         in       N$28
          2        I1         in       N$33
          4        I2         in       N$31
          5        I3         in       N$29
          6        O          out      N$15
+         7        GND        pwr      GND
          8        O          out      N$20
          9        I0         in       N$28
          10       I1         in       N$29
          12       I2         in       N$31
          13       I3         in       N$34
+         14       VCC        pwr      VCC
 
 E8       1        I0         in       N$35
          2        I1         in       N$29
          4        I2         in       N$28
          5        I3         in       N$33
          6        O          out      N$13
+         7        GND        pwr      GND
          8        O          out      N$14
          9        I0         in       N$28
          10       I1         in       N$29
          12       I2         in       N$35
          13       I3         in       N$34
+         14       VCC        pwr      VCC
 
 E9       1        I0         in       N$2
          2        I1         in       N$2
+         3        NC         pas      ***   unused    ***
          4        I2         in       N$2
          5        I3         in       N$4
          6        O          out      N$28
+         7        GND        pwr      GND
          8        O          out      N$21
          9        I0         in       N$1
          10       I1         in       N$1
+         11       NC         pas      ***   unused    ***
          12       I2         in       N$3
          13       I3         in       N$1
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      N$1
          2        2          pas      VCC
@@ -146,6 +166,7 @@ R4       1        1          pas      GND
 U$1      A1       1          io       N$26
          A2       1          io       VCC
          B1       1          io       N$27
+         B2       1          io       ***   unused    ***
          C1       1          io       N$24
          C2       1          io       GND
          D1       1          io       N$25
@@ -153,6 +174,7 @@ U$1      A1       1          io       N$26
          E1       1          io       N$22
          E2       1          io       N$12
          F1       1          io       N$23
+         F2       1          io       ***   unused    ***
          H1       1          io       N$34
          H2       1          io       N$30
          J1       1          io       N$31
@@ -173,6 +195,8 @@ U$1      A1       1          io       N$26
          S2       1          io       N$13
          T1       1          io       GND
          T2       1          io       N$33
+         U1       1          io       ***   unused    ***
          U2       1          io       N$35
          V1       1          io       N$29
          V2       1          io       N$4
+

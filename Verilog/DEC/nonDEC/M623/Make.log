@@ -1,0 +1,61 @@
+~/Verilog/bin/topld.pl M623
+info: \!n3606 ne 1n4148do35_10
+warning: making d1/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d10/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d11/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d12/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d2/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d3/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d4/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d5/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d6/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d7/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d8/\!n3606/ a connector
+info: \!n3606 ne 1n4148do35_10
+warning: making d9/\!n3606/ a connector
+info: 7402n ne dil14
+info: 7402n ne dil14
+info: 7402n ne dil14
+info: 2n3009b ne _npn_to39_ebc
+warning: making q1/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q10/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q11/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q12/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q2/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q3/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q4/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q5/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q6/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q7/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q8/2n3009b/ a connector
+info: 2n3009b ne _npn_to39_ebc
+warning: making q9/2n3009b/ a connector
+info: single ne edge_con2
+warning: making u$4/single/ a connector
+~/Verilog/bin/smaller.pl M623.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M623X.PLD || (rm M623X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M623X.PLD >vv || (rm vv; exit 1)
+mv vv M623.v
+rm M623X.PLD

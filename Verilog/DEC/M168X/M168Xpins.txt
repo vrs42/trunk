@@ -12,12 +12,13 @@ C3       1        1          pas      VCC
          2        2          pas      GND
 
 E1       1        B3         in       H2
-         2        A&lt       B_I      in
+         2        A<B_I      in       C1
          3        A=B_I      in       B1
-         4        A&gt       B_I      in
-         5        A&gt       B_O      out
+         4        A>B_I      in       A1
+         5        A>B_O      out      N$34
          6        A=B_O      out      N$32
-         7        A&lt       B_O      out
+         7        A<B_O      out      N$33
+         8        GND        pwr      GND
          9        B0         in       D2
          10       A0         in       D1
          11       B1         in       E2
@@ -25,14 +26,16 @@ E1       1        B3         in       H2
          13       A2         in       F1
          14       B2         in       F2
          15       A3         in       H1
+         16       VCC        pwr      VCC
 
 E2       1        B3         in       M2
-         2        A&lt       B_I      in
+         2        A<B_I      in       N$33
          3        A=B_I      in       N$32
-         4        A&gt       B_I      in
-         5        A&gt       B_O      out
+         4        A>B_I      in       N$34
+         5        A>B_O      out      N$48
          6        A=B_O      out      N$46
-         7        A&lt       B_O      out
+         7        A<B_O      out      N$47
+         8        GND        pwr      GND
          9        B0         in       J2
          10       A0         in       J1
          11       B1         in       K2
@@ -40,14 +43,16 @@ E2       1        B3         in       M2
          13       A2         in       L1
          14       B2         in       L2
          15       A3         in       M1
+         16       VCC        pwr      VCC
 
 E3       1        B3         in       S2
-         2        A&lt       B_I      in
+         2        A<B_I      in       N$47
          3        A=B_I      in       N$46
-         4        A&gt       B_I      in
-         5        A&gt       B_O      out
+         4        A>B_I      in       N$48
+         5        A>B_O      out      T2
          6        A=B_O      out      U2
-         7        A&lt       B_O      out
+         7        A<B_O      out      V2
+         8        GND        pwr      GND
          9        B0         in       N2
          10       A0         in       N1
          11       B1         in       P2
@@ -55,10 +60,12 @@ E3       1        B3         in       S2
          13       A2         in       R1
          14       B2         in       R2
          15       A3         in       S1
+         16       VCC        pwr      VCC
 
 U$1      A1       1          io       A1
          A2       1          io       VCC
          B1       1          io       B1
+         B2       1          io       ***   unused    ***
          C1       1          io       C1
          C2       1          io       GND
          D1       1          io       D1
@@ -85,6 +92,10 @@ U$1      A1       1          io       A1
          R2       1          io       R2
          S1       1          io       S1
          S2       1          io       S2
+         T1       1          io       ***   unused    ***
          T2       1          io       T2
+         U1       1          io       ***   unused    ***
          U2       1          io       U2
+         V1       1          io       ***   unused    ***
          V2       1          io       V2
+

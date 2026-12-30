@@ -396,7 +396,7 @@ assign n_t_8x = ~en1 & ~en2 & pc01_l
                  | ~en1 & en2 & md01_l
                  | en1 & ~en2 & mq01_l
                  | en1 & en2 & ma01_l;
-// e10: sn7487 
+// e10: sn74h87 
 assign b02_l = data_t & ~data_f
                 | ~data_t & data_f & data02
                 | ~data_t & ~data_f & ~data02;
@@ -660,7 +660,7 @@ assign n_t_37x = ~en1 & ~en2 & pc05_l
                   | ~en1 & en2 & md05_l
                   | en1 & ~en2 & mq05_l
                   | en1 & en2 & ma05_l;
-// e31: sn7487 
+// e31: sn74h87 
 assign b04_l = data_t & ~data_f
                 | ~data_t & data_f & data04
                 | ~data_t & ~data_f & ~data04;
@@ -1007,7 +1007,7 @@ assign a11_l = ~(~n_t_43x & ~en0);
 assign a10_l = ~(~n_t_42x & ~en0);
 assign a08_l = ~(~n_t_10x & ~en0);
 assign a09_l = ~(~n_t_40x & ~en0);
-// e57: sn7487 
+// e57: sn74h87 
 assign b08_l = data_t & ~data_f
                 | ~data_t & data_f & data08
                 | ~data_t & ~data_f & ~data08;

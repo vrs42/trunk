@@ -1,0 +1,31 @@
+~/Verilog/bin/topld.pl M785-3116
+info: 7438n ne dil14
+info: 7438n ne dil14
+info: 7400n ne dil14
+info: 74hct02n ne 7402n
+info: tl3116 ne lt1016cn
+warning: making ic10/tl3116/ a connector
+info: 74hct02n ne 7402n
+info: tl3116 ne lt1016cn
+warning: making ic3/tl3116/ a connector
+info: tl3116 ne lt1016cn
+warning: making ic4/tl3116/ a connector
+info: tl3116 ne lt1016cn
+warning: making ic5/tl3116/ a connector
+info: tl3116 ne lt1016cn
+warning: making ic6/tl3116/ a connector
+info: tl3116 ne lt1016cn
+warning: making ic7/tl3116/ a connector
+info: tl3116 ne lt1016cn
+warning: making ic8/tl3116/ a connector
+info: tl3116 ne lt1016cn
+warning: making ic9/tl3116/ a connector
+info: single ne edge_con2
+warning: making u$1/single/ a connector
+~/Verilog/bin/smaller.pl M785-3116.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M785-3116X.PLD || (rm M785-3116X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M785-3116X.PLD >vv || (rm vv; exit 1)
+mv vv M785-3116.v
+rm M785-3116X.PLD

@@ -194,7 +194,6 @@ node go_l;
 node header_c_l;
 node header_d_l;
 node header_e_l;
-node in;
 node inc_brk_cntr_l;
 node inc_cntrs;
 node inc_cntrs_l;
@@ -675,7 +674,7 @@ set_sector_seek_l = !(header_c & n16th_bit);
 set_header_e_l = !(b_wrt_clk & wrt_sync_bit);
 wrt_clk_data = !(wrt_clk_l & data_out_pl_l);
 
-/* e28: sn7452 */
+/* e28: sn74h52 */
 crc_data = data_in & data_state
          # data_state & rk_data11 & write
          # header_c & data_in

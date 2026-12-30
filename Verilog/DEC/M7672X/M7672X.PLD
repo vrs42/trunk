@@ -81,6 +81,7 @@ pin = bu1;
 pin = bu2;
 pin = bv1;
 pin = n15v;
+pin = n_t_11x;
 pin = n_t_12x;
 pin = n_t_16x;
 pin = n_t_1x;
@@ -92,7 +93,6 @@ node gdollar_0;
 /* Internal nodes */
 $IFNDEF OPTIMIZE
 node n_t_10x;
-node n_t_11x;
 node n_t_4x;
 node n_t_9x;
 $ENDIF
@@ -132,28 +132,6 @@ $ENDIF
 /* c15: cpol_use */
 
 /* c16: cpol_use */
-
-/* e1: sn74821 */
-ap2.d = !n_t_1x;
-ap2.ck = n_t_11x;
-an2.d = !ak1;
-an2.ck = n_t_11x;
-am2.d = !n_t_2x;
-am2.ck = n_t_11x;
-al2.d = !al1;
-al2.ck = n_t_11x;
-ak2.d = !am1;
-ak2.ck = n_t_11x;
-ad2.d = !av2;
-ad2.ck = n_t_11x;
-ae2.d = !au2;
-ae2.ck = n_t_11x;
-af2.d = !at2;
-af2.ck = n_t_11x;
-ah2.d = !as2;
-ah2.ck = n_t_11x;
-aj2.d = !ar2;
-aj2.ck = n_t_11x;
 
 /* e2: sn7401 */
 /* n_t_3x = !(bf1 & an2); */

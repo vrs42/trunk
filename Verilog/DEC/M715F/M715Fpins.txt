@@ -96,17 +96,28 @@ D9       A        A          pas      N$22
 E1       1        I0         in       N$2
          2        I1         in       STOP_DELAY
          3        O          out      N$6
+         4        I0         in       ***   unused    ***
+         5        I1         in       ***   unused    ***
+         6        O          out      ***   unused    ***
+         7        GND        pwr      GND
+         8        O          out      ***   unused    ***
+         9        I0         in       ***   unused    ***
+         10       I1         in       ***   unused    ***
          11       O          out      SHIFT
          12       I0         in       !SHIFT
          13       I1         in       N$3
+         14       VCC        pwr      VCC
 
 E2       1        P$1        in       GND
          2        P$2        in       GND
          3        P$3        in       !ENABLE
          4        P$4        in       !ENABLE
          6        !Q         out      STOP_DELAY
+         7        GND        pwr      GND
+         8        Q          out      *** unconnected ***
          11       P$5        io       N$36
          13       P$6        io       N$35
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       N$4
          2        I1         in       N$9
@@ -114,12 +125,14 @@ E3       1        I0         in       N$4
          4        I0         in       N$19
          5        I1         in       N$10
          6        O          out      !CLK
+         7        GND        pwr      GND
          8        O          out      N$12
          9        I0         in       N$10
          10       I1         in       N$18
          11       O          out      N$11
          12       I0         in       N$12
          13       I1         in       N$13
+         14       VCC        pwr      VCC
 
 E4       1        I          in       N$11
          2        O          out      N$4
@@ -127,21 +140,25 @@ E4       1        I          in       N$11
          4        O          out      N$14
          5        I          in       N$16
          6        O          out      CLOCK_1
+         7        GND        pwr      GND
          8        O          out      N$10
          9        I          in       TP-AV
          10       O          out      N$29
          11       I          in       N$9
          12       O          out      N$9
          13       I          in       !ENABLE
+         14       VCC        pwr      VCC
 
 E5       1        P$1        in       N$9
          2        P$2        in       N$9
          3        P$3        in       2.8V
          4        P$4        in       2.8V
          6        !Q         out      CATCH
+         7        GND        pwr      GND
          8        Q          out      N$42
          11       P$5        io       N$39
          13       P$6        io       N$38
+         14       VCC        pwr      VCC
 
 E6       1        I0         in       N$3
          2        I1         in       N$2
@@ -149,22 +166,29 @@ E6       1        I0         in       N$3
          4        I0         in       N$1
          5        I1         in       !RUN
          6        O          out      N$2
+         7        GND        pwr      GND
          8        O          out      STOP_COMPLETE
          9        I0         in       !FEED_SW
          10       I1         in       N$6
          11       O          out      N$3
          12       I0         in       CATCH
          13       I1         in       N$43
+         14       VCC        pwr      VCC
 
-E7       4        O          out      TP-BM
+E7       1        O          out      ***   unused    ***
+         2        I0         in       ***   unused    ***
+         3        I1         in       ***   unused    ***
+         4        O          out      TP-BM
          5        I0         in       N$8
          6        I1         in       N$5
+         7        GND        pwr      GND
          8        I0         in       !CLK
          9        I1         in       MOTOR_ON_CH
          10       O          out      N$8
          11       I0         in       TP-BM
          12       I1         in       STROBE
          13       O          out      N$5
+         14       VCC        pwr      VCC
 
 Q1       1        E          pas      2.8V
          2        B          pas      N$32
@@ -255,23 +279,76 @@ R21      1        1          pas      GND
 R23      1        1          pas      N$15
          2        2          pas      N$24
 
-U$1      AA2      1          io       VCC
+U$1      AA1      1          io       ***   unused    ***
+         AA2      1          io       VCC
+         AB1      1          io       ***   unused    ***
+         AB2      1          io       ***   unused    ***
+         AC1      1          io       ***   unused    ***
          AC2      1          io       GND
+         AD1      1          io       ***   unused    ***
+         AD2      1          io       ***   unused    ***
+         AE1      1          io       ***   unused    ***
+         AE2      1          io       ***   unused    ***
+         AF1      1          io       ***   unused    ***
+         AF2      1          io       ***   unused    ***
+         AH1      1          io       ***   unused    ***
+         AH2      1          io       ***   unused    ***
+         AJ1      1          io       ***   unused    ***
+         AJ2      1          io       ***   unused    ***
+         AK1      1          io       ***   unused    ***
          AK2      1          io       !ENABLE
+         AL1      1          io       ***   unused    ***
+         AL2      1          io       ***   unused    ***
+         AM1      1          io       ***   unused    ***
          AM2      1          io       STOP_DELAY
+         AN1      1          io       ***   unused    ***
+         AN2      1          io       ***   unused    ***
+         AP1      1          io       ***   unused    ***
          AP2      1          io       !CLK
+         AR1      1          io       ***   unused    ***
+         AR2      1          io       ***   unused    ***
+         AS1      1          io       ***   unused    ***
          AS2      1          io       SHIFT
+         AT1      1          io       ***   unused    ***
          AT2      1          io       !SHIFT
+         AU1      1          io       ***   unused    ***
          AU2      1          io       CLOCK_1
+         AV1      1          io       ***   unused    ***
          AV2      1          io       TP-AV
+         BA1      1          io       ***   unused    ***
+         BA2      1          io       ***   unused    ***
+         BB1      1          io       ***   unused    ***
          BB2      1          io       -15V
+         BC1      1          io       ***   unused    ***
          BC2      1          io       GND
+         BD1      1          io       ***   unused    ***
+         BD2      1          io       ***   unused    ***
+         BE1      1          io       ***   unused    ***
          BE2      1          io       BE
+         BF1      1          io       ***   unused    ***
+         BF2      1          io       ***   unused    ***
+         BH1      1          io       ***   unused    ***
          BH2      1          io       BH
+         BJ1      1          io       ***   unused    ***
+         BJ2      1          io       ***   unused    ***
+         BK1      1          io       ***   unused    ***
+         BK2      1          io       ***   unused    ***
+         BL1      1          io       ***   unused    ***
+         BL2      1          io       ***   unused    ***
+         BM1      1          io       ***   unused    ***
          BM2      1          io       TP-BM
+         BN1      1          io       ***   unused    ***
          BN2      1          io       MOTOR_ON_CH
+         BP1      1          io       ***   unused    ***
          BP2      1          io       !FEED_SW
+         BR1      1          io       ***   unused    ***
          BR2      1          io       STOP_COMPLETE
+         BS1      1          io       ***   unused    ***
          BS2      1          io       !RUN
+         BT1      1          io       ***   unused    ***
+         BT2      1          io       ***   unused    ***
+         BU1      1          io       ***   unused    ***
          BU2      1          io       STROBE
+         BV1      1          io       ***   unused    ***
          BV2      1          io       !INH_STROBE
+

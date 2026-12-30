@@ -1,0 +1,134 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M452/M452X3.sch
+
+Part     Pad      Pin        Dir      Net
+
+BAUD     1        1          pas      BD230400
+         2        2          pas      X16_RATE
+         3        3          pas      BD115200
+         4        4          pas      X16_RATE
+         5        5          pas      BD57600
+         6        6          pas      X16_RATE
+         7        7          pas      BD38400
+         8        8          pas      X16_RATE
+         9        9          pas      BD19200
+         10       10         pas      X16_RATE
+         11       11         pas      BD9600
+         12       12         pas      X16_RATE
+         13       13         pas      BD4800
+         14       14         pas      X16_RATE
+         15       15         pas      BD2400
+         16       16         pas      X16_RATE
+         17       17         pas      BD1200
+         18       18         pas      X16_RATE
+         19       19         pas      BD600
+         20       20         pas      X16_RATE
+         21       21         pas      BD300
+         22       22         pas      X16_RATE
+         23       23         pas      BD150
+         24       24         pas      X16_RATE
+         25       25         pas      BD109
+         26       26         pas      X16_RATE
+
+C1       1        1          pas      VCC
+         2        2          pas      GND
+
+C2       1        1          pas      VCC
+         2        2          pas      GND
+
+C3       1        1          pas      VCC
+         2        2          pas      GND
+
+C4       1        1          pas      VCC
+         2        2          pas      GND
+
+C5       1        1          pas      VCC
+         2        2          pas      GND
+
+C6       1        1          pas      N$16
+         2        2          pas      N$14
+
+E1       1        I0         in       X8_RATE
+         2        I1         in       X8_RATE
+         4        I2         in       X8_RATE
+         5        I3         in       X8_RATE
+         6        O          out      !X8_RATE
+         8        O          out      !X2_RATE
+         9        I0         in       X2_RATE
+         10       I1         in       X2_RATE
+         12       I2         in       X2_RATE
+         13       I3         in       X2_RATE
+
+E2       1        A          in       BD230400
+         2        CLR        in       GND
+         3        QA         out      BD115200
+         4        QB         out      BD57600
+         9        QC         out      BD38400
+         10       QB         out      BD76800
+         12       CLR        in       DIV3
+         13       A          in       BD230400
+
+E3       1        A          in       BD38400
+         2        CLR        in       GND
+         3        QA         out      BD19200
+         4        QB         out      BD9600
+         5        QC         out      BD4800
+         6        QD         out      BD2400
+         8        QD         out      BD150
+         9        QC         out      BD300
+         10       QB         out      BD600
+         11       QA         out      BD1200
+         12       CLR        in       GND
+         13       A          in       BD2400
+
+E4       1        A          in       X16_RATE
+         2        CLR        in       GND
+         3        QA         out      X8_RATE
+         4        QB         out      X4_RATE
+         5        QC         out      X2_RATE
+         8        QD         out      BD109
+         10       QB         out      N$25
+         11       QA         out      N$24
+         12       CLR        in       DIV11
+         13       A          in       BD1200
+
+E5       1        I0         in       N$24
+         2        I1         in       N$25
+         3        I0         in       BD76800
+         4        I1         in       BD76800
+         5        I2         in       BD38400
+         6        O          out      DIV3
+         12       O          out      DIV11
+         13       I2         in       BD109
+
+E6       1        I0         in       N$17
+         2        I1         in       N$17
+         3        O          out      N$21
+         4        I0         in       N$14
+         5        I1         in       N$14
+         6        O          out      N$17
+         11       O          out      N$16
+         12       I0         in       N$17
+         13       I1         in       N$12
+
+OSC1     7        GND        pwr      GND
+         8        OUT        out      BD230400
+         14       VCC        pwr      VCC
+
+OSC      4        GND        pwr      GND
+         5        OUT        out      BD230400
+         8        VCC        pwr      VCC
+
+R14      1        1          pas      N$14
+         2        2          pas      GND
+
+R15      1        1          pas      VCC
+         2        2          pas      N$16
+
+U$2      A2       1          io       VCC
+         C2       1          io       GND
+         J2       1          io       !X8_RATE
+         K2       1          io       !X2_RATE
+         L2       1          io       X2_RATE
+         N2       1          io       X4_RATE
+         P2       1          io       N$12
+         R2       1          io       N$21

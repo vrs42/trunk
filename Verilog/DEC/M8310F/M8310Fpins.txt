@@ -95,18 +95,57 @@ C32      1        1          pas      VCC
 C33      1        1          pas      VCC
          2        2          pas      GND
 
+E        A1       P          pas      !MQ00-03EQ0
+         A2       P          pas      EN2
+         B1       P          pas      !AC04-11EQ0
+         B2       P          pas      DATA_T
+         C1       P          pas      !CARRY_OUT
+         C2       P          pas      EN0
+         D1       P          pas      DATA_F
+         D2       P          pas      !MQ2BUS
+         E1       P          pas      ***   unused    ***
+         E2       P          pas      !MQ_LOAD
+         F1       P          pas      ***   unused    ***
+         F2       P          pas      EN1
+         H1       P          pas      ***   unused    ***
+         H2       P          pas      ***   unused    ***
+         J1       P          pas      ***   unused    ***
+         J2       P          pas      ***   unused    ***
+         K1       P          pas      ***   unused    ***
+         K2       P          pas      ***   unused    ***
+         L1       P          pas      !AC_LOAD
+         L2       P          pas      ***   unused    ***
+         M1       P          pas      AC01
+         M2       P          pas      ***   unused    ***
+         N1       P          pas      AC00
+         N2       P          pas      ***   unused    ***
+         P1       P          pas      AC02
+         P2       P          pas      ***   unused    ***
+         R1       P          pas      AC03
+         R2       P          pas      ***   unused    ***
+         S1       P          pas      ***   unused    ***
+         S2       P          pas      !SHL_ENA
+         T1       P          pas      !AL2MQ_ENA
+         T2       P          pas      !AC2BUS
+         U1       P          pas      ***   unused    ***
+         U2       P          pas      ***   unused    ***
+         V1       P          pas      ***   unused    ***
+         V2       P          pas      ***   unused    ***
+
 E1       1        O          oc       N$37
          2        I0         in       BTS4
          3        I1         in       BKC
          4        O          oc       N$37
          5        I0         in       !FE_FD
          6        I1         in       TS4FSET!MS_DIS
+         7        GND        pwr      GND
          8        I0         in       BMD06
          9        I1         in       OP1TS3
          10       O          oc       DATA_F
          11       I0         in       N$36
          12       I1         in       !C1
          13       O          oc       N$37
+         14       VCC        pwr      VCC
 
 E2       1        O          oc       !CARRY_IN
          2        I0         in       SKIP1
@@ -114,12 +153,14 @@ E2       1        O          oc       !CARRY_IN
          4        O          oc       !AC2BUS
          5        I0         in       N$56
          6        I1         in       !C2
+         7        GND        pwr      GND
          8        I0         in       N$55
          9        I1         in       BTS1
          10       O          oc       !AC2BUS
          11       I0         in       JMSETS2
          12       I1         in       SKIP1
          13       O          oc       !CARRY_IN
+         14       VCC        pwr      VCC
 
 E3       1        O          oc       N$30
          2        I0         in       OP2TS3
@@ -127,12 +168,14 @@ E3       1        O          oc       N$30
          4        O          oc       EN1
          5        I0         in       BTS4
          6        I1         in       D!JMP
+         7        GND        pwr      GND
          8        I0         in       BF_KC
          9        I1         in       BTS1
          10       O          oc       !CARRY_IN
          11       I0         in       BTS1
          12       I1         in       BF_KC
          13       O          oc       EN0
+         14       VCC        pwr      VCC
 
 E4       1        O          oc       N$35
          2        I0         in       ACEQ0
@@ -140,12 +183,14 @@ E4       1        O          oc       N$35
          4        O          oc       MD_DIS
          5        I0         in       BMS_DIS
          6        I1         in       !BK_DC
+         7        GND        pwr      GND
          8        I0         in       BMD11
          9        I1         in       OP1TS3
          10       O          oc       !CARRY_IN
          11       I0         in       LINK
          12       I1         in       LINK
          13       O          oc       !LINK
+         14       VCC        pwr      VCC
 
 E5       1        O          oc       !AC2BUS
          2        I0         in       BF
@@ -153,30 +198,42 @@ E5       1        O          oc       !AC2BUS
          4        O          oc       DATA_T
          5        I0         in       BTS2
          6        I1         in       BMS_DIS
+         7        GND        pwr      GND
          8        I0         in       BD
          9        I1         in       BTS2
          10       O          oc       !CARRY_IN
          11       I0         in       AC00
          12       I1         in       BMD05
          13       O          oc       N$35
+         14       VCC        pwr      VCC
 
-E6       5        I          in       PWR_OK
+E6       1        I          in       ***   unused    ***
+         2        O          out      ***   unused    ***
+         3        I          in       ***   unused    ***
+         4        O          out      ***   unused    ***
+         5        I          in       PWR_OK
          6        O          out      N$25
+         7        GND        pwr      GND
+         8        O          out      ***   unused    ***
+         9        I          in       ***   unused    ***
          10       O          out      N$42
          11       I          in       N$44
          12       O          out      N$48
          13       I          in       N$37
+         14       VCC        pwr      VCC
 
 E7       1        I0         in       !TADE
          2        I1         in       !DCAE
          4        I2         in       !ANDE
          5        I3         in       !OPRF
          6        O          out      N$28
+         7        GND        pwr      GND
          8        O          out      N$4
          9        I0         in       BTS4
          10       I1         in       !FE_FD
          12       I2         in       !FSET
          13       I3         in       BF
+         14       VCC        pwr      VCC
 
 E8       1        I          in       N$49
          2        O          oc       EN0
@@ -184,12 +241,14 @@ E8       1        I          in       N$49
          4        O          oc       EN0
          5        I          in       N$48
          6        O          oc       EN1
+         7        GND        pwr      GND
          8        O          oc       N$37
          9        I          in       JMSETS2
          10       O          oc       EN1
          11       I          in       TADETS3
          12       O          oc       !CARRY_IN
          13       I          in       ISZETS2
+         14       VCC        pwr      VCC
 
 E9       1        I0         in       BF
          2        I1         in       N$45
@@ -197,12 +256,14 @@ E9       1        I0         in       BF
          4        I1         in       BTS1
          5        I2         in       N$47
          6        O          oc       !MQ2BUS
+         7        GND        pwr      GND
          8        O          oc       !MQ2BUS
          9        I0         in       OPETS3
          10       I1         in       BMD05
          11       I2         in       !PAUSE
          12       O          oc       !AC2BUS
          13       I2         in       N$42
+         14       VCC        pwr      VCC
 
 E10      1        I          in       DCAETS2
          2        O          oc       !AC2BUS
@@ -210,12 +271,14 @@ E10      1        I          in       DCAETS2
          4        O          oc       DATA_T
          5        I          in       N$48
          6        O          oc       EN2
+         7        GND        pwr      GND
          8        O          oc       DATA_F
          9        I          in       DATA_T
          10       O          oc       DATA_T
          11       I          in       TADETS3
          12       O          oc       !AC2BUS
          13       I          in       TADETS3
+         14       VCC        pwr      VCC
 
 E11      1        I0         in       BTS3
          2        I1         in       OPR_IOT
@@ -223,12 +286,14 @@ E11      1        I0         in       BTS3
          4        I1         in       !MD04
          5        I2         in       OPRF
          6        O          oc       N$44
+         7        GND        pwr      GND
          8        O          oc       !CARRY_IN
          9        I0         in       !ROM
          10       I1         in       !CPMA_DIS
          11       I2         in       JMSETS3
          12       O          oc       DATA_T
          13       I2         in       N$39
+         14       VCC        pwr      VCC
 
 E12      1        I0         in       N$40
          2        I1         in       !C2
@@ -236,12 +301,14 @@ E12      1        I0         in       N$40
          4        I1         in       BTS3
          5        I2         in       BF
          6        O          out      N$5
+         7        GND        pwr      GND
          8        O          out      N$32
          9        I0         in       N$30
          10       I1         in       N$30
          11       I2         in       N$33
          12       O          out      N$39
          13       I2         in       !C1
+         14       VCC        pwr      VCC
 
 E13      1        I0         in       OPE
          2        I1         in       BMD07
@@ -249,11 +316,14 @@ E13      1        I0         in       OPE
          4        I1         in       BTS3
          5        I2         in       JMP
          6        O          oc       EN1
+         7        GND        pwr      GND
+         8        O          oc       *** unconnected ***
          9        I0         in       BTS2
          10       I1         in       N$57
          11       I2         in       MD_DIS
          12       O          oc       !MQ_LOAD
          13       I2         in       BTP3
+         14       VCC        pwr      VCC
 
 E14      1        I          in       N$23
          2        O          out      N$15
@@ -261,12 +331,14 @@ E14      1        I          in       N$23
          4        O          out      N$49
          5        I          in       BTS3
          6        O          out      N$67
+         7        GND        pwr      GND
          8        O          out      OP2TS3
          9        I          in       N$71
          10       O          out      OPETS3
          11       I          in       N$70
          12       O          out      N$57
          13       I          in       DCAETS2
+         14       VCC        pwr      VCC
 
 E15      1        O          oc       N$17
          2        I0         in       N$25
@@ -274,12 +346,14 @@ E15      1        O          oc       N$17
          4        O          oc       !PC_LOAD
          5        I0         in       BUS_STROBE
          6        I1         in       N$31
+         7        GND        pwr      GND
          8        I0         in       BTP3
          9        I1         in       N$28
          10       O          oc       !AC_LOAD
          11       I0         in       !C2
          12       I1         in       BUS_STROBE
          13       O          oc       !AC_LOAD
+         14       VCC        pwr      VCC
 
 E16      1        I          in       !LA_ENABLE
          2        O          out      N$38
@@ -287,24 +361,29 @@ E16      1        I          in       !LA_ENABLE
          4        O          out      N$40
          5        I          in       OPR_IOT
          6        O          out      !OPR_IOT
+         7        GND        pwr      GND
          8        O          out      BTS1
          9        I          in       !TS1
          10       O          out      N$47
          11       I          in       IND2
          12       O          out      TS4FSET!MS_DIS
          13       I          in       N$79
+         14       VCC        pwr      VCC
 
 E17      1        CLR        in       +3B
          2        D          in       !CPMA_DIS
          3        CLK        in       TP4
          4        PRE        in       N$26
+         5        Q          out      *** unconnected ***
          6        !Q         out      !MAC
+         7        GND        pwr      GND
          8        !Q         out      N$33
          9        Q          out      SKIP1
          10       PRE        in       +3B
          11       CLK        in       BTP3
          12       D          in       N$32
          13       CLR        in       N$34
+         14       VCC        pwr      VCC
 
 E18      1        I0         in       N$5
          2        I1         in       N$4
@@ -312,12 +391,14 @@ E18      1        I0         in       N$5
          4        I0         in       N$69
          5        I1         in       BTS3
          6        O          out      N$71
+         7        GND        pwr      GND
          8        O          out      N$70
          9        I0         in       BTS3
          10       I1         in       OPE
          11       O          out      N$80
          12       I0         in       N$85
          13       I1         in       !AC2_AC3
+         14       VCC        pwr      VCC
 
 E19      1        O          out      MQEQ0
          2        I0         in       !MQ04-11EQ0
@@ -325,12 +406,14 @@ E19      1        O          out      MQEQ0
          4        O          out      !AC2_AC3
          5        I0         in       AC02
          6        I1         in       AC03
+         7        GND        pwr      GND
          8        I0         in       AC00
          9        I1         in       AC01
          10       O          out      N$85
          11       I0         in       N$80
          12       I1         in       !AC04-11EQ0
          13       O          out      ACEQ0
+         14       VCC        pwr      VCC
 
 E20      1        I          in       OPRF
          2        O          out      !OPRF
@@ -338,12 +421,14 @@ E20      1        I          in       OPRF
          4        O          out      BMD06
          5        I          in       !MD07
          6        O          out      BMD07
+         7        GND        pwr      GND
          8        O          out      N$31
          9        I          in       !C2
          10       O          out      BUS_STROBE
          11       I          in       !BUS_STROBE
          12       O          out      BMD05
          13       I          in       !MD05
+         14       VCC        pwr      VCC
 
 E21      1        I0         in       !MALC
          2        I1         in       TP4
@@ -351,12 +436,14 @@ E21      1        I0         in       !MALC
          4        I0         in       OPRF
          5        I1         in       N$46
          6        O          out      N$63
+         7        GND        pwr      GND
          8        O          out      !OP1
          9        I0         in       N$76
          10       I1         in       OPRF
          11       O          out      N$45
          12       I0         in       OPETS3
          13       I1         in       BMD07
+         14       VCC        pwr      VCC
 
 E22      1        O          out      N$69
          2        I0         in       N$63
@@ -364,12 +451,14 @@ E22      1        O          out      N$69
          4        O          out      OPE
          5        I0         in       N$63
          6        I1         in       !MD11
+         7        GND        pwr      GND
          8        I0         in       !SKIP
          9        I1         in       !OPR_IOT
          10       O          out      N$29
          11       I0         in       !PAUSE
          12       I1         in       !C2
          13       O          out      N$36
+         14       VCC        pwr      VCC
 
 E23      1        O          oc       N$16
          2        I0         in       N$15
@@ -377,19 +466,23 @@ E23      1        O          oc       N$16
          4        O          oc       !RIGHT
          5        I0         in       BMD08
          6        I1         in       OP1TS3
+         7        GND        pwr      GND
          8        I0         in       BMD09
          9        I1         in       OP1TS3
          10       O          oc       !LEFT
          11       I0         in       OP1TS3
          12       I1         in       BMD10
          13       O          oc       !TWICE
+         14       VCC        pwr      VCC
 
 E24      1        D3         in       !AD11
          2        D2         in       !AD10
          3        D1         in       N$16
          4        D0         in       N$16
+         5        Y          out      *** unconnected ***
          6        W          out      N$13
          7        G          in       GND
+         8        GND        pwr      GND
          9        C          in       !RIGHT
          10       B          in       !LEFT
          11       A          in       !TWICE
@@ -397,6 +490,7 @@ E24      1        D3         in       !AD11
          13       D6         in       N$16
          14       D5         in       !AD00
          15       D4         in       !AD01
+         16       VCC        pwr      VCC
 
 E25      1        O          out      N$55
          2        I0         in       IND2
@@ -404,12 +498,14 @@ E25      1        O          out      N$55
          4        O          out      N$56
          5        I0         in       N$58
          6        I1         in       !PAUSE
+         7        GND        pwr      GND
          8        I0         in       !C0
          9        I1         in       !C1
          10       O          out      N$58
          11       I0         in       N$67
          12       I1         in       !OP1
          13       O          out      OP1TS3
+         14       VCC        pwr      VCC
 
 E26      1        I          in       N$66
          2        O          out      D!JMP
@@ -417,12 +513,14 @@ E26      1        I          in       N$66
          4        O          out      JMP
          5        I          in       N$46
          6        O          out      N$76
+         7        GND        pwr      GND
          8        O          out      N$46
          9        I          in       N$2
          10       O          out      BMD11
          11       I          in       !MD11
          12       O          out      TP4!MALC
          13       I          in       N$54
+         14       VCC        pwr      VCC
 
 E27      1        I          in       TP4!MALC
          2        O          oc       !CPMA_LOAD
@@ -430,12 +528,14 @@ E27      1        I          in       TP4!MALC
          4        O          oc       !FE_FD
          5        I          in       JMSETS3
          6        O          oc       EN0
+         7        GND        pwr      GND
          8        O          oc       !FESET
          9        I          in       INTINPROG
          10       O          oc       N$30
          11       I          in       N$29
          12       O          oc       DATA_T
          13       I          in       N$38
+         14       VCC        pwr      VCC
 
 E28      1        I          in       INITIALIZE
          2        O          oc       N$34
@@ -443,19 +543,23 @@ E28      1        I          in       INITIALIZE
          4        O          oc       !RIGHT
          5        I          in       ANDETS3
          6        O          oc       !LEFT
+         7        GND        pwr      GND
          8        O          oc       !LEFT
          9        I          in       N$3
          10       O          oc       !TWICE
          11       I          in       N$3
          12       O          oc       !RIGHT
          13       I          in       N$3
+         14       VCC        pwr      VCC
 
-E29      2        O          out      !MS_DIS
+E29      1        GND        pwr      GND
+         2        O          out      !MS_DIS
          3        O          out      !ETS2
          4        I0         in       !TS2
          5        I1         in       !E
          6        I0         in       GND
          7        I1         in       !MS_IR_DIS
+         8        VCC        pwr      VCC
          9        I0         in       !TS3
          10       I1         in       !E
          11       I0         in       GND
@@ -468,11 +572,13 @@ E30      1        I0         in       N$13
          4        I2         in       N$15
          5        I3         in       N$15
          6        O          out      N$12
+         7        GND        pwr      GND
          8        O          out      N$72
          9        I0         in       !OPR_IOT
          10       I1         in       BF
          12       I2         in       N$76
          13       I3         in       !JMP
+         14       VCC        pwr      VCC
 
 E31      1        I0         in       FSET
          2        I1         in       !MS_DIS
@@ -480,12 +586,14 @@ E31      1        I0         in       FSET
          4        I1         in       N$72
          5        I2         in       N$66
          6        O          out      ESET
+         7        GND        pwr      GND
          8        O          out      N$75
          9        I0         in       BF
          10       I1         in       !OPR_IOT
          11       I2         in       N$46
          12       O          out      N$79
          13       I2         in       BTS4
+         14       VCC        pwr      VCC
 
 E32      1        I0         in       !LINK_DATA
          2        I1         in       N$12
@@ -493,12 +601,14 @@ E32      1        I0         in       !LINK_DATA
          4        I0         in       N$3
          5        I1         in       !MD04
          6        O          out      N$11
+         7        GND        pwr      GND
          8        O          out      N$23
          9        I0         in       !IOT
          10       I1         in       !AD_LD_D15
          11       O          out      N$24
          12       I0         in       !CARRY_OUT
          13       I1         in       !CARRY_OUT
+         14       VCC        pwr      VCC
 
 E33      1        CLR        in       N$7
          2        D          in       N$8
@@ -506,11 +616,14 @@ E33      1        CLR        in       N$7
          4        PRE        in       +3VA
          5        Q          out      LINK
          6        !Q         out      N$22
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      OV
          10       PRE        in       +3VA
          11       CLK        in       BTP2
          12       D          in       !CARRY_OUT
          13       CLR        in       +3VA
+         14       VCC        pwr      VCC
 
 E34      1        I          in       !F
          2        O          out      BF
@@ -518,12 +631,14 @@ E34      1        I          in       !F
          4        O          out      !DSET
          5        I          in       !D
          6        O          out      BD
+         7        GND        pwr      GND
          8        O          out      BTS4
          9        I          in       !TS4
          10       O          out      BTS2
          11       I          in       !TS2
          12       O          out      N$7
          13       I          in       INITIALIZE
+         14       VCC        pwr      VCC
 
 E35      1        I0         in       TP4!MALC
          2        I1         in       INTINPROG
@@ -531,12 +646,14 @@ E35      1        I0         in       TP4!MALC
          4        I0         in       !OPR
          5        I1         in       !IOT
          6        O          out      OPR_IOT
+         7        GND        pwr      GND
          8        O          out      N$64
          9        I0         in       BTP2
          10       I1         in       BF
          11       O          out      N$66
          12       I0         in       !JMP
          13       I1         in       BD
+         14       VCC        pwr      VCC
 
 E36      1        I          in       !FSET
          2        O          out      FSET
@@ -544,12 +661,14 @@ E36      1        I          in       !FSET
          4        O          out      N$65
          5        I          in       !TS3
          6        O          out      BTS3
+         7        GND        pwr      GND
          8        O          out      !ESET
          9        I          in       ESET
          10       O          out      PAGEZ
          11       I          in       N$11
          12       O          out      BMS_DIS
          13       I          in       !MS_DIS
+         14       VCC        pwr      VCC
 
 E37      1        O          out      JMSE
          2        I0         in       !E
@@ -557,12 +676,14 @@ E37      1        O          out      JMSE
          4        O          out      N$19
          5        I0         in       !OP1
          6        I1         in       !MD05
+         7        GND        pwr      GND
          8        I0         in       !MD07
          9        I1         in       !OP1
          10       O          out      N$21
          11       I0         in       N$22
          12       I1         in       N$19
          13       O          out      N$20
+         14       VCC        pwr      VCC
 
 E38      1        I0         in       !MD08
          2        I1         in       N$35
@@ -570,12 +691,14 @@ E38      1        I0         in       !MD08
          4        I0         in       AC00
          5        I1         in       AC01
          6        O          out      !AC0EQAC1
+         7        GND        pwr      GND
          8        O          out      N$14
          9        I0         in       N$24
          10       I1         in       N$18
          11       O          out      N$18
          12       I0         in       N$20
          13       I1         in       N$21
+         14       VCC        pwr      VCC
 
 E39      1        I0         in       !LINK_LOAD
          2        I1         in       !LINK_LOAD
@@ -583,23 +706,29 @@ E39      1        I0         in       !LINK_LOAD
          4        I0         in       !F
          5        I1         in       !KEYCONTROL
          6        O          out      BF_KC
+         7        GND        pwr      GND
          8        O          out      N$74
          9        I0         in       N$75
          10       I1         in       !FDSET
          11       O          out      FE_FD
          12       I0         in       !FDSET
          13       I1         in       !FESET
+         14       VCC        pwr      VCC
 
 E40      1        CLR        in       +3V
          2        D          in       !MD02
          3        CLK        in       N$65
          4        PRE        in       N$59
+         5        Q          out      *** unconnected ***
          6        !Q         out      N$62
+         7        GND        pwr      GND
          8        !Q         out      N$60
+         9        Q          out      *** unconnected ***
          10       PRE        in       +3V
          11       CLK        in       N$65
          12       D          in       !MD00
          13       CLR        in       N$59
+         14       VCC        pwr      VCC
 
 E41      1        O          out      JMSETS2
          2        I0         in       !JMS
@@ -607,12 +736,14 @@ E41      1        O          out      JMSETS2
          4        O          out      OPRF
          5        I0         in       !OPR
          6        I1         in       !F
+         7        GND        pwr      GND
          8        I0         in       !DCA
          9        I1         in       !ETS2
          10       O          out      DCAETS2
          11       I0         in       !JMS
          12       I1         in       !ETS3
          13       O          out      JMSETS3
+         14       VCC        pwr      VCC
 
 E42      1        I0         in       BE
          2        I1         in       N$51
@@ -620,12 +751,14 @@ E42      1        I0         in       BE
          4        I0         in       BE
          5        I1         in       N$53
          6        O          out      !DCAE
+         7        GND        pwr      GND
          8        O          out      !TADE
          9        I0         in       N$52
          10       I1         in       BE
          11       O          out      N$81
          12       I0         in       !TADE
          13       I1         in       !OP1
+         14       VCC        pwr      VCC
 
 E43      1        O          oc       N$6
          2        I0         in       N$9
@@ -633,12 +766,14 @@ E43      1        O          oc       N$6
          4        O          oc       N$35
          5        I0         in       BMD07
          6        I1         in       LINK
+         7        GND        pwr      GND
          8        I0         in       N$81
          9        I1         in       BTP3
          10       O          oc       N$9
          11       I0         in       N$10
          12       I1         in       N$10
          13       O          oc       N$9
+         14       VCC        pwr      VCC
 
 E44      1        O          oc       +3V
          2        I0         in       GND
@@ -646,29 +781,38 @@ E44      1        O          oc       +3V
          4        O          oc       !IR2
          5        I0         in       !MS_DIS
          6        I1         in       N$62
+         7        GND        pwr      GND
          8        I0         in       N$60
          9        I1         in       !MS_DIS
          10       O          oc       !IR0
          11       I0         in       N$61
          12       I1         in       !MS_DIS
          13       O          oc       !IR1
+         14       VCC        pwr      VCC
 
 E45      1        CLR        in       +3V
          2        D          in       ESET
          3        CLK        in       CPMA_LOAD
          4        PRE        in       +3V
          5        Q          out      N$73
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
          8        !Q         out      N$61
+         9        Q          out      *** unconnected ***
          10       PRE        in       N$59
          11       CLK        in       N$65
          12       D          in       !MD01
          13       CLR        in       +3V
+         14       VCC        pwr      VCC
 
 E46      1        C          in       !IR2
          2        D          in       GND
          3        5          out      !ISZ
          4        6          out      !JMS
          5        7          out      !AND
+         6        8          out      *** unconnected ***
+         7        9          out      *** unconnected ***
+         8        GND        pwr      GND
          9        4          out      !IOT
          10       3          out      !TAD
          11       2          out      !JMP
@@ -676,6 +820,7 @@ E46      1        C          in       !IR2
          13       0          out      !OPR
          14       B          in       !IR1
          15       A          in       !IR0
+         16       VCC        pwr      VCC
 
 E47      1        I          in       !E
          2        O          out      BE
@@ -683,12 +828,14 @@ E47      1        I          in       !E
          4        O          out      CPMA_LOAD
          5        I          in       !KEYCONTROL
          6        O          out      BKC
+         7        GND        pwr      GND
          8        O          out      N$52
          9        I          in       !TAD
          10       O          out      N$53
          11       I          in       !DCA
          12       O          out      N$51
          13       I          in       !AND
+         14       VCC        pwr      VCC
 
 E48      1        I          in       BTP2
          2        O          out      !MB_LOAD
@@ -696,12 +843,14 @@ E48      1        I          in       BTP2
          4        O          out      BTP3
          5        I          in       TP3
          6        O          out      N$41
+         7        GND        pwr      GND
          8        O          out      BMD10
          9        I          in       !MD10
          10       O          out      BMD09
          11       I          in       !MD09
          12       O          out      BMD08
          13       I          in       !MD08
+         14       VCC        pwr      VCC
 
 E49      1        O          oc       !FSET
          2        I0         in       !DSET
@@ -709,23 +858,29 @@ E49      1        O          oc       !FSET
          4        O          oc       !E
          5        I0         in       N$73
          6        I1         in       !MS_DIS
+         7        GND        pwr      GND
          8        I0         in       N$77
          9        I1         in       !MS_DIS
          10       O          oc       !D
          11       I0         in       N$78
          12       I1         in       !MS_DIS
          13       O          oc       !F
+         14       VCC        pwr      VCC
 
 E50      1        CLR        in       +3V
          2        D          in       !FSET
          3        CLK        in       CPMA_LOAD
          4        PRE        in       +3V
+         5        Q          out      *** unconnected ***
          6        !Q         out      N$78
+         7        GND        pwr      GND
          8        !Q         out      N$77
+         9        Q          out      *** unconnected ***
          10       PRE        in       +3V
          11       CLK        in       CPMA_LOAD
          12       D          in       !DSET
          13       CLR        in       +3V
+         14       VCC        pwr      VCC
 
 E51      1        O          out      ANDETS3
          2        I0         in       !ETS3
@@ -733,12 +888,14 @@ E51      1        O          out      ANDETS3
          4        O          out      TADETS3
          5        I0         in       !ETS3
          6        I1         in       !TAD
+         7        GND        pwr      GND
          8        I0         in       !ETS2
          9        I1         in       !ISZ
          10       O          out      ISZETS2
          11       I0         in       !ISZ
          12       I1         in       !ETS3
          13       O          out      ISZETS3
+         14       VCC        pwr      VCC
 
 E52      1        O          oc       N$34
          2        I0         in       BF
@@ -746,12 +903,14 @@ E52      1        O          oc       N$34
          4        O          oc       N$30
          5        I0         in       OV
          6        I1         in       ISZETS3
+         7        GND        pwr      GND
          8        I0         in       OV
          9        I1         in       BTS3
          10       O          oc       !OVERFLOW
          11       I0         in       PULSE_LA
          12       I1         in       !KEYCONTROL
          13       O          oc       !CPMA_LOAD
+         14       VCC        pwr      VCC
 
 E53      1        O          oc       !PC_LOAD
          2        I0         in       JMP
@@ -759,38 +918,23 @@ E53      1        O          oc       !PC_LOAD
          4        O          oc       !PC_LOAD
          5        I0         in       BF_KC
          6        I1         in       TP1
+         7        GND        pwr      GND
          8        I0         in       JMSE
          9        I1         in       BTP3
          10       O          oc       !PC_LOAD
          11       I0         in       JMSE
          12       I1         in       BTP2
          13       O          oc       N$34
-
-E        A1       P          pas      !MQ00-03EQ0
-         A2       P          pas      EN2
-         B1       P          pas      !AC04-11EQ0
-         B2       P          pas      DATA_T
-         C1       P          pas      !CARRY_OUT
-         C2       P          pas      EN0
-         D1       P          pas      DATA_F
-         D2       P          pas      !MQ2BUS
-         E2       P          pas      !MQ_LOAD
-         F2       P          pas      EN1
-         L1       P          pas      !AC_LOAD
-         M1       P          pas      AC01
-         N1       P          pas      AC00
-         P1       P          pas      AC02
-         R1       P          pas      AC03
-         S2       P          pas      !SHL_ENA
-         T1       P          pas      !AL2MQ_ENA
-         T2       P          pas      !AC2BUS
+         14       VCC        pwr      VCC
 
 F        A1       P          pas      !MQ10
          A2       P          pas      !MQ00
          B1       P          pas      !MQ11
          B2       P          pas      !MQ_DATA
          C1       P          pas      !RIGHT
+         C2       P          pas      ***   unused    ***
          D1       P          pas      !LEFT
+         D2       P          pas      ***   unused    ***
          E1       P          pas      OPE
          E2       P          pas      MQEQ0
          F1       P          pas      !AC0EQAC1
@@ -799,6 +943,7 @@ F        A1       P          pas      !MQ10
          H2       P          pas      AC00
          J1       P          pas      !ADLK
          J2       P          pas      AC01
+         K1       P          pas      ***   unused    ***
          K2       P          pas      !AC_LOAD
          L1       P          pas      !FDSET
          L2       P          pas      !AL2MQ_ENA
@@ -808,6 +953,7 @@ F        A1       P          pas      !MQ10
          N2       P          pas      DATA_F
          P1       P          pas      !AC04-11EQ0
          P2       P          pas      EN1
+         R1       P          pas      ***   unused    ***
          R2       P          pas      !MQ_LOAD
          S1       P          pas      !CARRY_IN
          S2       P          pas      !MQ2BUS
@@ -819,10 +965,17 @@ F        A1       P          pas      !MQ10
          V2       P          pas      EN2
 
 H        A1       P          pas      !MAC
+         A2       P          pas      ***   unused    ***
+         B1       P          pas      ***   unused    ***
+         B2       P          pas      ***   unused    ***
          C1       P          pas      PAGEZ
+         C2       P          pas      ***   unused    ***
          D1       P          pas      !PC_LOAD
+         D2       P          pas      ***   unused    ***
          E1       P          pas      !CPMA_LOAD
+         E2       P          pas      ***   unused    ***
          F1       P          pas      !MB_LOAD
+         F2       P          pas      ***   unused    ***
          H1       P          pas      !MQ11
          H2       P          pas      !RIGHT
          J1       P          pas      !MQ10
@@ -830,12 +983,22 @@ H        A1       P          pas      !MAC
          K1       P          pas      !MQ04-11EQ0
          K2       P          pas      !TWICE
          L1       P          pas      !ADLK
+         L2       P          pas      ***   unused    ***
          M1       P          pas      !AD10
          M2       P          pas      !CARRY_IN
          N1       P          pas      !AD11
+         N2       P          pas      ***   unused    ***
          P1       P          pas      !AD00
+         P2       P          pas      ***   unused    ***
          R1       P          pas      !AD01
+         R2       P          pas      ***   unused    ***
+         S1       P          pas      ***   unused    ***
+         S2       P          pas      ***   unused    ***
+         T1       P          pas      ***   unused    ***
+         T2       P          pas      ***   unused    ***
+         U1       P          pas      ***   unused    ***
          U2       P          pas      !MQ_DATA
+         V1       P          pas      ***   unused    ***
          V2       P          pas      !MQ00
 
 Q1       1        E          pas      N$2
@@ -953,67 +1116,148 @@ R37      1        1          pas      -15V
 R38      1        1          pas      !MD03
          2        2          pas      N$1
 
-U$2      AA2      1          io       VCC
+U$2      AA1      1          io       ***   unused    ***
+         AA2      1          io       VCC
+         AB1      1          io       ***   unused    ***
+         AB2      1          io       ***   unused    ***
+         AC1      1          io       ***   unused    ***
          AC2      1          io       GND
+         AD1      1          io       ***   unused    ***
+         AD2      1          io       ***   unused    ***
+         AE1      1          io       ***   unused    ***
+         AE2      1          io       ***   unused    ***
+         AF1      1          io       ***   unused    ***
          AF2      1          io       GND
+         AH1      1          io       ***   unused    ***
+         AH2      1          io       ***   unused    ***
+         AJ1      1          io       ***   unused    ***
+         AJ2      1          io       ***   unused    ***
          AK1      1          io       !MD00
+         AK2      1          io       ***   unused    ***
          AL1      1          io       !MD01
+         AL2      1          io       ***   unused    ***
          AM1      1          io       !MD02
+         AM2      1          io       ***   unused    ***
+         AN1      1          io       ***   unused    ***
          AN2      1          io       GND
          AP1      1          io       !MD03
+         AP2      1          io       ***   unused    ***
+         AR1      1          io       ***   unused    ***
+         AR2      1          io       ***   unused    ***
+         AS1      1          io       ***   unused    ***
+         AS2      1          io       ***   unused    ***
+         AT1      1          io       ***   unused    ***
          AT2      1          io       GND
+         AU1      1          io       ***   unused    ***
          AU2      1          io       !ROM
+         AV1      1          io       ***   unused    ***
          AV2      1          io       !LINK
+         BA1      1          io       ***   unused    ***
          BA2      1          io       VCC
+         BB1      1          io       ***   unused    ***
          BB2      1          io       -15V
+         BC1      1          io       ***   unused    ***
          BC2      1          io       GND
+         BD1      1          io       ***   unused    ***
+         BD2      1          io       ***   unused    ***
+         BE1      1          io       ***   unused    ***
+         BE2      1          io       ***   unused    ***
+         BF1      1          io       ***   unused    ***
          BF2      1          io       GND
+         BH1      1          io       ***   unused    ***
          BH2      1          io       !MALC
+         BJ1      1          io       ***   unused    ***
          BJ2      1          io       !OVERFLOW
          BK1      1          io       !MD04
          BK2      1          io       !BK_DC
          BL1      1          io       !MD05
+         BL2      1          io       ***   unused    ***
          BM1      1          io       !MD06
          BM2      1          io       !LA_ENABLE
+         BN1      1          io       ***   unused    ***
+         BN2      1          io       ***   unused    ***
          BP1      1          io       !MD07
          BP2      1          io       INTINPROG
+         BR1      1          io       ***   unused    ***
+         BR2      1          io       ***   unused    ***
+         BS1      1          io       ***   unused    ***
+         BS2      1          io       ***   unused    ***
+         BT1      1          io       ***   unused    ***
+         BT2      1          io       ***   unused    ***
+         BU1      1          io       ***   unused    ***
          BU2      1          io       RUN
+         BV1      1          io       ***   unused    ***
          BV2      1          io       PWR_OK
+         CA1      1          io       ***   unused    ***
          CA2      1          io       VCC
+         CB1      1          io       ***   unused    ***
+         CB2      1          io       ***   unused    ***
+         CC1      1          io       ***   unused    ***
          CC2      1          io       GND
          CD1      1          io       !PAUSE
          CD2      1          io       TP1
          CE1      1          io       !C0
          CE2      1          io       TP2
+         CF1      1          io       ***   unused    ***
+         CF2      1          io       ***   unused    ***
          CH1      1          io       !C1
          CH2      1          io       TP3
          CJ1      1          io       !C2
          CJ2      1          io       TP4
          CK1      1          io       !BUS_STROBE
          CK2      1          io       !TS1
+         CL1      1          io       ***   unused    ***
          CL2      1          io       !TS2
+         CM1      1          io       ***   unused    ***
          CM2      1          io       !TS3
+         CN1      1          io       ***   unused    ***
          CN2      1          io       GND
+         CP1      1          io       ***   unused    ***
          CP2      1          io       !TS4
          CR1      1          io       INITIALIZE
+         CR2      1          io       ***   unused    ***
          CS1      1          io       !SKIP
          CS2      1          io       !LINK_LOAD
+         CT1      1          io       ***   unused    ***
          CT2      1          io       GND
          CU1      1          io       !CPMA_DIS
          CU2      1          io       IND1
          CV1      1          io       !MS_IR_DIS
          CV2      1          io       IND2
+         DA1      1          io       ***   unused    ***
+         DA2      1          io       ***   unused    ***
+         DB1      1          io       ***   unused    ***
+         DB2      1          io       ***   unused    ***
          DC1      1          io       GND
          DC2      1          io       GND
+         DD1      1          io       ***   unused    ***
          DD2      1          io       !IR0
+         DE1      1          io       ***   unused    ***
          DE2      1          io       !IR1
+         DF1      1          io       ***   unused    ***
          DF2      1          io       GND
+         DH1      1          io       ***   unused    ***
          DH2      1          io       !IR2
+         DJ1      1          io       ***   unused    ***
+         DJ2      1          io       ***   unused    ***
          DK1      1          io       !MD08
+         DK2      1          io       ***   unused    ***
          DL1      1          io       !MD09
+         DL2      1          io       ***   unused    ***
          DM1      1          io       !MD10
+         DM2      1          io       ***   unused    ***
          DN1      1          io       GND
+         DN2      1          io       ***   unused    ***
          DP1      1          io       !MD11
          DP2      1          io       !FSET
+         DR1      1          io       ***   unused    ***
          DR2      1          io       PULSE_LA
+         DS1      1          io       ***   unused    ***
+         DS2      1          io       ***   unused    ***
+         DT1      1          io       ***   unused    ***
+         DT2      1          io       ***   unused    ***
+         DU1      1          io       ***   unused    ***
          DU2      1          io       !KEYCONTROL
+         DV1      1          io       ***   unused    ***
+         DV2      1          io       ***   unused    ***
+

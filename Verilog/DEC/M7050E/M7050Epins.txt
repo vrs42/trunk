@@ -80,16 +80,20 @@ D1       A        A          pas      N$4
 D2       A        A          pas      GND
          C        C          pas      N$30
 
-E1       2        D1         in       RD_HOLE_1
+E1       1        !Q1        out      *** unconnected ***
+         2        D1         in       RD_HOLE_1
          3        D2         in       RD_HOLE_2
          4        C34        in       AC1
          5        VCC        pwr      +5V/1
          6        D3         in       RD_HOLE_3
          7        D4         in       RD_HOLE_4
+         8        !Q4        out      *** unconnected ***
          9        Q4         out      N$11
          10       Q3         out      N$12
+         11       !Q3        out      *** unconnected ***
          12       GND        pwr      GND
          13       C12        in       AC1
+         14       !Q2        out      *** unconnected ***
          15       Q2         out      N$13
          16       Q1         out      N$14
 
@@ -112,22 +116,27 @@ E3       1        P$1        in       N$21
          2        P$2        in       N$21
          3        P$3        in       +3VA
          4        P$4        in       +3VA
+         6        !Q         out      *** unconnected ***
          7        GND        pwr      GND
          8        Q          out      N$34
          11       P$5        io       N$37
          13       P$6        io       N$1
          14       VCC        pwr      +5V/1
 
-E4       2        D1         in       RD_HOLE_7
+E4       1        !Q1        out      *** unconnected ***
+         2        D1         in       RD_HOLE_7
          3        D2         in       RD_HOLE_8
          4        C34        in       AC1
          5        VCC        pwr      +5V/1
          6        D3         in       RD_HOLE_5
          7        D4         in       RD_HOLE_6
+         8        !Q4        out      *** unconnected ***
          9        Q4         out      N$9
          10       Q3         out      N$10
+         11       !Q3        out      *** unconnected ***
          12       GND        pwr      GND
          13       C12        in       AC1
+         14       !Q2        out      *** unconnected ***
          15       Q2         out      N$2
          16       Q1         out      N$3
 
@@ -138,6 +147,7 @@ E5       1        CLR        in       !CLR_RUN
          5        Q          out      RDR_RUN
          6        !Q         out      !RDR_RUN
          7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      RDR_FLAG
          10       PRE        in       +3VA
          11       CLK        in       AC1
@@ -182,6 +192,7 @@ E8       1        I          in       N$6
          5        I          in       N$33
          6        O          out      CLR_FLAG
          7        GND        pwr      GND
+         8        O          out      *** unconnected ***
          9        I          in       GND
          10       O          out      !OUT_OF_TAPE
          11       I          in       N$35
@@ -240,6 +251,7 @@ E12      1        I0         in       N$39
          5        I3         in       N$39
          6        O          out      AC1
          7        GND        pwr      GND
+         8        O          out      *** unconnected ***
          9        I0         in       N$36
          10       I1         in       N$36
          12       I2         in       N$36
@@ -255,6 +267,8 @@ E13      1        I          in       !INITIALIZE
          7        GND        pwr      GND
          8        O          out      N$8
          9        I          in       N$5
+         10       O          out      ***   unused    ***
+         11       I          in       ***   unused    ***
          12       O          out      IOT_011
          13       I          in       !IOT_011
          14       VCC        pwr      +5V/2
@@ -275,6 +289,7 @@ E15      1        CLR        in       !BINIT
          2        D          in       GND
          3        CLK        in       STOP_DELAY
          4        PRE        in       !SHIFT
+         5        Q          out      *** unconnected ***
          6        !Q         out      N$27
          7        GND        pwr      GND
          8        !Q         out      !ENABLE
@@ -330,7 +345,10 @@ E18      1        CLR        in       +3VB
          13       CLR        in       +3VB
          14       VCC        pwr      +5V/2
 
-E19      4        I0         in       BA
+E19      1        I0         in       ***   unused    ***
+         2        I1         in       ***   unused    ***
+         3        O          out      ***   unused    ***
+         4        I0         in       BA
          5        I1         in       BB
          6        O          out      N$24
          7        GND        pwr      GND
@@ -401,7 +419,10 @@ R16      1        1          pas      N$21
 R17      1        1          pas      +5V/1
          2        2          pas      +3VB
 
-U$5      AA2      1          io       +5V/1
+U$5      AA1      1          io       ***   unused    ***
+         AA2      1          io       +5V/1
+         AB1      1          io       ***   unused    ***
+         AB2      1          io       ***   unused    ***
          AC1      1          io       AC1
          AC2      1          io       GND
          AD1      1          io       RD_HOLE_2
@@ -413,9 +434,12 @@ U$5      AA2      1          io       +5V/1
          AH1      1          io       RD_HOLE_6
          AH2      1          io       RD_HOLE_5
          AJ1      1          io       !RFC_DELAYED
+         AJ2      1          io       ***   unused    ***
          AK1      1          io       !RDR_RUN
          AK2      1          io       SKIP
+         AL1      1          io       ***   unused    ***
          AL2      1          io       INT_REQUEST
+         AM1      1          io       ***   unused    ***
          AM2      1          io       IOT_011
          AN1      1          io       IOB_IN_11
          AN2      1          io       IOB_IN_7
@@ -425,12 +449,16 @@ U$5      AA2      1          io       +5V/1
          AR2      1          io       IOB_IN_10
          AS1      1          io       IOB_IN_8
          AS2      1          io       IOB_IN_5
+         AT1      1          io       ***   unused    ***
          AT2      1          io       AT2
+         AU1      1          io       ***   unused    ***
          AU2      1          io       IOP1
+         AV1      1          io       ***   unused    ***
          AV2      1          io       IOP2
          BA1      1          io       BA1
          BA2      1          io       +5V/2
          BB1      1          io       !CLK
+         BB2      1          io       ***   unused    ***
          BC1      1          io       BC1
          BC2      1          io       GND
          BD1      1          io       !SHIFT
@@ -439,10 +467,13 @@ U$5      AA2      1          io       +5V/1
          BE2      1          io       MB4(0)
          BF1      1          io       MB7(0)
          BF2      1          io       MB6(0)
+         BH1      1          io       ***   unused    ***
          BH2      1          io       MB8(1)
          BJ1      1          io       SHIFT
+         BJ2      1          io       ***   unused    ***
          BK1      1          io       IOP4
          BK2      1          io       !ENABLE
+         BL1      1          io       ***   unused    ***
          BL2      1          io       OUT_OF_TAPE
          BM1      1          io       FEED_SWITCH
          BM2      1          io       FEED_HOLE
@@ -459,3 +490,5 @@ U$5      AA2      1          io       +5V/1
          BU1      1          io       OFFLINE
          BU2      1          io       BB(1)
          BV1      1          io       STOP_DELAY
+         BV2      1          io       ***   unused    ***
+

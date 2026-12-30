@@ -98,8 +98,10 @@ node gdollar_8, gdollar_9, gdollar_10, gdollar_11;
 
 /* Internal nodes */
 $IFNDEF OPTIMIZE
-node in;
+node n_t_100x;
+node n_t_101x;
 node n_t_102x;
+node n_t_103x;
 node n_t_107x;
 node n_t_10x;
 node n_t_110x;
@@ -141,8 +143,8 @@ node n_t_40x;
 node n_t_51x;
 node n_t_53x;
 node n_t_73x;
+node n_t_98x;
 node n_t_99x;
-node out;
 node shift_clock;
 node x_strobe;
 node y_strobe;
@@ -253,9 +255,9 @@ gdollar_2 = n_t_55x & !n_t_54x
 gdollar_3 = n_t_1x & !n_t_56x
           # !n_t_1x & n_t_56x;
 n_t_73x = n_t_102x & !gdollar_0 & !gdollar_1 & !gdollar_2 & !gdollar_3;
-out = !n_t_102x & !in & !gdollar_0 & !gdollar_1 & !gdollar_2 & !gdollar_3
-    # n_t_1x & !gdollar_0 & !gdollar_1 & !gdollar_2 & gdollar_3
-    # n_t_55x & !gdollar_0 & !gdollar_1 & gdollar_2;
+n_t_149x = !n_t_102x & !n_t_101x & !gdollar_0 & !gdollar_1 & !gdollar_2 & !gdollar_3
+         # n_t_1x & !gdollar_0 & !gdollar_1 & !gdollar_2 & gdollar_3
+         # n_t_55x & !gdollar_0 & !gdollar_1 & gdollar_2;
 
 /* e7: n8263 */
 n_t_24x = n_t_10x
@@ -322,16 +324,16 @@ gdollar_6 = n_t_4x & !n_t_62x
 gdollar_7 = n_t_16x & !n_t_64x
           # !n_t_16x & n_t_64x;
 n_t_102x = n_t_99x & !gdollar_4 & !gdollar_5 & !gdollar_6 & !gdollar_7;
-out = !n_t_99x & !in & !gdollar_4 & !gdollar_5 & !gdollar_6 & !gdollar_7
-    # !n_t_16x & !gdollar_4 & !gdollar_5 & !gdollar_6 & gdollar_7
-    # !n_t_4x & !gdollar_4 & !gdollar_5 & gdollar_6
-    # !n_t_3x & !gdollar_4 & gdollar_5
-    # !n_t_2x & gdollar_4;
-out = !n_t_99x & !in & !gdollar_4 & !gdollar_5 & !gdollar_6 & !gdollar_7
-    # n_t_16x & !gdollar_4 & !gdollar_5 & !gdollar_6 & gdollar_7
-    # n_t_4x & !gdollar_4 & !gdollar_5 & gdollar_6
-    # n_t_3x & !gdollar_4 & gdollar_5
-    # n_t_2x & gdollar_4;
+n_t_101x = !n_t_99x & !n_t_100x & !gdollar_4 & !gdollar_5 & !gdollar_6 & !gdollar_7
+         # !n_t_16x & !gdollar_4 & !gdollar_5 & !gdollar_6 & gdollar_7
+         # !n_t_4x & !gdollar_4 & !gdollar_5 & gdollar_6
+         # !n_t_3x & !gdollar_4 & gdollar_5
+         # !n_t_2x & gdollar_4;
+n_t_103x = !n_t_99x & !n_t_98x & !gdollar_4 & !gdollar_5 & !gdollar_6 & !gdollar_7
+         # n_t_16x & !gdollar_4 & !gdollar_5 & !gdollar_6 & gdollar_7
+         # n_t_4x & !gdollar_4 & !gdollar_5 & gdollar_6
+         # n_t_3x & !gdollar_4 & gdollar_5
+         # n_t_2x & gdollar_4;
 
 /* e11: sn7401 */
 /* n_t_49x = !(n_t_60x & y_strobe); */
@@ -413,14 +415,14 @@ gdollar_10 = n_t_67x & !n_t_68x
 gdollar_11 = n_t_65x & !n_t_66x
            # !n_t_65x & n_t_66x;
 n_t_99x = !gdollar_8 & !gdollar_9 & !gdollar_10 & !gdollar_11;
-out = !n_t_65x & !gdollar_8 & !gdollar_9 & !gdollar_10 & gdollar_11
-    # !n_t_67x & !gdollar_8 & !gdollar_9 & gdollar_10
-    # !n_t_18x & !gdollar_8 & gdollar_9
-    # !n_t_19x & gdollar_8;
-out = n_t_65x & !gdollar_8 & !gdollar_9 & !gdollar_10 & gdollar_11
-    # n_t_67x & !gdollar_8 & !gdollar_9 & gdollar_10
-    # n_t_18x & !gdollar_8 & gdollar_9
-    # n_t_19x & gdollar_8;
+n_t_98x = !n_t_65x & !gdollar_8 & !gdollar_9 & !gdollar_10 & gdollar_11
+        # !n_t_67x & !gdollar_8 & !gdollar_9 & gdollar_10
+        # !n_t_18x & !gdollar_8 & gdollar_9
+        # !n_t_19x & gdollar_8;
+n_t_100x = n_t_65x & !gdollar_8 & !gdollar_9 & !gdollar_10 & gdollar_11
+         # n_t_67x & !gdollar_8 & !gdollar_9 & gdollar_10
+         # n_t_18x & !gdollar_8 & gdollar_9
+         # n_t_19x & gdollar_8;
 
 /* e17: sn7400 */
 n_t_140x = !(n_t_114x & n_t_148x);

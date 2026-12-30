@@ -51,7 +51,7 @@ output n_t_131x;
 input n_t_132x;
 input n_t_13x;
 input n_t_148x;
-input n_t_149x;
+inout n_t_149x;
 input n_t_14x;
 input n_t_15x;
 output reg n_t_16x;
@@ -118,8 +118,10 @@ wire gdollar_8;
 wire gdollar_9;
 wire gdollar_10;
 wire gdollar_11;
-wire in;
+wire n_t_100x;
+wire n_t_101x;
 wire n_t_102x;
+wire n_t_103x;
 wire n_t_107x;
 wire n_t_10x;
 wire n_t_110x;
@@ -159,8 +161,8 @@ wire n_t_40x;
 wire n_t_51x;
 wire n_t_53x;
 wire n_t_73x;
+wire n_t_98x;
 wire n_t_99x;
-wire out;
 wire shift_clock;
 wire x_strobe;
 wire y_strobe;
@@ -202,9 +204,9 @@ assign gdollar_2 = n_t_55x & ~n_t_54x
 assign gdollar_3 = n_t_1x & ~n_t_56x
                     | ~n_t_1x & n_t_56x;
 assign n_t_73x = n_t_102x & ~gdollar_2 & ~gdollar_3;
-assign out = ~n_t_102x & ~in & ~gdollar_2 & ~gdollar_3
-              | n_t_1x & ~gdollar_2 & gdollar_3
-              | n_t_55x & gdollar_2;
+assign n_t_149x = ~n_t_102x & ~n_t_101x & ~gdollar_2 & ~gdollar_3
+                   | n_t_1x & ~gdollar_2 & gdollar_3
+                   | n_t_55x & gdollar_2;
 // e7: n8263 
 assign n_t_24x = n_t_10x
                   ^ (n_t_67x & n_t_11x & n_t_12x
@@ -277,16 +279,16 @@ assign gdollar_6 = n_t_4x & ~n_t_62x
 assign gdollar_7 = n_t_16x & ~n_t_64x
                     | ~n_t_16x & n_t_64x;
 assign n_t_102x = n_t_99x & ~gdollar_4 & ~gdollar_5 & ~gdollar_6 & ~gdollar_7;
-assign out = ~n_t_99x & ~in & ~gdollar_4 & ~gdollar_5 & ~gdollar_6 & ~gdollar_7
-              | ~n_t_16x & ~gdollar_4 & ~gdollar_5 & ~gdollar_6 & gdollar_7
-              | ~n_t_4x & ~gdollar_4 & ~gdollar_5 & gdollar_6
-              | ~n_t_3x & ~gdollar_4 & gdollar_5
-              | ~n_t_2x & gdollar_4;
-assign out = ~n_t_99x & ~in & ~gdollar_4 & ~gdollar_5 & ~gdollar_6 & ~gdollar_7
-              | n_t_16x & ~gdollar_4 & ~gdollar_5 & ~gdollar_6 & gdollar_7
-              | n_t_4x & ~gdollar_4 & ~gdollar_5 & gdollar_6
-              | n_t_3x & ~gdollar_4 & gdollar_5
-              | n_t_2x & gdollar_4;
+assign n_t_101x = ~n_t_99x & ~n_t_100x & ~gdollar_4 & ~gdollar_5 & ~gdollar_6 & ~gdollar_7
+                   | ~n_t_16x & ~gdollar_4 & ~gdollar_5 & ~gdollar_6 & gdollar_7
+                   | ~n_t_4x & ~gdollar_4 & ~gdollar_5 & gdollar_6
+                   | ~n_t_3x & ~gdollar_4 & gdollar_5
+                   | ~n_t_2x & gdollar_4;
+assign n_t_103x = ~n_t_99x & ~n_t_98x & ~gdollar_4 & ~gdollar_5 & ~gdollar_6 & ~gdollar_7
+                   | n_t_16x & ~gdollar_4 & ~gdollar_5 & ~gdollar_6 & gdollar_7
+                   | n_t_4x & ~gdollar_4 & ~gdollar_5 & gdollar_6
+                   | n_t_3x & ~gdollar_4 & gdollar_5
+                   | n_t_2x & gdollar_4;
 // e11: sn7401 
 // n_t_49x = !(n_t_60x & y_strobe); 
 // n_t_49x = !(n_t_3x & x_strobe); 
@@ -372,14 +374,14 @@ assign gdollar_10 = n_t_67x & ~n_t_68x
 assign gdollar_11 = n_t_65x & ~n_t_66x
                      | ~n_t_65x & n_t_66x;
 assign n_t_99x = ~gdollar_8 & ~gdollar_9 & ~gdollar_10 & ~gdollar_11;
-assign out = ~n_t_65x & ~gdollar_8 & ~gdollar_9 & ~gdollar_10 & gdollar_11
-              | ~n_t_67x & ~gdollar_8 & ~gdollar_9 & gdollar_10
-              | ~n_t_18x & ~gdollar_8 & gdollar_9
-              | ~n_t_19x & gdollar_8;
-assign out = n_t_65x & ~gdollar_8 & ~gdollar_9 & ~gdollar_10 & gdollar_11
-              | n_t_67x & ~gdollar_8 & ~gdollar_9 & gdollar_10
-              | n_t_18x & ~gdollar_8 & gdollar_9
-              | n_t_19x & gdollar_8;
+assign n_t_98x = ~n_t_65x & ~gdollar_8 & ~gdollar_9 & ~gdollar_10 & gdollar_11
+                  | ~n_t_67x & ~gdollar_8 & ~gdollar_9 & gdollar_10
+                  | ~n_t_18x & ~gdollar_8 & gdollar_9
+                  | ~n_t_19x & gdollar_8;
+assign n_t_100x = n_t_65x & ~gdollar_8 & ~gdollar_9 & ~gdollar_10 & gdollar_11
+                   | n_t_67x & ~gdollar_8 & ~gdollar_9 & gdollar_10
+                   | n_t_18x & ~gdollar_8 & gdollar_9
+                   | n_t_19x & gdollar_8;
 // e17: sn7400 
 assign n_t_140x = ~(n_t_114x & n_t_148x);
 assign n_t_141x = ~(n_t_148x & n_t_107x);

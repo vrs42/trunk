@@ -1,0 +1,8 @@
+~/Verilog/bin/topld.pl M502-3
+~/Verilog/bin/smaller.pl M502-3.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M502-3X.PLD || (rm M502-3X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M502-3X.PLD >vv || (rm vv; exit 1)
+mv vv M502-3.v
+rm M502-3X.PLD

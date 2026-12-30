@@ -1,0 +1,259 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M8341/M8341X2.sch
+
+Part     Pad      Pin        Dir      Net
+
+C1       1        1          pas      VCCINT
+         2        2          pas      GND
+
+C2       1        1          pas      VCCIO
+         2        2          pas      GND
+
+C3       1        1          pas      VCCINT
+         2        2          pas      GND
+
+C4       1        1          pas      VCCIO
+         2        2          pas      GND
+
+C33      +        +          pas      VCC
+         -        -          pas      GND
+
+C34      +        +          pas      VCC
+         -        -          pas      GND
+
+C35      +        +          pas      VCC
+         -        -          pas      GND
+
+E2       2        IO76       io       E
+         3        IO/PD1     io       FETCH
+         4        IO2        io       MSIR_DISABLE
+         6        TDI        io       TDI
+         7        IO3        io       LINK_LOAD
+         8        IO4        io       SKIP
+         9        IO5        io       LINK_DATA
+         10       IO6        io       INIT
+         11       IO7        io       TS4
+         14       IO9        io       TS3
+         15       IO10       io       NOT_LAST_XFER
+         16       IO11       io       TS2
+         17       TMS        io       TMS
+         18       IO12       io       TP3
+         19       IO13       io       TP2
+         21       IO14       io       C0
+         22       IO15       io       TP1
+         23       IO16       io       LINK
+         24       IO17       io       DATA1
+         25       IO18       io       TP
+         29       IO21       io       EN2
+         30       IO22       io       !SHL_ENA
+         31       IO23       io       DATA_T
+         32       IO24       io       !AC_TO_BUS
+         33       IO25       io       EN0
+         34       IO26       io       MD_DISABLE
+         35       IO27       io       !MQ_TO_BUS
+         37       IO28       io       CARRY_IN
+         38       IO29       io       MQ_LOAD
+         39       IO30       io       EN1
+         42       IO31       io       AC4-11_0
+         46       IO34       io       DATA_F
+         47       IO35       io       AC_0
+         48       IO36       io       !CARRY_OUT
+         49       IO37       io       !AC_TO_MQ_ENA
+         50       IO38       io       !AC_LOAD
+         51       IO39       io       AC1
+         52       IO40       io       !AD_LK
+         54       IO41       io       AC0
+         55       IO42       io       !AD0
+         56       IO43       io       MQ_0
+         57       IO44       io       AC0_NE_AC1
+         59       IO46       io       AC2-8_0
+         60       IO47       io       !LEFT
+         62       IO48       io       !RIGHT
+         63       IO49       io       !MQ_DATA
+         64       TCK        io       TCK
+         65       IO50       io       !MQ11
+         66       IO51       io       !MQ0
+         67       IO52       io       !MQ10
+         70       IO54       io       !SC_0
+         71       IO55       io       EIR2
+         72       IO56       io       RTF
+         73       IO57       io       EIR3
+         74       IO58       io       NEXT_LOC
+         75       TDO        io       TDO
+         77       IO59       io       DIV_12_L
+         78       IO60       io       ROM_24_L
+         79       IO61       io       ROM_13_L
+         80       IO62       io       INCR_SC
+         81       IO63       io       ROM_22_L
+         82       IO64       io       RESTART
+         83       IO65       io       DAD+DST
+         85       IO66       io       TP2_D
+         86       IO67       io       !SGT
+         89       IN/GCLK1   in       ROM_15_L
+         90       IN/OE1     in       !DAD+DST
+         91       IN/GCLR    in       ROM_11_L
+         92       IN/GCLK2/OE2 in       CLOCK
+         94       IO69       io       ROM_17_L
+         95       IO70       io       LAST_STEP_L
+         96       IO71       io       ROM_12_L
+         98       IO72       io       ROM_14_L
+         99       IO73       io       MODEB
+         100      IO74       io       GTF+IND
+
+F        A1       P          pas      !MQ10
+         A2       P          pas      !MQ0
+         B1       P          pas      !MQ11
+         B2       P          pas      !MQ_DATA
+         C1       P          pas      !RIGHT
+         C2       P          pas      GND
+         D1       P          pas      !LEFT
+         D2       P          pas      GND
+         E1       P          pas      !ADLK_DIS
+         E2       P          pas      AC2-8_0
+         F1       P          pas      AC0_NE_AC1
+         F2       P          pas      MQ_0
+         H1       P          pas      !AD0
+         H2       P          pas      AC0
+         J1       P          pas      !AD_LK
+         J2       P          pas      AC1
+         K1       P          pas      GND
+         K2       P          pas      !AC_LOAD
+         L1       P          pas      FD_SET
+         L2       P          pas      !AC_TO_MQ_ENA
+         M1       P          pas      FE_SET
+         M2       P          pas      !CARRY_OUT
+         N1       P          pas      AC_0
+         N2       P          pas      DATA_F
+         P1       P          pas      AC4-11_0
+         P2       P          pas      EN1
+         R2       P          pas      MQ_LOAD
+         S1       P          pas      CARRY_IN
+         S2       P          pas      !MQ_TO_BUS
+         T1       P          pas      MD_DISABLE
+         T2       P          pas      EN0
+         U1       P          pas      !AC_TO_BUS
+         U2       P          pas      DATA_T
+         V1       P          pas      !SHL_ENA
+         V2       P          pas      EN2
+
+H        A1       P          pas      GTF+IND
+         A2       P          pas      MODEB
+         B1       P          pas      ROM_14_L
+         B2       P          pas      ROM_12_L
+         C1       P          pas      LAST_STEP_L
+         C2       P          pas      ROM_17_L
+         D1       P          pas      CLOCK
+         D2       P          pas      ROM_11_L
+         E1       P          pas      !DAD+DST
+         E2       P          pas      ROM_15_L
+         F1       P          pas      !SGT
+         F2       P          pas      TP2_D
+         H1       P          pas      DAD+DST
+         H2       P          pas      RESTART
+         J1       P          pas      ROM_22_L
+         J2       P          pas      GND
+         K1       P          pas      INCR_SC
+         K2       P          pas      GND
+         L1       P          pas      ROM_13_L
+         L2       P          pas      GND
+         M1       P          pas      ROM_24_L
+         M2       P          pas      GND
+         N1       P          pas      DIV_12_L
+         N2       P          pas      GND
+         P1       P          pas      NEXT_LOC
+         P2       P          pas      GND
+         R1       P          pas      MODEB
+         R2       P          pas      GND
+         S1       P          pas      EIR3
+         S2       P          pas      GND
+         T1       P          pas      RTF
+         T2       P          pas      EIR2
+         U1       P          pas      !SC_0
+         U2       P          pas      FD_SET
+         V1       P          pas      FE_SET
+         V2       P          pas      !ADLK_DIS
+
+R1       1        1          pas      ROM_22_L
+         2        2          pas      VCC
+
+R4       1        1          pas      ROM_17_L
+         2        2          pas      VCC
+
+R5       1        1          pas      ROM_11_L
+         2        2          pas      VCC
+
+R6       1        1          pas      ROM_14_L
+         2        2          pas      VCC
+
+R7       1        1          pas      !MQ_DATA
+         2        2          pas      VCC
+
+R8       1        1          pas      ROM_15_L
+         2        2          pas      VCC
+
+R9       1        1          pas      LAST_STEP_L
+         2        2          pas      VCC
+
+R11      1        1          pas      ROM_24_L
+         2        2          pas      VCC
+
+R12      1        1          pas      ROM_13_L
+         2        2          pas      VCC
+
+R18      1        1          pas      !AC_LOAD
+         2        2          pas      VCC
+
+SV1      1        1          pas      TCK
+         2        2          pas      GND
+         3        3          pas      TDO
+         4        4          pas      VCC
+         5        5          pas      TMS
+         9        9          pas      TDI
+         10       10         pas      GND
+
+U$2      AA1      1          io       TP
+         AA2      1          io       VCC
+         AC2      1          io       GND
+         AF1      1          io       GND
+         AF2      1          io       GND
+         AN1      1          io       GND
+         AN2      1          io       GND
+         AS1      1          io       DATA1
+         AT1      1          io       GND
+         AT2      1          io       GND
+         AV2      1          io       LINK
+         BA2      1          io       VCC
+         BC1      1          io       GND
+         BC2      1          io       GND
+         BF1      1          io       GND
+         BF2      1          io       GND
+         BN1      1          io       GND
+         BT1      1          io       GND
+         CA2      1          io       VCC
+         CC1      1          io       GND
+         CC2      1          io       GND
+         CD2      1          io       TP1
+         CE1      1          io       C0
+         CE2      1          io       TP2
+         CH2      1          io       TP3
+         CL2      1          io       TS2
+         CM1      1          io       NOT_LAST_XFER
+         CM2      1          io       TS3
+         CN1      1          io       GND
+         CP2      1          io       TS4
+         CR1      1          io       INIT
+         CR2      1          io       LINK_DATA
+         CS1      1          io       SKIP
+         CS2      1          io       LINK_LOAD
+         CV1      1          io       MSIR_DISABLE
+         DC1      1          io       GND
+         DF1      1          io       GND
+         DJ2      1          io       FETCH
+         DL2      1          io       E
+         DN1      1          io       GND
+         DT1      1          io       GND
+
+VCCINT   1        1          io       VCC
+         2        2          io       VCCINT
+
+VCCIO    1        1          io       VCC
+         2        2          io       VCCIO

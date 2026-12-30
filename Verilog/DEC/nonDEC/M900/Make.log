@@ -1,0 +1,18 @@
+~/Verilog/bin/topld.pl M900
+warning: making bot/flex19/ a connector
+info: 7404n ne dil14
+info: 7404n ne dil14
+info: 7404n ne dil14
+info: 7404n ne dil14
+info: 7404n ne dil14
+info: single ne edge_con2
+warning: making edge/single/ a connector
+warning: making sv1/ma17_2/ a connector
+warning: making top/flex19/ a connector
+~/Verilog/bin/smaller.pl M900.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M900X.PLD || (rm M900X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M900X.PLD >vv || (rm vv; exit 1)
+mv vv M900.v
+rm M900X.PLD

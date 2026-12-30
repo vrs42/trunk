@@ -15,7 +15,7 @@
 // c8: cpol_use 
 // c10: cpol_use 
 // c11: cpol_use 
-// e1: sn7452 
+// e1: sn74h52 
 module m688b (n_t_12x, n_t_22x, n_t_3x, b1, c1, d1, e1, e2, f2, h1, h2, j2, k1, k2, l1, l2, m2, n1, n2, n_t_11x, n_t_14x, n_t_1x, n_t_20x, n_t_23x, n_t_2x, n_t_5x, p2, r1, r2, s1, t2, u2, v2);
 input n_t_12x;
 input n_t_22x;
@@ -66,7 +66,7 @@ assign n_t_23x = n_t_20x;
 // k1 = !e1; 
 // n_t_2x = !h1; 
 // n_t_5x = !n_t_3x; 
-// e4: sn7452 
+// e4: sn74h52 
 assign r2 = v2 & u2
              | t2 & r1 & s1
              | p2 & n2

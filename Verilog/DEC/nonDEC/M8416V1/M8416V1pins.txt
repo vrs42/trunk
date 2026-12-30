@@ -1,0 +1,1275 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M8416/M8416V1.sch
+
+Part     Pad      Pin        Dir      Net
+
+C1       +        +          pas      VCC
+         -        -          pas      GND
+
+C2       1        1          pas      VCC
+         2        2          pas      GND
+
+C3       1        1          pas      VCC
+         2        2          pas      GND
+
+C4       1        1          pas      VCC
+         2        2          pas      GND
+
+C5       1        1          pas      VCC
+         2        2          pas      GND
+
+C6       1        1          pas      VCC
+         2        2          pas      GND
+
+C7       1        1          pas      VCC
+         2        2          pas      GND
+
+C8       +        +          pas      VCC
+         -        -          pas      GND
+
+C9       1        1          pas      VCC
+         2        2          pas      GND
+
+C10      1        1          pas      VCC
+         2        2          pas      GND
+
+C11      1        1          pas      VCC
+         2        2          pas      GND
+
+C12      1        1          pas      N$33
+         2        2          pas      N$34
+
+C13      1        1          pas      VCC
+         2        2          pas      GND
+
+C14      +        +          pas      VCC
+         -        -          pas      GND
+
+C15      1        1          pas      VCC
+         2        2          pas      GND
+
+C16      +        +          pas      VCC
+         -        -          pas      GND
+
+C17      1        1          pas      VCC
+         2        2          pas      GND
+
+C18      1        1          pas      VCC
+         2        2          pas      GND
+
+C20      1        1          pas      VCC
+         2        2          pas      GND
+
+C21      1        1          pas      VCC
+         2        2          pas      GND
+
+C22      1        1          pas      VCC
+         2        2          pas      GND
+
+C23      1        1          pas      VCC
+         2        2          pas      GND
+
+C24      +        +          pas      VCC
+         -        -          pas      GND
+
+C25      1        1          pas      VCC
+         2        2          pas      GND
+
+C26      1        1          pas      VCC
+         2        2          pas      GND
+
+C27      1        1          pas      VCC
+         2        2          pas      GND
+
+C28      1        1          pas      VCC
+         2        2          pas      GND
+
+C29      1        1          pas      VCC
+         2        2          pas      GND
+
+C31      1        1          pas      VCC
+         2        2          pas      GND
+
+C32      1        1          pas      VCC
+         2        2          pas      GND
+
+C33      1        1          pas      VCC
+         2        2          pas      GND
+
+C34      1        1          pas      VCC
+         2        2          pas      GND
+
+C35      1        1          pas      VCC
+         2        2          pas      GND
+
+C36      1        1          pas      VCC
+         2        2          pas      GND
+
+D1       A        A          pas      N$34
+         C        C          pas      !PAUSE
+
+E1       1        M          in       !P2_ELAR
+         2        N          in       !P2_ELAR
+         4        Q2         hiz      !EMA2
+         5        Q3         hiz      !EMA1
+         6        Q4         hiz      !EMA0
+         7        CLK        in       P4_PLXA
+         9        G1         in       GND
+         10       G2         in       GND
+         11       D4         in       N$43
+         12       D3         in       N$44
+         13       D2         in       N$45
+         15       CLR        in       P4_PCLR
+
+E2       1        I          in       P3_BD6
+         2        O          out      N$43
+         3        I          in       P3_BD7
+         4        O          out      N$44
+         5        I          in       P3_BD8
+         6        O          out      N$45
+         8        O          out      N$95
+         9        I          in       N$96
+
+E3       2        O          out      P4_INT_IN_PROG
+         3        O          out      N$108
+         4        I0         in       MAMS_LD_CTL
+         5        I1         in       GND
+         6        I0         in       GND
+         7        I1         in       !INT_IN_PROG
+         11       I0         in       GND
+         12       I1         in       !LINK
+         13       O          out      N$26
+
+E4       8        I0         in       N$26
+         9        I1         in       N$27
+         10       O          oc       !RD0
+
+E5       1        I          in       !RD0
+         2        O          out      N$85
+         3        I          in       !RD1
+         4        O          out      N$84
+         5        I          in       !RD2
+         6        O          out      N$83
+         8        O          out      N$82
+         9        I          in       !RD3
+         10       O          out      !P3_BM0
+         11       I          in       P3_BM0
+         12       O          out      !P3_BM2
+         13       I          in       P3_BM2
+
+E6       11       O          out      N$27
+         12       I0         in       !P4_GTF
+         13       I1         in       !P4_GTS
+
+E7       1        I          in       !RD4
+         2        O          out      N$81
+         3        I          in       !RD5
+         4        O          out      N$80
+         5        I          in       !RD6
+         6        O          out      N$78
+         8        O          out      N$79
+         9        I          in       !RD7
+         10       O          out      !P3_BM3
+         11       I          in       P3_BM3
+         12       O          out      !P3_BM4
+         13       I          in       P3_BM4
+
+E8       1        O          oc       !USER_MODE
+         2        I0         in       P3_BM2
+         3        I1         in       P6_USM
+         4        O          oc       !USER_MODE
+         5        I0         in       !P1_ENRF
+         6        I1         in       P6_USM
+         8        I0         in       N$168
+         9        I1         in       P2_SUF_OUT
+         10       O          oc       !RD5
+         11       I0         in       N$132
+         12       I1         in       N$131
+         13       O          oc       !RD3
+
+E11      2        O          out      P3_BM0
+         3        O          out      P3_BM1
+         4        I0         in       !MD01
+         5        I1         in       GND
+         6        I0         in       GND
+         7        I1         in       !MD00
+         9        I0         in       GND
+         10       I1         in       !MD03
+         11       I0         in       !MD02
+         12       I1         in       GND
+         13       O          out      P3_BM2
+         14       O          out      P3_BM3
+
+E12      1        B2         io       !DATA01
+         2        O2         in       N$84
+         3        I2         out      P3_BD1
+         4        B3         io       !DATA00
+         5        O3         in       N$85
+         7        D0         in       N$77
+         9        D1         in       N$77
+         10       I1         out      P3_BD2
+         11       O1         in       N$83
+         12       B1         io       !DATA02
+         13       I0         out      P3_BD3
+         14       O0         in       N$82
+         15       B0         io       !DATA03
+
+E13      1        B2         io       !DATA05
+         2        O2         in       N$80
+         3        I2         out      P3_BD5
+         4        B3         io       !DATA04
+         5        O3         in       N$81
+         6        I3         out      P3_BD4
+         7        D0         in       N$77
+         9        D1         in       N$77
+         10       I1         out      P3_BD6
+         11       O1         in       N$78
+         12       B1         io       !DATA06
+         13       I0         out      P3_BD7
+         14       O0         in       N$79
+         15       B0         io       !DATA07
+
+E14      2        I7         in       P3_BM9
+         3        I6         in       P3_BM10
+         4        I5         in       P3_BM11
+         5        I4         in       P3_BPAUSE
+         6        I3         in       GND
+         7        I2         in       GND
+         8        I1         in       P6_USM
+         9        I0         in       GND
+         10       O7         hiz      P3_INIOEN
+         11       O6         hiz      !P3_DECEN
+         12       O5         hiz      !P3_CFROM
+         15       O3         hiz      !P3_HOS
+         16       O2         hiz      N$74
+         17       O1         hiz      N$73
+         18       O0         hiz      N$72
+         19       !CE        in       GND
+         20       I15        in       N$69
+         21       I14        in       P3_BM2
+         22       I13        in       P3_BM3
+         23       I12        in       P3_BM4
+         24       I11        in       P3_BM5
+         25       I10        in       P3_BM6
+         26       I9         in       P3_BM7
+         27       I8         in       P3_BM8
+
+E18      1        I0         in       P3_BTP3
+         2        I1         in       P4_NEW_FLD
+         3        O          out      N$135
+         4        I0         in       P3_BTP3
+         5        I1         in       N$138
+         6        O          out      N$136
+         11       O          out      N$131
+         12       I0         in       !P4_GTF
+         13       I1         in       !P4_GTF
+
+E19      8        I0         in       N$73
+         9        I1         in       N$73
+         10       O          oc       !C1
+         11       I0         in       N$74
+         12       I1         in       N$74
+         13       O          oc       !C0
+
+E20      4        O          oc       N$77
+         5        I0         in       P4_BTS1
+         6        I1         in       P6_BIND2
+         11       I0         in       N$72
+         12       I1         in       P3_BTS3
+         13       O          oc       N$77
+
+E21      1        I0         in       P3_BM1
+         2        I1         in       P3_BF
+         8        O          out      N$89
+         9        I0         in       P3_BM6
+         10       I1         in       P3_BM7
+         11       I2         in       P3_BM8
+         12       O          out      N$69
+         13       I2         in       P3_BM0
+
+E22      3        I          in       P3_BINIT
+         4        O          out      !P3_BINIT
+         10       O          out      N$138
+         11       I          in       !P4_CUF
+         12       O          out      N$94
+         13       I          in       !P4_SINT
+
+E24      1        I0         in       N$32
+         2        I1         in       !P3_HOS
+         3        I0         in       N$102
+         4        I1         in       !P4_USINT
+         5        I2         in       !P4_USINT
+         6        O          out      N$97
+         8        O          out      N$128
+         9        I0         in       N$126
+         10       I1         in       N$126
+         11       I2         in       !P4_LET_IO
+         12       O          out      N$103
+         13       I2         in       N$92
+
+E25      2        O          out      P3_BM4
+         3        O          out      P3_BM5
+         4        I0         in       !MD05
+         5        I1         in       GND
+         6        I0         in       GND
+         7        I1         in       !MD04
+         9        I0         in       GND
+         10       I1         in       !MD07
+         11       I0         in       !MD06
+         12       I1         in       GND
+         13       O          out      P3_BM6
+         14       O          out      P3_BM7
+
+E26      2        1D         in       N$88
+         3        2D         in       P3_BTS4
+         5        +UB        pwr      VCC
+         12       -UB        pwr      GND
+         13       1C,2C      in       !P3_BTP3
+         15       2Q         out      !P3_E2CFROM
+         16       1Q         out      P3_BPAUSE
+
+E27      1        I0         in       TP4
+         2        I1         in       TP4
+         12       O          out      P3_BTP4
+         13       I2         in       TP4
+
+E28      1        A6         in       GND
+         2        A5         in       GND
+         3        A4         in       P3_BM4
+         4        A3         in       P3_BM5
+         5        A0         in       P3_BM11
+         6        A1         in       P3_BM10
+         7        A2         in       P3_BM9
+         9        O3         hiz      !P4_CDF
+         10       O2         hiz      !P4_CIF
+         11       O1         hiz      N$29
+         12       O0         hiz      !P4_LET_IO
+         13       !G1        in       !P3_CFROM
+         14       !G2        in       !P3_E2CFROM
+         15       A7         in       N$89
+
+E29      1        O          out      N$124
+         2        I0         in       !P3_BM0
+         3        I1         in       P3_BM1
+         4        O          out      P4_INT
+         5        I0         in       P4_INT_IN_PROG
+         6        I1         in       N$108
+         11       I0         in       !P3_BTP3
+         12       I1         in       !P4_LUSR
+         13       O          out      N$1
+
+E30      1        I0         in       P3_BM0
+         2        I1         in       P3_BM1
+         3        I2         in       !P3_BM2
+         4        I3         in       !P4_LET_IO
+         5        I4         in       !P4_LET_IO
+         6        I5         in       !P4_LET_IO
+         8        O          out      N$32
+         11       I6         in       P3_BF
+         12       I7         in       P6_USM
+
+E31      2        1          out      !P4_GTS
+         3        2          out      !P4_RTS
+         5        4          out      !P4_LRR
+         6        5          out      !P4_RRR
+         7        6          out      !P4_LUSR
+         8        7          out      !P4_RUSR
+         9        8          out      !P4_CINT
+         10       9          out      !P4_RDF
+         11       10         out      !P4_RIF
+         13       11         out      !P4_RIB
+         14       12         out      !P4_RMF
+         15       13         out      !P4_SINT
+         16       14         out      !P4_CUF
+         17       15         out      !P4_SUF
+         18       G1         in       !P3_DECEN
+         19       G2         in       N$100
+         20       D          in       P3_BM9
+         21       C          in       P3_BM6
+         22       B          in       P3_BM7
+         23       A          in       P3_BM8
+
+E32      1        CLR        in       !P4_FATAL
+         2        D          in       GND
+         3        CLK        in       GND
+         4        PRE        in       P4_USINT
+         5        Q          out      P4_FATAL(0)
+         6        !Q         out      N$132
+         8        !Q         out      P4_USINT
+         9        Q          out      !P4_USINT
+         10       PRE        in       !P3_BINIT
+         11       CLK        in       P3_BTP3
+         12       D          in       N$95
+         13       CLR        in       N$90
+
+E33      4        I0         in       N$97
+         5        I1         in       !P4_CINT
+         6        O          out      N$96
+         8        O          out      !P4_CUMB
+         9        I0         in       N$134
+         10       I1         in       N$136
+         11       O          out      !P1_ENRF
+         12       I0         in       !P4_RIF
+         13       I1         in       !P4_RDF
+
+E36      8        O          out      !P4_RTF
+         9        I0         in       !P3_BM4
+         10       I1         in       P3_BM9
+         12       I2         in       P3_BM11
+         13       I3         in       P3_INIOEN
+
+E38      1        I0         in       !P3_BTP3
+         2        I1         in       !P3_BTP3
+         3        O          out      P3_BTP3
+         4        I0         in       P4_USINT
+         5        I1         in       P4_INT_IN
+         6        O          out      !P4_FATAL
+         8        O          out      N$3
+         9        I0         in       !P4_RTF
+         10       I1         in       !P4_RTS
+
+E39      1        I          in       !P4_RMF
+         2        O          out      N$170
+         3        I          in       !P4_SUF
+         4        O          out      N$171
+         5        I          in       N$103
+         6        O          out      N$102
+         8        O          out      N$126
+         9        I          in       N$101
+         12       O          out      P1_OVER
+         13       I          in       N$13
+
+E41      2        O          out      N$28
+         3        O          out      N$88
+         4        I0         in       !PAUSE
+         5        I1         in       GND
+         6        I0         in       GND
+         7        I1         in       !LA_EN
+         9        I0         in       !POWER_OK
+         10       I1         in       !TS1
+         11       I0         in       !TS1
+         12       I1         in       N$28
+         13       O          out      P4_BTS1
+         14       O          out      N$31
+
+E42      1        O          oc       !INT_RQST
+         2        I0         in       N$103
+         3        I1         in       N$103
+         4        O          oc       !SKIP
+         5        I0         in       P4_USINT
+         6        I1         in       N$94
+         8        I0         in       N$128
+         9        I1         in       N$128
+         10       O          oc       INTERNAL_IO
+         11       I0         in       P4_USINT
+         12       I1         in       P4_USINT
+         13       O          oc       !INT_RQST
+
+E43      1        I0         in       !P3_BM11
+         2        I1         in       !P3_BM4
+         4        I2         in       P3_BM9
+         5        I3         in       P3_INIOEN
+         6        O          out      !P4_GTF
+
+E44      1        I          in       !RD8
+         2        O          out      N$71
+         3        I          in       !RD9
+         4        O          out      N$75
+         5        I          in       !RD10
+         6        O          out      N$76
+         8        O          out      N$70
+         9        I          in       !RD11
+         12       O          out      !P3_BM11
+         13       I          in       P3_BM11
+
+E45      1        B2         io       !DATA09
+         2        O2         in       N$75
+         3        I2         out      P3_BD9
+         4        B3         io       !DATA08
+         5        O3         in       N$71
+         6        I3         out      P3_BD8
+         7        D0         in       N$77
+         9        D1         in       N$77
+         10       I1         out      P3_BD10
+         11       O1         in       N$76
+         12       B1         io       !DATA10
+         13       I0         out      P3_BD11
+         14       O0         in       N$70
+         15       B0         io       !DATA11
+
+E47      1        O          out      N$101
+         2        I0         in       !P3_DECEN
+         3        I1         in       N$100
+         4        O          out      N$100
+         5        I0         in       P3_BM9
+         6        I1         in       N$99
+         8        I0         in       P3_BM9
+         9        I1         in       P3_BM9
+         10       O          out      N$99
+         11       I0         in       !P3_BTP3
+         12       I1         in       !P4_LRR
+         13       O          out      N$15
+
+E48      8        I0         in       N$12
+         9        I1         in       N$8
+         10       O          out      N$13
+         11       I0         in       P4_LXA
+         12       I1         in       N$3
+         13       O          out      N$2
+
+E49      1        I0         in       N$110
+         2        I1         in       !P4_PCLR
+         3        I0         in       N$124
+         4        I1         in       P3_BF
+         5        I2         in       !P3_BM3
+         6        O          out      N$113
+         8        O          out      N$92
+         9        I0         in       P6_USM
+         10       I1         in       N$93
+         11       I2         in       P1_OVER
+         12       O          out      N$112
+         13       I2         in       !P4_PLXA
+
+E50      1        I0         in       N$168
+         2        I1         in       N$170
+         3        O          out      N$172
+         4        I0         in       N$172
+         5        I1         in       N$173
+         6        O          out      N$174
+         8        O          out      N$173
+         9        I0         in       !P4_RMF
+         10       I1         in       P3_BD5
+         11       O          out      N$175
+         12       I0         in       P3_BTP3
+         13       I1         in       N$171
+
+E51      2        O          out      !P3_BTP3
+         3        O          out      P3_BTS4
+         4        I0         in       !TS4
+         5        I1         in       !TS4
+         6        I0         in       GND
+         7        I1         in       TP3
+         9        I0         in       !KEY_CONTROL
+         10       I1         in       !LA_EN
+         11       I0         in       GND
+         12       I1         in       !TS3
+         13       O          out      P3_BTS3
+         14       O          out      P4_LXA
+
+E52      11       I0         in       GND
+         12       I1         in       !CPMA_DISABLE
+         13       O          out      !P2_BCPMAD
+
+E53      3        O          out      P3_BPLA
+         4        I0         in       GND
+         5        I1         in       PULSE_LA
+         11       I0         in       INITIALIZE
+         12       I1         in       GND
+         13       O          out      P3_BINIT
+
+E56      3        I0         in       !P4_GTF
+         4        I1         in       !P4_RIB
+         5        I2         in       !P4_GTS
+         6        O          out      P2_SUF_OUT
+         8        O          out      N$17
+         9        I0         in       N$135
+         10       I1         in       N$136
+         11       I2         in       N$134
+
+E57      1        I0         in       N$133
+         2        I1         in       N$92
+         3        O          out      N$129
+         4        I0         in       P4_LXA
+         5        I1         in       P3_BPLA
+         6        O          out      !P4_PLXA
+         8        O          out      N$110
+         9        I0         in       P3_BTP4
+         10       I1         in       P4_INT
+
+E58      1        I          in       !P4_PLXA
+         2        O          out      P4_PLXA
+         3        I          in       N$110
+         4        O          out      P4_CKSV
+         5        I          in       N$17
+         6        O          out      N$16
+         8        O          out      N$107
+         9        I          in       P4_JMP+JMS
+         12       O          out      N$134
+         13       I          in       N$112
+
+E59      1        CLR        in       N$177
+         2        D          in       !P6_USM
+         3        CLK        in       P4_CKSV
+         4        PRE        in       N$177
+         6        !Q         out      N$168
+         8        !Q         out      P6_USM
+         9        Q          out      !P6_USM
+         10       PRE        in       !P4_CUMB
+         11       CLK        in       P4_CKUF
+         12       D          in       N$176
+         13       CLR        in       N$177
+
+E60      1        CLR        in       !P4_CUMB
+         2        D          in       N$174
+         3        CLK        in       P4_CKUFB
+         4        PRE        in       N$175
+         6        !Q         out      N$176
+
+E61      2        O          out      P4_JMP+JMS
+         3        O          out      N$127
+         4        I0         in       GND
+         5        I1         in       !IR1
+         6        I0         in       N$127
+         7        I1         in       !IR0
+         9        I0         in       !D
+         10       I1         in       P4_LXA
+         11       I0         in       P4_LXA
+         12       I1         in       !F
+         13       O          out      P3_BF
+         14       O          out      P3_BD
+
+E63      1        CLR        in       !P4_PLXA
+         2        D          in       N$50
+         3        CLK        in       P3_BTP4
+         4        PRE        in       !P4_PCLR
+         5        Q          out      !P2_ELAR
+         8        !Q         out      !P2_EMAEN
+         10       PRE        in       N$50
+         11       CLK        in       P3_BTP4
+         12       D          in       !P2_BCPMAD
+         13       CLR        in       !P2_RST
+
+E64      1        O          out      N$30
+         2        I0         in       P3_BTS3
+         3        I1         in       P3_BTS3
+         4        O          out      N$33
+         5        I0         in       !P4_LET_IO
+         6        I1         in       N$30
+
+E66      1        I0         in       P3_BD
+         2        I1         in       N$107
+         3        O          out      N$106
+         4        I0         in       !RUN
+         5        I1         in       N$31
+         6        O          out      N$37
+         11       O          out      N$105
+         12       I0         in       P4_DFEN
+         13       I1         in       N$109
+
+E67      1        I0         in       N$121
+         2        I1         in       !P4_SUF
+         3        O          out      N$122
+         4        I0         in       !P4_PLXA
+         5        I1         in       !P4_PCLR
+         6        O          out      !P2_RST
+         8        O          out      N$111
+         9        I0         in       N$92
+         10       I1         in       P3_BTP3
+         11       O          out      N$104
+         12       I0         in       N$106
+         13       I1         in       N$105
+
+E68      1        B3         in       GND
+         2        A&lt       B_I      in
+         3        A=B_I      in       N$10
+         4        A&gt       B_I      in
+         5        A&gt       B_O      out
+         6        A=B_O      out      N$12
+         9        B0         in       P1_US1
+         10       A0         in       P3_BM5
+         11       B1         in       P1_US0
+         12       A1         in       GND
+         13       A2         in       GND
+         14       B2         in       GND
+         15       A3         in       GND
+
+E69      1        A0         in       N$122
+         2        B0         in       GND
+         3        F0         out      N$133
+         4        F1         out      P4_CKUF
+         5        B1         in       GND
+         6        A1         in       N$120
+         7        S1         in       GND
+         9        S0         in       N$111
+         10       A2         in       N$119
+         11       B2         in       GND
+         12       F2         out      P4_CKUFB
+         14       B3         in       N$112
+         15       A3         in       N$118
+
+E70      1        I0         in       P4_JMP+JMS
+         2        I1         in       P3_BD
+         3        O          out      N$123
+         4        I0         in       N$123
+         5        I1         in       N$113
+         6        O          out      P4_NEW_FLD
+         8        O          out      N$93
+         9        I0         in       !P4_CIF
+         10       I1         in       !P4_CDF
+         11       O          out      N$125
+         12       I0         in       !P4_RTS
+         13       I1         in       !P4_RMF
+
+E71      2        O          out      P3_BM8
+         3        O          out      P3_BM9
+         4        I0         in       !MD09
+         5        I1         in       GND
+         6        I0         in       GND
+         7        I1         in       !MD08
+         9        I0         in       GND
+         10       I1         in       !MD11
+         11       I0         in       !MD10
+         12       I1         in       GND
+         13       O          out      P3_BM10
+         14       O          out      P3_BM11
+
+E72      2        O          out      P6_BIND2
+         3        O          out      N$165
+         4        I0         in       GND
+         5        I1         in       !IND1
+         6        I0         in       GND
+         7        I1         in       !IND2
+
+E73      1        M          in       !P2_EMAEN
+         2        N          in       !P2_EMAEN
+         4        Q2         hiz      !EMA2
+         5        Q3         hiz      !EMA1
+         6        Q4         hiz      !EMA0
+         7        CLK        in       P3_BTP4
+         9        G1         in       GND
+         10       G2         in       GND
+         11       D4         in       N$40
+         12       D3         in       N$39
+         13       D2         in       N$38
+         15       CLR        in       P4_PCLR
+
+E75      2        O          out      N$109
+         6        I0         in       N$108
+         7        I1         in       !F_SET
+
+E76      1        CLR        in       P4_3V
+         2        D          in       GND
+         3        CLK        in       !P4_PCLR
+         4        PRE        in       N$37
+         6        !Q         out      P4_INIT_EN
+         8        !Q         out      P4_DFEN
+         9        Q          out      !P4_DFEN
+         10       PRE        in       N$134
+         11       CLK        in       P3_BTP3
+         12       D          in       N$104
+         13       CLR        in       N$91
+
+E77      1        CLR        in       N$16
+         2        D          in       GND
+         3        CLK        in       GND
+         4        PRE        in       N$129
+         5        Q          out      P4_INT_IN
+
+E78      1        B3         in       P1_US2
+         2        A&lt       B_I      in
+         3        A=B_I      in       P1_3V
+         4        A&gt       B_I      in
+         5        A&gt       B_O      out
+         6        A=B_O      out      N$10
+         7        A&lt       B_O      out
+         9        B0         in       P1_US5
+         10       A0         in       P3_BM8
+         11       B1         in       P1_US4
+         12       A1         in       P3_BM7
+         13       A2         in       P3_BM6
+         14       B2         in       P1_US3
+         15       A3         in       P3_BM9
+
+E79      1        A0         in       N$117
+         2        B0         in       N$112
+         3        F0         out      P4_CKDF
+         4        F1         out      P4_CKIF
+         5        B1         in       N$112
+         6        A1         in       N$116
+         7        S1         in       GND
+         9        S0         in       N$111
+         10       A2         in       N$115
+         11       B2         in       N$112
+         13       F3         out      P4_CKIFB
+         14       B3         in       N$112
+         15       A3         in       N$114
+
+E80      1        O0         hiz      N$121
+         2        O1         hiz      N$120
+         3        O2         hiz      N$119
+         4        O3         hiz      N$118
+         5        O4         hiz      N$117
+         6        O5         hiz      N$116
+         7        O6         hiz      N$115
+         9        O7         hiz      N$114
+         10       A0         in       P4_NEW_FLD
+         11       A1         in       !P4_CIF
+         12       A2         in       !P4_CDF
+         13       A3         in       N$125
+         14       A4         in       !P4_RTF
+         15       !G         in       GND
+
+E83      1        !G         in       !P6_DISF
+         2        A1         in       !P2_IFA
+         3        Y1         hiz      !RD8
+         4        A2         in       !P2_IFB
+         5        Y2         hiz      !RD7
+         6        A3         in       !P2_IFC
+         7        Y3         hiz      !RD6
+         8        -UB        pwr      GND
+         11       Y1         hiz      !RD3
+         12       A1         in       P4_FATAL(0)
+         13       Y2         hiz      !RD5
+         14       A2         in       !P6_USM
+         15       !G         in       N$169
+         16       +UB        pwr      VCC
+
+E84      1        1G         in       N$42
+         2        1A1        in       !P2_IFC
+         3        1Y1        hiz      N$40
+         4        1A2        in       !P2_IFB
+         5        1Y2        hiz      N$39
+         6        1A3        in       !P2_IFA
+         7        1Y3        hiz      N$38
+
+E85      1        CLR        in       !P2_RST
+         2        Q1         out      P1_RR1
+         3        D1         in       P3_BD8
+         6        D3         in       P3_BD10
+         7        Q3         out      P1_RR3
+         9        CLK        in       N$15
+         10       Q4         out      P1_RR4
+         11       D4         in       P3_BD11
+         12       Q5         out      P1_RR2
+         13       D5         in       P3_BD9
+         14       D6         in       P3_BD7
+         15       Q6         out      P1_RR0
+
+E86      1        1G         in       !P4_RRR
+         2        1A1        in       P1_RR0
+         3        1Y1        hiz      !RD7
+         4        1A2        in       P1_RR1
+         5        1Y2        hiz      !RD8
+         6        1A3        in       P1_RR2
+         7        1Y3        hiz      !RD9
+         9        1Y4        hiz      !RD10
+         10       1A4        in       P1_RR3
+         11       2Y1        hiz      !RD11
+         12       2A1        in       P1_RR4
+         15       2G         in       !P4_RRR
+
+E87      1        A6         in       GND
+         2        A5         in       P1_RR2
+         3        A4         in       P1_RR3
+         4        A3         in       P1_RR4
+         5        A0         in       P3_BM8
+         6        A1         in       P3_BM7
+         7        A2         in       P3_BM6
+         10       O2         hiz      P1_BFL0
+         11       O1         hiz      P1_BFL1
+         12       O0         hiz      P1_BFL2
+         13       !G1        in       GND
+         14       !G2        in       GND
+         15       A7         in       P6_USM
+
+E88      1        CLR        in       !P2_RST
+         2        Q1         out      P1_US1
+         3        D1         in       P3_BD7
+         4        D2         in       P3_BD8
+         5        Q2         out      P1_US2
+         6        D3         in       P3_BD10
+         7        Q3         out      P1_US4
+         9        CLK        in       N$1
+         10       Q4         out      P1_US5
+         11       D4         in       P3_BD11
+         12       Q5         out      P1_US3
+         13       D5         in       P3_BD9
+         14       D6         in       P3_BD6
+         15       Q6         out      P1_US0
+
+E92      1        I0         in       P3_BTS4
+         2        I1         in       !P2_INT
+         8        O          out      N$169
+         9        I0         in       N$165
+         10       I1         in       P4_BTS1
+         11       I2         in       P6_BIND2
+         12       O          out      N$42
+         13       I2         in       !P4_DFEN
+
+E93      1        CLR        in       P2_3V
+         5        D2         in       N$20
+         6        !Q2        out      P2_IFA
+         7        Q2         out      !P2_IFA
+         9        CLK        in       P4_CKIF
+         10       Q3         out      !P2_IFB
+         11       !Q3        out      P2_IFB
+         12       D3         in       N$19
+         13       D4         in       N$18
+         14       !Q4        out      P2_IFC
+         15       Q4         out      !P2_IFC
+
+E94      1        I0         in       P6_BIND2
+         2        I1         in       P4_BTS1
+         3        O          out      !P6_DISF
+         4        I0         in       P4_DFEN
+         5        I1         in       P4_INIT_EN
+         6        O          out      N$49
+
+E95      1        1G         in       !P4_LET_IO
+         2        1A1        in       P1_BFL0
+         3        1Y1        hiz      N$18
+         4        1A2        in       P1_BFL1
+         5        1Y2        hiz      N$19
+         6        1A3        in       P1_BFL2
+         7        1Y3        hiz      N$20
+         9        1Y4        hiz      N$38
+         10       1A4        in       P1_BFL0
+         11       2Y1        hiz      N$39
+         12       2A1        in       P1_BFL1
+         13       2Y2        hiz      N$40
+         14       2A2        in       P1_BFL2
+         15       2G         in       !P4_LET_IO
+
+E96      1        1G         in       N$2
+         2        1A1        in       P3_BD6
+         3        1Y1        hiz      N$18
+         4        1A2        in       P3_BD7
+         5        1Y2        hiz      N$19
+         6        1A3        in       P3_BD8
+         7        1Y3        hiz      N$20
+         9        1Y4        hiz      N$38
+         10       1A4        in       P3_BD9
+         11       2Y1        hiz      N$39
+         12       2A1        in       P3_BD10
+         13       2Y2        hiz      N$40
+         14       2A2        in       P3_BD11
+         15       2G         in       N$2
+
+E97      1        M          in       P4_INT
+         2        N          in       N$41
+         4        Q2         hiz      N$20
+         5        Q3         hiz      N$19
+         6        Q4         hiz      N$18
+         7        CLK        in       P4_CKIFB
+         11       D4         in       N$18
+         12       D3         in       N$19
+         13       D2         in       N$20
+
+E101     1        !G         in       !P6_DISF
+         2        A1         in       !P2_DFC
+         3        Y1         hiz      !RD9
+         4        A2         in       !P2_DFB
+         5        Y2         hiz      !RD10
+         6        A3         in       !P2_DFA
+         7        Y3         hiz      !RD11
+         8        -UB        pwr      GND
+         16       +UB        pwr      VCC
+
+E102     1        CLR        in       P2_3V
+         5        D2         in       N$40
+         6        !Q2        out      P2_DFA
+         7        Q2         out      !P2_DFA
+         9        CLK        in       P4_CKDF
+         10       Q3         out      !P2_DFB
+         11       !Q3        out      P2_DFB
+         12       D3         in       N$39
+         13       D4         in       N$38
+         14       !Q4        out      P2_DFC
+         15       Q4         out      !P2_DFC
+
+E103     1        CLR        in       P2_3V
+         2        Q1         out      P2_SF0
+         3        D1         in       !P2_IFC
+         4        D2         in       !P2_IFB
+         5        Q2         out      P2_SF1
+         6        D3         in       !P2_IFA
+         7        Q3         out      P2_SF2
+         9        CLK        in       P4_CKSV
+         10       Q4         out      P2_SF3
+         11       D4         in       !P2_DFC
+         12       Q5         out      P2_SF4
+         13       D5         in       !P2_DFB
+         14       D6         in       !P2_DFA
+         15       Q6         out      P2_SF5
+
+E104     1        1G         in       N$49
+         2        1A1        in       !P2_DFC
+         3        1Y1        hiz      N$38
+         4        1A2        in       !P2_DFB
+         5        1Y2        hiz      N$39
+         6        1A3        in       !P2_DFA
+         7        1Y3        hiz      N$40
+
+E105     1        1G         in       N$56
+         2        1A1        in       P2_SF5
+         3        1Y1        hiz      !RD11
+         4        1A2        in       P2_SF4
+         5        1Y2        hiz      !RD10
+         6        1A3        in       P2_SF3
+         7        1Y3        hiz      !RD9
+         9        1Y4        hiz      !RD8
+         10       1A4        in       P2_SF2
+         11       2Y1        hiz      !RD7
+         12       2A1        in       P2_SF1
+         13       2Y2        hiz      !RD6
+         14       2A2        in       P2_SF0
+         15       2G         in       N$56
+
+E106     1        1G         in       !P4_RUSR
+         2        1A1        in       P1_US0
+         3        1Y1        hiz      !RD6
+         4        1A2        in       P1_US1
+         5        1Y2        hiz      !RD7
+         6        1A3        in       P1_US2
+         7        1Y3        hiz      !RD8
+         9        1Y4        hiz      !RD9
+         10       1A4        in       P1_US3
+         11       2Y1        hiz      !RD10
+         12       2A1        in       P1_US4
+         13       2Y2        hiz      !RD11
+         14       2A2        in       P1_US5
+         15       2G         in       !P4_RUSR
+
+E107     1        1G         in       !P4_RMF
+         2        1A1        in       P2_SF0
+         3        1Y1        hiz      N$18
+         4        1A2        in       P2_SF1
+         5        1Y2        hiz      N$19
+         6        1A3        in       P2_SF2
+         7        1Y3        hiz      N$20
+         9        1Y4        hiz      N$38
+         10       1A4        in       P2_SF3
+         11       2Y1        hiz      N$39
+         12       2A1        in       P2_SF4
+         13       2Y2        hiz      N$40
+         14       2A2        in       P2_SF5
+         15       2G         in       !P4_RMF
+
+E112     1        A6         in       P6_USM
+         2        A5         in       P1_RR3
+         3        A4         in       P2_IFB
+         4        A3         in       P2_DFB
+         5        A0         in       P2_DFA
+         6        A1         in       P2_IFA
+         7        A2         in       P1_RR4
+         10       O2         hiz      N$6
+         11       O1         hiz      !RD7
+         12       O0         hiz      !RD8
+         13       !G         in       !P1_ENRF
+         14       A8         in       P6_USM
+         15       A7         in       !P4_RDF
+
+E114     1        A6         in       N$6
+         2        A5         in       P1_3V
+         3        A4         in       P1_3V
+         4        A3         in       P1_3V
+         5        A0         in       P2_DFC
+         6        A1         in       P2_IFC
+         7        A2         in       P1_RR2
+         12       O0         hiz      !RD6
+         13       !G         in       !P1_ENRF
+         14       A8         in       P6_USM
+         15       A7         in       !P4_RDF
+
+E115     1        I          in       P4_NEW_FLD
+         2        O          out      N$41
+         3        I          in       P4_INT
+         4        O          out      !P2_INT
+         8        O          out      N$56
+         9        I          in       P2_SUF_OUT
+
+PAD1     1        P          pas      P4_PCLR
+
+PAD2     1        P          pas      !P4_PCLR
+
+PAD3     1        P          pas      N$37
+
+Q1       1        E          pas      GND
+         2        B          pas      N$34
+         3        C          pas      !PAUSE
+
+R1       1        1          pas      VCC
+         2        2          pas      !RD4
+
+R2       1        1          pas      VCC
+         2        2          pas      !RD3
+
+R3       1        1          pas      N$29
+         2        2          pas      VCC
+
+R4       1        1          pas      N$90
+         2        2          pas      VCC
+
+R5       1        1          pas      N$33
+         2        2          pas      N$34
+
+R6       1        1          pas      VCC
+         2        2          pas      !RD5
+
+R7       1        1          pas      VCC
+         2        2          pas      !RD6
+
+R8       1        1          pas      VCC
+         2        2          pas      !RD2
+
+R9       1        1          pas      VCC
+         2        2          pas      !RD1
+
+R10      1        1          pas      N$77
+         2        2          pas      VCC
+
+R12      1        1          pas      VCC
+         2        2          pas      !RD0
+
+R13      1        1          pas      N$177
+         2        2          pas      VCC
+
+R14      1        1          pas      !P4_LET_IO
+         2        2          pas      VCC
+
+R15      1        1          pas      N$50
+         2        2          pas      VCC
+
+R16      1        1          pas      !P4_CIF
+         2        2          pas      VCC
+
+R17      1        1          pas      !P4_CDF
+         2        2          pas      VCC
+
+R18      1        1          pas      P4_3V
+         2        2          pas      VCC
+
+R19      1        1          pas      N$91
+         2        2          pas      VCC
+
+R21      1        1          pas      P1_3V
+         2        2          pas      VCC
+
+R24      1        1          pas      VCC
+         2        2          pas      !RD9
+
+R25      1        1          pas      VCC
+         2        2          pas      !RD8
+
+R26      1        1          pas      VCC
+         2        2          pas      !RD10
+
+R27      1        1          pas      VCC
+         2        2          pas      !RD11
+
+R28      1        1          pas      N$40
+         2        2          pas      VCC
+
+R29      1        1          pas      N$20
+         2        2          pas      VCC
+
+R30      1        1          pas      P2_3V
+         2        2          pas      VCC
+
+R31      1        1          pas      VCC
+         2        2          pas      !RD7
+
+R32      1        1          pas      N$39
+         2        2          pas      VCC
+
+R33      1        1          pas      N$38
+         2        2          pas      VCC
+
+R34      1        1          pas      N$19
+         2        2          pas      VCC
+
+R35      1        1          pas      N$18
+         2        2          pas      VCC
+
+U$1      AA2      1          io       VCC
+         AC1      1          io       GND
+         AC2      1          io       GND
+         AD2      1          io       !EMA2
+         AE2      1          io       !EMA1
+         AF1      1          io       GND
+         AF2      1          io       GND
+         AH2      1          io       !EMA0
+         AK1      1          io       !MD00
+         AL1      1          io       !MD01
+         AM1      1          io       !MD02
+         AN1      1          io       GND
+         AN2      1          io       GND
+         AP1      1          io       !MD03
+         AR1      1          io       !DATA00
+         AS1      1          io       !DATA01
+         AT1      1          io       GND
+         AT2      1          io       GND
+         AU1      1          io       !DATA02
+         AV1      1          io       !DATA03
+         AV2      1          io       !LINK
+         BA2      1          io       VCC
+         BC1      1          io       GND
+         BC2      1          io       GND
+         BF1      1          io       GND
+         BF2      1          io       GND
+         BH2      1          io       MAMS_LD_CTL
+         BK1      1          io       !MD04
+         BL1      1          io       !MD05
+         BM1      1          io       !MD06
+         BM2      1          io       !LA_EN
+         BN1      1          io       GND
+         BN2      1          io       GND
+         BP1      1          io       !MD07
+         BP2      1          io       !INT_IN_PROG
+         BR1      1          io       !DATA04
+         BS1      1          io       !DATA05
+         BT1      1          io       GND
+         BT2      1          io       GND
+         BU1      1          io       !DATA06
+         BU2      1          io       !RUN
+         BV1      1          io       !DATA07
+         BV2      1          io       !POWER_OK
+         CA2      1          io       VCC
+         CC1      1          io       GND
+         CC2      1          io       GND
+         CD1      1          io       !PAUSE
+         CD2      1          io       TP1
+         CE1      1          io       !C0
+         CF1      1          io       GND
+         CF2      1          io       GND
+         CH1      1          io       !C1
+         CH2      1          io       TP3
+         CJ2      1          io       TP4
+         CK2      1          io       !TS1
+         CL1      1          io       INTERNAL_IO
+         CM2      1          io       !TS3
+         CN1      1          io       GND
+         CN2      1          io       GND
+         CP1      1          io       !INT_RQST
+         CP2      1          io       !TS4
+         CR1      1          io       INITIALIZE
+         CS1      1          io       !SKIP
+         CT1      1          io       GND
+         CT2      1          io       GND
+         CU1      1          io       !CPMA_DISABLE
+         CU2      1          io       !IND1
+         CV2      1          io       !IND2
+         DA2      1          io       +15V
+         DC1      1          io       GND
+         DC2      1          io       GND
+         DD2      1          io       !IR0
+         DE2      1          io       !IR1
+         DF1      1          io       GND
+         DF2      1          io       GND
+         DJ2      1          io       !F
+         DK1      1          io       !MD08
+         DK2      1          io       !D
+         DL1      1          io       !MD09
+         DM1      1          io       !MD10
+         DM2      1          io       !USER_MODE
+         DN1      1          io       GND
+         DN2      1          io       GND
+         DP1      1          io       !MD11
+         DP2      1          io       !F_SET
+         DR1      1          io       !DATA08
+         DR2      1          io       PULSE_LA
+         DS1      1          io       !DATA09
+         DT1      1          io       GND
+         DT2      1          io       GND
+         DU1      1          io       !DATA10
+         DU2      1          io       !KEY_CONTROL
+         DV1      1          io       !DATA11

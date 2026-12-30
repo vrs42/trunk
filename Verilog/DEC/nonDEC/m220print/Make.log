@@ -1,0 +1,8 @@
+~/Verilog/bin/topld.pl m220print
+~/Verilog/bin/smaller.pl m220print.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >m220printX.PLD || (rm m220printX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl m220printX.PLD >vv || (rm vv; exit 1)
+mv vv m220print.v
+rm m220printX.PLD

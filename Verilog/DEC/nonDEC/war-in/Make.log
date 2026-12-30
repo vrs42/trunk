@@ -1,0 +1,53 @@
+~/Verilog/bin/topld.pl war-in
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: n8881n ne dil14
+info: 7400n ne dil14
+info: 7404n ne dil14
+info: n8881n ne dil14
+info: ds8640n ne dil14
+info: ds8640n ne dil14
+info: ds8640n ne dil14
+info: 7404n ne dil14
+info: n8881n ne dil14
+info: 7430n ne dil14
+info: n8881n ne dil14
+info: 7410n ne dil14
+info: n8881n ne dil14
+info: input ne dec40pinh
+warning: making j1/input/ a connector
+info: quad ne edge_con8
+warning: making u$2/quad/ a connector
+warning: making w13/j10mm/ a connector
+~/Verilog/bin/smaller.pl war-in.PLD >vv || (rm vv; exit 1)
+22 signals were removed:
+  initialize_l: !initialize
+  io_pauseh: !io_pause_l
+  md03h: !md03_l
+  md03l: !md03h
+  md04h: !md04_l
+  md04l: !md04h
+  md05h: !md05_l
+  md06h: !md06_l
+  md07h: !md07_l
+  md07l: !md07h
+  md08h: !md08_l
+  md08l: !md08h
+  md09h: !md09_l
+  md10h: !md10_l
+  md11h: !md11_l
+  n_t_10x: !skip_l
+  n_t_196x: !internal_io_l
+  n_t_1x: !iot4l
+  n_t_24x: !n_t_26x
+  n_t_337x: !c1_l
+  n_t_3x: !iot4l
+  n_t_8x: !n_t_13x
+~/Verilog/bin/smaller.pl vv >war-inX.PLD || (rm war-inX.PLD; exit 1)
+2 signals were removed:
+  md03h: !md03_l
+  md08h: !md08_l
+~/Verilog/bin/cupl2v.pl war-inX.PLD >vv || (rm vv; exit 1)
+mv vv war-in.v
+rm war-inX.PLD

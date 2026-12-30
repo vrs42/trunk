@@ -1,0 +1,1410 @@
+<?php
+  $title = "Verilog Stuff";
+  include $_SERVER['DOCUMENT_ROOT'].'/pdp8/header.php';
+?>
+<BODY>
+<TABLE>
+<TR>
+<TD vAlign=top>
+    <P>Most of this page is about Verilog models of DEC's circuit boards.
+    <P><B>For the CPU models, go <A href=cpu.php>here</A></B>.
+    <P>Beware -- almost none of this
+stuff has been fully debugged!  It's just here in case it is of some use
+to someone.
+    <P>I use Eagle CAD V6 software with the "Pro" license to develop schematics
+and board drawings for replicas of DEC circuit boards.  The files pointed
+to below are derived from these drawings.  The netlist/pinlist is extracted
+from the schematic drawing with a Perl script.  Another Perl script translates
+the portions which contain "logic" to equivalent CUPL code.  (The CUPL language
+is close to the original TTL-style semantics.)  Yet another pair of Perl script
+reads the CUPL, and emits equivalent Verilog.
+    <P>The directories referenced thus contain CUPL and Verilog equivalents
+to the bulk of the circuitry of the corresponding DEC board, in 1-1
+correspondence with the original schematics.  (Barring of course schematic
+transcription errors in the Eagle drawings or bugs in the Perl scripts.)
+    <P>Components which do not correspond to logic -- pull-up resistors,
+pulse transformers, linear ICs, etc. are not included, but the nets to which
+these components connect are treated as connectors, and if they connect to
+logic components, this will be reflected in the module interface.
+    <P>The code presented here is extracted from the projects/DEC/Mxxx
+directory, since that's where most of the boards which contain logic
+reside.
+    <P>If you enjoy reading Perl code, the relevant scripts live
+<A href="https://svn.so-much-stuff.com/svn/trunk/Verilog/bin/">here</A>.
+<DL>
+<DT>
+The boards processed:
+</TR>
+</TABLE>
+<div style='overflow-y: auto; height:33vh;'>
+<TABLE>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M040E target=_blank>M040E</a></b>
+<TD>Solenoid Driver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M040X target=_blank>M040X</a></b>
+<TD>Solenoid Driver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M044B target=_blank>M044B</a></b>
+<TD>4-100mA Solenoid Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M044X target=_blank>M044X</a></b>
+<TD>4-100mA Solenoid Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M060A target=_blank>M060A</a></b>
+<TD>Solenoid Driver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M060X target=_blank>M060X</a></b>
+<TD>Solenoid Driver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M100A target=_blank>M100A</a></b>
+<TD>Bus Data Interface
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M100X target=_blank>M100X</a></b>
+<TD>Bus Data Interface
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M101A target=_blank>M101A</a></b>
+<TD>Bus Data Interface
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M101X target=_blank>M101X</a></b>
+<TD>Bus Data Interface
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M102A target=_blank>M102A</a></b>
+<TD>Negative Bus Equivalent to M103
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M102X target=_blank>M102X</a></b>
+<TD>Negative Bus Equivalent to M103
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M103A target=_blank>M103A</a></b>
+<TD>Device Selector
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M103B target=_blank>M103B</a></b>
+<TD>Device Selector
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M103X target=_blank>M103X</a></b>
+<TD>Device Selector
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M104C target=_blank>M104C</a></b>
+<TD>I/O Bus Multiplexor
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M104D target=_blank>M104D</a></b>
+<TD>I/O Bus Multiplexor
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M105B target=_blank>M105B</a></b>
+<TD>Address Selector (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M105C target=_blank>M105C</a></b>
+<TD>Address Selector (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M105X target=_blank>M105X</a></b>
+<TD>Address Selector (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M106A target=_blank>M106A</a></b>
+<TD>Dot NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M106X target=_blank>M106X</a></b>
+<TD>Dot NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M109A target=_blank>M109A</a></b>
+<TD>Device Select Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M109X target=_blank>M109X</a></b>
+<TD>Device Select Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M111A target=_blank>M111A</a></b>
+<TD>Inverters
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M111B target=_blank>M111B</a></b>
+<TD>Inverters
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M111C target=_blank>M111C</a></b>
+<TD>Inverters
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M111D target=_blank>M111D</a></b>
+<TD>Inverters
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M111X target=_blank>M111X</a></b>
+<TD>Inverters
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M112D target=_blank>M112D</a></b>
+<TD>NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M112E target=_blank>M112E</a></b>
+<TD>NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M112X target=_blank>M112X</a></b>
+<TD>NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M113B target=_blank>M113B</a></b>
+<TD>10 2-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M113C target=_blank>M113C</a></b>
+<TD>10 2-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M113D target=_blank>M113D</a></b>
+<TD>10 2-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M113X target=_blank>M113X</a></b>
+<TD>10 2-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M115C target=_blank>M115C</a></b>
+<TD>8 3-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M115D target=_blank>M115D</a></b>
+<TD>8 3-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M115X target=_blank>M115X</a></b>
+<TD>8 3-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M116A target=_blank>M116A</a></b>
+<TD>6 4-Input NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M116X target=_blank>M116X</a></b>
+<TD>6 4-Input NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M117B target=_blank>M117B</a></b>
+<TD>6 4-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M117C target=_blank>M117C</a></b>
+<TD>6 4-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M117E target=_blank>M117E</a></b>
+<TD>6 4-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M117X target=_blank>M117X</a></b>
+<TD>6 4-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M119B target=_blank>M119B</a></b>
+<TD>3 8-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M119C target=_blank>M119C</a></b>
+<TD>3 8-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M119X target=_blank>M119X</a></b>
+<TD>3 8-Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M121B target=_blank>M121B</a></b>
+<TD>6 AND-NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M121D target=_blank>M121D</a></b>
+<TD>6 AND-NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M121X target=_blank>M121X</a></b>
+<TD>6 AND-NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M127A target=_blank>M127A</a></b>
+<TD>3 2-2-2-3 AND-NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M127X target=_blank>M127X</a></b>
+<TD>3 2-2-2-3 AND-NOR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M129A target=_blank>M129A</a></b>
+<TD>4-4 AND-NOR, H, 4 circuits
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M129X target=_blank>M129X</a></b>
+<TD>4-4 AND-NOR, H, 4 circuits
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M133A target=_blank>M133A</a></b>
+<TD>10-2 Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M133B target=_blank>M133B</a></b>
+<TD>10-2 Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M133X target=_blank>M133X</a></b>
+<TD>10-2 Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M135A target=_blank>M135A</a></b>
+<TD>8-3 Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M135X target=_blank>M135X</a></b>
+<TD>8-3 Input NAND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M139A target=_blank>M139A</a></b>
+<TD>H version of M119
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M139X target=_blank>M139X</a></b>
+<TD>H version of M119
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M141B target=_blank>M141B</a></b>
+<TD>Two 2-2-2-2 AND-NOR gates, 2-2-2 AND-NOR gate. 2 input NAND, 2 inverters
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M141X target=_blank>M141X</a></b>
+<TD>Two 2-2-2-2 AND-NOR gates, 2-2-2 AND-NOR gate. 2 input NAND, 2 inverters
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M149A target=_blank>M149A</a></b>
+<TD>9x2 NAND Wired OR Matrix
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M149C target=_blank>M149C</a></b>
+<TD>9x2 NAND Wired OR Matrix
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M149X target=_blank>M149X</a></b>
+<TD>9x2 NAND Wired OR Matrix
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M152B target=_blank>M152B</a></b>
+<TD>M151 non-inverting, KI10, 74H21
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M152X target=_blank>M152X</a></b>
+<TD>M151 non-inverting, KI10, 74H21
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M155A target=_blank>M155A</a></b>
+<TD>4 Line to 16 Line Decoder, uses 50-08908 board
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M155X target=_blank>M155X</a></b>
+<TD>4 Line to 16 Line Decoder, uses 50-08908 board
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M159A target=_blank>M159A</a></b>
+<TD>4 bit Arithmetic Logic Unit (DEC 74181), uses 50-08908 board
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M159X target=_blank>M159X</a></b>
+<TD>4 bit Arithmetic Logic Unit (DEC 74181), uses 50-08908 board
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M160C target=_blank>M160C</a></b>
+<TD>AND-NOR Gate Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M160X target=_blank>M160X</a></b>
+<TD>AND-NOR Gate Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M161C target=_blank>M161C</a></b>
+<TD>Binary to Octal/Decimal Decoder
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M161X target=_blank>M161X</a></b>
+<TD>Binary to Octal/Decimal Decoder
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M162A target=_blank>M162A</a></b>
+<TD>Parity Circuit
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M162B target=_blank>M162B</a></b>
+<TD>Parity Circuit
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M162X target=_blank>M162X</a></b>
+<TD>Parity Circuit
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M163A target=_blank>M163A</a></b>
+<TD>Dual binary to decimal decoder
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M163X target=_blank>M163X</a></b>
+<TD>Dual binary to decimal decoder
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M164B target=_blank>M164B</a></b>
+<TD>6-bit adder for PDP-15, 2 adders for carry-in 1 or 0
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M164X target=_blank>M164X</a></b>
+<TD>6-bit adder for PDP-15, 2 adders for carry-in 1 or 0
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M165D target=_blank>M165D</a></b>
+<TD>Memory buffer, inverting and non-inverting output from open collector, 8 channels for KI10
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M165X target=_blank>M165X</a></b>
+<TD>Memory buffer, inverting and non-inverting output from open collector, 8 channels for KI10
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M168A target=_blank>M168A</a></b>
+<TD>12 Bit Magnitude Comparator
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M168X target=_blank>M168X</a></b>
+<TD>12 Bit Magnitude Comparator
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M169B target=_blank>M169B</a></b>
+<TD>Functional gate module for PDP-12, 4 4-bit output multiplexors
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M169X target=_blank>M169X</a></b>
+<TD>Functional gate module for PDP-12, 4 4-bit output multiplexors
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M182A target=_blank>M182A</a></b>
+<TD>M162 with fast ICs, 74H
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M182B target=_blank>M182B</a></b>
+<TD>M162 with fast ICs, 74H
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M182X target=_blank>M182X</a></b>
+<TD>M162 with fast ICs, 74H
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M191C target=_blank>M191C</a></b>
+<TD>2 Look-ahead elements (74182), uses W961 board, used with M190 or M159 (board 50-08912)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M191X target=_blank>M191X</a></b>
+<TD>2 Look-ahead elements (74182), uses W961 board, used with M190 or M159 (board 50-08912)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M202B target=_blank>M202B</a></b>
+<TD>Triple J-K Flip Flop
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M202X target=_blank>M202X</a></b>
+<TD>Triple J-K Flip Flop
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M203B target=_blank>M203B</a></b>
+<TD>8 Set-Reset Flip Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M203X target=_blank>M203X</a></b>
+<TD>8 Set-Reset Flip Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M204D target=_blank>M204D</a></b>
+<TD>Counter Buffer
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M204X target=_blank>M204X</a></b>
+<TD>Counter Buffer
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M205A target=_blank>M205A</a></b>
+<TD>5 D Flip Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M205X target=_blank>M205X</a></b>
+<TD>5 D Flip Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M206C target=_blank>M206C</a></b>
+<TD>6 D Flip-Flops with 2 jumpers for clear
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M206X target=_blank>M206X</a></b>
+<TD>6 D Flip-Flops with 2 jumpers for clear
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M207C target=_blank>M207C</a></b>
+<TD>6 J-K Flip-Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M207E target=_blank>M207E</a></b>
+<TD>6 J-K Flip-Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M207X target=_blank>M207X</a></b>
+<TD>6 J-K Flip-Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M208C target=_blank>M208C</a></b>
+<TD>Buffer/Shift Register
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M208X target=_blank>M208X</a></b>
+<TD>Buffer/Shift Register
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M212B target=_blank>M212B</a></b>
+<TD>6 Bit L-R Shift Register
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M212X target=_blank>M212X</a></b>
+<TD>6 Bit L-R Shift Register
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M214A target=_blank>M214A</a></b>
+<TD>6-bit Accumulator with 3 inputs
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M214X target=_blank>M214X</a></b>
+<TD>6-bit Accumulator with 3 inputs
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M215A target=_blank>M215A</a></b>
+<TD>4 Bits of 3 Registers, Adder per Bit
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M215X target=_blank>M215X</a></b>
+<TD>4 Bits of 3 Registers, Adder per Bit
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M216B target=_blank>M216B</a></b>
+<TD>6 D Flip-Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M216X target=_blank>M216X</a></b>
+<TD>6 D Flip-Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M217A target=_blank>M217A</a></b>
+<TD>Clock register for PDP-12, 4 bit counter with buffer register for preset or readout
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M217X target=_blank>M217X</a></b>
+<TD>Clock register for PDP-12, 4 bit counter with buffer register for preset or readout
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M218A target=_blank>M218A</a></b>
+<TD>Bi-directional shift register, 9 bits, 2 parallel loads
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M218X target=_blank>M218X</a></b>
+<TD>Bi-directional shift register, 9 bits, 2 parallel loads
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M219B target=_blank>M219B</a></b>
+<TD>7-bit synchronous counter with jam and clear presets
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M219X target=_blank>M219X</a></b>
+<TD>7-bit synchronous counter with jam and clear presets
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M220A target=_blank>M220A</a></b>
+<TD>Major Registers, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M220B target=_blank>M220B</a></b>
+<TD>Major Registers, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M220C target=_blank>M220C</a></b>
+<TD>Major Registers, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M221D target=_blank>M221D</a></b>
+<TD>Register for PDP-12 (M220 plus extra logic), Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M221X target=_blank>M221X</a></b>
+<TD>Register for PDP-12 (M220 plus extra logic), Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M222B target=_blank>M222B</a></b>
+<TD>Tape register for PDP-12, 2 bits, 6 registers, Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M222X target=_blank>M222X</a></b>
+<TD>Tape register for PDP-12, 2 bits, 6 registers, Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M223B target=_blank>M223B</a></b>
+<TD>MA,/MB Registers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M223X target=_blank>M223X</a></b>
+<TD>MA,/MB Registers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M224B target=_blank>M224B</a></b>
+<TD>Data Paths (double, long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M224X target=_blank>M224X</a></b>
+<TD>Data Paths (double, long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M225A target=_blank>M225A</a></b>
+<TD>16x16 Memory (double, long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M225X target=_blank>M225X</a></b>
+<TD>16x16 Memory (double, long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M226A target=_blank>M226A</a></b>
+<TD>1 Bit, all registers (except ACC) for PDP-15
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M226X target=_blank>M226X</a></b>
+<TD>1 Bit, all registers (except ACC) for PDP-15
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M227B target=_blank>M227B</a></b>
+<TD>Accumulator for PDP-15, 9 bits
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M227X target=_blank>M227X</a></b>
+<TD>Accumulator for PDP-15, 9 bits
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M228A target=_blank>M228A</a></b>
+<TD>Mark Track Decoder
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M228X target=_blank>M228X</a></b>
+<TD>Mark Track Decoder
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M236B target=_blank>M236B</a></b>
+<TD>12 Bit Binary Up/Down Counter, 8931 etch
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M236X target=_blank>M236X</a></b>
+<TD>12 Bit Binary Up/Down Counter, 8931 etch
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M238D target=_blank>M238D</a></b>
+<TD>2 4-bit Synchronous up/down counters with parallel load, separate up & down clocks, board etch 50-08912
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M238X target=_blank>M238X</a></b>
+<TD>2 4-bit Synchronous up/down counters with parallel load, separate up & down clocks, board etch 50-08912
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M239A target=_blank>M239A</a></b>
+<TD>3-4 Bit Counter/Registers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M239X target=_blank>M239X</a></b>
+<TD>3-4 Bit Counter/Registers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M240B target=_blank>M240B</a></b>
+<TD>6 R/S Flip Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M240X target=_blank>M240X</a></b>
+<TD>6 R/S Flip Flops
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M242A target=_blank>M242A</a></b>
+<TD>H version of M202
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M242X target=_blank>M242X</a></b>
+<TD>H version of M202
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M246A target=_blank>M246A</a></b>
+<TD>5 D flip-flops, all pins available (74H74)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M246X target=_blank>M246X</a></b>
+<TD>5 D flip-flops, all pins available (74H74)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M248B target=_blank>M248B</a></b>
+<TD>8-bit Shift right, parallel load, 50-08914 etch, 7495
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M248X target=_blank>M248X</a></b>
+<TD>8-bit Shift right, parallel load, 50-08914 etch, 7495
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M253B target=_blank>M253B</a></b>
+<TD>16 Words, 12-bit memory (TI 7489)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M253X target=_blank>M253X</a></b>
+<TD>16 Words, 12-bit memory (TI 7489)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M302D target=_blank>M302D</a></b>
+<TD>One Shot Delay
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M302K target=_blank>M302K</a></b>
+<TD>One Shot Delay
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M302X target=_blank>M302X</a></b>
+<TD>One Shot Delay
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M304A target=_blank>M304A</a></b>
+<TD>One Shot Delay
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M304B target=_blank>M304B</a></b>
+<TD>One Shot Delay
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M304X target=_blank>M304X</a></b>
+<TD>One Shot Delay
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M306B target=_blank>M306B</a></b>
+<TD>Integrating One Shot
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M306X target=_blank>M306X</a></b>
+<TD>Integrating One Shot
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M307A target=_blank>M307A</a></b>
+<TD>Integrating One Shot
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M307B target=_blank>M307B</a></b>
+<TD>Integrating One Shot
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M307X target=_blank>M307X</a></b>
+<TD>Integrating One Shot
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M310A target=_blank>M310A</a></b>
+<TD>Delay Line
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M310B target=_blank>M310B</a></b>
+<TD>Delay Line
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M311A target=_blank>M311A</a></b>
+<TD>Tapped Delay Lines
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M312B target=_blank>M312B</a></b>
+<TD>Delay Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M312C target=_blank>M312C</a></b>
+<TD>Delay Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M360B target=_blank>M360B</a></b>
+<TD>Variable Delay
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M401B target=_blank>M401B</a></b>
+<TD>Variable Clock
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M401M target=_blank>M401M</a></b>
+<TD>Variable Clock
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M401X target=_blank>M401X</a></b>
+<TD>Variable Clock
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M402B target=_blank>M402B</a></b>
+<TD>Remotely variable clock, Uses 5V photomod, 2Hz to 1MHz
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M402X target=_blank>M402X</a></b>
+<TD>Remotely variable clock, Uses 5V photomod, 2Hz to 1MHz
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M405A target=_blank>M405A</a></b>
+<TD>Crystal Clock, positive and negative pulse outputs, 5KHz to 10MHz
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M405B target=_blank>M405B</a></b>
+<TD>Crystal Clock, positive and negative pulse outputs, 5KHz to 10MHz
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M405X target=_blank>M405X</a></b>
+<TD>Crystal Clock, positive and negative pulse outputs, 5KHz to 10MHz
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M410A target=_blank>M410A</a></b>
+<TD>Resonant Reed Clock
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M420C target=_blank>M420C</a></b>
+<TD>Phase Lock Clock, RP09, RP15, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M420X target=_blank>M420X</a></b>
+<TD>Phase Lock Clock, RP09, RP15, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M452A target=_blank>M452A</a></b>
+<TD>Variable Clock
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M452X target=_blank>M452X</a></b>
+<TD>Variable Clock
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M453A target=_blank>M453A</a></b>
+<TD>Variable Clock
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M453X target=_blank>M453X</a></b>
+<TD>Variable Clock
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M500A target=_blank>M500A</a></b>
+<TD>Negative Input Converter
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M500B target=_blank>M500B</a></b>
+<TD>Negative Input Converter
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M500X target=_blank>M500X</a></b>
+<TD>Negative Input Converter
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M501B target=_blank>M501B</a></b>
+<TD>Schmitt Trigger
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M501X target=_blank>M501X</a></b>
+<TD>Schmitt Trigger
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M503A target=_blank>M503A</a></b>
+<TD>Differential Schmitt, 2 channels, pulse amplifier in each
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M503X target=_blank>M503X</a></b>
+<TD>Differential Schmitt, 2 channels, pulse amplifier in each
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M506C target=_blank>M506C</a></b>
+<TD>Negative Input Converter, 6 channels, 0 and -3V in
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M506X target=_blank>M506X</a></b>
+<TD>Negative Input Converter, 6 channels, 0 and -3V in
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M510A target=_blank>M510A</a></b>
+<TD>I/O Bus Receiver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M510X target=_blank>M510X</a></b>
+<TD>I/O Bus Receiver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M514H target=_blank>M514H</a></b>
+<TD>TU10 Transceiver (for connection to TC58, TC59, & TM10), see M519, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M514X target=_blank>M514X</a></b>
+<TD>TU10 Transceiver (for connection to TC58, TC59, & TM10), see M519, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M515C target=_blank>M515C</a></b>
+<TD>Real Time Clock, 12VAC input on tabs, uses +11V & +5V
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M515X target=_blank>M515X</a></b>
+<TD>Real Time Clock, 12VAC input on tabs, uses +11V & +5V
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M516A target=_blank>M516A</a></b>
+<TD>Hex Positive Bus Receiver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M516X target=_blank>M516X</a></b>
+<TD>Hex Positive Bus Receiver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M594B target=_blank>M594B</a></b>
+<TD>EIA Level Converter (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M594X target=_blank>M594X</a></b>
+<TD>EIA Level Converter (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M602A target=_blank>M602A</a></b>
+<TD>Pulse Amplifier
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M602X target=_blank>M602X</a></b>
+<TD>Pulse Amplifier
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M606A target=_blank>M606A</a></b>
+<TD>Pulse Generator
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M606B target=_blank>M606B</a></b>
+<TD>Pulse Generator
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M606X target=_blank>M606X</a></b>
+<TD>Pulse Generator
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M611A target=_blank>M611A</a></b>
+<TD>High Speed Power Inverter
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M611B target=_blank>M611B</a></b>
+<TD>High Speed Power Inverter
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M611X target=_blank>M611X</a></b>
+<TD>High Speed Power Inverter
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M617B target=_blank>M617B</a></b>
+<TD>6-4 Input NOR Buffers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M617C target=_blank>M617C</a></b>
+<TD>6-4 Input NOR Buffers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M617E target=_blank>M617E</a></b>
+<TD>6-4 Input NOR Buffers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M617X target=_blank>M617X</a></b>
+<TD>6-4 Input NOR Buffers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M621A target=_blank>M621A</a></b>
+<TD>Bus Driver, 6 circuits, enables for each of 2 6-bit words
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M621X target=_blank>M621X</a></b>
+<TD>Bus Driver, 6 circuits, enables for each of 2 6-bit words
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M622A target=_blank>M622A</a></b>
+<TD>Bus Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M622X target=_blank>M622X</a></b>
+<TD>Bus Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M623A target=_blank>M623A</a></b>
+<TD>Bus Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M623E target=_blank>M623E</a></b>
+<TD>Bus Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M623X target=_blank>M623X</a></b>
+<TD>Bus Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M624A target=_blank>M624A</a></b>
+<TD>Bus Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M624X target=_blank>M624X</a></b>
+<TD>Bus Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M627A target=_blank>M627A</a></b>
+<TD>Power Amplifier Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M627C target=_blank>M627C</a></b>
+<TD>Power Amplifier Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M627E target=_blank>M627E</a></b>
+<TD>Power Amplifier Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M627X target=_blank>M627X</a></b>
+<TD>Power Amplifier Module
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M628A target=_blank>M628A</a></b>
+<TD>2 switches, 2 bit adder, 1 M621 type driver, for MX15
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M628X target=_blank>M628X</a></b>
+<TD>2 switches, 2 bit adder, 1 M621 type driver, for MX15
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M632B target=_blank>M632B</a></b>
+<TD>Positive Input Converter Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M632X target=_blank>M632X</a></b>
+<TD>Positive Input Converter Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M633B target=_blank>M633B</a></b>
+<TD>Negative Bus Driver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M633X target=_blank>M633X</a></b>
+<TD>Negative Bus Driver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M640C target=_blank>M640C</a></b>
+<TD>Master Interface Bus Driver, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M640X target=_blank>M640X</a></b>
+<TD>Master Interface Bus Driver, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M650D target=_blank>M650D</a></b>
+<TD>Negative output converter, 3 channels, R650 type outputs
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M650X target=_blank>M650X</a></b>
+<TD>Negative output converter, 3 channels, R650 type outputs
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M651A target=_blank>M651A</a></b>
+<TD>M650 with outputs clamped to ground when 5V goes away
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M651C target=_blank>M651C</a></b>
+<TD>M650 with outputs clamped to ground when 5V goes away
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M651X target=_blank>M651X</a></b>
+<TD>M650 with outputs clamped to ground when 5V goes away
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M660A target=_blank>M660A</a></b>
+<TD>Positive Level Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M660B target=_blank>M660B</a></b>
+<TD>Positive Level Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M660X target=_blank>M660X</a></b>
+<TD>Positive Level Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M661A target=_blank>M661A</a></b>
+<TD>Positive Level Driver for 8/I bus, 3 circuits, output clamped to +3V, M660 pins
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M661X target=_blank>M661X</a></b>
+<TD>Positive Level Driver for 8/I bus, 3 circuits, output clamped to +3V, M660 pins
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M688B target=_blank>M688B</a></b>
+<TD>Unibus Power Fail Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M688X target=_blank>M688X</a></b>
+<TD>Unibus Power Fail Drivers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M700A target=_blank>M700A</a></b>
+<TD>Manual Timing Generator, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M700B target=_blank>M700B</a></b>
+<TD>Manual Timing Generator, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M700E target=_blank>M700E</a></b>
+<TD>Manual Timing Generator, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M700X target=_blank>M700X</a></b>
+<TD>Manual Timing Generator, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M701D target=_blank>M701D</a></b>
+<TD>Display Control, VC8/I, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M701X target=_blank>M701X</a></b>
+<TD>Display Control, VC8/I, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M703E target=_blank>M703E</a></b>
+<TD>Power Fail Logic, 8/I
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M703X target=_blank>M703X</a></b>
+<TD>Power Fail Logic, 8/I
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M705D target=_blank>M705D</a></b>
+<TD>Reader Control, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M705J target=_blank>M705J</a></b>
+<TD>Reader Control, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M705X target=_blank>M705X</a></b>
+<TD>Reader Control, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M706D target=_blank>M706D</a></b>
+<TD>Teletype Receiver, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M706H target=_blank>M706H</a></b>
+<TD>Teletype Receiver, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M706K target=_blank>M706K</a></b>
+<TD>Teletype Receiver, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M706O target=_blank>M706O</a></b>
+<TD>Teletype Receiver, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M706X target=_blank>M706X</a></b>
+<TD>Teletype Receiver, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M707A target=_blank>M707A</a></b>
+<TD>Teletype Transmitter, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M707C target=_blank>M707C</a></b>
+<TD>Teletype Transmitter, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M707D target=_blank>M707D</a></b>
+<TD>Teletype Transmitter, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M707X target=_blank>M707X</a></b>
+<TD>Teletype Transmitter, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M708B target=_blank>M708B</a></b>
+<TD>Clock Control, 8/I
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M708X target=_blank>M708X</a></b>
+<TD>Clock Control, 8/I
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M709B target=_blank>M709B</a></b>
+<TD>Clock Counter, 8/I
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M709X target=_blank>M709X</a></b>
+<TD>Clock Counter, 8/I
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M710B target=_blank>M710B</a></b>
+<TD>Punch control, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M710H target=_blank>M710H</a></b>
+<TD>Punch control, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M710X target=_blank>M710X</a></b>
+<TD>Punch control, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M715F target=_blank>M715F</a></b>
+<TD>Reader Clock, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M715X target=_blank>M715X</a></b>
+<TD>Reader Clock, double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M840K target=_blank>M840K</a></b>
+<TD>PC8E High Speed Reader/Punch Control (Omnibus)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M840X target=_blank>M840X</a></b>
+<TD>PC8E High Speed Reader/Punch Control (Omnibus)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M843E target=_blank>M843E</a></b>
+<TD>CR8E Card Reader Control (Omnibus)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M865B target=_blank>M865B</a></b>
+<TD>KL8E Terminal Control (Obsoleted by M8650)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M865C target=_blank>M865C</a></b>
+<TD>KL8E Terminal Control (Obsoleted by M8650)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M868H target=_blank>M868H</a></b>
+<TD>TD8E Simple DECtape Controller
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M869D target=_blank>M869D</a></b>
+<TD>VC8E Point Plot Display Controller
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M885E target=_blank>M885E</a></b>
+<TD>VC8E Point Plot Display D/A
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M896X target=_blank>M896X</a></b>
+<TD>TU10 CRC Checker
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M896n target=_blank>M896n</a></b>
+<TD>TU10 CRC Checker
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M900D target=_blank>M900D</a></b>
+<TD>CONNECTOR TO 8/I CONSOLE, 30 SIGNALS, 2 GNDS, TTL BUFFERING
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M900X target=_blank>M900X</a></b>
+<TD>CONNECTOR TO 8/I CONSOLE, 30 SIGNALS, 2 GNDS, TTL BUFFERING
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1091A target=_blank>M1091A</a></b>
+<TD>Memory Device Select (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1091X target=_blank>M1091X</a></b>
+<TD>Memory Device Select (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1103A target=_blank>M1103A</a></b>
+<TD>10 2-Input AND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1103X target=_blank>M1103X</a></b>
+<TD>10 2-Input AND Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1125A target=_blank>M1125A</a></b>
+<TD>10 Exclusive OR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1125X target=_blank>M1125X</a></b>
+<TD>10 Exclusive OR Gates
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1501B target=_blank>M1501B</a></b>
+<TD>Bus Input Interface, extended single
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1501X target=_blank>M1501X</a></b>
+<TD>Bus Input Interface, extended single
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1502C target=_blank>M1502C</a></b>
+<TD>Bus Output Interface, extended double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1502X target=_blank>M1502X</a></b>
+<TD>Bus Output Interface, extended double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1701D target=_blank>M1701D</a></b>
+<TD>4 to 1 MUX, 4 circuits, 74153, 08912 etch
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1701X target=_blank>M1701X</a></b>
+<TD>4 to 1 MUX, 4 circuits, 74153, 08912 etch
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1703C target=_blank>M1703C</a></b>
+<TD>Omnibus Dual 12 bit Input Interface
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1705B target=_blank>M1705B</a></b>
+<TD>Omnibus Dual 12 bit Output Interface
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1705X target=_blank>M1705X</a></b>
+<TD>Omnibus Dual 12 bit Output Interface
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1713A target=_blank>M1713A</a></b>
+<TD>16 to 1 MUX inverting, 74150, 50-08908 etch
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M1713X target=_blank>M1713X</a></b>
+<TD>16 to 1 MUX inverting, 74150, 50-08908 etch
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M5921A target=_blank>M5921A</a></b>
+<TD>Bus Transceiver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M5921X target=_blank>M5921X</a></b>
+<TD>Bus Transceiver
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7010B target=_blank>M7010B</a></b>
+<TD>VV15 Timing and Control (double, long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7010X target=_blank>M7010X</a></b>
+<TD>VV15 Timing and Control (double, long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7050C target=_blank>M7050C</a></b>
+<TD>Reader Control with feed hole strobe & feed hole transition out-of-tape sense, Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7050D target=_blank>M7050D</a></b>
+<TD>Reader Control with feed hole strobe & feed hole transition out-of-tape sense, Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7050E target=_blank>M7050E</a></b>
+<TD>Reader Control with feed hole strobe & feed hole transition out-of-tape sense, Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7050X target=_blank>M7050X</a></b>
+<TD>Reader Control with feed hole strobe & feed hole transition out-of-tape sense, Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7065C target=_blank>M7065C</a></b>
+<TD>Synchronous Receiver (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7065X target=_blank>M7065X</a></b>
+<TD>Synchronous Receiver (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7075C target=_blank>M7075C</a></b>
+<TD>Synchronous Transmitter (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7075X target=_blank>M7075X</a></b>
+<TD>Synchronous Transmitter (long)
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7104B target=_blank>M7104B</a></b>
+<TD>RK8E Data Buffer and Status
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7105B target=_blank>M7105B</a></b>
+<TD>RK8E Major Registers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7106B target=_blank>M7106B</a></b>
+<TD>RK8E Control
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7106C target=_blank>M7106C</a></b>
+<TD>RK8E Control
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7347B target=_blank>M7347B</a></b>
+<TD>MPS Reader Run
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7672X target=_blank>M7672X</a></b>
+<TD>TU10 Command Buffers, Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M7672n target=_blank>M7672n</a></b>
+<TD>TU10 Command Buffers, Double
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8300B target=_blank>M8300B</a></b>
+<TD>KK8E Major Registers
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8310F target=_blank>M8310F</a></b>
+<TD>KK8E Major Register Control
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8320D target=_blank>M8320D</a></b>
+<TD>KK8E Bus Loads
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8340E target=_blank>M8340E</a></b>
+<TD>KE8E Decoder and Step Counter
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8341D target=_blank>M8341D</a></b>
+<TD>KE8E Multiplexers and Timing Generator
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8416C target=_blank>M8416C</a></b>
+<TD>KT8A 128K Memory Management Board
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8416P target=_blank>M8416P</a></b>
+<TD>KT8A 128K Memory Management Board
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8650D target=_blank>M8650D</a></b>
+<TD>KL8E Terminal Control
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8655B target=_blank>M8655B</a></b>
+<TD>KL8J Terminal Control
+</TR>
+<TR>
+<TD><b><a href=https://svn.so-much-stuff.com/svn/trunk/Verilog/DEC/M8830C target=_blank>M8830C</a></b>
+<TD>DK8-EC Omnibus Real Time Clock (Crystal)
+</TR>
+</TABLE></div>
+<?php include $_SERVER{'DOCUMENT_ROOT'}.'/pdp8/footer.php'; ?>

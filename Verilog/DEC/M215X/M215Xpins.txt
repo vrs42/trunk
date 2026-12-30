@@ -32,8 +32,14 @@ C9       +        +          pas      VCC
 E1       1        S1         out      F1
          2        A1         in       D1
          3        B1         in       E1
+         4        VCC        pwr      VCC
          5        C0         in       U1
+         6        P$2        pas      ***   unused    ***
+         7        P$2        pas      ***   unused    ***
+         8        P$2        pas      ***   unused    ***
+         9        P$2        pas      ***   unused    ***
          10       C2         out      V1
+         11       GND        pwr      GND
          12       S2         out      K1
          13       B2         in       J1
          14       A2         in       H1
@@ -41,41 +47,74 @@ E1       1        S1         out      F1
 E2       1        CLR        in       U2
          2        D          in       F1
          3        CLK        in       C1
+         4        PRE        in       *** unconnected ***
          5        Q          out      F2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      E2
+         10       PRE        in       *** unconnected ***
          11       CLK        in       B1
          12       D          in       F1
          13       CLR        in       T2
+         14       VCC        pwr      VCC
 
-E3       2        D          in       K1
+E3       1        CLR        in       *** unconnected ***
+         2        D          in       K1
          3        CLK        in       A1
+         4        PRE        in       *** unconnected ***
          5        Q          out      H2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      D2
+         10       PRE        in       *** unconnected ***
          11       CLK        in       A1
          12       D          in       F1
+         13       CLR        in       *** unconnected ***
+         14       VCC        pwr      VCC
 
-E4       2        D          in       N1
+E4       1        CLR        in       *** unconnected ***
+         2        D          in       N1
          3        CLK        in       A1
+         4        PRE        in       *** unconnected ***
          5        Q          out      L2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      K2
+         10       PRE        in       *** unconnected ***
          11       CLK        in       C1
          12       D          in       K1
          13       CLR        in       U2
+         14       VCC        pwr      VCC
 
 E5       1        CLR        in       T2
          2        D          in       N1
          3        CLK        in       B1
+         4        PRE        in       *** unconnected ***
          5        Q          out      M2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      J2
+         10       PRE        in       *** unconnected ***
          11       CLK        in       B1
          12       D          in       K1
          13       CLR        in       T2
+         14       VCC        pwr      VCC
 
 E6       1        S1         out      N1
          2        A1         in       L1
          3        B1         in       M1
+         4        VCC        pwr      VCC
          5        C0         in       V1
+         6        P$2        pas      ***   unused    ***
+         7        P$2        pas      ***   unused    ***
+         8        P$2        pas      ***   unused    ***
+         9        P$2        pas      ***   unused    ***
          10       C2         out      V2
+         11       GND        pwr      GND
          12       S2         out      S1
          13       B2         in       R1
          14       A2         in       P1
@@ -83,23 +122,37 @@ E6       1        S1         out      N1
 E7       1        CLR        in       T2
          2        D          in       S1
          3        CLK        in       B1
+         4        PRE        in       *** unconnected ***
          5        Q          out      R2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      P2
+         10       PRE        in       *** unconnected ***
          11       CLK        in       A1
          12       D          in       S1
+         13       CLR        in       *** unconnected ***
+         14       VCC        pwr      VCC
 
 E8       1        CLR        in       U2
          2        D          in       S1
          3        CLK        in       C1
+         4        PRE        in       *** unconnected ***
          5        Q          out      S2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      N2
+         10       PRE        in       *** unconnected ***
          11       CLK        in       C1
          12       D          in       N1
          13       CLR        in       U2
+         14       VCC        pwr      VCC
 
 U$2      A1       1          io       A1
          A2       1          io       VCC
          B1       1          io       B1
+         B2       1          io       ***   unused    ***
          C1       1          io       C1
          C2       1          io       GND
          D1       1          io       D1
@@ -132,3 +185,4 @@ U$2      A1       1          io       A1
          U2       1          io       U2
          V1       1          io       V1
          V2       1          io       V2
+

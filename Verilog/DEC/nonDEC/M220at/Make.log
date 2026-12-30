@@ -1,0 +1,13 @@
+~/Verilog/bin/topld.pl M220at
+info: atf150x84 ne s84
+warning: making e1/atf150x84/ a connector
+warning: making sv1/ml10/ a connector
+info: double ne edge_con4
+warning: making u$1/double/ a connector
+~/Verilog/bin/smaller.pl M220at.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M220atX.PLD || (rm M220atX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M220atX.PLD >vv || (rm vv; exit 1)
+mv vv M220at.v
+rm M220atX.PLD

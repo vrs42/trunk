@@ -2,6 +2,8 @@ Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M7347/M7347B.sch
 
 Part     Pad      Pin        Dir      Net
 
+1        1        P          pas      *** unconnected ***
+
 2        1        P          pas      2
 
 3        1        P          pas      3
@@ -13,6 +15,8 @@ Part     Pad      Pin        Dir      Net
 6        1        P          pas      6
 
 7        1        P          pas      7
+
+8        1        P          pas      *** unconnected ***
 
 BLK      1        P          pas      7
 
@@ -34,6 +38,14 @@ E1       1        I          in       H
          4        O          out      N$3
          5        I          in       N$9
          6        O          out      N$4
+         7        GND        pwr      GND
+         8        O          out      ***   unused    ***
+         9        I          in       ***   unused    ***
+         10       O          out      ***   unused    ***
+         11       I          in       ***   unused    ***
+         12       O          out      ***   unused    ***
+         13       I          in       ***   unused    ***
+         14       VCC        pwr      VCC
 
 E2       1        I0         in       D
          2        I1         in       N$3
@@ -41,12 +53,29 @@ E2       1        I0         in       D
          4        I0         in       F
          5        I1         in       N$2
          6        O          out      N$9
+         7        GND        pwr      GND
+         8        O          out      ***   unused    ***
+         9        I0         in       ***   unused    ***
+         10       I1         in       ***   unused    ***
+         11       O          out      ***   unused    ***
+         12       I0         in       ***   unused    ***
+         13       I1         in       ***   unused    ***
+         14       VCC        pwr      VCC
 
-E3       9        Q          out      N$26
+E3       1        CLR        in       ***   unused    ***
+         2        D          in       ***   unused    ***
+         3        CLK        in       ***   unused    ***
+         4        PRE        in       ***   unused    ***
+         5        Q          out      ***   unused    ***
+         6        !Q         out      ***   unused    ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
+         9        Q          out      N$26
          10       PRE        in       N$4
          11       CLK        in       N$6
          12       D          in       GND
          13       CLR        in       J
+         14       VCC        pwr      VCC
 
 GRN      1        P          pas      5
 
@@ -82,5 +111,16 @@ U$1      A2       1          io       VCC
          F2       1          io       F
          H2       1          io       H
          J2       1          io       J
+         K2       1          io       ***   unused    ***
+         L2       1          io       ***   unused    ***
+         M2       1          io       ***   unused    ***
+         N2       1          io       ***   unused    ***
+         P2       1          io       ***   unused    ***
+         R2       1          io       ***   unused    ***
+         S2       1          io       ***   unused    ***
+         T2       1          io       ***   unused    ***
+         U2       1          io       ***   unused    ***
+         V2       1          io       ***   unused    ***
 
 WHT      1        P          pas      3
+

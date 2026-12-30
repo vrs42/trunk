@@ -1,0 +1,17 @@
+~/Verilog/bin/topld.pl M783bad
+info: sn75als057 ne dil20
+warning: making e1/sn75als057/ a connector
+info: 7400n ne dil14
+info: sn75als057 ne dil20
+warning: making e3/sn75als057/ a connector
+info: sn75als057 ne dil20
+warning: making e4/sn75als057/ a connector
+info: single ne edge_con2
+warning: making u$1/single/ a connector
+~/Verilog/bin/smaller.pl M783bad.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M783badX.PLD || (rm M783badX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M783badX.PLD >vv || (rm vv; exit 1)
+mv vv M783bad.v
+rm M783badX.PLD

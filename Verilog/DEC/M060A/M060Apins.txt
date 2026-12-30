@@ -26,12 +26,14 @@ E1       1        I0         in       N$10
          4        I0         in       N$1
          5        I1         in       N$1
          6        O          out      N$2
+         7        GND        pwr      GND
          8        O          out      N$18
          9        I0         in       N$17
          10       I1         in       N$17
          11       O          out      N$26
          12       I0         in       N$25
          13       I1         in       N$25
+         14       VCC        pwr      VCC
 
 Q1       1        E          pas      N$5
          2        B          pas      N$2
@@ -116,9 +118,11 @@ R16      1        1          pas      N$30
 U$1      A1       1          io       N$25
          A2       1          io       VCC
          B1       1          io       N$17
+         B2       1          io       ***   unused    ***
          C1       1          io       N$10
          C2       1          io       GND
          D1       1          io       N$1
+         D2       1          io       ***   unused    ***
          E1       1          io       N$3
          E2       1          io       N$3
          F1       1          io       N$19
@@ -142,3 +146,9 @@ U$1      A1       1          io       N$25
          S1       1          io       N$9
          S2       1          io       N$9
          T1       1          io       GND
+         T2       1          io       ***   unused    ***
+         U1       1          io       ***   unused    ***
+         U2       1          io       ***   unused    ***
+         V1       1          io       ***   unused    ***
+         V2       1          io       ***   unused    ***
+

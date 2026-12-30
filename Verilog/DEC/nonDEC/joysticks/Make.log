@@ -1,0 +1,22 @@
+~/Verilog/bin/topld.pl joysticks
+info: 1n4148 ne diode_do35_10
+warning: making d1/1n4148/ a connector
+info: 1n4148 ne diode_do35_10
+warning: making d2/1n4148/ a connector
+info: 1n4148 ne diode_do35_10
+warning: making d3/1n4148/ a connector
+info: 1n4148 ne diode_do35_10
+warning: making d4/1n4148/ a connector
+info: digital ne in
+warning: making j2/digital/ a connector
+info: d_sub9_h2m09ra ne h2m09ra
+warning: making x1/d_sub9_h2m09ra/ a connector
+info: d_sub9_h2m09ra ne h2m09ra
+warning: making x2/d_sub9_h2m09ra/ a connector
+~/Verilog/bin/smaller.pl joysticks.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >joysticksX.PLD || (rm joysticksX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl joysticksX.PLD >vv || (rm vv; exit 1)
+mv vv joysticks.v
+rm joysticksX.PLD

@@ -56,90 +56,119 @@ C15      +        +          pas      VCC
 E1       1        I0         in       WRS_L
          2        I1         in       WRS_L
          3        O          oc       CWRS_L
+         4        GND        pwr      GND
          5        O          oc       CRWS_L
          6        I0         in       ERWS_L
          7        I1         in       ERWS_L
+         8        VCC        pwr      VCC
 
 E2       1        I0         in       CRCS_L
          2        I1         in       CRCS_L
          3        O          oc       CCRCS_L
+         4        GND        pwr      GND
          5        O          oc       CBOT_L
          6        I0         in       EBOT_L
          7        I1         in       EBOT_L
+         8        VCC        pwr      VCC
 
 E3       1        I0         in       RTUR_L
          2        I1         in       RTUR_L
          3        O          oc       CTUR_L
+         4        GND        pwr      GND
          5        O          oc       CRD1_L
          6        I0         in       XRD1_L
          7        I1         in       XRD1_L
+         8        VCC        pwr      VCC
 
 E4       1        I0         in       RSDWN_L
          2        I1         in       RSDWN_L
          3        O          oc       CSDWN_L
+         4        GND        pwr      GND
          5        O          oc       CRD0_L
          6        I0         in       XRD0_L
          7        I1         in       XRD0_L
+         8        VCC        pwr      VCC
 
 E5       1        I0         in       R7CH_L
          2        I1         in       R7CH_L
          3        O          oc       C7CH_L
+         4        GND        pwr      GND
          5        O          oc       CVPE_L
          6        I0         in       VPE_L
          7        I1         in       VPE_L
+         8        VCC        pwr      VCC
 
 E6       1        I0         in       SELR_L
          2        I1         in       SELR_L
          3        O          oc       CSELR_L
+         4        GND        pwr      GND
          5        O          oc       CWRL_L
          6        I0         in       EWRL_L
          7        I1         in       EWRL_L
+         8        VCC        pwr      VCC
 
 E7       1        I0         in       XRD3_L
          2        I1         in       XRD3_L
          3        O          oc       CRD3_L
+         4        GND        pwr      GND
          5        O          oc       CRD2_L
          6        I0         in       XRD2_L
          7        I1         in       XRD2_L
+         8        VCC        pwr      VCC
 
 E8       1        I0         in       XRD4_L
          2        I1         in       XRD4_L
          3        O          oc       CRD4_L
+         4        GND        pwr      GND
          5        O          oc       CRDS_L
          6        I0         in       RDS_L
          7        I1         in       RDS_L
+         8        VCC        pwr      VCC
 
 E9       1        I0         in       LRCE_L
          2        I1         in       LRCE_L
          3        O          oc       CLRCE_L
+         4        GND        pwr      GND
          5        O          oc       CEOT_L
          6        I0         in       EEOT_L
          7        I1         in       EEOT_L
+         8        VCC        pwr      VCC
 
 E10      1        I0         in       LRCS_L
          2        I1         in       LRCS_L
          3        O          oc       CLRCS_L
+         4        GND        pwr      GND
          5        O          oc       CCRCE_L
          6        I0         in       CRCE_L
          7        I1         in       CRCE_L
+         8        VCC        pwr      VCC
 
 E11      1        I0         in       XRD6_L
          2        I1         in       XRD6_L
          3        O          oc       CRD6_L
+         4        GND        pwr      GND
          5        O          oc       CRD5_L
          6        I0         in       XRD5_L
          7        I1         in       XRD5_L
+         8        VCC        pwr      VCC
 
 E12      1        I0         in       XRD7_L
          2        I1         in       XRD7_L
          3        O          oc       CRD7_L
+         4        GND        pwr      GND
          5        O          oc       CRDP_L
          6        I0         in       XRDP_L
          7        I1         in       XRDP_L
+         8        VCC        pwr      VCC
 
 E13      1        I0         in       FMK_L
          2        I1         in       FMK_L
          3        O          oc       CFMK_L
+         4        GND        pwr      GND
+         5        O          oc       ***   unused    ***
+         6        I0         in       ***   unused    ***
+         7        I1         in       ***   unused    ***
+         8        VCC        pwr      VCC
 
 R1       1        1          pas      GND
          2        2          pas      CWRS_L
@@ -294,6 +323,7 @@ R50      1        1          pas      GND
 U$1      AA1      1          io       XRD0_L
          AA2      1          io       VCC
          AB1      1          io       XRD1_L
+         AB2      1          io       ***   unused    ***
          AC1      1          io       CRCS_L
          AC2      1          io       GND
          AD1      1          io       RTUR_L
@@ -314,25 +344,34 @@ U$1      AA1      1          io       XRD0_L
          AM2      1          io       LRCS_L
          AN1      1          io       XRD5_L
          AN2      1          io       LRCE_L
+         AP1      1          io       ***   unused    ***
          AP2      1          io       CRCE_L
          AR1      1          io       XRD6_L
          AR2      1          io       EEOT_L
          AS1      1          io       XRD7_L
          AS2      1          io       N$3
          AT1      1          io       GND
+         AT2      1          io       ***   unused    ***
+         AU1      1          io       ***   unused    ***
+         AU2      1          io       ***   unused    ***
          AV1      1          io       FMK_L
+         AV2      1          io       ***   unused    ***
          BA1      1          io       CRDS_L
          BA2      1          io       VCC
          BB1      1          io       CSDWN_L
+         BB2      1          io       ***   unused    ***
          BC1      1          io       CTUR_L
          BC2      1          io       GND
+         BD1      1          io       ***   unused    ***
          BD2      1          io       CWRS_L
+         BE1      1          io       ***   unused    ***
          BE2      1          io       CCRCS_L
          BF1      1          io       CRD0_L
          BF2      1          io       CRWS_L
          BH1      1          io       CRD1_L
          BH2      1          io       N$2
          BJ1      1          io       CRD2_L
+         BJ2      1          io       ***   unused    ***
          BK1      1          io       CRD3_L
          BK2      1          io       CBOT_L
          BL1      1          io       CRD4_L
@@ -349,4 +388,8 @@ U$1      AA1      1          io       XRD0_L
          BS2      1          io       CCRCE_L
          BT1      1          io       GND
          BT2      1          io       CLRCE_L
+         BU1      1          io       ***   unused    ***
          BU2      1          io       CLRCS_L
+         BV1      1          io       ***   unused    ***
+         BV2      1          io       ***   unused    ***
+

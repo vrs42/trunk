@@ -34,24 +34,30 @@ E1       1        I4         in       SHIFT_R1
          3        I6         in       ADDER2
          4        I1         in       ADDER3
          5        I2         in       SHIFT_L1
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      AJ1
          9        I8         in       SHIFT_R2
          10       I7         in       ADDER0
          11       I10        pas      N$13
          12       I9         pas      N$10
          13       I3         in       ADDER1
+         14       VCC        pwr      VCC
 
 E2       1        I4         in       ADDER4
          2        I5         in       ADDER3
          3        I6         in       NO_SHIFT
          4        I1         in       ADDER2
          5        I2         in       SHIFT_R1
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      AK2
          9        I8         in       SHIFT_R2
          10       I7         in       ADDER1
          11       I10        pas      N$11
          12       I9         pas      N$9
          13       I3         in       SHIFT_L1
+         14       VCC        pwr      VCC
 
 E3       1        A          in       MB2_L
          2        B          in       +3V
@@ -59,21 +65,29 @@ E3       1        A          in       MB2_L
          4        A          in       +3V
          5        B          in       +3V
          6        C          in       ADDER4
+         7        GND        pwr      GND
          8        D          in       SHIFT_L2
          9        !X         out      N$10
          10       X          out      N$13
          11       X          out      N$13
          12       !X         out      N$10
          13       D          in       AND
+         14       VCC        pwr      VCC
 
-E4       2        D          in       AJ1
+E4       1        CLR        in       *** unconnected ***
+         2        D          in       AJ1
          3        CLK        in       AK1
+         4        PRE        in       *** unconnected ***
          5        Q          out      MA2_H
          6        !Q         out      MA2_L
+         7        GND        pwr      GND
          8        !Q         out      MA3_L
          9        Q          out      MA3_H
+         10       PRE        in       *** unconnected ***
          11       CLK        in       AK1
          12       D          in       AK2
+         13       CLR        in       *** unconnected ***
+         14       VCC        pwr      VCC
 
 E5       1        A          in       MB3_L
          2        B          in       +3V
@@ -81,12 +95,14 @@ E5       1        A          in       MB3_L
          4        A          in       +3V
          5        B          in       +3V
          6        C          in       ADDER5
+         7        GND        pwr      GND
          8        D          in       SHIFT_L2
          9        !X         out      N$9
          10       X          out      N$11
          11       X          out      N$11
          12       !X         out      N$9
          13       D          in       AND
+         14       VCC        pwr      VCC
 
 E6       1        A          in       BB2
          2        B          in       +3V
@@ -94,79 +110,112 @@ E6       1        A          in       BB2
          4        A          in       +3V
          5        B          in       +3V
          6        C          in       ADDER3
+         7        GND        pwr      GND
          8        D          in       TT_SHIFT
          9        !X         out      N$9
          10       X          out      N$11
          11       X          out      N$13
          12       !X         out      N$10
          13       D          in       TT_SHIFT
+         14       VCC        pwr      VCC
 
 E7       1        I0         in       MB3_L
          2        I1         in       MB3_L
          4        I2         in       MB3_L
          5        I3         in       MB3_L
          6        O          out      AS2
+         7        GND        pwr      GND
          8        O          out      AS1
          9        I0         in       MB3_H
          10       I1         in       MB3_H
          12       I2         in       MB3_H
          13       I3         in       MB3_H
+         14       VCC        pwr      VCC
 
-E8       2        D          in       AJ1
+E8       1        CLR        in       *** unconnected ***
+         2        D          in       AJ1
          3        CLK        in       AR1
+         4        PRE        in       *** unconnected ***
          5        Q          out      MB2_H
          6        !Q         out      MB2_L
+         7        GND        pwr      GND
          8        !Q         out      MB3_L
          9        Q          out      MB3_H
+         10       PRE        in       *** unconnected ***
          11       CLK        in       AR1
          12       D          in       AK2
+         13       CLR        in       *** unconnected ***
+         14       VCC        pwr      VCC
 
-E9       2        D          in       AJ1
+E9       1        CLR        in       *** unconnected ***
+         2        D          in       AJ1
          3        CLK        in       AN2
+         4        PRE        in       *** unconnected ***
          5        Q          out      PC2_H
          6        !Q         out      PC2_L
+         7        GND        pwr      GND
          8        !Q         out      PC3_L
          9        Q          out      PC3_H
+         10       PRE        in       *** unconnected ***
          11       CLK        in       AN2
          12       D          in       AK2
+         13       CLR        in       *** unconnected ***
+         14       VCC        pwr      VCC
 
-E10      2        D          in       AJ1
+E10      1        CLR        in       *** unconnected ***
+         2        D          in       AJ1
          3        CLK        in       AU1
+         4        PRE        in       *** unconnected ***
          5        Q          out      AC2_H
          6        !Q         out      AC2_L
+         7        GND        pwr      GND
          8        !Q         out      AC3_L
          9        Q          out      AC3_H
+         10       PRE        in       *** unconnected ***
          11       CLK        in       AU1
          12       D          in       AK2
+         13       CLR        in       *** unconnected ***
+         14       VCC        pwr      VCC
 
 E11      1        I0         in       MB2_H
          2        I1         in       MB2_H
          4        I2         in       MB2_H
          5        I3         in       MB2_H
          6        O          out      AU2
+         7        GND        pwr      GND
          8        O          out      AT2
          9        I0         in       MB2_L
          10       I1         in       MB2_L
          12       I2         in       MB2_L
          13       I3         in       MB2_L
+         14       VCC        pwr      VCC
 
 E12      1        I4         in       +3V
          2        I5         in       AC3_H
          3        I6         in       AC_ENABL
          4        I1         in       AC3_L
          5        I2         in       !AC_ENABL
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      N$8
          9        I8         in       MQ3_H
          10       I7         in       MQ_ENABL
          11       I10        pas      N$4
          12       I9         pas      N$2
          13       I3         in       BE2
+         14       VCC        pwr      VCC
 
 E13      1        S1         out      ADDER3
          2        A1         in       N$8
          3        B1         in       N$14
+         4        VCC        pwr      VCC
          5        C0         in       C0
+         6        P$2        pas      ***   unused    ***
+         7        P$2        pas      ***   unused    ***
+         8        P$2        pas      ***   unused    ***
+         9        P$2        pas      ***   unused    ***
          10       C2         out      C2
+         11       GND        pwr      GND
          12       S2         out      ADDER2
          13       B2         in       N$12
          14       A2         in       N$5
@@ -176,56 +225,75 @@ E14      1        I4         in       SR_ENABL
          3        I6         in       SC_ENABL
          4        I1         in       DATA2
          5        I2         in       DATA_ENABL
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      N$5
          9        I8         in       IO2
          10       I7         in       IO_ENABL
          11       I10        pas      N$6
          12       I9         pas      N$7
          13       I3         in       SR2
+         14       VCC        pwr      VCC
 
 E15      1        I4         in       SR_ENABL
          2        I5         in       SC3
          3        I6         in       SC_ENABL
          4        I1         in       DATA3
          5        I2         in       DATA_ENABL
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      N$8
          9        I8         in       IO3
          10       I7         in       IO_ENABL
          11       I10        pas      N$4
          12       I9         pas      N$2
          13       I3         in       SR3
+         14       VCC        pwr      VCC
 
 E16      1        I4         in       GND
          2        I5         in       AC2_H
          3        I6         in       AC_ENABL
          4        I1         in       AC2_L
          5        I2         in       !AC_ENABL
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      N$5
          9        I8         in       MQ2_H
          10       I7         in       MQ_ENABL
          11       I10        pas      N$6
          12       I9         pas      N$7
          13       I3         in       GND
+         14       VCC        pwr      VCC
 
 E17      1        I4         in       MA_ENABL
          2        I5         in       PC2_H
          3        I6         in       PC_ENABL
          4        I1         in       MEM2
          5        I2         in       MEM_ENABL
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      N$12
          9        I8         in       DA2
          10       I7         in       DA_ENABL
+         11       I10        pas      *** unconnected ***
+         12       I9         pas      *** unconnected ***
          13       I3         in       MA2_H
+         14       VCC        pwr      VCC
 
 E18      1        I4         in       BR2
          2        I5         in       PC3_H
          3        I6         in       PC_ENABL
          4        I1         in       BV2
          5        I2         in       BV1
+         6        SPARE      pas      ***   unused    ***
+         7        GND        pwr      GND
          8        O          out      N$14
          9        I8         in       BU1
          10       I7         in       DA_ENABL
+         11       I10        pas      *** unconnected ***
+         12       I9         pas      *** unconnected ***
          13       I3         in       MA3_H
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      MEM2
          2        2          pas      VCC
@@ -324,3 +392,4 @@ U$1      AA1      1          io       AND
          BU2      1          io       MEM_ENABL
          BV1      1          io       BV1
          BV2      1          io       BV2
+

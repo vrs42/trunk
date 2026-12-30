@@ -40,11 +40,13 @@ E1       1        I0         in       N$4
          4        I2         in       N$4
          5        I3         in       N$4
          6        O          out      220_BAUD
+         7        GND        pwr      GND
          8        O          out      880_BAUD
          9        I0         in       N$13
          10       I1         in       N$13
          12       I2         in       N$13
          13       I3         in       N$13
+         14       VCC        pwr      VCC
 
 E2       1        CLR        in       N$11
          2        D          in       TP_N
@@ -52,12 +54,14 @@ E2       1        CLR        in       N$11
          4        PRE        in       N$11
          5        Q          out      TP_M
          6        !Q         out      TP_N
+         7        GND        pwr      GND
          8        !Q         out      TP_L
          9        Q          out      N$4
          10       PRE        in       N$11
          11       CLK        in       TP_M
          12       D          in       TP_L
          13       CLR        in       N$11
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       GND
          2        I1         in       GND
@@ -65,12 +69,14 @@ E3       1        I0         in       GND
          4        I0         in       N$14
          5        I1         in       N$14
          6        O          out      N$17
+         7        GND        pwr      GND
          8        O          out      N$21
          9        I0         in       N$17
          10       I1         in       N$17
          11       O          out      N$16
          12       I0         in       N$17
          13       I1         in       N$12
+         14       VCC        pwr      VCC
 
 Q1       1        E          pas      N$3
          2        B          pas      N$2
@@ -135,7 +141,11 @@ R15      1        1          pas      VCC
          2        2          pas      N$16
 
 U$2      A2       1          io       VCC
+         B2       1          io       ***   unused    ***
          C2       1          io       GND
+         D2       1          io       ***   unused    ***
+         E2       1          io       ***   unused    ***
+         F2       1          io       ***   unused    ***
          H2       1          io       N$13
          J2       1          io       880_BAUD
          K2       1          io       220_BAUD
@@ -147,3 +157,5 @@ U$2      A2       1          io       VCC
          S2       1          io       N$23
          T2       1          io       +3V
          U2       1          io       N$22
+         V2       1          io       ***   unused    ***
+

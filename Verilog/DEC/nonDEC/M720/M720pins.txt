@@ -1,0 +1,167 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M720/M720.sch
+
+Part     Pad      Pin        Dir      Net
+
+C1       +        +          pas      VCC
+         -        -          pas      GND
+
+C2       1        1          pas      VCC
+         2        2          pas      GND
+
+C3       1        1          pas      VCC
+         2        2          pas      GND
+
+C4       1        1          pas      VCC
+         2        2          pas      GND
+
+C5       1        1          pas      VCC
+         2        2          pas      GND
+
+C6       1        1          pas      N$3
+         2        2          pas      GND
+
+C7       1        1          pas      N$17
+         2        2          pas      N$11
+
+C8       +        +          pas      N$22
+         -        -          pas      N$21
+
+C9       +        +          pas      N$12
+         -        -          pas      N$13
+
+C10      +        +          pas      N$23
+         -        -          pas      N$24
+
+C11      +        +          pas      N$14
+         -        -          pas      N$15
+
+D1       A        A          pas      N$3
+         C        C          pas      N$2
+
+D2       A        A          pas      GND
+         C        C          pas      N$11
+
+D3       A        A          pas      GND
+         C        C          pas      N$21
+
+D4       A        A          pas      GND
+         C        C          pas      N$13
+
+E1       1        I0         in       N$8
+         2        I1         in       N$8
+         3        O          out      N$9
+         4        I0         in       N$10
+         5        I1         in       N$10
+         6        O          out      N$14
+         8        O          out      N$10
+         9        I0         in       RUN
+         10       I1         in       N$13
+         11       O          out      N$12
+         12       I0         in       N$10
+         13       I1         in       N$9
+
+E2       1        I0         in       N$1
+         2        I1         in       N$1
+         4        I2         in       N$1
+         5        I3         in       N$1
+         6        O          out      N$25
+         8        O          out      N$20
+         9        I0         in       N$26
+         10       I1         in       N$26
+         12       I2         in       N$26
+         13       I3         in       N$26
+
+E3       1        I0         in       N$16
+         2        I1         in       N$16
+         3        O          out      N$18
+         4        I0         in       N$19
+         5        I1         in       N$19
+         6        O          out      N$23
+         8        O          out      N$19
+         9        I0         in       N$21
+         10       I1         in       N$21
+         11       O          out      N$22
+         12       I0         in       N$19
+         13       I1         in       N$18
+
+E4       1        I0         in       MEM_START
+         2        I1         in       MEM_START
+         3        O          out      N$2
+         4        I0         in       N$5
+         5        I1         in       N$6
+         6        O          out      N$7
+         8        O          out      N$16
+         9        I0         in       N$11
+         10       I1         in       N$11
+         11       O          out      N$17
+         12       I0         in       N$16
+         13       I1         in       N$10
+
+Q1       1        E          pas      N$4
+         2        B          pas      N$3
+         3        C          pas      VCC
+
+Q2       1        E          pas      N$1
+         2        B          pas      N$4
+         3        C          pas      VCC
+
+Q3       1        E          pas      GND
+         2        B          pas      N$24
+         3        C          pas      MEM_DONE
+
+Q4       1        E          pas      GND
+         2        B          pas      N$15
+         3        C          pas      STROBE
+
+Q5       1        E          pas      N$28
+         2        B          pas      N$25
+         3        C          pas      N$26
+
+Q6       1        E          pas      N$28
+         2        B          pas      N$20
+         3        C          pas      N$8
+
+R1       1        1          pas      N$2
+         2        2          pas      VCC
+
+R2       1        1          pas      N$3
+         2        2          pas      VCC
+
+R3       1        1          pas      N$1
+         2        2          pas      N$4
+
+R4       1        1          pas      GND
+         2        2          pas      N$1
+
+R5       1        1          pas      GND
+         2        2          pas      N$11
+
+R6       1        1          pas      GND
+         2        2          pas      N$28
+
+R7       1        1          pas      N$8
+         2        2          pas      VCC
+
+R8       1        1          pas      GND
+         2        2          pas      N$21
+
+R9       1        1          pas      GND
+         2        2          pas      N$13
+
+R10      1        1          pas      N$23
+         2        2          pas      N$24
+
+R11      1        1          pas      N$14
+         2        2          pas      N$15
+
+U$3      A2       1          io       VCC
+         C2       1          io       GND
+         D2       1          io       MEM_DONE
+         E2       1          io       STROBE
+         J2       1          io       RUN
+         N2       1          io       N$8
+         R2       1          io       N$18
+         S2       1          io       N$5
+         T2       1          io       N$6
+         U2       1          io       N$7
+         V2       1          io       MEM_START

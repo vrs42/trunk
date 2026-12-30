@@ -29,10 +29,14 @@ C8       1        1          pas      N$5
 C9       1        1          pas      N$8
          2        2          pas      GND
 
-DL1      IN       IN         io       N$10
+DL1      GND@1    GND        pwr      GND
+         GND@2    GND        pwr      GND
+         IN       IN         io       N$10
          OUT      OUT        io       N$11
 
-DL2      IN       IN         io       N$2
+DL2      GND@1    GND        pwr      GND
+         GND@2    GND        pwr      GND
+         IN       IN         io       N$2
          OUT      OUT        io       N$4
 
 E1       1        CLR        in       N$1
@@ -41,12 +45,14 @@ E1       1        CLR        in       N$1
          4        PRE        in       PWR_CLR_L
          5        Q          out      N$15
          6        !Q         out      N$12
+         7        GND        pwr      GND
          8        !Q         out      N$13
          9        Q          out      N$14
          10       PRE        in       +3V3
          11       CLK        in       IO_SYNC
          12       D          in       N$12
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E2       1        I0         in       N$6
          2        I1         in       N$6
@@ -54,23 +60,27 @@ E2       1        I0         in       N$6
          4        I0         in       +3V3
          5        I1         in       PWR_CLR
          6        O          out      PWR_CLR_L
+         7        GND        pwr      GND
          8        O          out      N$10
          9        I0         in       GRANT
          10       I1         in       N$12
          11       O          out      N$9
          12       I0         in       N$8
          13       I1         in       N$8
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       +3V3
          2        I1         in       +3V3
          4        I2         in       N$3
          5        I3         in       EN_IN
          6        O          out      N$5
+         7        GND        pwr      GND
          8        O          out      N$6
          9        I0         in       EN_IN
          10       I1         in       CLR_FLAG_L
          12       I2         in       PWR_CLR_L
          13       I3         in       +3V3
+         14       VCC        pwr      VCC
 
 E4       1        CLR        in       N$9
          2        D          in       N$4
@@ -78,12 +88,14 @@ E4       1        CLR        in       N$9
          4        PRE        in       +3V3
          5        Q          out      N$16
          6        !Q         out      N$1
+         7        GND        pwr      GND
          8        !Q         out      N$3
          9        Q          out      N$2
          10       PRE        in       +3V3
          11       CLK        in       IO_SYNC
          12       D          in       FLAG
          13       CLR        in       N$7
+         14       VCC        pwr      VCC
 
 Q1       1        E          pas      GND
          2        B          pas      N$17
@@ -128,8 +140,14 @@ R12      1        1          pas      N$2
 R13      1        1          pas      N$4
          2        2          pas      GND
 
-U$8      A2       1          io       VCC
+U$8      A1       1          io       ***   unused    ***
+         A2       1          io       VCC
+         B1       1          io       ***   unused    ***
+         B2       1          io       ***   unused    ***
+         C1       1          io       ***   unused    ***
          C2       1          io       GND
+         D1       1          io       ***   unused    ***
+         D2       1          io       ***   unused    ***
          E1       1          io       N$14
          E2       1          io       GRANT
          F1       1          io       N$13
@@ -138,11 +156,24 @@ U$8      A2       1          io       VCC
          H2       1          io       EN_IN
          J1       1          io       N$1
          J2       1          io       N$3
+         K1       1          io       ***   unused    ***
          K2       1          io       K2
+         L1       1          io       ***   unused    ***
+         L2       1          io       ***   unused    ***
+         M1       1          io       ***   unused    ***
          M2       1          io       EN_OUT
          N1       1          io       PWR_CLR
+         N2       1          io       ***   unused    ***
          P1       1          io       N$12
+         P2       1          io       ***   unused    ***
+         R1       1          io       ***   unused    ***
+         R2       1          io       ***   unused    ***
          S1       1          io       N$15
          S2       1          io       FLAG
          T1       1          io       GND
+         T2       1          io       ***   unused    ***
+         U1       1          io       ***   unused    ***
          U2       1          io       N$2
+         V1       1          io       ***   unused    ***
+         V2       1          io       ***   unused    ***
+

@@ -1,0 +1,8 @@
+~/Verilog/bin/topld.pl BusCon
+~/Verilog/bin/smaller.pl BusCon.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >BusConX.PLD || (rm BusConX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl BusConX.PLD >vv || (rm vv; exit 1)
+mv vv BusCon.v
+rm BusConX.PLD

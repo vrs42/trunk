@@ -9,7 +9,7 @@
 // c2: c_us 
 // c3: c_us 
 // c4: c_us 
-// e1: sn74191 
+// e: sn7410 
 module m236b (n_t_10x, n_t_11x, n_t_12x, n_t_13x, n_t_14x, n_t_15x, n_t_16x, n_t_17x, n_t_18x, n_t_19x, n_t_1x, n_t_20x, n_t_21x, n_t_22x, n_t_23x, n_t_24x, n_t_25x, n_t_26x, n_t_27x, n_t_28x, n_t_2x, n_t_31x, n_t_36x, n_t_3x, n_t_4x, n_t_5x, n_t_6x, n_t_7x, n_t_8x, n_t_9x);
 output reg n_t_10x;
 output reg n_t_11x;
@@ -61,6 +61,9 @@ wire n_t_33x;
 wire n_t_34x;
 wire n_t_35x;
 wire n_t_37x;
+assign n_t_34x = ~(n_t_33x & n_t_32x & n_t_35x);
+assign n_t_28x = ~n_t_34x;
+// e1: sn74191 
 always @(n_t_36x, n_t_8x, n_t_25x, n_t_31x, n_t_4x)
   if (~n_t_8x & ~n_t_25x) begin
     n_t_4x_m <= 1'b0;
@@ -321,8 +324,5 @@ always @(n_t_30x, n_t_17x, n_t_25x, n_t_14x_m)
 assign n_t_32x = n_t_11x & n_t_12x & n_t_13x & n_t_14x & ~n_t_26x
                   | ~n_t_11x & ~n_t_12x & ~n_t_13x & ~n_t_14x & n_t_26x;
 assign n_t_27x = ~(n_t_32x & n_t_31x & ~n_t_30x);
-// e: sn7410 
-assign n_t_34x = ~(n_t_33x & n_t_32x & n_t_35x);
-assign n_t_28x = ~n_t_34x;
 // open collector 'wire-or's 
 endmodule

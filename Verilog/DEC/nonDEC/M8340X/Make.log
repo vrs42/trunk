@@ -1,0 +1,28 @@
+~/Verilog/bin/topld.pl M8340X
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: f1508ispplcc84 ne atf150x84
+warning: making e1/f1508ispplcc84/ a connector
+info: edge_top ne edge_con2
+warning: making h/edge_top/ a connector
+info: edge_top ne edge_con2
+warning: making j/edge_top/ a connector
+warning: making sv1/ml10/ a connector
+info: quad ne edge_con8
+warning: making u$2/quad/ a connector
+info: jumper_nc1 ne nc1
+warning: making vccint/jumper_nc1/ a connector
+info: jumper_nc1 ne nc1
+warning: making vccio/jumper_nc1/ a connector
+warning: non-bypass capacitor deleted: c1
+warning: non-bypass capacitor deleted: c2
+warning: non-bypass capacitor deleted: c3
+warning: non-bypass capacitor deleted: c4
+~/Verilog/bin/smaller.pl M8340X.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M8340XX.PLD || (rm M8340XX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M8340XX.PLD >vv || (rm vv; exit 1)
+mv vv M8340X.v
+rm M8340XX.PLD

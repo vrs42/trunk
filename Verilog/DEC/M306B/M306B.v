@@ -8,6 +8,9 @@
 // c1: c_us 
 // c2: c_us 
 // c3: c_us 
+// c4: c_us 
+// c5: c_us 
+// c6: c_us 
 // e1: sn74h10 
 module m306b (n_t_33x, n_t_8x, h2, j2, n3v3, n_t_2x, s2, t2);
 input n_t_33x;

@@ -29,12 +29,14 @@ E1       1        I0         in       AC2BUFL
          4        I0         in       AC2BUFL
          5        I1         in       AC3
          6        O          out      N$6
+         7        GND        pwr      GND
          8        O          out      N$9
          9        I0         in       AC0
          10       I1         in       AC2BUFL
          11       O          out      N$8
          12       I0         in       AC1
          13       I1         in       AC2BUFL
+         14       VCC        pwr      VCC
 
 E2       1        CLR        in       CLRCLKL
          2        D          in       N$35
@@ -42,12 +44,14 @@ E2       1        CLR        in       CLRCLKL
          4        PRE        in       N$28
          5        Q          out      N$2
          6        !Q         out      N$35
+         7        GND        pwr      GND
          8        !Q         out      N$38
          9        Q          out      N$37
          10       PRE        in       N$29
          11       CLK        in       N$35
          12       D          in       N$38
          13       CLR        in       CLRCLKL
+         14       VCC        pwr      VCC
 
 E3       1        O          oc       BUS3
          2        I0         in       N$18
@@ -55,12 +59,14 @@ E3       1        O          oc       BUS3
          4        O          oc       BUS2
          5        I0         in       N$16
          6        I1         in       BUF2AC
+         7        GND        pwr      GND
          8        I0         in       N$12
          9        I1         in       BUF2AC
          10       O          oc       BUS0
          11       I0         in       BUF2AC
          12       I1         in       N$14
          13       O          oc       BUS1
+         14       VCC        pwr      VCC
 
 E4       1        I0         in       N$18
          2        I1         in       LOADCLKH
@@ -68,12 +74,14 @@ E4       1        I0         in       N$18
          4        I0         in       N$16
          5        I1         in       LOADCLKH
          6        O          out      N$27
+         7        GND        pwr      GND
          8        O          out      N$29
          9        I0         in       N$12
          10       I1         in       LOADCLKH
          11       O          out      N$28
          12       I0         in       LOADCLKH
          13       I1         in       N$14
+         14       VCC        pwr      VCC
 
 E5       1        CLR        in       CLRBUFL
          2        D          in       N$2
@@ -81,12 +89,14 @@ E5       1        CLR        in       CLRBUFL
          4        PRE        in       N$8
          5        Q          out      N$14
          6        !Q         out      N$15
+         7        GND        pwr      GND
          8        !Q         out      N$13
          9        Q          out      N$12
          10       PRE        in       N$9
          11       CLK        in       CNT2BUFH
          12       D          in       N$37
          13       CLR        in       CLRBUFL
+         14       VCC        pwr      VCC
 
 E6       1        CLR        in       CLRBUFL
          2        D          in       N$32
@@ -94,12 +104,14 @@ E6       1        CLR        in       CLRBUFL
          4        PRE        in       N$6
          5        Q          out      N$18
          6        !Q         out      N$19
+         7        GND        pwr      GND
          8        !Q         out      N$17
          9        Q          out      N$16
          10       PRE        in       N$7
          11       CLK        in       CNT2BUFH
          12       D          in       N$1
          13       CLR        in       CLRBUFL
+         14       VCC        pwr      VCC
 
 E7       1        CLR        in       CLRCLKL
          2        D          in       N$31
@@ -107,16 +119,19 @@ E7       1        CLR        in       CLRCLKL
          4        PRE        in       N$26
          5        Q          out      N$32
          6        !Q         out      N$31
+         7        GND        pwr      GND
          8        !Q         out      N$33
          9        Q          out      N$1
          10       PRE        in       N$27
          11       CLK        in       N$31
          12       D          in       N$33
          13       CLR        in       CLRCLKL
+         14       VCC        pwr      VCC
 
 U$4      A1       1          io       N$15
          A2       1          io       VCC
          B1       1          io       N$37
+         B2       1          io       ***   unused    ***
          C1       1          io       N$38
          C2       1          io       GND
          D1       1          io       AC1
@@ -145,6 +160,8 @@ U$4      A1       1          io       N$15
          S2       1          io       CLRBUFL
          T1       1          io       GND
          T2       1          io       N$32
+         U1       1          io       ***   unused    ***
          U2       1          io       N$31
          V1       1          io       COUNT
          V2       1          io       CLRCLKL
+

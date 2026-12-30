@@ -1,0 +1,383 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M7821/M7821.sch
+
+Part     Pad      Pin        Dir      Net
+
+18       +        +          pas      VCC
+         -        -          pas      GND
+
+C1       1        1          pas      VCC
+         2        2          pas      GND
+
+C2       1        1          pas      VCC
+         2        2          pas      GND
+
+C3       1        1          pas      VCC
+         2        2          pas      GND
+
+C4       1        1          pas      VCC
+         2        2          pas      GND
+
+C5       1        1          pas      VCC
+         2        2          pas      GND
+
+C6       1        1          pas      VCC
+         2        2          pas      GND
+
+C7       1        1          pas      VCC
+         2        2          pas      GND
+
+C8       1        1          pas      VCC
+         2        2          pas      GND
+
+C9       1        1          pas      VCC
+         2        2          pas      GND
+
+C10      1        1          pas      VCC
+         2        2          pas      GND
+
+C11      1        1          pas      VCC
+         2        2          pas      GND
+
+C12      1        1          pas      VCC
+         2        2          pas      GND
+
+C13      1        1          pas      VCC
+         2        2          pas      GND
+
+C14      1        1          pas      VCC
+         2        2          pas      GND
+
+C15      1        1          pas      VCC
+         2        2          pas      GND
+
+C16      1        1          pas      VCC
+         2        2          pas      GND
+
+C17      1        1          pas      VCC
+         2        2          pas      GND
+
+C19      1        1          pas      N$39
+         2        2          pas      GND
+
+C20      1        1          pas      N$33
+         2        2          pas      GND
+
+E1       2        O          out      N$4
+         3        O          out      N$3
+         4        I0         in       BUS_SSYN_L
+         5        I1         in       GND
+         6        I0         in       GND
+         7        I1         in       BUS_BSY_L
+         9        I0         in       BUS_B_BG_IN_H
+         10       I1         in       GND
+         11       I0         in       GND
+         12       I1         in       BUS_A_BG_IN_H
+         13       O          out      N$2
+         14       O          out      N$1
+
+E2       1        I0         in       N$2
+         2        I1         in       N$2
+         3        O          oc       N$38
+         4        I0         in       N$57
+         5        I1         in       N$57
+         6        O          oc       BUS_B_BG_OUT_H
+         8        O          oc       N$55
+         9        I0         in       N$57
+         10       I1         in       N$56
+         11       O          oc       N$15
+         12       I0         in       N$1
+         13       I1         in       N$1
+
+E3       1        I          in       N$33
+         2        O          out      N$35
+         3        I          in       N$35
+         4        O          out      N$36
+         5        I          in       N$39
+         6        O          out      N$40
+         8        O          out      N$11
+         9        I          in       N$40
+         10       O          out      N$29
+         11       I          in       N$2
+         12       O          out      N$56
+         13       I          in       N$1
+
+E4       1        I0         in       N$47
+         2        I1         in       N$60
+         3        O          out      N$54
+         4        I0         in       N$28
+         5        I1         in       N$2
+         6        O          out      N$26
+         8        O          out      N$27
+         9        I0         in       N$45
+         10       I1         in       A_MASTER_L
+         11       O          out      N$58
+         12       I0         in       N$1
+         13       I1         in       N$13
+
+E5       1        CLR        in       N$26
+         2        D          in       N$27
+         3        CLK        in       N$29
+         4        PRE        in       VCC
+         5        Q          out      N$28
+         6        !Q         out      N$31
+         8        !Q         out      N$13
+         9        Q          out      N$57
+         10       PRE        in       N$58
+         11       CLK        in       N$56
+         12       D          in       N$54
+         13       CLR        in       VCC
+
+E6       1        O          out      A_INTR_DONE_H
+         2        I0         in       N$34
+         3        I1         in       A_START_INTR_L
+         4        O          out      B_INTR_DONE_H
+         5        I0         in       N$34
+         6        I1         in       B_START_INTR_L
+         8        I0         in       A_SACK_ENBL_L
+         9        I1         in       A_MASTER_L
+         10       O          out      N$8
+         11       I0         in       N$3
+         12       I1         in       N$3
+         13       O          out      N$34
+
+E7       1        I0         in       A_REQUEST_2_H
+         2        I1         in       A_REQUEST_1_H
+         3        O          out      N$42
+         4        I0         in       A_START_INTR_L
+         5        I1         in       B_START_INTR_L
+         6        O          out      N$23
+         8        O          out      N$5
+         9        I0         in       B_REQUEST_1_H
+         10       I1         in       B_REQUEST_2_H
+         11       O          out      N$12
+         12       I0         in       N$8
+         13       I1         in       N$8
+
+E8       1        I0         in       N$23
+         2        I1         in       N$23
+         3        O          oc       N$20
+         4        I0         in       N$23
+         5        I1         in       N$23
+         6        O          oc       N$21
+         8        O          oc       N$22
+         9        I0         in       N$23
+         10       I1         in       N$23
+         11       O          oc       BUS_INTR_L
+         12       I0         in       N$23
+         13       I1         in       N$23
+
+E9       1        I0         in       N$23
+         2        I1         in       N$23
+         3        O          oc       N$16
+         4        I0         in       N$23
+         5        I1         in       N$23
+         6        O          oc       N$17
+         8        O          oc       N$18
+         9        I0         in       N$23
+         10       I1         in       N$23
+         11       O          oc       N$10
+         12       I0         in       VECTOR_BIT_02_H
+         13       I1         in       N$23
+
+E10      1        I0         in       N$54
+         2        I1         in       N$51
+         3        O          out      N$53
+         4        I0         in       N$45
+         5        I1         in       N$12
+         6        O          out      N$37
+         8        O          out      N$46
+         9        I0         in       N$19
+         10       I1         in       N$2
+         11       O          out      N$41
+         12       I0         in       N$19
+         13       I1         in       N$1
+
+E11      2        O          out      N$47
+         4        I0         in       GND
+         5        I1         in       GND
+         6        I0         in       N$7
+         7        I1         in       N$7
+         9        I0         in       N$3
+         10       I1         in       N$4
+         11       I0         in       BUS_NPR_L
+         12       I1         in       N$6
+         13       O          out      N$7
+         14       O          out      N$19
+
+E12      1        CLR        in       VCC
+         2        D          in       N$30
+         3        CLK        in       N$11
+         4        PRE        in       N$37
+         6        !Q         out      N$24
+         8        !Q         out      N$52
+         10       PRE        in       N$53
+         11       CLK        in       N$36
+         12       D          in       N$55
+         13       CLR        in       VCC
+
+E13      1        O          out      N$43
+         2        I0         in       N$42
+         3        I1         in       N$44
+         4        O          out      N$44
+         5        I0         in       N$43
+         6        I1         in       A_MASTER_CLEAR_H
+         8        I0         in       N$43
+         9        I1         in       N$42
+         10       O          out      N$45
+         11       I0         in       N$24
+         12       I1         in       N$25
+         13       O          out      N$32
+
+E14      1        O          out      N$14
+         2        I0         in       N$5
+         3        I1         in       N$9
+         4        O          out      N$9
+         5        I0         in       N$14
+         6        I1         in       B_MASTER_CLEAR_H
+         8        I0         in       N$14
+         9        I1         in       N$5
+         10       O          out      N$50
+         11       I0         in       N$48
+         12       I1         in       N$52
+         13       O          out      N$61
+
+E15      1        I0         in       N$25
+         2        I1         in       N$25
+         3        O          oc       BUS_BSY_L
+         4        I0         in       N$48
+         5        I1         in       N$48
+         6        O          oc       BUS_BSY_L
+         9        I0         in       GND
+         10       I1         in       GND
+         11       O          oc       BUS_B_BR_L
+         12       I0         in       N$50
+         13       I1         in       N$61
+
+E16      1        I0         in       N$24
+         2        I1         in       N$24
+         3        O          oc       BUS_SACK_L
+         4        I0         in       N$52
+         5        I1         in       N$52
+         6        O          oc       BUS_SACK_L
+         8        O          oc       BUS_A_BR_L
+         9        I0         in       N$45
+         10       I1         in       N$32
+         11       O          oc       BUS_A_BG_OUT_H
+         12       I0         in       N$31
+         13       I1         in       N$31
+
+E17      1        I0         in       N$50
+         2        I1         in       N$52
+         3        O          out      N$49
+         4        I0         in       N$31
+         5        I1         in       N$29
+         6        O          out      N$30
+         8        O          out      N$51
+         9        I0         in       N$41
+         10       I1         in       N$52
+         11       O          out      N$60
+         12       I0         in       B_MASTER_L
+         13       I1         in       N$50
+
+E18      1        CLR        in       N$45
+         2        D          in       N$24
+         3        CLK        in       N$46
+         4        PRE        in       VCC
+         5        Q          out      N$25
+         6        !Q         out      A_MASTER_L
+         8        !Q         out      N$48
+         9        Q          out      B_MASTER_L
+         10       PRE        in       N$50
+         11       CLK        in       N$41
+         12       D          in       N$49
+         13       CLR        in       VCC
+
+J2       1        1          pas      N$10
+         2        2          pas      BUS_D02_L
+
+J3       1        1          pas      N$18
+         2        2          pas      BUS_D03_L
+
+J4       1        1          pas      N$17
+         2        2          pas      BUS_D04_L
+
+J5       1        1          pas      N$16
+         2        2          pas      BUS_D05_L
+
+J6       1        1          pas      N$22
+         2        2          pas      BUS_D06_L
+
+J7       1        1          pas      N$21
+         2        2          pas      BUS_D07_L
+
+J8       1        1          pas      N$20
+         2        2          pas      BUS_D08_L
+
+J9       1        1          pas      GND
+         2        2          pas      N$6
+
+R1       1        1          pas      GND
+         2        2          pas      BUS_A_BG_IN_H
+
+R2       1        1          pas      GND
+         2        2          pas      BUS_B_BG_IN_H
+
+R3       1        1          pas      BUS_B_BG_OUT_H
+         2        2          pas      VCC
+
+R4       1        1          pas      VCC
+         2        2          pas      N$6
+
+R5       1        1          pas      BUS_A_BG_OUT_H
+         2        2          pas      VCC
+
+R6       1        1          pas      N$38
+         2        2          pas      VCC
+
+R7       1        1          pas      N$15
+         2        2          pas      VCC
+
+R8       1        1          pas      N$38
+         2        2          pas      N$39
+
+R9       1        1          pas      N$15
+         2        2          pas      N$33
+
+R10      1        1          pas      VCC
+         2        2          pas      N$55
+
+U$2      A1       1          io       BUS_B_BG_OUT_H
+         A2       1          io       VCC
+         B1       1          io       BUS_A_BG_IN_H
+         C1       1          io       BUS_SSYN_L
+         C2       1          io       GND
+         D1       1          io       BUS_BSY_L
+         D2       1          io       VECTOR_BIT_02_H
+         E1       1          io       BUS_B_BG_IN_H
+         E2       1          io       BUS_D02_L
+         F1       1          io       BUS_D05_L
+         F2       1          io       BUS_D06_L
+         H1       1          io       BUS_D07_L
+         H2       1          io       B_REQUEST_2_H
+         J1       1          io       BUS_NPR_L
+         J2       1          io       A_SACK_ENBL_L
+         K1       1          io       BUS_D08_L
+         K2       1          io       B_REQUEST_1_H
+         L1       1          io       BUS_D03_L
+         L2       1          io       A_INTR_DONE_H
+         M1       1          io       BUS_INTR_L
+         M2       1          io       B_INTR_DONE_H
+         N1       1          io       A_MASTER_L
+         N2       1          io       BUS_D04_L
+         P1       1          io       BUS_B_BR_L
+         P2       1          io       B_START_INTR_L
+         R1       1          io       A_MASTER_CLEAR_H
+         R2       1          io       A_START_INTR_L
+         S1       1          io       B_MASTER_CLEAR_H
+         S2       1          io       B_MASTER_L
+         T1       1          io       GND
+         T2       1          io       BUS_SACK_L
+         U1       1          io       A_REQUEST_2_H
+         U2       1          io       BUS_A_BR_L
+         V1       1          io       A_REQUEST_1_H
+         V2       1          io       BUS_A_BG_OUT_H

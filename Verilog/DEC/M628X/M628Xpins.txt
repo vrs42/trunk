@@ -20,10 +20,14 @@ E1       1        I4         in       N$4
          4        I3         in       N$4
          5        I4         in       MDL3_H
          6        O          out      N$5
+         7        GND        pwr      GND
          8        O          out      N$3
          9        I2         in       DATA_EN
          10       I1         in       ALT_MDL4_H
+         11       I6         pas      *** unconnected ***
+         12       I5         pas      *** unconnected ***
          13       I3         in       MDL4_H
+         14       VCC        pwr      VCC
 
 E2       1        I0         in       ALT_MDL3_H
          2        I1         in       +3V
@@ -31,17 +35,26 @@ E2       1        I0         in       ALT_MDL3_H
          4        I0         in       +3V
          5        I1         in       ALT_MDL4_H
          6        O          out      ALT_MDL4_L
+         7        GND        pwr      GND
          8        O          out      N$7
          9        I0         in       N$3
          10       I1         in       +3V
          11       O          out      N$6
          12       I0         in       N$5
          13       I1         in       +3V
+         14       VCC        pwr      VCC
 
 E3       1        S1         out      ALT_MDL4_H
          2        A1         in       N$1
          3        B1         in       MDL4_H
+         4        VCC        pwr      VCC
          5        C0         in       GND
+         6        P$2        pas      ***   unused    ***
+         7        P$2        pas      ***   unused    ***
+         8        P$2        pas      ***   unused    ***
+         9        P$2        pas      ***   unused    ***
+         10       C2         out      *** unconnected ***
+         11       GND        pwr      GND
          12       S2         out      ALT_MDL3_H
          13       B2         in       MDL3_H
          14       A2         in       N$2
@@ -135,18 +148,26 @@ R6       1        1          pas      GND
 U$2      A1       1          io       N$4
          A2       1          io       VCC
          B1       1          io       DATA_EN
+         B2       1          io       ***   unused    ***
          C1       1          io       MDL3_H
          C2       1          io       GND
          D1       1          io       MDL4_H
+         D2       1          io       ***   unused    ***
+         E1       1          io       ***   unused    ***
          E2       1          io       N$10
+         F1       1          io       ***   unused    ***
          F2       1          io       GND
+         H1       1          io       ***   unused    ***
          H2       1          io       N$11
+         J1       1          io       ***   unused    ***
          J2       1          io       GND
          K1       1          io       ALT_MDL4_L
          K2       1          io       ALT_MDL4_H
          L1       1          io       ALT_MDL3_L
          L2       1          io       ALT_MDL3_H
+         M1       1          io       ***   unused    ***
          M2       1          io       M2
+         N1       1          io       ***   unused    ***
          N2       1          io       N2
          P1       1          io       P1
          P2       1          io       P2
@@ -158,4 +179,6 @@ U$2      A1       1          io       N$4
          T2       1          io       T2
          U1       1          io       U1
          U2       1          io       U2
+         V1       1          io       ***   unused    ***
          V2       1          io       V2
+

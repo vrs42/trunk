@@ -616,7 +616,7 @@ always @(n_t_29x, clr_all_l, n_t_26x_m)
   if (n_t_29x) begin
     n_t_26x <= n_t_26x_m;
   end
-// e9: sn7452 
+// e9: sn74h52 
 assign n_t_1x = ext_cyl_addrs & bdata3
                  | bdata4 & sector_addrs_1
                  | bdata2 & crc16;

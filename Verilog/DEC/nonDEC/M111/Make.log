@@ -1,0 +1,14 @@
+~/Verilog/bin/topld.pl M111
+info: edge_2connector ne edge_con2
+warning: making a/edge_2connector/ a connector
+info: 7400n ne dil14
+info: 7400n ne dil14
+info: 7400n ne dil14
+info: 7400n ne dil14
+~/Verilog/bin/smaller.pl M111.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M111X.PLD || (rm M111X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M111X.PLD >vv || (rm vv; exit 1)
+mv vv M111.v
+rm M111X.PLD

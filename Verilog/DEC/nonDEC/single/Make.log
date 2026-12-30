@@ -1,0 +1,10 @@
+~/Verilog/bin/topld.pl single
+info: single ne edge_con2
+warning: making u$2/single/ a connector
+~/Verilog/bin/smaller.pl single.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >singleX.PLD || (rm singleX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl singleX.PLD >vv || (rm vv; exit 1)
+mv vv single.v
+rm singleX.PLD

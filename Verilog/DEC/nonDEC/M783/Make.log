@@ -1,0 +1,15 @@
+~/Verilog/bin/topld.pl M783
+info: n8881n ne dil14
+info: n8881n ne dil14
+info: 7400n ne dil14
+info: n8881n ne dil14
+info: single ne edge_con2
+warning: making u$1/single/ a connector
+~/Verilog/bin/smaller.pl M783.PLD >vv || (rm vv; exit 1)
+1 signals were removed:
+  n_t_2x: !n_t_30x
+~/Verilog/bin/smaller.pl vv >M783X.PLD || (rm M783X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M783X.PLD >vv || (rm vv; exit 1)
+mv vv M783.v
+rm M783X.PLD

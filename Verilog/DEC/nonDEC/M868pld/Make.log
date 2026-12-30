@@ -1,0 +1,8 @@
+~/Verilog/bin/topld.pl M868pld
+~/Verilog/bin/smaller.pl M868pld.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M868pldX.PLD || (rm M868pldX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M868pldX.PLD >vv || (rm vv; exit 1)
+mv vv M868pld.v
+rm M868pldX.PLD

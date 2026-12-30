@@ -1,0 +1,21 @@
+~/Verilog/bin/topld.pl tek611r2
+info: video ne out
+warning: making j1/video/ a connector
+info: jp1e ne jp1
+warning: making nstore/jp1e/ a connector
+info: ml26le ne ml26l
+warning: making sv1/ml26le/ a connector
+info: d_sub25_h2m25ra ne h2m25ra
+warning: making t611/d_sub25_h2m25ra/ a connector
+info: jp1e ne jp1
+warning: making view/jp1e/ a connector
+warning: making x/rca/ a connector
+warning: making y/rca/ a connector
+warning: making z/rca/ a connector
+~/Verilog/bin/smaller.pl tek611r2.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >tek611r2X.PLD || (rm tek611r2X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl tek611r2X.PLD >vv || (rm vv; exit 1)
+mv vv tek611r2.v
+rm tek611r2X.PLD

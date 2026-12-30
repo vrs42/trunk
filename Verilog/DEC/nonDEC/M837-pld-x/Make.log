@@ -1,0 +1,26 @@
+~/Verilog/bin/topld.pl M837-pld-x
+info: disable ne m02
+warning: making !ts/disable/ a connector
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: atf150x100x ne atf150x100
+warning: making e1/atf150x100x/ a connector
+warning: making sv2/ml10/ a connector
+info: quad ne edge_con8
+warning: making u$1/quad/ a connector
+info: jumper_nc1 ne nc1
+warning: making vccint/jumper_nc1/ a connector
+info: jumper_nc1 ne nc1
+warning: making vccio/jumper_nc1/ a connector
+warning: non-bypass capacitor deleted: c1
+warning: non-bypass capacitor deleted: c2
+warning: non-bypass capacitor deleted: c3
+warning: non-bypass capacitor deleted: c4
+~/Verilog/bin/smaller.pl M837-pld-x.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M837-pld-xX.PLD || (rm M837-pld-xX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M837-pld-xX.PLD >vv || (rm vv; exit 1)
+mv vv M837-pld-x.v
+rm M837-pld-xX.PLD

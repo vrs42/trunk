@@ -1,0 +1,305 @@
+Exported from /home/vrs/Eagle/projects/DEC/Mxxx/M882/M882.sch
+
+Part     Pad      Pin        Dir      Net
+
+C1       1        1          pas      VCC
+         2        2          pas      GND
+
+C2       1        1          pas      VCC
+         2        2          pas      GND
+
+C3       1        1          pas      VCC
+         2        2          pas      GND
+
+C4       1        1          pas      VCC
+         2        2          pas      GND
+
+C5       1        1          pas      VCC
+         2        2          pas      GND
+
+C6       1        1          pas      VCC
+         2        2          pas      GND
+
+C7       1        1          pas      VCC
+         2        2          pas      GND
+
+C8       1        1          pas      VCC
+         2        2          pas      GND
+
+C9       1        1          pas      VCC
+         2        2          pas      GND
+
+C10      1        1          pas      VCC
+         2        2          pas      GND
+
+C11      1        1          pas      VCC
+         2        2          pas      GND
+
+C12      1        1          pas      VCC
+         2        2          pas      GND
+
+C13      1        1          pas      N$58
+         2        2          pas      GND
+
+C14      1        1          pas      N$56
+         2        2          pas      GND
+
+C15      1        1          pas      N$62
+         2        2          pas      GND
+
+C16      1        1          pas      +3V3
+         2        2          pas      GND
+
+D1       A        A          pas      N$58
+         C        C          pas      VCC
+
+D2       A        A          pas      N$56
+         C        C          pas      N$55
+
+D3       A        A          pas      N$57
+         C        C          pas      N$56
+
+D4       A        A          pas      N$57
+         C        C          pas      N$62
+
+D5       A        A          pas      N$62
+         C        C          pas      N$55
+
+D6       A        A          pas      N$20
+         C        C          pas      N$48
+
+D7       A        A          pas      N$48
+         C        C          pas      GND
+
+D8       A        A          pas      N$52
+         C        C          pas      N$20
+
+D9       A        A          pas      GND
+         C        C          pas      N$52
+
+E1       2        O          out      IOPMD04
+         3        O          out      IOPMD06
+         4        I0         in       !BIOPAUSE
+         5        I1         in       !MD06
+         6        I0         in       !MD04
+         7        I1         in       !BIOPAUSE
+         9        I0         in       !MD03
+         10       I1         in       !BIOPAUSE
+         11       I0         in       !IO_PAUSE
+         12       I1         in       GND
+         13       O          out      IO_PAUSE
+         14       O          out      IOPMD03
+
+E2       1        O          out      CLDI
+         2        I0         in       !MAYBECLDI
+         3        I1         in       MYMD09
+         4        O          out      CLIE
+         5        I0         in       !MAYBE_CLEI
+         6        I1         in       MYMD09
+         8        I0         in       MYMD09
+         9        I1         in       !MAYBE_CLSK
+         10       O          out      CLSK
+         11       I0         in       MYMD11
+         12       I1         in       MYMD11
+         13       O          out      !MYMD11
+
+E3       1        I0         in       !TP1
+         2        I1         in       !TP1
+         3        O          out      BTP1
+         4        I0         in       MYMD10
+         5        I1         in       !MYMD11
+         6        O          out      !MAYBECLDI
+         8        O          out      !MAYBE_CLEI
+         9        I0         in       !MYMD10
+         10       I1         in       MYMD11
+         11       O          out      !MAYBE_CLSK
+         12       I0         in       MYMD10
+         13       I1         in       MYMD11
+
+E4       3        O          out      MYIOT
+         4        I0         in       IOPMD03
+         5        I1         in       IOPMD04
+         6        I2         in       IOPMD06
+         9        I3         in       !MD05
+         10       I4         in       !MD07
+         11       I5         in       !MD08
+         12       I6         in       !BIOPAUSE
+
+E5       1        I0         in       BTP3
+         2        I1         in       MYIOT
+         3        I0         in       CK_FLAG
+         4        I1         in       BTP3
+         5        I2         in       IO6133
+         6        O          out      !DO_CLSK
+         8        O          out      !IO6131
+         9        I0         in       MYIOT
+         10       I1         in       BTP3
+         11       I2         in       CLIE
+         12       O          out      !IO6132
+         13       I2         in       CLDI
+
+E6       2        D1         in       VCC
+         3        D2         in       VCC
+         4        C34        in       BTP1
+         6        D3         in       TICKED
+         7        D4         in       VCC
+         10       Q3         out      CK_FLAG
+         13       C12        in       VCC
+
+E7       1        O          oc       !BIOPAUSE
+         2        I0         in       IO_PAUSE
+         3        I1         in       IO_PAUSE
+         4        O          oc       !INTERNAL_IO
+         5        I0         in       MYIOT
+         6        I1         in       +3V3
+         8        I0         in       CK_FLAG
+         9        I1         in       IRQ_ENABLE
+         10       O          oc       !INT_RQST
+         11       I0         in       IO6133
+         12       I1         in       CK_FLAG
+         13       O          oc       !SKIP
+
+E8       4        I0         in       !IO6133
+         5        I1         in       !IO6133
+         6        O          out      IO6133
+         8        O          out      !IO6133
+         9        I0         in       MYIOT
+         10       I1         in       CLSK
+         11       O          out      !MYMD10
+         12       I0         in       MYMD10
+         13       I1         in       MYMD10
+
+E9       1        CLR        in       !DO_CLSK
+         2        D          in       +3V3
+         3        CLK        in       BOSCIN
+         4        PRE        in       +3V3
+         5        Q          out      TICKED
+         9        Q          out      IRQ_ENABLE
+         10       PRE        in       !IO6131
+         11       CLK        in       !INIT
+         12       D          in       GND
+         13       CLR        in       !IO6132
+
+E10      2        O          out      !TP1
+         3        O          out      !TP3
+         4        I0         in       GND
+         5        I1         in       TP3
+         6        I0         in       GND
+         7        I1         in       TP1
+         9        I0         in       !TP3
+         10       I1         in       !TP3
+         11       I0         in       INIT
+         12       I1         in       INIT
+         13       O          out      !INIT
+         14       O          out      BTP3
+
+E11      2        O          out      MYMD11
+         3        O          out      MYMD09
+         4        I0         in       !MD09
+         5        I1         in       !MYIOT
+         6        I0         in       !MYIOT
+         7        I1         in       !MD11
+         9        I0         in       !MYIOT
+         10       I1         in       !MD10
+         11       I0         in       MYIOT
+         12       I1         in       GND
+         13       O          out      !MYIOT
+         14       O          out      MYMD10
+
+E12      11       I0         in       OSCIN
+         12       I1         in       OSCIN
+         13       O          out      BOSCIN
+
+EDGE     AA2      1          io       VCC
+         AC2      1          io       GND
+         AF1      1          io       GND
+         AF2      1          io       GND
+         AN1      1          io       GND
+         AN2      1          io       GND
+         AP1      1          io       !MD03
+         AT1      1          io       GND
+         AT2      1          io       GND
+         BA2      1          io       VCC
+         BC1      1          io       GND
+         BC2      1          io       GND
+         BF1      1          io       GND
+         BF2      1          io       GND
+         BK1      1          io       !MD04
+         BL1      1          io       !MD05
+         BM1      1          io       !MD06
+         BN1      1          io       GND
+         BN2      1          io       GND
+         BP1      1          io       !MD07
+         BT1      1          io       GND
+         BT2      1          io       GND
+         CA2      1          io       VCC
+         CC1      1          io       GND
+         CC2      1          io       GND
+         CD1      1          io       !IO_PAUSE
+         CD2      1          io       TP1
+         CF1      1          io       GND
+         CF2      1          io       GND
+         CH2      1          io       TP3
+         CL1      1          io       !INTERNAL_IO
+         CN1      1          io       GND
+         CN2      1          io       GND
+         CP1      1          io       !INT_RQST
+         CR1      1          io       INIT
+         CS1      1          io       !SKIP
+         CT1      1          io       GND
+         CT2      1          io       GND
+         DC1      1          io       GND
+         DC2      1          io       GND
+         DF1      1          io       GND
+         DF2      1          io       GND
+         DK1      1          io       !MD08
+         DL1      1          io       !MD09
+         DM1      1          io       !MD10
+         DN1      1          io       GND
+         DN2      1          io       GND
+         DP1      1          io       !MD11
+         DT1      1          io       GND
+         DT2      1          io       GND
+
+J1       1        1          pas      N$9
+         2        2          pas      N$9
+         4        4          pas      N$12
+         5        5          pas      N$12
+         7        7          pas      N$20
+         8        8          pas      N$20
+
+R1       1        1          pas      VCC
+         2        2          pas      !BIOPAUSE
+
+R2       1        1          pas      MYIOT
+         2        2          pas      VCC
+
+R4       1        1          pas      VCC
+         2        2          pas      +3V3
+
+R5       1        1          pas      +3V3
+         2        2          pas      GND
+
+R8       1        1          pas      OSCIN
+         2        2          pas      BOSCIN
+
+R9       1        1          pas      N$58
+         2        2          pas      OSCIN
+
+R11      1        1          pas      N$9
+         2        2          pas      N$56
+
+R12      1        1          pas      GND
+         2        2          pas      N$57
+
+R13      1        1          pas      N$58
+         2        2          pas      N$55
+
+R14      1        1          pas      GND
+         2        2          pas      N$55
+
+R15      1        1          pas      N$12
+         2        2          pas      N$62
+
+R16      1        1          pas      N$20
+         2        2          pas      GND

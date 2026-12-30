@@ -18,43 +18,52 @@ E1       1        A          in       H2
          2        B          in       F2
          3        C          in       E2
          4        D          in       D2
+         7        GND        pwr      GND
          8        Y          out      C1
          10       E          in       D1
          11       F          in       E1
          12       G          in       F1
          13       H          in       H2
+         14       VCC        pwr      VCC
 
 E2       1        A          in       L2
          2        B          in       K2
          3        C          in       J2
          4        D          in       K1
+         7        GND        pwr      GND
          8        Y          out      B2
          10       E          in       B1
          11       F          in       H1
          12       G          in       J1
          13       H          in       L2
+         14       VCC        pwr      VCC
 
 E3       1        A          in       N$17
          2        B          in       N$18
          3        C          in       N$19
          4        D          in       N$20
+         7        GND        pwr      GND
          8        Y          out      L1
          10       E          in       N$22
          11       F          in       N$21
          12       G          in       N$23
          13       H          in       N$17
+         14       VCC        pwr      VCC
 
 E4       1        A          in       N$24
          2        B          in       N$25
          3        C          in       N$26
          4        D          in       N$27
+         7        GND        pwr      GND
          8        Y          out      R1
          10       E          in       N$1
          11       F          in       N$28
          12       G          in       N$29
          13       H          in       N$24
+         14       VCC        pwr      VCC
 
-U$1      A2       1          io       VCC
+U$1      A1       1          io       ***   unused    ***
+         A2       1          io       VCC
          B1       1          io       B1
          B2       1          io       B2
          C1       1          io       C1
@@ -89,3 +98,4 @@ U$1      A2       1          io       VCC
          U2       1          io       N$26
          V1       1          io       N$25
          V2       1          io       N$24
+

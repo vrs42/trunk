@@ -116,9 +116,11 @@ E1       1        I0         in       N$15
          4        I3         in       N$19
          5        I4         in       N$18
          6        I5         in       N$17
+         7        GND        pwr      GND
          8        O          out      N$10
          11       I6         in       +3V3
          12       I7         in       +3V3
+         14       VCC        pwr      VCC
 
 E2       1        CLR        in       +3V3
          2        D          in       N$27
@@ -126,12 +128,14 @@ E2       1        CLR        in       +3V3
          4        PRE        in       +3V3
          5        Q          out      2^0
          6        !Q         out      N$33
+         7        GND        pwr      GND
          8        !Q         out      !IRQ
          9        Q          out      FLAG
          10       PRE        in       +3V3
          11       CLK        in       SHIFT
          12       D          in       SET_FLAG
          13       CLR        in       N$11
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       N$22
          2        I1         in       N$22
@@ -139,12 +143,14 @@ E3       1        I0         in       N$22
          4        I0         in       N$12
          5        I1         in       N$12
          6        O          out      N$11
+         7        GND        pwr      GND
          8        O          out      N$23
          9        I0         in       N$16
          10       I1         in       N$10
          11       O          out      N$22
          12       I0         in       N$23
          13       I1         in       READ_BUFFER
+         14       VCC        pwr      VCC
 
 E4       1        I0         in       N$6
          2        I1         in       BUFFER_STROBE
@@ -152,12 +158,14 @@ E4       1        I0         in       N$6
          4        I0         in       N$9
          5        I1         in       BUFFER_STROBE
          6        O          out      BIT2
+         7        GND        pwr      GND
          8        O          out      BIT6
          9        I0         in       N$4
          10       I1         in       BUFFER_STROBE
          11       O          out      BIT5
          12       I0         in       BUFFER_STROBE
          13       I1         in       N$7
+         14       VCC        pwr      VCC
 
 E5       1        CLR        in       +3V3
          2        D          in       N$9
@@ -165,22 +173,29 @@ E5       1        CLR        in       +3V3
          4        PRE        in       PRESET
          5        Q          out      N$8
          6        !Q         out      SET_FLAG
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      N$9
          10       PRE        in       PRESET
          11       CLK        in       SHIFT
          12       D          in       N$5
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E6       1        CLR        in       +3V3
          2        D          in       N$6
          3        CLK        in       SHIFT
          4        PRE        in       PRESET
          5        Q          out      N$5
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      N$6
          10       PRE        in       PRESET
          11       CLK        in       SHIFT
          12       D          in       N$7
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E7       1        I0         in       N$5
          2        I1         in       BUFFER_STROBE
@@ -188,23 +203,29 @@ E7       1        I0         in       N$5
          4        I0         in       BUFFER_STROBE
          5        I1         in       N$2
          6        O          out      BIT7
+         7        GND        pwr      GND
          8        O          out      BIT8
          9        I0         in       BUFFER_STROBE
          10       I1         in       N$3
          11       O          out      BIT1
          12       I0         in       N$8
          13       I1         in       BUFFER_STROBE
+         14       VCC        pwr      VCC
 
 E8       1        CLR        in       +3V3
          2        D          in       N$31
          3        CLK        in       SHIFT
          4        PRE        in       PRESET
          5        Q          out      N$7
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      N$4
          10       PRE        in       PRESET
          11       CLK        in       SHIFT
          12       D          in       N$2
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E9       1        I0         in       N$24
          2        I1         in       !IO_CLEAR
@@ -212,23 +233,29 @@ E9       1        I0         in       N$24
          4        I1         in       !IO_CLEAR
          5        I2         in       N$28
          6        O          out      N$29
+         7        GND        pwr      GND
          8        O          out      N$32
          9        I0         in       N$29
          10       I1         in       N$29
          11       I2         in       N$29
          12       O          out      N$12
          13       I2         in       N$25
+         14       VCC        pwr      VCC
 
 E10      1        CLR        in       +3V3
          2        D          in       N$3
          3        CLK        in       SHIFT
          4        PRE        in       PRESET
          5        Q          out      N$2
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      N$3
          10       PRE        in       PRESET
          11       CLK        in       SHIFT
          12       D          in       N$14
          13       CLR        in       +3V3
+         14       VCC        pwr      VCC
 
 E11      1        I0         in       SKIP_STROBE
          2        I1         in       N$23
@@ -236,12 +263,14 @@ E11      1        I0         in       SKIP_STROBE
          4        I1         in       +3V3
          5        I2         in       CLR_FLG2
          6        O          out      N$25
+         7        GND        pwr      GND
          8        O          out      N$28
          9        I0         in       SHIFT
          10       I1         in       SERIAL
          11       I2         in       SPIKE
          12       O          out      I/O_SKIP
          13       I2         in       FLAG
+         14       VCC        pwr      VCC
 
 E12      1        I0         in       N$42
          2        I1         in       N$42
@@ -249,12 +278,14 @@ E12      1        I0         in       N$42
          4        I0         in       IN_LAST
          5        I1         in       N$43
          6        O          out      N$42
+         7        GND        pwr      GND
          8        O          out      !IO_CLEAR
          9        I0         in       I/O_CLEAR
          10       I1         in       +3V3
          11       O          out      N$24
          12       I0         in       +3V3
          13       I1         in       CLR_FLG1
+         14       VCC        pwr      VCC
 
 E13      1        CLR        in       PRESET
          2        D          in       GND
@@ -262,11 +293,14 @@ E13      1        CLR        in       PRESET
          4        PRE        in       N$50
          5        Q          out      N$52
          6        !Q         out      !READER_RUN
+         7        GND        pwr      GND
+         8        !Q         out      *** unconnected ***
          9        Q          out      SPIKE
          10       PRE        in       PRESET
          11       CLK        in       N$43
          12       D          in       GND
          13       CLR        in       !IO_CLEAR
+         14       VCC        pwr      VCC
 
 E14      1        CLR        in       N$32
          2        D          in       GND
@@ -274,23 +308,27 @@ E14      1        CLR        in       N$32
          4        PRE        in       START
          5        Q          out      ACTIVE
          6        !Q         out      !ACTIVE
+         7        GND        pwr      GND
          8        !Q         out      !IN_LAST
          9        Q          out      IN_LAST
          10       PRE        in       +3V3
          11       CLK        in       SHIFT
          12       D          in       SET_FLAG
          13       CLR        in       N$57
+         14       VCC        pwr      VCC
 
 E15      1        I0         in       N$49
          2        I1         in       N$49
          4        I2         in       N$49
          5        I3         in       N$49
          6        O          out      PRESET
+         7        GND        pwr      GND
          8        O          out      N$58
          9        I0         in       !ACTIVE
          10       I1         in       +3V3
          12       I2         in       +3V3
          13       I3         in       +3V3
+         14       VCC        pwr      VCC
 
 E16      1        I0         in       ACTIVE
          2        I1         in       N$63
@@ -298,12 +336,14 @@ E16      1        I0         in       ACTIVE
          4        I0         in       N$43
          5        I1         in       N$43
          6        O          out      N$48
+         7        GND        pwr      GND
          8        O          out      N$26
          9        I0         in       N$53
          10       I1         in       N$53
          11       O          out      N$45
          12       I0         in       !IN_LAST
          13       I1         in       !ACTIVE
+         14       VCC        pwr      VCC
 
 E17      1        CLR        in       N$45
          2        D          in       N$36
@@ -311,11 +351,14 @@ E17      1        CLR        in       N$45
          4        PRE        in       +3V3
          5        Q          out      N$35
          6        !Q         out      N$36
+         7        GND        pwr      GND
          8        !Q         out      N$34
+         9        Q          out      *** unconnected ***
          10       PRE        in       +3V3
          11       CLK        in       N$33
          12       D          in       N$34
          13       CLR        in       N$45
+         14       VCC        pwr      VCC
 
 E18      1        A          in       SERIAL_IN
          2        B          in       SERIAL_IN
@@ -323,12 +366,14 @@ E18      1        A          in       SERIAL_IN
          4        A          in       N$38
          5        B          in       N$38
          6        C          in       N$38
+         7        GND        pwr      GND
          8        D          in       N$38
          9        !X         out      !SERIAL
          10       X          out      N$39
          11       X          out      N$39
          12       !X         out      N$38
          13       D          in       SERIAL_IN
+         14       VCC        pwr      VCC
 
 E19      1        CLR        in       PRESET
          2        D          in       !ACTIVE
@@ -336,22 +381,27 @@ E19      1        CLR        in       PRESET
          4        PRE        in       N$62
          5        Q          out      N$61
          6        !Q         out      N$59
+         7        GND        pwr      GND
          8        !Q         out      N$60
+         9        Q          out      *** unconnected ***
          10       PRE        in       N$62
          11       CLK        in       N$37
          12       D          in       N$61
          13       CLR        in       PRESET
+         14       VCC        pwr      VCC
 
 E20      1        I0         in       N$26
          2        I1         in       N$26
          4        I2         in       N$26
          5        I3         in       N$26
          6        O          out      SHIFT
+         7        GND        pwr      GND
          8        O          out      START
          9        I0         in       ENABLE
          10       I1         in       N$1
          12       I2         in       !SERIAL
          13       I3         in       CLOCK8_BAUD
+         14       VCC        pwr      VCC
 
 E21      1        I0         in       2^0
          2        I1         in       N$45
@@ -359,12 +409,14 @@ E21      1        I0         in       2^0
          4        I0         in       N$47
          5        I1         in       BUFFER_STROBE
          6        O          out      N$46
+         7        GND        pwr      GND
          8        O          out      SERIAL
          9        I0         in       !SERIAL
          10       I1         in       !SERIAL
          11       O          out      N$1
          12       I0         in       N$45
          13       I1         in       N$45
+         14       VCC        pwr      VCC
 
 Q1       1        E          pas      N$54
          2        B          pas      !READER_RUN
@@ -400,7 +452,11 @@ R9       1        1          pas      N$58
 R10      1        1          pas      GND
          2        2          pas      N$49
 
-U$2      AA2      1          io       VCC
+U$2      AA1      1          io       ***   unused    ***
+         AA2      1          io       VCC
+         AB1      1          io       ***   unused    ***
+         AB2      1          io       ***   unused    ***
+         AC1      1          io       ***   unused    ***
          AC2      1          io       GND
          AD1      1          io       +3V3
          AD2      1          io       N$17
@@ -428,17 +484,29 @@ U$2      AA2      1          io       VCC
          AS2      1          io       BIT6
          AT1      1          io       GND
          AT2      1          io       BIT2
+         AU1      1          io       ***   unused    ***
          AU2      1          io       READER_ENABLE
          AV1      1          io       BUFFER_STROBE
          AV2      1          io       N$50
+         BA1      1          io       ***   unused    ***
          BA2      1          io       VCC
+         BB1      1          io       ***   unused    ***
+         BB2      1          io       ***   unused    ***
+         BC1      1          io       ***   unused    ***
          BC2      1          io       GND
          BD1      1          io       CLR_FLG1
          BD2      1          io       SKIP_STROBE
+         BE1      1          io       ***   unused    ***
          BE2      1          io       N$25
+         BF1      1          io       ***   unused    ***
          BF2      1          io       I/O_CLEAR
+         BH1      1          io       ***   unused    ***
          BH2      1          io       I/O_SKIP
+         BJ1      1          io       ***   unused    ***
          BJ2      1          io       CLR_FLG2
+         BK1      1          io       ***   unused    ***
+         BK2      1          io       ***   unused    ***
+         BL1      1          io       ***   unused    ***
          BL2      1          io       N$52
          BM1      1          io       N$47
          BM2      1          io       SERIAL_IN
@@ -454,4 +522,6 @@ U$2      AA2      1          io       VCC
          BT2      1          io       N$35
          BU1      1          io       N$63
          BU2      1          io       N$59
+         BV1      1          io       ***   unused    ***
          BV2      1          io       N$60
+

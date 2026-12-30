@@ -1,34 +1,18 @@
 BIN	= ~/Verilog/bin
 EAGLE	= ~/Eagle
-DIRS	= $(wildcard */.)
-ALL	= $(DIRS:/.=)
 FAILS	= lbrtst M8416C M8416P M8416V1
 
-all:	$(ALL)
-	for i in $?; do (cd $$i; make -f ../Makefile $$i.v); done
+# Every folder here is a module; its schematic is found under Mxxx by name,
+# whatever the parent folder is called (M220C is in Mxxx/M220).
+DIRS	:= $(filter-out $(FAILS),$(patsubst %/.,%,$(wildcard */.)))
+$(foreach d,$(DIRS),$(eval SCH_$(d) := $(firstword $(wildcard $(EAGLE)/projects/DEC/Mxxx/*/$(d).sch))))
+DESIGNS	:= $(foreach d,$(DIRS),$(if $(SCH_$(d)),$(d)))
+NOSCH	:= $(filter-out $(DESIGNS),$(DIRS))
 
-# These two rules are failing because only one % is expanded per dependency.
-# Which is wrong anyway -- the parent directory omits the version.
-%pins.txt: $(EAGLE)/projects/DEC/Mxxx/%/%.sch $(BIN)/pinlst
-	$(BIN)/pinlst $<
+all:	$(DESIGNS)
+	$(if $(NOSCH),@echo "no schematic for: $(NOSCH)")
 
-%prts.txt: $(EAGLE)/projects/DEC/Mxxx/%/%.sch $(BIN)/pinlst
-	$(BIN)/pinlst $<
+include $(BIN)/eagle.mk
+$(foreach d,$(DESIGNS),$(eval $(call design,$(d),$(SCH_$(d)))))
 
-%.PLD: %pins.txt %prts.txt $(BIN)/topld.pl
-	$(BIN)/topld.pl $(@:.PLD=)
-
-%E.PLD: %.PLD
-	cp $< $@
-
-%X.PLD: %.PLD $(BIN)/smaller.pl
-	$(BIN)/smaller.pl $< >vv || (rm vv; exit 1)
-	$(BIN)/smaller.pl vv >$@ || (rm $@; exit 1)
-
-%.v: %X.PLD $(BIN)/cupl2v.pl
-	$(BIN)/cupl2v.pl $< >vv || (rm vv; exit 1)
-	mv vv $@
-
-noLogic.v:
-noModule.v:
-nonDEC.v:
+.PHONY:	all

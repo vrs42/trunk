@@ -67,6 +67,7 @@ E1       1        OC         in       GND
          9        8D         in       AT2
          10       9D         in       AS2
          11       10D        in       AR2
+         12       GND        pwr      GND
          13       CLK        in       N$11
          14       10Q        hiz      AJ2
          15       9Q         hiz      AH2
@@ -78,6 +79,7 @@ E1       1        OC         in       GND
          21       3Q         hiz      AM2
          22       2Q         hiz      AN2
          23       1Q         hiz      AP2
+         24       VCC        pwr      VCC
 
 E2       1        O          oc       N$3
          2        I0         in       BF1
@@ -85,12 +87,14 @@ E2       1        O          oc       N$3
          4        O          oc       N$7
          5        I0         in       AH1
          6        I1         in       AH1
+         7        GND        pwr      GND
          8        I0         in       N$1
          9        I1         in       AF1
          10       O          oc       N$2
          11       I0         in       AK1
          12       I1         in       AF1
          13       O          oc       N$1
+         14       VCC        pwr      VCC
 
 E3       1        A          in       GND
          2        B          in       GND
@@ -99,6 +103,7 @@ E3       1        A          in       GND
          5        Q          out      AH1
          6        C          in       N$6
          7        R/C        in       N$5
+         8        GND        pwr      GND
          9        A          in       GND
          10       B          in       AJ1
          11       CLR        in       +3V
@@ -106,17 +111,20 @@ E3       1        A          in       GND
          13       Q          out      AP1
          14       C          in       N$8
          15       R/C        in       N$7
+         16       VCC        pwr      VCC
 
 E4       1        !Q1        out      BK1
          2        D1         in       BJ1
          3        D2         in       BH1
          4        C34        in       BF1
+         5        VCC        pwr      VCC
          6        D3         in       BE1
          7        D4         in       BD1
          8        !Q4        out      BF2
          9        Q4         out      BA1
          10       Q3         out      AV1
          11       !Q3        out      AU1
+         12       GND        pwr      GND
          13       C12        in       BF1
          14       !Q2        out      AS1
          15       Q2         out      AR1
@@ -127,11 +135,13 @@ E5       1        I0         in       BU1
          4        I2         in       BH2
          5        I3         in       BJ2
          6        O          out      N$12
+         7        GND        pwr      GND
          8        O          out      N$16
          9        I0         in       N$10
          10       I1         in       N$9
          12       I2         in       N$4
          13       I3         in       +3V
+         14       VCC        pwr      VCC
 
 E6       1        I0         in       BS2
          2        I1         in       BP2
@@ -139,12 +149,14 @@ E6       1        I0         in       BS2
          4        I0         in       N$3
          5        I1         in       +3V
          6        O          out      BL2
+         7        GND        pwr      GND
          8        O          out      N$10
          9        I0         in       BR2
          10       I1         in       BR1
          11       O          out      N$9
          12       I0         in       BU2
          13       I1         in       BT2
+         14       VCC        pwr      VCC
 
 E7       1        A          in       BV1
          2        B          in       N$12
@@ -153,6 +165,7 @@ E7       1        A          in       BV1
          5        Q          out      BS1
          6        C          in       N$18
          7        R/C        in       N$17
+         8        GND        pwr      GND
          9        A          in       BL1
          10       B          in       N$16
          11       CLR        in       BM1
@@ -160,23 +173,34 @@ E7       1        A          in       BV1
          13       Q          out      BK2
          14       C          in       N$14
          15       R/C        in       N$13
+         16       VCC        pwr      VCC
 
 E8       1        !Q1        out      BU2
          2        D1         in       BT2
          3        D2         in       BS2
          4        C34        in       BS1
+         5        VCC        pwr      VCC
          6        D3         in       BR2
          7        D4         in       +3V
+         8        !Q4        out      *** unconnected ***
+         9        Q4         out      *** unconnected ***
          10       Q3         out      BP1
          11       !Q3        out      BR1
+         12       GND        pwr      GND
          13       C12        in       BS1
          14       !Q2        out      BP2
          15       Q2         out      BN2
          16       Q1         out      BM2
 
-EDGE     AA2      1          io       VCC
+EDGE     AA1      1          io       ***   unused    ***
+         AA2      1          io       VCC
+         AB1      1          io       ***   unused    ***
+         AB2      1          io       ***   unused    ***
+         AC1      1          io       ***   unused    ***
          AC2      1          io       GND
+         AD1      1          io       ***   unused    ***
          AD2      1          io       AD2
+         AE1      1          io       ***   unused    ***
          AE2      1          io       AE2
          AF1      1          io       AF1
          AF2      1          io       AF2
@@ -208,9 +232,12 @@ EDGE     AA2      1          io       VCC
          BA2      1          io       VCC
          BB1      1          io       BB1
          BB2      1          io       -15V
+         BC1      1          io       ***   unused    ***
          BC2      1          io       GND
          BD1      1          io       BD1
+         BD2      1          io       ***   unused    ***
          BE1      1          io       BE1
+         BE2      1          io       ***   unused    ***
          BF1      1          io       BF1
          BF2      1          io       BF2
          BH1      1          io       BH1
@@ -236,9 +263,22 @@ EDGE     AA2      1          io       VCC
          BU1      1          io       BU1
          BU2      1          io       BU2
          BV1      1          io       BV1
+         BV2      1          io       ***   unused    ***
 
-IC1      8        O          out      N$11
+IC1      1        I          in       ***   unused    ***
+         2        O          out      ***   unused    ***
+         3        I          in       ***   unused    ***
+         4        O          out      ***   unused    ***
+         5        I          in       ***   unused    ***
+         6        O          out      ***   unused    ***
+         7        GND        pwr      GND
+         8        O          out      N$11
          9        I          in       AJ1
+         10       O          out      ***   unused    ***
+         11       I          in       ***   unused    ***
+         12       O          out      ***   unused    ***
+         13       I          in       ***   unused    ***
+         14       VCC        pwr      VCC
 
 R1       1        1          pas      +3V
          2        2          pas      VCC
@@ -266,3 +306,4 @@ R8       1        1          pas      VCC
 
 R9       1        1          pas      N$3
          2        2          pas      VCC
+

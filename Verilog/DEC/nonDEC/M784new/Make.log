@@ -1,0 +1,14 @@
+~/Verilog/bin/topld.pl M784new
+info: am26s10 ne dil16
+info: am26s10 ne dil16
+info: am26s10 ne dil16
+info: am26s10 ne dil16
+info: single ne edge_con2
+warning: making u$1/single/ a connector
+~/Verilog/bin/smaller.pl M784new.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >M784newX.PLD || (rm M784newX.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl M784newX.PLD >vv || (rm vv; exit 1)
+mv vv M784new.v
+rm M784newX.PLD

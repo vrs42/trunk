@@ -92,18 +92,29 @@ E1       1        I0         in       +
          4        I0         in       -
          5        I1         in       -
          6        O          out      +
+         7        GND        pwr      GND
          8        O          out      -
          9        I0         in       N$26
          10       I1         in       N$26
          11       O          out      N$25
          12       I0         in       N$14
          13       I1         in       N$14
+         14       VCC        pwr      VCC
 
 E2       1        CLR        in       N$16
          2        D          in       GND
          3        CLK        in       INITIALIZE
          4        PRE        in       N$13
          5        Q          out      LIGHT_PEN_FLAG
+         6        !Q         out      *** unconnected ***
+         7        GND        pwr      GND
+         8        !Q         out      ***   unused    ***
+         9        Q          out      ***   unused    ***
+         10       PRE        in       ***   unused    ***
+         11       CLK        in       ***   unused    ***
+         12       D          in       ***   unused    ***
+         13       CLR        in       ***   unused    ***
+         14       VCC        pwr      VCC
 
 E3       1        I0         in       N$7
          2        I1         in       IOP2
@@ -111,12 +122,14 @@ E3       1        I0         in       N$7
          4        I0         in       IOP2
          5        I1         in       N$6
          6        O          out      N$9
+         7        GND        pwr      GND
          8        O          out      N$6
          9        I0         in       N$5
          10       I1         in       N$5
          11       O          out      N$7
          12       I0         in       N$4
          13       I1         in       N$4
+         14       VCC        pwr      VCC
 
 E4       1        A          in       LIGHT_PEN_FLAG
          2        B          in       LIGHT_PEN_FLAG
@@ -124,43 +137,55 @@ E4       1        A          in       LIGHT_PEN_FLAG
          4        A          in       LIGHT_PEN_FLAG
          5        B          in       N$15
          6        C          in       MB9=0
+         7        GND        pwr      GND
          8        D          in       IOP1
          9        !X         out      N$18
          10       X          out      N$19
          11       X          out      N$20
          12       !X         out      N$8
          13       D          in       LIGHT_PEN_FLAG
+         14       VCC        pwr      VCC
 
 E5       1        I0         in       N$9
          2        I1         in       N$9
          4        I2         in       N$9
          5        I3         in       N$9
          6        O          out      LOAD_X
+         7        GND        pwr      GND
          8        O          out      LOAD_Y
          9        I0         in       N$10
          10       I1         in       N$10
          12       I2         in       N$10
          13       I3         in       N$10
+         14       VCC        pwr      VCC
 
-E6       3        I0         in       INITIALIZE
+E6       1        I0         in       ***   unused    ***
+         2        I1         in       ***   unused    ***
+         3        I0         in       INITIALIZE
          4        I1         in       INITIALIZE
          5        I2         in       INITIALIZE
          6        O          out      N$22
+         7        GND        pwr      GND
          8        O          out      N$16
          9        I0         in       MB9=0
          10       I1         in       N$15
          11       I2         in       IOP2
+         12       O          out      ***   unused    ***
+         13       I2         in       ***   unused    ***
+         14       VCC        pwr      VCC
 
 E7       1        I0         in       N$7
          2        I1         in       N$7
          4        I2         in       IOP1
          5        I3         in       N$47
          6        O          out      CLEAR_Y
+         7        GND        pwr      GND
          8        O          out      CLEAR_X
          9        I0         in       N$6
          10       I1         in       N$6
          12       I2         in       N$47
          13       I3         in       IOP1
+         14       VCC        pwr      VCC
 
 E8       1        I0         in       BR1=1
          2        I1         in       BR0=1
@@ -168,12 +193,14 @@ E8       1        I0         in       BR1=1
          4        I1         in       BR0=1
          5        I2         in       N$24
          6        O          out      N$39
+         7        GND        pwr      GND
          8        O          out      N$40
          9        I0         in       BR0=0
          10       I1         in       N$24
          11       I2         in       BR1=1
          12       O          out      N$38
          13       I2         in       N$24
+         14       VCC        pwr      VCC
 
 E9       1        I0         in       N$3
          2        I1         in       N$3
@@ -181,23 +208,29 @@ E9       1        I0         in       N$3
          4        I0         in       GND
          5        I1         in       GND
          6        O          out      N$49
+         7        GND        pwr      GND
          8        O          out      N$11
          9        I0         in       N$5
          10       I1         in       N$4
          11       O          out      N$47
          12       I0         in       N$49
          13       I1         in       MB10=1
+         14       VCC        pwr      VCC
 
-E10      2        D          in       MB10=1
+E10      1        CLR        in       *** unconnected ***
+         2        D          in       MB10=1
          3        CLK        in       N$21
          4        PRE        in       N$22
          5        Q          out      BR0=1
          6        !Q         out      BR0=0
+         7        GND        pwr      GND
          8        !Q         out      BR1=0
          9        Q          out      BR1=1
          10       PRE        in       N$22
          11       CLK        in       N$21
          12       D          in       MB11=1
+         13       CLR        in       *** unconnected ***
+         14       VCC        pwr      VCC
 
 E11      1        I0         in       N$2
          2        I1         in       MB8=1
@@ -205,12 +238,14 @@ E11      1        I0         in       N$2
          4        I1         in       MB7=0
          5        I2         in       N$2
          6        O          out      N$5
+         7        GND        pwr      GND
          8        O          out      N$4
          9        I0         in       MB8=0
          10       I1         in       N$2
          11       I2         in       MB7=1
          12       O          out      N$3
          13       I2         in       MB7=1
+         14       VCC        pwr      VCC
 
 E12      1        I0         in       -
          2        I1         in       N$30
@@ -218,18 +253,27 @@ E12      1        I0         in       -
          4        I0         in       N$36
          5        I1         in       N$31
          6        O          out      N$33
+         7        GND        pwr      GND
          8        O          out      N$31
          9        I0         in       N$32
          10       I1         in       N$32
          11       O          out      N$30
          12       I0         in       N$31
          13       I1         in       N$31
+         14       VCC        pwr      VCC
 
-E13      8        O          out      N$1
+E13      1        I0         in       ***   unused    ***
+         2        I1         in       ***   unused    ***
+         4        I2         in       ***   unused    ***
+         5        I3         in       ***   unused    ***
+         6        O          out      ***   unused    ***
+         7        GND        pwr      GND
+         8        O          out      N$1
          9        I0         in       MB4=0
          10       I1         in       MB5=0
          12       I2         in       MB6=1
          13       I3         in       MB3=0
+         14       VCC        pwr      VCC
 
 E14      1        I0         in       IOP4
          2        I1         in       N$15
@@ -237,12 +281,14 @@ E14      1        I0         in       IOP4
          4        I0         in       N$12
          5        I1         in       N$12
          6        O          out      N$21
+         7        GND        pwr      GND
          8        O          out      N$2
          9        I0         in       N$1
          10       I1         in       N$1
          11       O          out      N$36
          12       I0         in       N$11
          13       I1         in       IOP4
+         14       VCC        pwr      VCC
 
 Q1       1        E          pas      GND
          2        B          pas      N$19
@@ -338,17 +384,28 @@ R23      1        1          pas      N$40
 R24      1        1          pas      N$46
          2        2          pas      Z_AXIS
 
-U$1      AA2      1          io       VCC
+U$1      AA1      1          io       ***   unused    ***
+         AA2      1          io       VCC
          AB1      1          io       N$50
          AB2      1          io       -15V
+         AC1      1          io       ***   unused    ***
          AC2      1          io       GND
+         AD1      1          io       ***   unused    ***
+         AD2      1          io       ***   unused    ***
+         AE1      1          io       ***   unused    ***
          AE2      1          io       Z_AXIS
+         AF1      1          io       ***   unused    ***
          AF2      1          io       -
+         AH1      1          io       ***   unused    ***
          AH2      1          io       INITIALIZE
          AJ1      1          io       +
          AJ2      1          io       IOP2
          AK1      1          io       N$24
          AK2      1          io       MB9=0
+         AL1      1          io       ***   unused    ***
+         AL2      1          io       ***   unused    ***
+         AM1      1          io       ***   unused    ***
+         AM2      1          io       ***   unused    ***
          AN1      1          io       MB10=1
          AN2      1          io       LIGHT_PEN
          AP1      1          io       MB11=1
@@ -358,19 +415,45 @@ U$1      AA2      1          io       VCC
          AS1      1          io       LOAD_X
          AS2      1          io       CLEAR_X
          AT1      1          io       GND
+         AT2      1          io       ***   unused    ***
+         AU1      1          io       ***   unused    ***
+         AU2      1          io       ***   unused    ***
+         AV1      1          io       ***   unused    ***
          AV2      1          io       N$48
+         BA1      1          io       ***   unused    ***
          BA2      1          io       VCC
          BB1      1          io       N$50
+         BB2      1          io       ***   unused    ***
+         BC1      1          io       ***   unused    ***
          BC2      1          io       GND
+         BD1      1          io       ***   unused    ***
          BD2      1          io       IOP4
+         BE1      1          io       ***   unused    ***
          BE2      1          io       MB7=0
+         BF1      1          io       ***   unused    ***
          BF2      1          io       MB3=0
+         BH1      1          io       ***   unused    ***
          BH2      1          io       MB4=0
+         BJ1      1          io       ***   unused    ***
          BJ2      1          io       MB8=0
+         BK1      1          io       ***   unused    ***
          BK2      1          io       MB5=0
+         BL1      1          io       ***   unused    ***
          BL2      1          io       MB7=1
+         BM1      1          io       ***   unused    ***
          BM2      1          io       MB6=1
+         BN1      1          io       ***   unused    ***
          BN2      1          io       MB8=1
+         BP1      1          io       ***   unused    ***
          BP2      1          io       INTERRUPT_L
+         BR1      1          io       ***   unused    ***
          BR2      1          io       SKIP_L
+         BS1      1          io       ***   unused    ***
+         BS2      1          io       ***   unused    ***
          BT1      1          io       GND
+         BT2      1          io       ***   unused    ***
+         BU1      1          io       ***   unused    ***
+         BU2      1          io       ***   unused    ***
+         BV1      1          io       ***   unused    ***
+         BV2      1          io       ***   unused    ***
+

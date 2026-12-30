@@ -1,0 +1,108 @@
+~/Verilog/bin/topld.pl VC8Evrs4
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: cpol_use ne cpol_use20_8axial
+info: 1n4154 ne diode_do35_10
+warning: making d1/1n4154/ a connector
+info: 1n4154 ne diode_do35_10
+warning: making d2/1n4154/ a connector
+info: delay ne m251
+warning: making delay/delay/ a connector
+info: 74123n ne dil16
+warning: making e1/sn74123/ a connector
+info: 74122n ne dil14
+warning: making e15/sn74122/ a connector
+info: 74123n ne dil16
+warning: making e2/sn74123/ a connector
+info: atf150x84 ne s84
+warning: making e3/atf150x84/ a connector
+info: 74122n ne dil14
+warning: making e4/sn74122/ a connector
+info: mx7545jn ne dil20
+warning: making e5/mx7545jn/ a connector
+info: lt1112n ne 1458n
+warning: making e6/lt1112n/ a connector
+info: mx7545jn ne dil20
+warning: making e7/mx7545jn/ a connector
+info: lt1112n ne 1458n
+warning: making e8/lt1112n/ a connector
+info: 78l ne to92
+warning: making ic1/78l/ a connector
+info: isp ne ml10
+warning: making isp/isp/ a connector
+info: video ne out
+warning: making j1/video/ a connector
+info: digital ne in
+warning: making j2/digital/ a connector
+info: jumper_nc1 ne nc1
+warning: making j3/jumper_nc1/ a connector
+info: jumper_nc1 ne nc1
+warning: making j4/jumper_nc1/ a connector
+info: quad ne edge_con8
+warning: making omnibus/quad/ a connector
+info: qg5460 ne dil08s
+warning: making osc/qg5460/ a connector
+info: qg5860 ne dil14s
+warning: making osc1/qg5860/ a connector
+info: pn3569 ne _npn_to5
+warning: making q1/pn3569/ a connector
+info: pn3569 ne _npn_to5
+warning: making q13/pn3569/ a connector
+info: mps6534 ne _pnp_to5
+warning: making q14/mps6534/ a connector
+info: 2n5087 ne _pnp_to5
+warning: making q31/2n5087/ a connector
+info: 1k ne g09r
+warning: making rn1/1k/ a connector
+info: intens ne m251
+warning: making s1/intens/ a connector
+info: tpsqpad1_17 ne p1_17
+warning: making tp1/tpsqpad1_17/ a connector
+info: tpsqpad1_17 ne p1_17
+warning: making tp2/tpsqpad1_17/ a connector
+warning: making w3/r_eu_/ a connector
+warning: making w4/r_eu_/ a connector
+warning: making w5/r_eu_/ a connector
+warning: making w8/r_eu_/ a connector
+warning: making x/rca/ a connector
+warning: making y/rca/ a connector
+warning: making z/rca/ a connector
+warning: non-bypass capacitor deleted: c9
+warning: non-bypass capacitor deleted: c10
+warning: non-bypass capacitor deleted: c11
+warning: non-bypass capacitor deleted: c12
+warning: non-bypass capacitor deleted: c16
+warning: non-bypass capacitor deleted: c17
+warning: non-bypass capacitor deleted: c18
+warning: non-bypass capacitor deleted: c19
+warning: non-bypass capacitor deleted: c20
+warning: non-bypass capacitor deleted: c21
+warning: non-bypass capacitor deleted: c22
+warning: non-bypass capacitor deleted: c23
+warning: non-bypass capacitor deleted: c24
+warning: non-bypass capacitor deleted: c25
+warning: non-bypass capacitor deleted: c28
+warning: non-bypass capacitor deleted: c33
+warning: non-bypass capacitor deleted: c34
+warning: non-bypass capacitor deleted: c35
+warning: non-bypass capacitor deleted: c35a
+warning: non-bypass capacitor deleted: c36
+warning: non-bypass capacitor deleted: c37
+warning: non-bypass capacitor deleted: c38
+warning: non-bypass capacitor deleted: c39
+warning: non-bypass capacitor deleted: c40
+warning: non-bypass capacitor deleted: c41
+warning: non-bypass capacitor deleted: c42
+warning: non-bypass capacitor deleted: c43
+warning: non-bypass capacitor deleted: c63
+warning: non-bypass capacitor deleted: c64
+warning: non-bypass capacitor deleted: c65
+~/Verilog/bin/smaller.pl VC8Evrs4.PLD >vv || (rm vv; exit 1)
+0 signals were removed:
+~/Verilog/bin/smaller.pl vv >VC8Evrs4X.PLD || (rm VC8Evrs4X.PLD; exit 1)
+0 signals were removed:
+~/Verilog/bin/cupl2v.pl VC8Evrs4X.PLD >vv || (rm vv; exit 1)
+mv vv VC8Evrs4.v
+rm VC8Evrs4X.PLD
