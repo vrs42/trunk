@@ -606,20 +606,10 @@ are some navigation shortcuts as well:
 <td>ODT-8<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc>dec-08-coc</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc/dec-08-coco-d.pdf>dec-08-coco-d</td><td></a></td></tr>
-</table></td></tr>
-<tr>
-<td>ODT-8 (LOW)<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc1>dec-08-coc1</a></td>
-<td><table>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc1/dec-08-coc1-pa>ak-0418a / dec-08-coc1-pa</td><td></a></td></tr>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc1/dec-08-coc1-d.pdf>aa-0419a / dec-08-coc1-d</td><td></a></td></tr>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc1/dec-08-coc1-pb>ak-0419a / dec-08-coc1-pb</td><td></a></td></tr>
-</table></td></tr>
-<tr>
-<td>ODT-8 (HIGH)<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc2>dec-08-coc2</a></td>
-<td><table>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc2/dec-08-coc2-pa>ak-0420a / dec-08-coc2-pa</td><td></a></td></tr>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc2/dec-08-coc2-d.pdf>aa-0421a / dec-08-coc2-d</td><td></a></td></tr>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc2/dec-08-coc2-pb>ak-0421a / dec-08-coc2-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc/dec-08-coc1-pa>ak-0418a / dec-08-coc1-pa</td><td> (LOW)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc/dec-08-coc1-pb>ak-0419a / dec-08-coc1-pb</td><td> (LOW)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc/dec-08-coc2-pa>ak-0420a / dec-08-coc2-pa</td><td> (HIGH)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-coc/dec-08-coc2-pb>ak-0421a / dec-08-coc2-pb</td><td> (HIGH)</a></td></tr>
 </table></td></tr>
 <tr>
 <td>High Speed Reader/Punch Tests<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-d2g>dec-08-d2g</a></td>
@@ -787,7 +777,7 @@ are some navigation shortcuts as well:
 <td>TC01-TU55 DECtape Formatter (beware TC01-TT-4)<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-euf>dec-08-euf</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-euf/dec-08-eufb-d.pdf>dec-08-eufb-d</td><td></a></td></tr>
-<tr><td>dec-08-eufb-pa</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-euf/dec-08-eufb-pa>dec-08-eufb-pa</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-euf/dec-08-eufb-pb>dec-08-eufb-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-euf/dec-08-eufa-pb>dec-08-eufa-pb</td><td></a></td></tr>
 </table></td></tr>
@@ -812,17 +802,20 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmc/dec-08-fmca-pa>dec-08-fmca-pa</td><td></a></td></tr>
 <tr><td>dec-08-fmcb-pa</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmc/dec-08-fmca-pb>dec-08-fmca-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Double Precision Signed Multiply<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmd>dec-08-fmd</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmd/dec-08-fmda-pa>dec-08-fmda-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmd/dec-08-fmda-pb>dec-08-fmda-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Double Precision Signed Divide<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fme>dec-08-fme</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fme/dec-08-fmea-pa>dec-08-fmea-pa</td><td></a></td></tr>
 <tr><td>dec-08-fmeb-pa</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fme/dec-08-fmea-pb>dec-08-fmea-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Double Precision Sine Routine<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmf>dec-08-fmf</a></td>
@@ -830,11 +823,13 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmf/dec-08-fmfa-pa>dec-08-fmfa-pa</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmf/dec-08-fmfb-pa>dec-08-fmfb-pa</td><td></a></td></tr>
 <tr><td>dec-08-fmfc-pa</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmf/dec-08-fmfb-pb>dec-08-fmfb-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Double Precision Cosine Routine<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmg>dec-08-fmg</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmg/dec-08-fmgb-pa>dec-08-fmgb-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmg/dec-08-fmgb-pb>dec-08-fmgb-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Four-word Floating Point Package<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmh>dec-08-fmh</a></td>
@@ -847,16 +842,19 @@ are some navigation shortcuts as well:
 <td>Logical Subroutines<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmi>dec-08-fmi</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmi/dec-08-fmia-pa>dec-08-fmia-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmi/dec-08-fmia-pb>dec-08-fmia-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Arithmetic Shift Subroutines<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmj>dec-08-fmj</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmj/dec-08-fmja-pa>dec-08-fmja-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmj/dec-08-fmja-pb>dec-08-fmja-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Logical Shift Subroutines<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmk>dec-08-fmk</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmk/dec-08-fmka-pa>dec-08-fmka-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fmk/dec-08-fmka-pb>dec-08-fmka-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>DECtape Subroutines<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-fua>dec-08-fua</a></td>
@@ -1447,6 +1445,8 @@ are some navigation shortcuts as well:
 <td>Binary Punch (formerly digital-8-5-u)<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-yxy>dec-08-yxy</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-yxy/dec-08-yxya-d.pdf>dec-08-yxya-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-yxy/dec-08-yxya-pa>dec-08-yxya-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-08-yxy/dec-08-yxya-pb>dec-08-yxya-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Edgrin Translator (3 parts)<br><a href=/pdp8/trunk/pdp8/src/dec/dec-08-zj2>dec-08-zj2</a></td>
@@ -1504,6 +1504,7 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-12-aja/dec-12-ajaa-d.pdf>dec-12-ajaa-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-12-aja/dec-12-ajaa-la.pdf>dec-12-ajaa-la</td><td>FOCAL-12 Program Listing</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-12-aja/dec-12-ajaa-pa>dec-12-ajaa-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Fast Fourier Transform and Display<br><a href=/pdp8/trunk/pdp8/src/dec/dec-12-amfta>dec-12-amfta</a></td>
@@ -1911,9 +1912,11 @@ are some navigation shortcuts as well:
 <td>PDP-12 MARK12<br><a href=/pdp8/trunk/pdp8/src/dec/dec-12-yit>dec-12-yit</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-12-yit/dec-12-yitb-d.pdf>dec-12-yitb-d</td><td></a></td></tr>
-<tr><td>dec-12-yitb-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-12-yit/dec-12-yitb-pb>dec-12-yitb-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-12-yit/dec-12-yita-d.pdf>dec-12-yita-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-12-yit/dec-12-yita-pb>dec-12-yita-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-12-yit/dec-12-yitb-pa>dec-12-yitb-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-12-yit/dec-12-yita-pa>dec-12-yita-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-12 PRTC12-F<br><a href=/pdp8/trunk/pdp8/src/dec/dec-12-yiy>dec-12-yiy</a></td>
@@ -2079,11 +2082,14 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-14-lzp/dec-14-lzpb-d.pdf>dec-14-lzpb-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-14-lzp/dec-14-lzpb-pb>dec-14-lzpb-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-14-lzp/dec-14-lzpb-pa>dec-14-lzpb-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>RUN-14<br><a href=/pdp8/trunk/pdp8/src/dec/dec-14-mwz>dec-14-mwz</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-14-mwz/dec-14-mwzb-d.pdf>dec-14-mwzb-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-14-mwz/dec-14-mwzb-pa>dec-14-mwzb-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/dec-14-mwz/dec-14-mwzb-pb>dec-14-mwzb-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP16-M Maintenance Manual<br><a href=/pdp8/trunk/pdp8/src/dec/dec-16-hmmma>dec-16-hmmma</a></td>
@@ -3952,6 +3958,8 @@ are some navigation shortcuts as well:
 <td>Calculator<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-10-s>digital-8-10-s</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-10-s/digital-8-10-s-d.pdf>digital-8-10-s-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-10-s/digital-8-10-s-pa>digital-8-10-s-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-10-s/digital-8-10-s-pb>digital-8-10-s-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>BCD Binary Conversion Routines<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-10-u>digital-8-10-u</a></td>
@@ -3992,8 +4000,8 @@ are some navigation shortcuts as well:
 <td>Incremental Plotter Subroutines<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-12-u>digital-8-12-u</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-12-u/digital-8-12-u-d.pdf>aa-4968a / digital-8-12-u-d</td><td></a></td></tr>
-<tr><td>ak-4970a / digital-8-12-u-pb</td><td></td></tr>
-<tr><td>digital-8-12-u-pa</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-12-u/digital-8-12-u-pb>ak-4970a / digital-8-12-u-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-12-u/digital-8-12-u-pa>digital-8-12-u-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Signed Double Precision Multiply Routine<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-13-f>digital-8-13-f</a></td>
@@ -4074,6 +4082,7 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-19-u/digital-8-19-u-pa>digital-8-19-u-pa</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-19-u/digital-8-19-u-d.pdf>digital-8-19-u-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-19-u/digital-8-19-u-pb>digital-8-19-u-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>FORTRAN<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-2-s>digital-8-2-s</a></td>
@@ -4109,6 +4118,7 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-21-u/digital-8-21-u-d.pdf>digital-8-21-u-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-21-u/digital-8-21-u-pb>digital-8-21-u-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-21-u/digital-8-21-u-pa>digital-8-21-u-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Signed Single Precision Divide<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-22-f>digital-8-22-f</a></td>
@@ -4121,6 +4131,7 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-22-u/digital-8-22-u-pa>digital-8-22-u-pa</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-22-u/digital-8-22-u-d.pdf>digital-8-22-u-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-22-u/digital-8-22-u-pb>digital-8-22-u-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Double Precision Multiply (EAE Version)<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-23-f>digital-8-23-f</a></td>
@@ -4133,12 +4144,14 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-23-u/digital-8-23-u-d.pdf>digital-8-23-u-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-23-u/digital-8-23-u-pa>digital-8-23-u-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-23-u/digital-8-23-u-pb>digital-8-23-u-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Unsigned Decimal Print, Double Precision<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-24-u>digital-8-24-u</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-24-u/digital-8-24-u-pa>digital-8-24-u-pa</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-24-u/digital-8-24-u-d.pdf>digital-8-24-u-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-24-u/digital-8-24-u-pb>digital-8-24-u-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>EAE Floating Point Package<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-25-f>digital-8-25-f</a></td>
@@ -4170,13 +4183,14 @@ are some navigation shortcuts as well:
 <td>Single Decimal to Binary Conversion and ASR-33 Input<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-28-u>digital-8-28-u</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-28-u/digital-8-28-u-d.pdf>digital-8-28-u-d</td><td></a></td></tr>
-<tr><td>digital-8-28-u-pa</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-28-u/digital-8-28-u-pa>digital-8-28-u-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Double Decimal to Binary Conversion and ASR-33 Input<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-29-u>digital-8-29-u</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-29-u/digital-8-29-u-d.pdf>digital-8-29-u-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-29-u/digital-8-29-u-pa>digital-8-29-u-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-29-u/digital-8-29-u-pb>digital-8-29-u-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PAL III (dec-08-asaa)<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-3-s>digital-8-3-s</a></td>
@@ -4236,6 +4250,7 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-5-u/digital-8-5-u-d.pdf>digital-8-5-u-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-5-u/digital-8-5-u-pb>digital-8-5-u-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-5-u/digital-8-5-u-pa>digital-8-5-u-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Fortran Symbol Print<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-6-s>digital-8-6-s</a></td>
@@ -4247,6 +4262,7 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-6-u/digital-8-6-u-d.pdf>digital-8-6-u-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-6-u/digital-8-6-u-pa>digital-8-6-u-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/digital-8-6-u/digital-8-6-u-pb>digital-8-6-u-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>DECtape Programming Manual<br><a href=/pdp8/trunk/pdp8/src/dec/digital-8-7-s>digital-8-7-s</a></td>
@@ -4472,6 +4488,8 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d04/maindec-08-d04b-pb>ak-5815b / maindec-08-d04b-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d04/maindec-08-d04a-d.pdf>ac-5813a / maindec-08-d04a-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d04/maindec-08-d04a-pb>ak-5815a / maindec-08-d04a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d04/maindec-08-d04a-pa>maindec-08-d04a-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d04/maindec-08-d04b-pa>maindec-08-d04b-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>RANDOM JMP-JMS TEST<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d05>maindec-08-d05</a></td>
@@ -4515,27 +4533,18 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1a/maindec-08-d1ac-pb>ak-5824c / maindec-08-d1ac-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1a/maindec-08-d1aa-d.pdf>ac-5822a / maindec-08-d1aa-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1a/maindec-08-d1aa-pb>ak-5824a / maindec-08-d1aa-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1a/maindec-08-d1aa-pa>maindec-08-d1aa-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1a/maindec-08-d1ac-pa>maindec-08-d1ac-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Memory Address Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b>maindec-08-d1b</a></td>
 <td><table>
-<tr><td>maindec-08-d1b0-d</td><td></td></tr>
-</table></td></tr>
-<tr>
-<td>Memory Address Test (replaces 08-D11A)<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b0>maindec-08-d1b0</a></td>
-<td><table>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b0/maindec-08-d1b0-d.pdf>maindec-08-d1b0-d</td><td></a></td></tr>
-</table></td></tr>
-<tr>
-<td>Memory Address Test (Low)<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b1>maindec-08-d1b1</a></td>
-<td><table>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b1/maindec-08-d1b1-pb>maindec-08-d1b1-pb</td><td></a></td></tr>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b1/maindec-08-d1b1-pm>maindec-08-d1b1-pm</td><td></a></td></tr>
-</table></td></tr>
-<tr>
-<td>Memory Address Test (High)<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b2>maindec-08-d1b2</a></td>
-<td><table>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b2/maindec-08-d1b2-pm>maindec-08-d1b2-pm</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b/maindec-08-d1b0-d.pdf>maindec-08-d1b0-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b/maindec-08-d1b1-pb>maindec-08-d1b1-pb</td><td> (Low)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b/maindec-08-d1b1-pm>maindec-08-d1b1-pm</td><td> (Low)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b/maindec-08-d1b2-pm>maindec-08-d1b2-pm</td><td> (High)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b/maindec-08-d1b1-pa>maindec-08-d1b1-pa</td><td> (Low)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1b/maindec-08-d1b2-pa>maindec-08-d1b2-pa</td><td> (High)</a></td></tr>
 </table></td></tr>
 <tr>
 <td>Extended Memory Control, Part 1<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1c>maindec-08-d1c</a></td>
@@ -4548,6 +4557,7 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1d/maindec-08-d1da-d.pdf>maindec-08-d1da-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1d/maindec-08-d1da-pb>maindec-08-d1da-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1d/maindec-08-d1da-pa>maindec-08-d1da-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>EXTENDED MEMORY CHECKERBOARD<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1e>maindec-08-d1e</a></td>
@@ -4565,6 +4575,8 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1g/maindec-08-d1gd-d.pdf>maindec-08-d1gd-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1g/maindec-08-d1gd-pb>maindec-08-d1gd-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1g/maindec-08-d1gd-dn1.pdf>maindec-08-d1gd-dn1</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1g/maindec-08-d1gb-pa>maindec-08-d1gb-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1g/maindec-08-d1gd-pa>maindec-08-d1gd-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>EXTENDED MEMORY ADDRESS TEST<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1h>maindec-08-d1h</a></td>
@@ -4582,23 +4594,12 @@ are some navigation shortcuts as well:
 <tr>
 <td>Basic Memory Checkerboard<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l>maindec-08-d1l</a></td>
 <td><table>
-<tr><td>maindec-08-d1l0-d</td><td></td></tr>
-</table></td></tr>
-<tr>
-<td>PDP-8, 8/I BASIC CHECKERBOARD<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l0>maindec-08-d1l0</a></td>
-<td><table>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l0/maindec-08-d1l0-d.pdf>ac-5836a / maindec-08-d1l0-d</td><td></a></td></tr>
-</table></td></tr>
-<tr>
-<td>PDP-8, 8/I BASIC CHECKERBOARD (LOW)<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l1>maindec-08-d1l1</a></td>
-<td><table>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l1/maindec-08-d1l1-pm>ak-5838a / maindec-08-d1l1-pm</td><td></a></td></tr>
-</table></td></tr>
-<tr>
-<td>PDP-8, 8/I BASIC CHECKERBOARD (HIGH)<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l2>maindec-08-d1l2</a></td>
-<td><table>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l2/maindec-08-d1l2-pb>ak-5839a / maindec-08-d1l2-pb</td><td></a></td></tr>
-<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l2/maindec-08-d1l2-pm>ak-5839a / maindec-08-d1l2-pm</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l/maindec-08-d1l0-d.pdf>maindec-08-d1l0-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l/maindec-08-d1l1-pm>ak-5838a / maindec-08-d1l1-pm</td><td>PDP-8, 8/I BASIC CHECKERBOARD (LOW)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l/maindec-08-d1l2-pb>ak-5839a / maindec-08-d1l2-pb</td><td>PDP-8, 8/I BASIC CHECKERBOARD (HIGH)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l/maindec-08-d1l2-pm>ak-5839a / maindec-08-d1l2-pm</td><td>PDP-8, 8/I BASIC CHECKERBOARD (HIGH)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l/maindec-08-d1l1-pa>maindec-08-d1l1-pa</td><td>PDP-8, 8/I BASIC CHECKERBOARD (LOW)</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1l/maindec-08-d1l2-pa>maindec-08-d1l2-pa</td><td>PDP-8, 8/I BASIC CHECKERBOARD (HIGH)</a></td></tr>
 </table></td></tr>
 <tr>
 <td>MEMORY ADDRESS TEST<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d1m>maindec-08-d1m</a></td>
@@ -4620,6 +4621,7 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2a/maindec-08-d2aa-d.pdf>ac-5848a / maindec-08-d2aa-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2a/maindec-08-d2aa-pb>ak-5855a / maindec-08-d2aa-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2a/maindec-08-d2aa-pa>maindec-08-d2aa-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Teletype Reader Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2b>maindec-08-d2b</a></td>
@@ -4627,13 +4629,15 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2b/maindec-08-d2ba-d.pdf>maindec-08-d2ba-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2b/maindec-08-d2ba-pb>maindec-08-d2ba-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2b/maindec-08-d2ba-pm>maindec-08-d2ba-pm</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2b/maindec-08-d2ba-pa>maindec-08-d2ba-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Teletype Punch Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2c>maindec-08-d2c</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2c/maindec-08-d2ca-d.pdf>maindec-08-d2ca-d</td><td></a></td></tr>
-<tr><td>maindec-08-d2ca-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2c/maindec-08-d2ca-pb>maindec-08-d2ca-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2c/maindec-08-d2ca-pm>maindec-08-d2ca-pm</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2c/maindec-08-d2ca-pa>maindec-08-d2ca-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>High Speed Reader Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2e>maindec-08-d2e</a></td>
@@ -4646,6 +4650,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2f/maindec-08-d2fa-d.pdf>maindec-08-d2fa-d</td><td></a></td></tr>
 <tr><td>maindec-08-d2fa-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2f/maindec-08-d2fc-pb>maindec-08-d2fc-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2f/maindec-08-d2fa-pa>maindec-08-d2fa-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>FAMILY OF 8 HSR/HSP TESTS<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2g>maindec-08-d2g</a></td>
@@ -4654,6 +4659,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2g/maindec-08-d2gf-pb>ak-5863f / maindec-08-d2gf-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2g/maindec-08-d2ga-d.pdf>ac-5860a / maindec-08-d2ga-d</td><td></a></td></tr>
 <tr><td>ak-5863a / maindec-08-d2ga-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2g/maindec-08-d2ga-pa>maindec-08-d2ga-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>645A Line Printer Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d2l>maindec-08-d2l</a></td>
@@ -4796,6 +4802,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d5d/maindec-08-d5db-d.pdf>ac-5951b / maindec-08-d5db-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d5d/maindec-08-d5db-pb>ak-5953b / maindec-08-d5db-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d5d/maindec-08-d5da-pb>ak-5953a / maindec-08-d5da-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d5d/maindec-08-d5db-pa>maindec-08-d5db-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>RF08 Disk Data (256K)<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d5e>maindec-08-d5e</a></td>
@@ -4845,6 +4852,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d6g/maindec-08-d6gc-pb>ak-5991c / maindec-08-d6gc-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d6g/maindec-08-d6gb-d.pdf>ac-5989b / maindec-08-d6gb-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d6g/maindec-08-d6gb-pb>ak-5991b / maindec-08-d6gb-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d6g/maindec-08-d6gc-pa>maindec-08-d6gc-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AF04 DIAGNOSTIC & DEMO<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d6h>maindec-08-d6h</a></td>
@@ -4898,6 +4906,8 @@ are some navigation shortcuts as well:
 <td>680 DCS Expanded Static Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d71>maindec-08-d71</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d71/maindec-08-d71a-d.pdf>maindec-08-d71a-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d71/maindec-08-d71a-pa>maindec-08-d71a-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d71/maindec-08-d71a-pb>maindec-08-d71a-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>680 DCS Data and Control Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-d72>maindec-08-d72</a></td>
@@ -5334,11 +5344,12 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkma/maindec-08-dhkma-d-d.pdf>ac-6298d / maindec-08-dhkma-d-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkma/maindec-08-dhkma-c-d.pdf>ac-6298c / maindec-08-dhkma-c-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkma/maindec-08-dhkma-a-d.pdf>ac-6298c / maindec-08-dhkma-a-d</td><td></a></td></tr>
-<tr><td>maindec-08-dhkma-d-la</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkma/maindec-08-dhkma-d-pb>ak-6300d / maindec-08-dhkma-d-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkma/maindec-08-dhkma-c-pb>ak-6300c / maindec-08-dhkma-c-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkma/maindec-08-dhkma-b-pb>ak-6300b / maindec-08-dhkma-b-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkma/maindec-08-dhkma-a-pb>ak-6300a / maindec-08-dhkma-a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkma/maindec-08-dhkma-a-pa>maindec-08-dhkma-a-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkma/maindec-08-dhkma-c-pa>maindec-08-dhkma-c-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP8E EXTENDED MEMORY ADDRESS TEST<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhkmc>maindec-08-dhkmc</a></td>
@@ -5476,6 +5487,7 @@ are some navigation shortcuts as well:
 <tr><td>ac-6377c / maindec-08-dhrka-c-d</td><td></td></tr>
 <tr><td>ak-6380c / maindec-08-dhrka-c-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhrka/maindec-08-dhrka-a-pb>ak-6380a / maindec-08-dhrka-a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhrka/maindec-08-dhrka-b-pa>maindec-08-dhrka-b-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>RK8E Drive Control Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhrkb>maindec-08-dhrkb</a></td>
@@ -5490,6 +5502,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhrkb/maindec-08-dhrkb-d-d.pdf>ac-6382d / maindec-08-dhrkb-d-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhrkb/maindec-08-dhrkb-c-pb>ak-6384c / maindec-08-dhrkb-c-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhrkb/maindec-08-dhrkb-b-pb>ak-6384b / maindec-08-dhrkb-b-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhrkb/maindec-08-dhrkb-d-pa>maindec-08-dhrkb-d-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>RK8E Data Reliability Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhrkc>maindec-08-dhrkc</a></td>
@@ -5556,6 +5569,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhtda/maindec-08-dhtda-a-pb>ak-6408a / maindec-08-dhtda-a-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhtda/maindec-08-dhtda-a-pb1>maindec-08-dhtda-a-pb1</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhtda/maindec-08-dhtda-a-pb2>maindec-08-dhtda-a-pb2</td><td> Overlay</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhtda/maindec-08-dhtda-a-pa>maindec-08-dhtda-a-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>TM8E Control Test Part 1<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dhtma>maindec-08-dhtma</a></td>
@@ -5778,6 +5792,7 @@ are some navigation shortcuts as well:
 <tr><td>ac-6543c / maindec-08-dilpa-c-d</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dilpa/maindec-08-dilpa-c-ps>ak-6545c / maindec-08-dilpa-c-ps</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dilpa/maindec-08-dilpa-n-pb>ak-6545n / maindec-08-dilpa-n-pb</td><td></a></td></tr>
+<tr><td>ak-6545c / maindec-08-dilpa-c-pb</td><td></td></tr>
 </table></td></tr>
 <tr>
 <td>LP08/F DIAGNOSTIC TEST<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dilpd>maindec-08-dilpd</a></td>
@@ -5859,6 +5874,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dirxa/maindec-08-dirxa-c-pb>ak-6583c / maindec-08-dirxa-c-pb</td><td>AIRXAC0 RX8/RX01 Diagnostic Program</a></td></tr>
 <tr><td>ac-6581b / maindec-08-dirxa-b-d</td><td>AIRXAB0 RX8/RX01 Diagnostic Program</td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dirxa/maindec-08-dirxa-b-pb>ak-6583b / maindec-08-dirxa-b-pb</td><td>AIRXAB0 RX8/RX01 Diagnostic Program</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dirxa/maindec-08-dirxa-c-pa>maindec-08-dirxa-c-pa</td><td>AIRXAC0 RX8/RX01 Diagnostic Program</a></td></tr>
 </table></td></tr>
 <tr>
 <td>AIRXBF0 RX01/02 Reliability Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-dirxb>maindec-08-dirxb</a></td>
@@ -5975,6 +5991,7 @@ are some navigation shortcuts as well:
 <tr><td>ac-6653a / maindec-08-djexc-a-d</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-djexc/maindec-08-djexc-a-pb>ak-6655a / maindec-08-djexc-a-pb</td><td></a></td></tr>
 <tr><td>al-6656a / maindec-08-djexc-a-uc</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-djexc/maindec-08-djexc-b-pa>maindec-08-djexc-b-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>FPP8-A Diagnostic<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-08-djfpa>maindec-08-djfpa</a></td>
@@ -6250,12 +6267,14 @@ are some navigation shortcuts as well:
 <a name='maindec-12'></a>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0a/maindec-12-d0ab-pb>maindec-12-d0ab-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0a/maindec-12-d0ab-d.pdf>maindec-12-d0ab-d</td><td>PDP-12 Instruction Test, Part 2</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0a/maindec-12-d0ab-pa>maindec-12-d0ab-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-12 Instruction Test part 1<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0b>maindec-12-d0b</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0b/maindec-12-d0ba-pb>maindec-12-d0ba-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0b/maindec-12-d0ba-d.pdf>maindec-12-d0ba-d</td><td>PDP-12 Instruction Test, Part 1</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0b/maindec-12-d0ba-pa>maindec-12-d0ba-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-12 CP Test 3<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0c>maindec-12-d0c</a></td>
@@ -6263,6 +6282,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0c/maindec-12-d0ca-pb>maindec-12-d0ca-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0c/maindec-12-d0cb-d.pdf>maindec-12-d0cb-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0c/maindec-12-d0cb-pb>maindec-12-d0cb-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0c/maindec-12-d0cb-pa>maindec-12-d0cb-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-12 Tape Quickie<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0g>maindec-12-d0g</a></td>
@@ -6270,6 +6290,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0g/maindec-12-d0ga-pb>maindec-12-d0ga-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0g/maindec-12-d0ga-pm>maindec-12-d0ga-pm</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0g/maindec-12-d0ga-d.pdf>maindec-12-d0ga-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0g/maindec-12-d0ga-pa>maindec-12-d0ga-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>DR12 Relay Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0h>maindec-12-d0h</a></td>
@@ -6294,18 +6315,21 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0l/maindec-12-d0lc-d.pdf>ac-9739c / maindec-12-d0lc-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0l/maindec-12-d0lc-pb>ak-9741c / maindec-12-d0lc-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0l/maindec-12-d0lc-pa>maindec-12-d0lc-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>FPP-12 Instruction Test 2A<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0m>maindec-12-d0m</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0m/maindec-12-d0mc-d.pdf>ac-9743c / maindec-12-d0mc-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0m/maindec-12-d0mc-pb>ak-9745c / maindec-12-d0mc-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0m/maindec-12-d0mc-pa>maindec-12-d0mc-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>FPP-12 Instruction Test 2B<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0n>maindec-12-d0n</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0n/maindec-12-d0nb-d.pdf>ac-9747b / maindec-12-d0nb-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0n/maindec-12-d0nb-pb>ak-9749b / maindec-12-d0nb-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0n/maindec-12-d0nb-pa>maindec-12-d0nb-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>FPP-12 Instruction Test 2C<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0o>maindec-12-d0o</a></td>
@@ -6324,18 +6348,21 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0q/maindec-12-d0qa-d.pdf>maindec-12-d0qa-d</td><td></a></td></tr>
 <tr><td>maindec-12-d0qa-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0q/maindec-12-d0qa-pa>maindec-12-d0qa-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>KF12B Auto Priority Interrupt<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0s>maindec-12-d0s</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0s/maindec-12-d0sa-d.pdf>maindec-12-d0sa-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0s/maindec-12-d0sa-pb>maindec-12-d0sa-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0s/maindec-12-d0sa-pa>maindec-12-d0sa-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>FPP-12 Trace EPM 2B<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0t>maindec-12-d0t</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0t/maindec-12-d0ta-d.pdf>ac-9757a / maindec-12-d0ta-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0t/maindec-12-d0ta-pb>ak-9755a / maindec-12-d0ta-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0t/maindec-12-d0ta-pa>maindec-12-d0ta-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>FPP-12 Instruction Test 3 (FPP13) EPM Version<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d0u>maindec-12-d0u</a></td>
@@ -6349,12 +6376,14 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1a/maindec-12-d1ac-d.pdf>maindec-12-d1ac-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1a/maindec-12-d1ac-pb>maindec-12-d1ac-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1a/maindec-12-d1ab-pb>maindec-12-d1ab-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1a/maindec-12-d1ac-pa>maindec-12-d1ac-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>JMP SELF<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1b>maindec-12-d1b</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1b/maindec-12-d1ba-d.pdf>ac-9763a / maindec-12-d1ba-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1b/maindec-12-d1ba-pb>ak-9765a / maindec-12-d1ba-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1b/maindec-12-d1ba-pa>maindec-12-d1ba-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-12 Address Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1c>maindec-12-d1c</a></td>
@@ -6367,18 +6396,21 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1d/maindec-12-d1da-d.pdf>maindec-12-d1da-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1d/maindec-12-d1da-pb>maindec-12-d1da-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1d/maindec-12-d1da-pa>maindec-12-d1da-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Float 1s and 0s Through Memory<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1e>maindec-12-d1e</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1e/maindec-12-d1ea-d.pdf>ac-9774a / maindec-12-d1ea-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1e/maindec-12-d1ea-pb>ak-9777a / maindec-12-d1ea-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1e/maindec-12-d1ea-pa>maindec-12-d1ea-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-12 Basic Memory Control Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1f>maindec-12-d1f</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1f/maindec-12-d1fa-d.pdf>maindec-12-d1fa-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1f/maindec-12-d1fa-pb>maindec-12-d1fa-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1f/maindec-12-d1fa-pa>maindec-12-d1fa-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>KP12 Power Fail Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d1k>maindec-12-d1k</a></td>
@@ -6428,12 +6460,15 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3a/maindec-12-d3ae-pb>maindec-12-d3ae-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3a/maindec-12-d3ad-d.pdf>maindec-12-d3ad-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3a/maindec-12-d3ac-pb>maindec-12-d3ac-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3a/maindec-12-d3ad-pa>maindec-12-d3ad-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3a/maindec-12-d3ae-pa>maindec-12-d3ae-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-12 MAGtape Data Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3d>maindec-12-d3d</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3d/maindec-12-d3db-d.pdf>maindec-12-d3db-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3d/maindec-12-d3db-pb>maindec-12-d3db-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3d/maindec-12-d3db-pa>maindec-12-d3db-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>TC12-F Option Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3e>maindec-12-d3e</a></td>
@@ -6446,12 +6481,14 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3f/maindec-12-d3fb-pb>maindec-12-d3fb-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3f/maindec-12-d3fb-d.pdf>maindec-12-d3fb-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3f/maindec-12-d3fb-pa>maindec-12-d3fb-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-12 Tape Control Test part 2 of 2<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3g>maindec-12-d3g</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3g/maindec-12-d3ga-pb>maindec-12-d3ga-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3g/maindec-12-d3ga-d.pdf>maindec-12-d3ga-d</td><td>PDP-12 Tape Control Test</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d3g/maindec-12-d3ga-pa>maindec-12-d3ga-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>DF32 Disk List Logic Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d5b>maindec-12-d5b</a></td>
@@ -6474,6 +6511,9 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6b/maindec-12-d6bb-pb>maindec-12-d6bb-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6b/maindec-12-d6bc-d.pdf>maindec-12-d6bc-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6b/maindec-12-d6bc-pb>maindec-12-d6bc-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6b/maindec-12-d6ba-pa>maindec-12-d6ba-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6b/maindec-12-d6bb-pa>maindec-12-d6bb-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6b/maindec-12-d6bc-pa>maindec-12-d6bc-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>A to D Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6c>maindec-12-d6c</a></td>
@@ -6481,6 +6521,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6c/maindec-12-d6cc-d.pdf>maindec-12-d6cc-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6c/maindec-12-d6cc-pb>maindec-12-d6cc-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6c/maindec-12-d6cb-pb>maindec-12-d6cb-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6c/maindec-12-d6cc-pa>maindec-12-d6cc-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>A to D Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d6d>maindec-12-d6d</a></td>
@@ -6499,6 +6540,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d7c/maindec-12-d7cd-d.pdf>maindec-12-d7cd-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d7c/maindec-12-d7cd-pb>maindec-12-d7cd-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d7c/maindec-12-d7cb-pb>maindec-12-d7cb-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d7c/maindec-12-d7cd-pa>maindec-12-d7cd-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-12 Maintenance Programs #2<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d7g>maindec-12-d7g</a></td>
@@ -6510,6 +6552,7 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8a/maindec-12-d8ab-d.pdf>maindec-12-d8ab-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8a/maindec-12-d8ab-pb>maindec-12-d8ab-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8a/maindec-12-d8ab-pa>maindec-12-d8ab-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>KW12A Clock Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8c>maindec-12-d8c</a></td>
@@ -6520,6 +6563,9 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8c/maindec-12-d8cc-pb>maindec-12-d8cc-pb</td><td>KW12 Clock Test for Units w/o ECO #55</a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8c/maindec-12-d8ca-d.pdf>maindec-12-d8ca-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8c/maindec-12-d8ca-pb>maindec-12-d8ca-pb</td><td>KW12 Clock Test for Units w/o ECO #55</a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8c/maindec-12-d8ca-pa>maindec-12-d8ca-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8c/maindec-12-d8cc-pa>maindec-12-d8cc-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8c/maindec-12-d8cd-pa>maindec-12-d8cd-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>DC04 Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-12-d8d>maindec-12-d8d</a></td>
@@ -6682,12 +6728,14 @@ are some navigation shortcuts as well:
 <a name='maindec-14'></a>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d1a/maindec-14-d1ab-d.pdf>maindec-14-d1ab-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d1a/maindec-14-d1ab-pb>maindec-14-d1ab-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d1a/maindec-14-d1ab-pa>maindec-14-d1ab-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>TEST-14<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d7a>maindec-14-d7a</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d7a/maindec-14-d7ab-d.pdf>maindec-14-d7ab-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d7a/maindec-14-d7ab-pb>maindec-14-d7ab-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d7a/maindec-14-d7ab-pa>maindec-14-d7ab-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>TEST-14L<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d7l>maindec-14-d7l</a></td>
@@ -6699,6 +6747,8 @@ are some navigation shortcuts as well:
 <td>ABE-14<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d8a>maindec-14-d8a</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d8a/maindec-14-d8ab-d.pdf>maindec-14-d8ab-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d8a/maindec-14-d8ab-pa>maindec-14-d8ab-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-14-d8a/maindec-14-d8ab-pb>maindec-14-d8ab-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-8 Instruction Test Part 1<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-801-1>maindec-801-1</a></td>
@@ -6750,6 +6800,7 @@ are some navigation shortcuts as well:
 <a name='maindec-803'></a>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-803/maindec-803-d.pdf>maindec-803-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-803/maindec-803-pm>maindec-803-pm</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-803/maindec-803-pa>maindec-803-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP-8 Teletype Reader Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-810>maindec-810</a></td>
@@ -6788,6 +6839,7 @@ are some navigation shortcuts as well:
 <a name='maindec-820'></a>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-820-1/maindec-820-1-d.pdf>maindec-820-1-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-820-1/maindec-820-1-pb>maindec-820-1-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-820-1/maindec-820-1-pa>maindec-820-1-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Extended Memory Checkerboard Part 2<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-820-2>maindec-820-2</a></td>
@@ -6801,6 +6853,7 @@ are some navigation shortcuts as well:
 <a name='maindec-825'></a>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-825/maindec-825-d.pdf>maindec-825-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-825/maindec-825-pb>maindec-825-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-825/maindec-825-pa>maindec-825-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>680 8-Bit Character Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-826a>maindec-826a</a></td>
@@ -6808,6 +6861,7 @@ are some navigation shortcuts as well:
 <a name='maindec-826a'></a>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-826a/maindec-826a-d.pdf>maindec-826a-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-826a/maindec-826a-pb>maindec-826a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-826a/maindec-826a-pa>maindec-826a-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>680 5-Bit Character Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-826b>maindec-826b</a></td>
@@ -6815,6 +6869,7 @@ are some navigation shortcuts as well:
 <a name='maindec-826b'></a>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-826b/maindec-826b-d.pdf>maindec-826b-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-826b/maindec-826b-pb>maindec-826b-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-826b/maindec-826b-pa>maindec-826b-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>580 System Compiler and Utility Routines<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-827>maindec-827</a></td>
@@ -6878,6 +6933,7 @@ are some navigation shortcuts as well:
 <a name='maindec-839'></a>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-839/maindec-839-d.pdf>maindec-839-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-839/maindec-839-pb>maindec-839-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-839/maindec-839-pa>maindec-839-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Type 30 N, G Display Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-843>maindec-843</a></td>
@@ -6897,6 +6953,8 @@ are some navigation shortcuts as well:
 <td><table>
 <a name='maindec-845'></a>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-845/maindec-845-d.pdf>maindec-845-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-845/maindec-845-pa>maindec-845-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-845/maindec-845-pb>maindec-845-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>CR ALPHA CARD DECK #1<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-89-d1b1>maindec-89-d1b1</a></td>
@@ -6957,6 +7015,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0c/maindec-8e-d0cc-pb>maindec-8e-d0cc-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0c/maindec-8e-d0ca-d.pdf>maindec-8e-d0ca-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0c/maindec-8e-d0ca-pb>maindec-8e-d0ca-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0c/maindec-8e-d0ca-pa>maindec-8e-d0ca-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Random AND Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0d>maindec-8e-d0d</a></td>
@@ -6965,6 +7024,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0d/maindec-8e-d0db-pb>maindec-8e-d0db-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0d/maindec-8e-d0da-d.pdf>maindec-8e-d0da-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0d/maindec-8e-d0da-pb>maindec-8e-d0da-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0d/maindec-8e-d0db-pa>maindec-8e-d0db-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Random TAD Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0e>maindec-8e-d0e</a></td>
@@ -6973,6 +7033,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0e/maindec-8e-d0eb-pb>maindec-8e-d0eb-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0e/maindec-8e-d0ea-d.pdf>maindec-8e-d0ea-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0e/maindec-8e-d0ea-pb>maindec-8e-d0ea-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0e/maindec-8e-d0eb-pa>maindec-8e-d0eb-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Random ISZ Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0f>maindec-8e-d0f</a></td>
@@ -6983,6 +7044,7 @@ are some navigation shortcuts as well:
 <tr><td>maindec-8e-d0fb-pb</td><td></td></tr>
 <tr><td>maindec-8e-d0fa-d</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0f/maindec-8e-d0fa-pb>maindec-8e-d0fa-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0f/maindec-8e-d0fb-pa>maindec-8e-d0fb-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Random DCA Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0g>maindec-8e-d0g</a></td>
@@ -6993,6 +7055,8 @@ are some navigation shortcuts as well:
 <tr><td>maindec-8e-d0gb-pb</td><td></td></tr>
 <tr><td>maindec-8e-d0ga-d</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0g/maindec-8e-d0ga-pb>maindec-8e-d0ga-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0g/maindec-8e-d0gb-pa>maindec-8e-d0gb-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0g/maindec-8e-d0gc-pa>maindec-8e-d0gc-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Random JMP Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0h>maindec-8e-d0h</a></td>
@@ -7003,6 +7067,8 @@ are some navigation shortcuts as well:
 <tr><td>maindec-8e-d0hb-pb</td><td></td></tr>
 <tr><td>maindec-8e-d0ha-d</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0h/maindec-8e-d0ha-pb>maindec-8e-d0ha-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0h/maindec-8e-d0hb-pa>maindec-8e-d0hb-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0h/maindec-8e-d0hc-pa>maindec-8e-d0hc-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Basic JMP-JMS Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0i>maindec-8e-d0i</a></td>
@@ -7021,6 +7087,8 @@ are some navigation shortcuts as well:
 <tr><td>maindec-8e-d0jb-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0j/maindec-8e-d0ja-d.pdf>maindec-8e-d0ja-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0j/maindec-8e-d0ja-pb>maindec-8e-d0ja-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0j/maindec-8e-d0jb-pa>maindec-8e-d0jb-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0j/maindec-8e-d0jc-pa>maindec-8e-d0jc-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>KP8E Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0k>maindec-8e-d0k</a></td>
@@ -7060,6 +7128,8 @@ are some navigation shortcuts as well:
 <td>DR8EA 12 Channel Digital Interface Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0q>maindec-8e-d0q</a></td>
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0q/maindec-8e-d0qa-d.pdf>maindec-8e-d0qa-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0q/maindec-8e-d0qa-pa>maindec-8e-d0qa-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0q/maindec-8e-d0qa-pb>maindec-8e-d0qa-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>KE8E (EAE) Extended Memory Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d0r>maindec-8e-d0r</a></td>
@@ -7080,6 +7150,7 @@ are some navigation shortcuts as well:
 <tr><td>maindec-8e-d1ab-pb</td><td></td></tr>
 <tr><td>maindec-8e-d1aa-d</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1a/maindec-8e-d1aa-pb>maindec-8e-d1aa-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1a/maindec-8e-d1ab-pa>maindec-8e-d1ab-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>KM8E 4K Extended Memory Checkerboard<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1b>maindec-8e-d1b</a></td>
@@ -7096,6 +7167,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1e/maindec-8e-d1ec-pb>maindec-8e-d1ec-pb</td><td></a></td></tr>
 <tr><td>maindec-8e-d1ea-d</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1e/maindec-8e-d1ea-pm>maindec-8e-d1ea-pm</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1e/maindec-8e-d1ec-pa>maindec-8e-d1ec-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>PDP8E Extended Memory Address Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1f>maindec-8e-d1f</a></td>
@@ -7119,6 +7191,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1h/maindec-8e-d1ha-d.pdf>maindec-8e-d1ha-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1h/maindec-8e-d1ha-pb>maindec-8e-d1ha-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1h/maindec-8e-d1hb-d.pdf>maindec-8e-d1hb-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1h/maindec-8e-d1hb-pa>maindec-8e-d1hb-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>MI8E BOOTSTRAP DIAGNOSTIC<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d1i>maindec-8e-d1i</a></td>
@@ -7187,6 +7260,10 @@ are some navigation shortcuts as well:
 <td><table>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d6c/maindec-8e-d6cb-d.pdf>maindec-8e-d6cb-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d6c/maindec-8e-d6ca-d.pdf>maindec-8e-d6ca-d</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d6c/maindec-8e-d6ca-pa>maindec-8e-d6ca-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d6c/maindec-8e-d6ca-pb>maindec-8e-d6ca-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d6c/maindec-8e-d6cb-pa>maindec-8e-d6cb-pa</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d6c/maindec-8e-d6cb-pb>maindec-8e-d6cb-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>DK8E Clocks Diagnostic (renamed to 08-DHDKA-A)<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d8a>maindec-8e-d8a</a></td>
@@ -7195,6 +7272,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d8a/maindec-8e-d8ac-pb>maindec-8e-d8ac-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d8a/maindec-8e-d8ab-d.pdf>maindec-8e-d8ab-d</td><td></a></td></tr>
 <tr><td>maindec-8e-d8ab-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d8a/maindec-8e-d8ab-pa>maindec-8e-d8ab-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Instruction Test 1<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-d9a>maindec-8e-d9a</a></td>
@@ -7302,6 +7380,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-xbina/maindec-8e-xbina-a-d.pdf>maindec-8e-xbina-a-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-xbina/maindec-8e-xbina-a-pb>maindec-8e-xbina-a-pb</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-xbina/maindec-8e-xbina-b-pb>maindec-8e-xbina-b-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-8e-xbina/maindec-8e-xbina-a-pa>maindec-8e-xbina-a-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>Instruction Test 1<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-8i-d01>maindec-8i-d01</a></td>
@@ -7652,7 +7731,7 @@ are some navigation shortcuts as well:
 <tr><td>ac-c186b / maindec-x8-dhica-b-d</td><td></td></tr>
 <tr><td>ak-c188b / maindec-x8-dhica-b-pb</td><td></td></tr>
 <tr><td>ac-c186a / maindec-x8-dhica-a-d</td><td></td></tr>
-<tr><td>ak-c188a / maindec-x8-dhica-a-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dhica/maindec-x8-dhica-a-pb>ak-c188a / maindec-x8-dhica-a-pb</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>DEC/X8 EAE EDP Module<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dhkea>maindec-x8-dhkea</a></td>
@@ -7832,6 +7911,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikac/maindec-x8-dikac-b-pb>ak-c243b / maindec-x8-dikac-b-pb</td><td></a></td></tr>
 <tr><td>ac-c241a / maindec-x8-dikac-a-d</td><td></td></tr>
 <tr><td>ak-c243a / maindec-x8-dikac-a-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikac/maindec-x8-dikac-b-pa>maindec-x8-dikac-b-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXKADC0 MOD NOTFUN Non-functional IOT Test<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikad>maindec-x8-dikad</a></td>
@@ -7842,6 +7922,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikad/maindec-x8-dikad-b-pb>ak-c246b / maindec-x8-dikad-b-pb</td><td></a></td></tr>
 <tr><td>ac-c244a / maindec-x8-dikad-a-d</td><td></td></tr>
 <tr><td>ak-c246a / maindec-x8-dikad-a-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikad/maindec-x8-dikad-b-pa>maindec-x8-dikad-b-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>DEC/X8 EAEALL EAE Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikae>maindec-x8-dikae</a></td>
@@ -7856,6 +7937,7 @@ are some navigation shortcuts as well:
 <tr><td>ak-c249c / maindec-x8-dikea-c-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikea/maindec-x8-dikea-b-d.pdf>ac-c247b / maindec-x8-dikea-b-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikea/maindec-x8-dikea-b-pb>ak-c249b / maindec-x8-dikea-b-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikea/maindec-x8-dikea-b-pa>maindec-x8-dikea-b-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXKLAB0 DEC/X8 MOD MULTTY TTY Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikla>maindec-x8-dikla</a></td>
@@ -7864,6 +7946,7 @@ are some navigation shortcuts as well:
 <tr><td>ak-c252b / maindec-x8-dikla-b-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikla/maindec-x8-dikla-a-d.pdf>ac-c250a / maindec-x8-dikla-a-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikla/maindec-x8-dikla-a-pb>ak-c252a / maindec-x8-dikla-a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikla/maindec-x8-dikla-a-pa>maindec-x8-dikla-a-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXKLBC0 MOD TTYLUP KL8E/F/J Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diklb>maindec-x8-diklb</a></td>
@@ -7872,6 +7955,7 @@ are some navigation shortcuts as well:
 <tr><td>ak-c255c / maindec-x8-diklb-c-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diklb/maindec-x8-diklb-b-d.pdf>ac-c253b / maindec-x8-diklb-b-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diklb/maindec-x8-diklb-b-pb>ak-c255b / maindec-x8-diklb-b-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diklb/maindec-x8-diklb-b-pa>maindec-x8-diklb-b-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXKLCB0 DEC/X8 MOD MULSLU KL8A Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diklc>maindec-x8-diklc</a></td>
@@ -7880,6 +7964,7 @@ are some navigation shortcuts as well:
 <tr><td>ak-c258b / maindec-x8-diklc-b-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diklc/maindec-x8-diklc-a-d.pdf>ac-c256a / maindec-x8-diklc-a-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diklc/maindec-x8-diklc-a-pb>ak-c258a / maindec-x8-diklc-a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diklc/maindec-x8-diklc-a-pa>maindec-x8-diklc-a-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXKLDB0 DEC/X8 MOD MSLULP (KL8A)<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dikld>maindec-x8-dikld</a></td>
@@ -7943,7 +8028,7 @@ are some navigation shortcuts as well:
 <tr><td>ac-c276e / maindec-x8-diqab-e-d</td><td></td></tr>
 <tr><td>ak-c278e / maindec-x8-diqab-e-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diqab/maindec-x8-diqab-d-d.pdf>ac-c276d / maindec-x8-diqab-d-d</td><td></a></td></tr>
-<tr><td>ak-c278d / maindec-x8-diqab-d-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-diqab/maindec-x8-diqab-d-pb>ak-c278d / maindec-x8-diqab-d-pb</td><td></a></td></tr>
 <tr><td>ac-c276c / maindec-x8-diqab-c-d</td><td></td></tr>
 <tr><td>ak-c278c / maindec-x8-diqab-c-pb</td><td></td></tr>
 <tr><td>ac-c276b / maindec-x8-diqab-b-d</td><td></td></tr>
@@ -7983,6 +8068,7 @@ are some navigation shortcuts as well:
 <tr><td>ak-c295b / maindec-x8-dirfa-b-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dirfa/maindec-x8-dirfa-a-d.pdf>ac-c293a / maindec-x8-dirfa-a-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dirfa/maindec-x8-dirfa-a-pb>ak-c295a / maindec-x8-dirfa-a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dirfa/maindec-x8-dirfa-a-pa>maindec-x8-dirfa-a-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXRKAB0 MOD RK8DS RK8 Disk System Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dirka>maindec-x8-dirka</a></td>
@@ -7991,6 +8077,7 @@ are some navigation shortcuts as well:
 <tr><td>ak-c298b / maindec-x8-dirka-b-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dirka/maindec-x8-dirka-a-d.pdf>ac-c296a / maindec-x8-dirka-a-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dirka/maindec-x8-dirka-a-pb>ak-c298a / maindec-x8-dirka-a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dirka/maindec-x8-dirka-a-pa>maindec-x8-dirka-a-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXRXCA0 MOD RX02<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dirxc>maindec-x8-dirxc</a></td>
@@ -8007,6 +8094,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-ditca/maindec-x8-ditca-b-pb>ak-c301b / maindec-x8-ditca-b-pb</td><td></a></td></tr>
 <tr><td>ac-c299a / maindec-x8-ditca-a-d</td><td></td></tr>
 <tr><td>ak-c301a / maindec-x8-ditca-a-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-ditca/maindec-x8-ditca-b-pa>maindec-x8-ditca-b-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXTCBD0 MOD TC58MT DECMagtape Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-ditcb>maindec-x8-ditcb</a></td>
@@ -8019,6 +8107,7 @@ are some navigation shortcuts as well:
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-ditcb/maindec-x8-ditcb-b-pb>ak-c304b / maindec-x8-ditcb-b-pb</td><td></a></td></tr>
 <tr><td>ak-c304a / maindec-x8-ditcb-a-d</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-ditcb/maindec-x8-ditcb-a-pb>ak-c304a / maindec-x8-ditcb-a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-ditcb/maindec-x8-ditcb-c-pa>maindec-x8-ditcb-c-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXXYAB0 MOD PLOTTER Incremental Plotter Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dixya>maindec-x8-dixya</a></td>
@@ -8027,6 +8116,7 @@ are some navigation shortcuts as well:
 <tr><td>ak-c307b / maindec-x8-dixya-b-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dixya/maindec-x8-dixya-a-d.pdf>ac-c305a / maindec-x8-dixya-a-d</td><td></a></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dixya/maindec-x8-dixya-a-pb>ak-c307a / maindec-x8-dixya-a-pb</td><td></a></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-dixya/maindec-x8-dixya-a-pa>maindec-x8-dixya-a-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXFPAB0 MOD FPP8A FPP8-A Exerciser<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-djfpa>maindec-x8-djfpa</a></td>
@@ -8035,6 +8125,7 @@ are some navigation shortcuts as well:
 <tr><td>ak-c310b / maindec-x8-djfpa-b-pb</td><td></td></tr>
 <tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-djfpa/maindec-x8-djfpa-a-d.pdf>ac-c308a / maindec-x8-djfpa-a-d</td><td></a></td></tr>
 <tr><td>ak-c310a / maindec-x8-djfpa-a-pb</td><td></td></tr>
+<tr><td><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-djfpa/maindec-x8-djfpa-a-pa>maindec-x8-djfpa-a-pa</td><td></a></td></tr>
 </table></td></tr>
 <tr>
 <td>AXRLAB0 MOD RL8A<br><a href=/pdp8/trunk/pdp8/src/dec/maindec-x8-djrla>maindec-x8-djrla</a></td>
@@ -8364,6 +8455,6 @@ are some navigation shortcuts as well:
 </table></td></tr>
 </table>
 </div>
-<P>1603 of 3043 files linked (52.7%), in 1265 directories
+<P>1736 of 3166 files linked (54.8%), in 1257 directories
 </div>
 <?php include $_SERVER['DOCUMENT_ROOT'].'/pdp8/footer.php'; ?>

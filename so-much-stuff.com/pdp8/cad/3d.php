@@ -15,6 +15,7 @@ with these files.
 <BR>
 <A href=/pdp8/trunk/3D/11-70/1170Handle.jpg><IMG src=/pdp8/trunk/3D/11-70/1170Handle.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/11-70>Directory</A><BR>
+<A href=/pdp8/trunk/3D/11-70/1170Handle.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/11-70/1170Handle.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/11-70/1170Handle.3mf>Print profile</A><BR>
 
@@ -25,6 +26,7 @@ like the originals.
 <BR>
 <A href=/pdp8/trunk/3D/8AClip/8aClip.jpg><IMG src=/pdp8/trunk/3D/8AClip/8aClip.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/8AClip>Directory</A><BR>
+<A href=/pdp8/trunk/3D/8AClip/8aClip.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/8AClip/8aClip.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/8AClip/8aClip.3mf>Print profile</A><BR>
 
@@ -37,6 +39,7 @@ Experimental: Although I think it's close, it hasn't been printed and tested.
 <BR>
 <A href=/pdp8/trunk/3D/8EPanel/8EBar.jpg><IMG src=/pdp8/trunk/3D/8EPanel/8EBar.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/8EPanel>Directory</A><BR>
+<A href=/pdp8/trunk/3D/8EPanel/8EBar.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/8EPanel/8EBar.stl>STL file (Metric)</A><BR>
 
 It also isolates the individual light sources.
@@ -46,6 +49,7 @@ Experimental: While I think it's close, it hasn't been printed and proven yet.
 <BR>
 <A href=/pdp8/trunk/3D/8IPanel/Bezel.jpg><IMG src=/pdp8/trunk/3D/8IPanel/Bezel.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/8IPanel>Directory</A><BR>
+<A href=/pdp8/trunk/3D/8IPanel/Bezel.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/8IPanel/Bezel.stl>STL file (Metric)</A><BR>
 
 (I don't have a printer big enough to print it.)
@@ -56,6 +60,7 @@ Experimental: While I think it's close, it hasn't been printed and proven yet.
 <BR>
 <A href=/pdp8/trunk/3D/8ISwitch/Handle.jpg><IMG src=/pdp8/trunk/3D/8ISwitch/Handle.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/8ISwitch>Directory</A><BR>
+<A href=/pdp8/trunk/3D/8ISwitch/Handle.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/8ISwitch/Handle.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/8ISwitch/Handle.3mf>Print profile</A><BR>
 
@@ -65,6 +70,7 @@ These are also used for peripherals (TU56, TU10, etc).
 <BR>
 <A href=/pdp8/trunk/3D/BA11MGuide/guide.jpg><IMG src=/pdp8/trunk/3D/BA11MGuide/guide.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/BA11MGuide>Directory</A><BR>
+<A href=/pdp8/trunk/3D/BA11MGuide/guide.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/BA11MGuide/guide.stl>STL file (Metric)</A><BR>
 
 This variation was contributed by Alex (ajacocks at VCForum).
@@ -75,12 +81,14 @@ This variation was contributed by Alex (ajacocks at VCForum).
 <BR>
 <A href=/pdp8/trunk/3D/Calcomp/HPPenHolder.jpg><IMG src=/pdp8/trunk/3D/Calcomp/HPPenHolder.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/Calcomp>Directory</A><BR>
+<A href=/pdp8/trunk/3D/Calcomp/HPPenHolder.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/Calcomp/HPPenHolder.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>A set of parts for an attempt at pen holder for short felt pens.
 <BR>
 <A href=/pdp8/trunk/3D/Calcomp/PenHolder.jpg><IMG src=/pdp8/trunk/3D/Calcomp/PenHolder.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/Calcomp>Directory</A><BR>
+<A href=/pdp8/trunk/3D/Calcomp/PenHolder.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/Calcomp/PenHolder.stl>STL file (Metric)</A><BR>
 </TD>
 <TR><TD><BR><BR></TD></TR>
@@ -89,12 +97,14 @@ This variation was contributed by Alex (ajacocks at VCForum).
 <BR>
 <A href=/pdp8/trunk/3D/Calcomp/PenHolder+.jpg><IMG src=/pdp8/trunk/3D/Calcomp/PenHolder+.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/Calcomp>Directory</A><BR>
+<A href=/pdp8/trunk/3D/Calcomp/PenHolder+.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/Calcomp/PenHolder+.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>A 3D model of a space pen.
 <BR>
 <A href=/pdp8/trunk/3D/Calcomp/SpacePen.jpg><IMG src=/pdp8/trunk/3D/Calcomp/SpacePen.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/Calcomp>Directory</A><BR>
+<A href=/pdp8/trunk/3D/Calcomp/SpacePen.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/Calcomp/SpacePen.stl>STL file (Metric)</A><BR>
 </TD>
 <TR><TD><BR><BR></TD></TR>
@@ -103,12 +113,14 @@ This variation was contributed by Alex (ajacocks at VCForum).
 <BR>
 <A href=/pdp8/trunk/3D/Calcomp/knurl.jpg><IMG src=/pdp8/trunk/3D/Calcomp/knurl.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/Calcomp>Directory</A><BR>
+<A href=/pdp8/trunk/3D/Calcomp/knurl.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/Calcomp/knurl.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>A card guide for an 8/A chassis.
 <BR>
 <A href=/pdp8/trunk/3D/CardGuide/8AGuide.jpg><IMG src=/pdp8/trunk/3D/CardGuide/8AGuide.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/CardGuide>Directory</A><BR>
+<A href=/pdp8/trunk/3D/CardGuide/8AGuide.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/CardGuide/8AGuide.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/CardGuide/8AGuide.3mf>Print profile</A><BR>
 
@@ -121,6 +133,7 @@ Status: Finished.  These are flimsy like the originals, but seem to work.
 <BR>
 <A href=/pdp8/trunk/3D/CardGuide/8AGuide2.jpg><IMG src=/pdp8/trunk/3D/CardGuide/8AGuide2.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/CardGuide>Directory</A><BR>
+<A href=/pdp8/trunk/3D/CardGuide/8AGuide2.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/CardGuide/8AGuide2.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/CardGuide/8AGuide2.3mf>Print profile</A><BR>
 
@@ -130,6 +143,7 @@ I think these may also be suitable for 11/34 and similar machines.
 <BR>
 <A href=/pdp8/trunk/3D/CardGuide/8AGuidePair.jpg><IMG src=/pdp8/trunk/3D/CardGuide/8AGuidePair.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/CardGuide>Directory</A><BR>
+<A href=/pdp8/trunk/3D/CardGuide/8AGuidePair.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/CardGuide/8AGuidePair.stl>STL file (Metric)</A><BR>
 
 I think these may also be suitable for 11/34 and similar machines.
@@ -141,6 +155,7 @@ Status: Finished.  These are flimsy like the originals, but seem to work.
 <BR>
 <A href=/pdp8/trunk/3D/CardHandle/CardHandle.jpg><IMG src=/pdp8/trunk/3D/CardHandle/CardHandle.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/CardHandle>Directory</A><BR>
+<A href=/pdp8/trunk/3D/CardHandle/CardHandle.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/CardHandle/CardHandle.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/CardHandle/CardHandle.3mf>Print profile</A><BR>
 </TD>
@@ -157,6 +172,7 @@ Status: Finished.  These are flimsy like the originals, but seem to work.
 <BR>
 <A href=/pdp8/trunk/3D/CardHandle/H-850.jpg><IMG src=/pdp8/trunk/3D/CardHandle/H-850.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/CardHandle>Directory</A><BR>
+<A href=/pdp8/trunk/3D/CardHandle/H-850.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/CardHandle/H-850.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/CardHandle/H-850.3mf>Print profile</A><BR>
 
@@ -166,6 +182,7 @@ I haven't had any of these printed yet.
 <BR>
 <A href=/pdp8/trunk/3D/DIP/carrier14.jpg><IMG src=/pdp8/trunk/3D/DIP/carrier14.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/DIP>Directory</A><BR>
+<A href=/pdp8/trunk/3D/DIP/carrier14.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/DIP/carrier14.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/DIP/carrier14.3mf>Print profile</A><BR>
 
@@ -177,6 +194,7 @@ Status: Finished.
 <BR>
 <A href=/pdp8/trunk/3D/DIP/carrier16.jpg><IMG src=/pdp8/trunk/3D/DIP/carrier16.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/DIP>Directory</A><BR>
+<A href=/pdp8/trunk/3D/DIP/carrier16.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/DIP/carrier16.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/DIP/carrier16.3mf>Print profile</A><BR>
 
@@ -196,6 +214,7 @@ These still have some fit issues.
 <BR>
 <A href=/pdp8/trunk/3D/FCTester/TesterBox0w.jpg><IMG src=/pdp8/trunk/3D/FCTester/TesterBox0w.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/FCTester>Directory</A><BR>
+<A href=/pdp8/trunk/3D/FCTester/TesterBox0w.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/FCTester/TesterBox0w.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/FCTester/TesterBox0w.3mf>Print profile</A><BR>
 
@@ -205,6 +224,7 @@ It is finished and works well.
 <BR>
 <A href=/pdp8/trunk/3D/FCTester/TesterGuide.jpg><IMG src=/pdp8/trunk/3D/FCTester/TesterGuide.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/FCTester>Directory</A><BR>
+<A href=/pdp8/trunk/3D/FCTester/TesterGuide.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/FCTester/TesterGuide.stl>STL file (Metric)</A><BR>
 
 This is for use with the slightly over-wide sockets.  It works OK, though
@@ -216,6 +236,7 @@ I'm not enterely happy with the over-wide sockets or this work-around.
 <BR>
 <A href=/pdp8/trunk/3D/FCTester/TesterGuideFlipped.jpg><IMG src=/pdp8/trunk/3D/FCTester/TesterGuideFlipped.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/FCTester>Directory</A><BR>
+<A href=/pdp8/trunk/3D/FCTester/TesterGuideFlipped.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/FCTester/TesterGuideFlipped.stl>STL file (Metric)</A><BR>
 
 This is for use with the slightly over-wide sockets. This version is upside
@@ -226,6 +247,7 @@ enterely happy with the over-wide sockets or this work-around.
 <BR>
 <A href=/pdp8/trunk/3D/FillerPanel/6u.jpg><IMG src=/pdp8/trunk/3D/FillerPanel/6u.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/FillerPanel>Directory</A><BR>
+<A href=/pdp8/trunk/3D/FillerPanel/6u.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/FillerPanel/6u.stl>STL file (Metric)</A><BR>
 
 Experimental.
@@ -261,6 +283,7 @@ but it is still too big.  Experimental.
 <BR>
 <A href=/pdp8/trunk/3D/HandleMold8/switch-mold.jpg><IMG src=/pdp8/trunk/3D/HandleMold8/switch-mold.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/HandleMold8>Directory</A><BR>
+<A href=/pdp8/trunk/3D/HandleMold8/switch-mold.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/HandleMold8/switch-mold.stl>STL file (Metric)</A><BR>
 </TD>
 <TR><TD><BR><BR></TD></TR>
@@ -269,12 +292,14 @@ but it is still too big.  Experimental.
 <BR>
 <A href=/pdp8/trunk/3D/HandleMold8/switch-mold-2.jpg><IMG src=/pdp8/trunk/3D/HandleMold8/switch-mold-2.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/HandleMold8>Directory</A><BR>
+<A href=/pdp8/trunk/3D/HandleMold8/switch-mold-2.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/HandleMold8/switch-mold-2.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>The LED guide block for the Life board from Spare Time Gizmos.
 <BR>
 <A href=/pdp8/trunk/3D/Life/LedGuide.jpg><IMG src=/pdp8/trunk/3D/Life/LedGuide.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/Life>Directory</A><BR>
+<A href=/pdp8/trunk/3D/Life/LedGuide.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/Life/LedGuide.stl>STL file (Metric)</A><BR>
 
 I have not printed this.
@@ -293,6 +318,7 @@ I have not printed this.
 <BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/CBRack.png><IMG src=/pdp8/trunk/3D/ModuleStorage/CBRack.png width=320></A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage>Directory</A><BR>
+<A href=/pdp8/trunk/3D/ModuleStorage/CBRack.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/CBRack.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/CBRack.3mf>Print profile</A><BR>
 </TD>
@@ -302,6 +328,7 @@ I have not printed this.
 <BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/ModuleRack.png><IMG src=/pdp8/trunk/3D/ModuleStorage/ModuleRack.png width=320></A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage>Directory</A><BR>
+<A href=/pdp8/trunk/3D/ModuleStorage/ModuleRack.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/ModuleRack.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/ModuleRack.3mf>Print profile</A><BR>
 or two single height modules.
@@ -322,6 +349,7 @@ Print the bits that you need for your storage solution.
 <BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/QuadRack.png><IMG src=/pdp8/trunk/3D/ModuleStorage/QuadRack.png width=320></A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage>Directory</A><BR>
+<A href=/pdp8/trunk/3D/ModuleStorage/QuadRack.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/QuadRack.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/QuadRack.3mf>Print profile</A><BR>
 </TD>
@@ -329,6 +357,7 @@ Print the bits that you need for your storage solution.
 <BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/SingleRack.png><IMG src=/pdp8/trunk/3D/ModuleStorage/SingleRack.png width=320></A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage>Directory</A><BR>
+<A href=/pdp8/trunk/3D/ModuleStorage/SingleRack.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/SingleRack.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/ModuleStorage/SingleRack.3mf>Print profile</A><BR>
 </TD>
@@ -338,6 +367,7 @@ Print the bits that you need for your storage solution.
 <BR>
 <A href=/pdp8/trunk/3D/Molex-AMP/1-480459-0.jpg><IMG src=/pdp8/trunk/3D/Molex-AMP/1-480459-0.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/Molex-AMP>Directory</A><BR>
+<A href=/pdp8/trunk/3D/Molex-AMP/1-480459-0.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/Molex-AMP/1-480459-0.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/Molex-AMP/1-480459-0.3mf>Print profile</A><BR>
 
@@ -348,6 +378,7 @@ I have printed these sucessfully.
 <BR>
 <A href=/pdp8/trunk/3D/Molex-AMP/1-480460-0.jpg><IMG src=/pdp8/trunk/3D/Molex-AMP/1-480460-0.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/Molex-AMP>Directory</A><BR>
+<A href=/pdp8/trunk/3D/Molex-AMP/1-480460-0.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/Molex-AMP/1-480460-0.stl>STL file (Metric)</A><BR>
 
 (This end has the male pins inside.)
@@ -359,12 +390,14 @@ I have printed these sucessfully.
 <BR>
 <A href=/pdp8/trunk/3D/RK05/12-10798.jpg><IMG src=/pdp8/trunk/3D/RK05/12-10798.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RK05>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RK05/12-10798.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RK05/12-10798.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>This is the tubing coupler inside an RK05.
 <BR>
 <A href=/pdp8/trunk/3D/RK05/12-12177.jpg><IMG src=/pdp8/trunk/3D/RK05/12-12177.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RK05>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RK05/12-12177.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RK05/12-12177.stl>STL file (Metric)</A><BR>
 
 This was made of (and should be printed in) some rubbery substance.
@@ -383,6 +416,7 @@ Experimental.
 <BR>
 <A href=/pdp8/trunk/3D/RL02plug/0.jpg><IMG src=/pdp8/trunk/3D/RL02plug/0.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RL02plug>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RL02plug/0.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RL02plug/0.stl>STL file (Metric)</A><BR>
 
 Print the indicators in something translucent (nylon), as they 
@@ -394,12 +428,14 @@ will have lights behind them.
 <BR>
 <A href=/pdp8/trunk/3D/RL02plug/1.jpg><IMG src=/pdp8/trunk/3D/RL02plug/1.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RL02plug>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RL02plug/1.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RL02plug/1.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>An RL02 "drive 2" indicator.
 <BR>
 <A href=/pdp8/trunk/3D/RL02plug/2.jpg><IMG src=/pdp8/trunk/3D/RL02plug/2.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RL02plug>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RL02plug/2.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RL02plug/2.stl>STL file (Metric)</A><BR>
 </TD>
 <TR><TD><BR><BR></TD></TR>
@@ -408,6 +444,7 @@ will have lights behind them.
 <BR>
 <A href=/pdp8/trunk/3D/RL02plug/3.jpg><IMG src=/pdp8/trunk/3D/RL02plug/3.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RL02plug>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RL02plug/3.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RL02plug/3.stl>STL file (Metric)</A><BR>
 
 I also have drawings for "4" through "7", if you've got an 
@@ -417,6 +454,7 @@ RK06/RK07.
 <BR>
 <A href=/pdp8/trunk/3D/RL02plug/4.jpg><IMG src=/pdp8/trunk/3D/RL02plug/4.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RL02plug>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RL02plug/4.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RL02plug/4.stl>STL file (Metric)</A><BR>
 </TD>
 <TR><TD><BR><BR></TD></TR>
@@ -425,12 +463,14 @@ RK06/RK07.
 <BR>
 <A href=/pdp8/trunk/3D/RL02plug/5.jpg><IMG src=/pdp8/trunk/3D/RL02plug/5.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RL02plug>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RL02plug/5.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RL02plug/5.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>An RK06/RK07 "drive 6" indicator.
 <BR>
 <A href=/pdp8/trunk/3D/RL02plug/6.jpg><IMG src=/pdp8/trunk/3D/RL02plug/6.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RL02plug>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RL02plug/6.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RL02plug/6.stl>STL file (Metric)</A><BR>
 </TD>
 <TR><TD><BR><BR></TD></TR>
@@ -439,6 +479,7 @@ RK06/RK07.
 <BR>
 <A href=/pdp8/trunk/3D/RL02plug/7.jpg><IMG src=/pdp8/trunk/3D/RL02plug/7.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/RL02plug>Directory</A><BR>
+<A href=/pdp8/trunk/3D/RL02plug/7.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/RL02plug/7.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>A replacement foot for the VT01 (Tektronix 611).
@@ -470,12 +511,14 @@ RK06/RK07.
 <BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/mold1-vrs.jpg><IMG src=/pdp8/trunk/3D/SwitchHandle8/mold1-vrs.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8>Directory</A><BR>
+<A href=/pdp8/trunk/3D/SwitchHandle8/mold1-vrs.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/mold1-vrs.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>A mold for 16 switch handles (enough for a color batch). 
 <BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/mold16-vrs.jpg><IMG src=/pdp8/trunk/3D/SwitchHandle8/mold16-vrs.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8>Directory</A><BR>
+<A href=/pdp8/trunk/3D/SwitchHandle8/mold16-vrs.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/mold16-vrs.stl>STL file (Metric)</A><BR>
 </TD>
 <TR><TD><BR><BR></TD></TR>
@@ -484,12 +527,14 @@ RK06/RK07.
 <BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/mold2-vrs.jpg><IMG src=/pdp8/trunk/3D/SwitchHandle8/mold2-vrs.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8>Directory</A><BR>
+<A href=/pdp8/trunk/3D/SwitchHandle8/mold2-vrs.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/mold2-vrs.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>The switch toggle used on most models of PDP-8.
 <BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/switch-vrs.jpg><IMG src=/pdp8/trunk/3D/SwitchHandle8/switch-vrs.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8>Directory</A><BR>
+<A href=/pdp8/trunk/3D/SwitchHandle8/switch-vrs.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/switch-vrs.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/switch-vrs.3mf>Print profile</A><BR>
 
@@ -502,12 +547,14 @@ This is based on some earlier work by
 <BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/switch16-vrs.jpg><IMG src=/pdp8/trunk/3D/SwitchHandle8/switch16-vrs.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8>Directory</A><BR>
+<A href=/pdp8/trunk/3D/SwitchHandle8/switch16-vrs.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/SwitchHandle8/switch16-vrs.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>Thin trim panel bracket with barbs.
 <BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-barbs.jpg><IMG src=/pdp8/trunk/3D/rack-bracket/bracket-barbs.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket>Directory</A><BR>
+<A href=/pdp8/trunk/3D/rack-bracket/bracket-barbs.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-barbs.stl>STL file (Metric)</A><BR>
 
 Use thick or thin depending on whether there's equipment 
@@ -519,6 +566,7 @@ behind the trim panel or not.
 <BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-new.jpg><IMG src=/pdp8/trunk/3D/rack-bracket/bracket-new.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket>Directory</A><BR>
+<A href=/pdp8/trunk/3D/rack-bracket/bracket-new.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-new.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-new.3mf>Print profile</A><BR>
 </TD>
@@ -526,6 +574,7 @@ behind the trim panel or not.
 <BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-oriented.png><IMG src=/pdp8/trunk/3D/rack-bracket/bracket-oriented.png width=320></A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket>Directory</A><BR>
+<A href=/pdp8/trunk/3D/rack-bracket/bracket-oriented.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-oriented.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-oriented.3mf>Print profile</A><BR>
 </TD>
@@ -535,12 +584,14 @@ behind the trim panel or not.
 <BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-screws.jpg><IMG src=/pdp8/trunk/3D/rack-bracket/bracket-screws.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket>Directory</A><BR>
+<A href=/pdp8/trunk/3D/rack-bracket/bracket-screws.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-screws.stl>STL file (Metric)</A><BR>
 </TD>
 <TD>Thick trim panel bracket with barbs.
 <BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-thick.jpg><IMG src=/pdp8/trunk/3D/rack-bracket/bracket-thick.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket>Directory</A><BR>
+<A href=/pdp8/trunk/3D/rack-bracket/bracket-thick.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-thick.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/bracket-thick.3mf>Print profile</A><BR>
 </TD>
@@ -550,6 +601,7 @@ behind the trim panel or not.
 <BR>
 <A href=/pdp8/trunk/3D/rack-bracket/brackets-oriented.png><IMG src=/pdp8/trunk/3D/rack-bracket/brackets-oriented.png width=320></A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket>Directory</A><BR>
+<A href=/pdp8/trunk/3D/rack-bracket/brackets-oriented.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/brackets-oriented.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/rack-bracket/brackets-oriented.3mf>Print profile</A><BR>
 </TD>
@@ -557,6 +609,7 @@ behind the trim panel or not.
 <BR>
 <A href=/pdp8/trunk/3D/xx2247/xx2247.jpg><IMG src=/pdp8/trunk/3D/xx2247/xx2247.jpg width=320></A><BR>
 <A href=/pdp8/trunk/3D/xx2247>Directory</A><BR>
+<A href=/pdp8/trunk/3D/xx2247/xx2247.scad>OpenSCAD file</A><BR>
 <A href=/pdp8/trunk/3D/xx2247/xx2247.stl>STL file (Metric)</A><BR>
 <A href=/pdp8/trunk/3D/xx2247/xx2247.3mf>Print profile</A><BR>
 

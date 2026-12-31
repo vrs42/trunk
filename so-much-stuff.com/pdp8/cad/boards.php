@@ -1313,6 +1313,18 @@ been checked against the DEC version.
 </DL>
 </FIELDSET>
 <FIELDSET><LEGEND>
+  <b><a href=/pdp8/trunk/Eagle/projects/./DEC/FPP12 target=_blank>./DEC/FPP12</a></b>: FPP-12
+
+</LEGEND><DL>
+<DT>fpp12-N-draft</A>
+  <DD>is a drawing of DEC's FPP-12 computer backplane.
+<DT>fpp12-AE-draft</A>
+  <DD>is a drawing of DEC's FPP-12A computer backplane with EPM.
+<DT>fpp12-AB-draft</A>
+  <DD>is a drawing of DEC's FPP-12A computer backplane without EPM.
+</DL>
+</FIELDSET>
+<FIELDSET><LEGEND>
   <b><a href=/pdp8/trunk/Eagle/projects/./DEC/Gxxx target=_blank>./DEC/Gxxx</a></b>: Gxxx modules
 
 </LEGEND><FIELDSET><LEGEND>
@@ -3215,6 +3227,10 @@ fourth PAL.
 <DT>M135X</A>
   <DD>is a 'modernized' M135.</DL>
 </FIELDSET>
+<FIELDSET><LEGEND>
+  <b><a href=/pdp8/trunk/Eagle/projects/./DEC/Mxxx/M137 target=_blank>./DEC/Mxxx/M137</a></b>: 4 ARITHMETIC LOGIC, IN & OUT BUFFERS, SN74181, USED IN FPP12
+
+</LEGEND></FIELDSET>
 <FIELDSET><LEGEND>
   <b><a href=/pdp8/trunk/Eagle/projects/./DEC/Mxxx/M139 target=_blank>./DEC/Mxxx/M139</a></b>: H version of M119
 
@@ -6479,6 +6495,16 @@ select DEC7384 replaced with a more readily available gate.
   <DD>is a drawing of DEC's PC04 backplane for the 8/I.
 <DT>7006268-1</A>
   <DD>is a drawing of DEC's PC04 backplane for the 8/E/F/M and the 8/L.
+</DL>
+</FIELDSET>
+<FIELDSET><LEGEND>
+  <b><a href=/pdp8/trunk/Eagle/projects/./DEC/PDP12 target=_blank>./DEC/PDP12</a></b>: PDP-12
+
+</LEGEND><DL>
+<DT>PDP12-master</A>
+  <DD>is a drawing of DEC's newer PDP-12 computer backplanes (with API).
+<DT>PDP12A-master</A>
+  <DD>is a drawing of DEC's older PDP-12 computer backplanes (without API).
 </DL>
 </FIELDSET>
 <FIELDSET><LEGEND>
